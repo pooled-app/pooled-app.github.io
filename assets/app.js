@@ -15,7 +15,7 @@ import { initLearn, TRY } from './learn.js';
 import { svgToCanvas, canvasToTIFF, pageColour } from './raster.js';
 import { paid, has, why, allow, tell, paidMark, plotNeeds, onPlan } from './plan.js';
 import { initRuns, FREE } from './runs.js';
-import { PLANS } from './config.js';
+import { PLANS, LIVE } from './config.js';
 import { parseTable, isHeader, namedGroups, plainNumber, unclearComma, sameNames, linkedGroups } from './table.js';
 import { initAccount, saveToAccount, renderLibrary, renderProfile, renderFeedback, dataGate, accountsOn, accountKit, storedUser } from './account.js';
 import * as Own from './owner.js';
@@ -987,6 +987,7 @@ $('b-save').addEventListener('click', saveAnalysis);
 
 // ---- the account (assets/account.js): save to it, and which saved analysis each data type's table came from
 // The free analyses left this month, under Run analysis. Only where there are paid plans, and only without one.
+let drawTestPlan = () => {};
 const runs = initRuns({ user: () => accountKit.user(), client: () => accountKit.client(), changed: () => paintRuns() });
 const signInRuns = () => accountKit.needUser(t('Sign in or create a free account for {n} free analyses a month.', { n: FREE.account }), () => {});
 function paintRuns() {
@@ -1041,7 +1042,7 @@ initAccount({
   whenExact: fn => exactWaiters.push(fn),
   scn: () => st.scn,
   paintCloud,
-  accountChanged: x => { switchOwner(x); runs.sync(); }, deleted: uid => { Own.forget(uid).catch(() => {}); runs.forget(uid); },
+  accountChanged: x => { switchOwner(x); runs.sync(); drawTestPlan(); }, deleted: uid => { Own.forget(uid).catch(() => {}); runs.forget(uid); },
   // Fails when the code for it could not load, so that the account is not deleted without its pictures.
   beforeDelete: async () => { let ran = false; const any = await saved(x => { ran = true; return x.wipe(); }); if (!ran) throw new Error('not loaded'); return any; },
 });
@@ -2578,4 +2579,6 @@ addEventListener('claude:export', e => {
 // ---------------------------------------------------------------- another plan: after signing in or out, or when it was read again
 onPlan.push(() => { if (location.hash.startsWith('#compare')) showCompare(); if (st.tab === 'more') { dirty.more = true; renderVisiblePlot(); } renderCode(); runs.sync(); });
 onLang.push(paintRuns); runs.sync();
+// Changing your own plan, on the test site only.
+if (PLANS && !LIVE) import('./test-plan.js').then(m => { drawTestPlan = m.initTestPlan({ kit: accountKit, onLang: fn => onLang.push(fn), forget: id => { saveNow(); runs.forget(id); } }); }).catch(e => console.warn('plan switch', e));
 }

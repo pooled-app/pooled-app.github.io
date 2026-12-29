@@ -11,6 +11,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/vendor/` | Supabase's own sign-in library, unchanged (`dist/umd/supabase.js` of the npm package) and its licence. Kept here because it holds people's sessions. New version: replace the file, and its name in `account.js`. |
 | `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google sign-in is shown. Also the address and number of the counting service. |
 | `assets/plan.js` | What is free and what each paid plan opens, and the window that says so. |
+| `assets/test-plan.js`, `supabase/test-site-only.sql` | The switch that changes your own plan, on the test site only. Never run the SQL on the live database. |
 | `assets/runs.js` | The free analyses of Analyze: how many are left and what uses one. |
 | `assets/count.js` | Counts pages opened, the steps of starting R, and downloads by file type, on the live site only. See *Counting visits*. |
 | `.github/workflows/test-site.yml` | Sends a copy of every branch but `main` to the test site. |
@@ -354,6 +355,7 @@ Being built; the live site is free for everyone. `PLANS` in `assets/config.js` t
 - **Student or Researcher:** which part needs which plan is one line, `TOP` in `plan.js`. It is not settled yet; the texts follow it by themselves.
 - **Free analyses** (`runs.js`): a table uses one the first time it is run. Running it again after a correction, with more studies (at least half of its old rows still there), or with other settings uses none; neither do examples and tours. The number is kept for each account by the database (`free_runs`, `use_analysis()`), for a visitor in the browser. The limits are `FREE` in `runs.js`.
 - **What is enforced:** the numbers of saved analyses and projects, by the database. The rest runs in the visitor's browser, so its locks can be got around by someone who changes the code.
+- **Trying the plans:** sign in on the test site and use the list above the STAGING label. It changes your own plan there, and starts the free analyses again. The live site does not load it (`LIVE`), and the live database does not have its function `test_plan()`.
 - **To lock something new:** add its reason to `WHY` in `plan.js` (and to `TOP` if only Researcher has it), call `allow('reason')` before the work, and put `paidMark('reason')` in the button's tag.
 - **When a plan ends** nothing is deleted: people keep what they saved and cannot add more. Over the limit, deleting asks first, because Undo would be refused.
 - **Before sales start:** the payment company's webhook, prices, and terms and refund pages; reword the guide pages that promise something free that is paid by then (forest plot: PDF and TIFF; network; trial sequential; Kaplan-Meier; "Free, with no account"); run `plans.sql` on the live database; then switch `PLANS` on.

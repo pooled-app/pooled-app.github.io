@@ -92,3 +92,19 @@ ar: هل تريد حذف “{title}”؟
 en: You have more saved than your plan holds, so this cannot be undone.
 tr: Planınızın sınırından fazla kaydınız var, bu yüzden bu işlem geri alınamaz.
 ar: لديك محفوظات أكثر مما تتيحه خطتك، لذلك لا يمكن التراجع عن هذا.
+
+en: Try a plan
+tr: Bir plan deneyin
+ar: جرّب خطة
+
+en: Sign in to try the Free, Student and Researcher plans.
+tr: Ücretsiz, Öğrenci ve Araştırmacı planlarını denemek için giriş yapın.
+ar: سجّل الدخول لتجربة الخطة المجانية وخطتي الطالب والباحث.
+
+en: The plan could not be changed
+tr: Plan değiştirilemedi
+ar: تعذّر تغيير الخطة
+
+en: Check your connection and try again.
+tr: Bağlantınızı denetleyip yeniden deneyin.
+ar: تحقّق من اتصالك وحاول مرة أخرى.

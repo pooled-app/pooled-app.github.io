@@ -348,13 +348,19 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     // Egger's test by hand: the regression of the effect on its standard error, weighted by 1 / variance
     const hand = await R('{ x <- summary(lm(m$TE ~ m$seTE, weights = 1 / m$seTE^2))$coefficients; c(x[2, 1], x[2, 2], x[2, 4]) }'), E = await R('pooled_bias(m, "Egger")');
     check('Egger ran', E.ran, true); near('its bias', E.bias, hand[0], 1e-6); near('its standard error', E.se_bias, hand[1], 1e-6); near('its p value', E.p, hand[2], 1e-6);
+    const risks = BCG.map(r => r[3] / r[4]).sort((a, b) => a - b); near('the median risk in the control groups', f.value.risk_c, risks[6], 1e-12);
+    { const L = await R('pooled_labbe(m)'); near('L’Abbé: the lowest and the highest risk', L.base[0], risks[0], 1e-12); near('the highest', L.base[1], risks[12], 1e-12); }
+    await R(`{ ${S.metaregCode(st)}; mr <<- mr; 1 }`); const M = await R('pooled_metareg(mr, m)'), P = await R('predict(mr, newmods = c(13, 55))$pred'); check('meta-regression: the covariate runs from 13 to 55', M.ends, [13, 55]);
+    M.ends.forEach((x, i) => near(`its line at ${x}`, M.est[0] + M.est[1] * x, P[i], 1e-9)); near('BCG, latitude: metafor’s published slope', M.est[1], -0.0291, 0.0002);
+    { const B = await R('pooled_baujat(m, "random")'), one = await R('{ x <- update(m, subset = seq_along(m$TE) != 4, subgroup = NULL); c(exp(x$TE.random), x$I2) }'); near('Baujat: the result without study 4', B.without.est[3], one[0], 1e-6); near('and its I²', B.without.I2[3], one[1], 1e-6); }
     for (const sort of ['precision', 'cov']) { const C = await R(`{ ${S.cumCode({ ...st, plot: { ...st.plot, cum_sort: sort } })}; pooled_cum(m.cum, m) }`); check(`cumulative, by ${sort}: the names go with the numbers`, C.studlab, await R(`m$studlab[order(${sort === 'cov' ? 'm$data$cov' : 'm$seTE'})]`)); }
   });
   await step('the text for an article, on the screen', async () => {
     await tab('summary'); await choose('binary', 'RR'); await show(BCG); await tab('funnel'); const text = id => until(() => D.querySelector(`#${id} .rtext p`)?.textContent, 60000);
     check('funnel plot: Egger is named above it', [await until(() => D.querySelector('#egger h3')?.textContent, 60000), !!(D.querySelector('#egger').compareDocumentPosition($('funnel-text')) & 4)], ['Egger’s test', true]);
-    check('funnel plot', /^Egger’s test for funnel plot asymmetry \(13 studies\)/.test(await text('funnel-text')), true);
-    await tab('loo'); check('leave-one-out', /ranged from/.test(await text('loo-text')), true);
+    check('funnel plot', /small-study effects \(Egger’s test, 13 studies/.test(await text('funnel-text')), true);
+    await tab('summary'); check('the main result', /^The risk of .* was 51% lower with .* \(risk ratio 0\.49, 95% CI 0\.34 to 0\.70; .*13 studies\)\..*fewer events per 1,000 people/.test(await text('p-summary')), true);
+    await tab('loo'); check('leave-one-out', /Leaving out one study at a time/.test(await text('loo-text')), true);
     await tab('more'); check('Egger has a card under More analyses', !!D.querySelector('#more [data-act="funnel"]'), true);
     for (const k of ['cum', 'tf', 'bau', 'gal', 'lab']) { const b = D.querySelector(`#more [data-pick="${k}"]`); check(`${k}: has a card`, !!b, true); if (!b) continue; const was = $('more-text')?.isConnected && $('more-text'); b.click(); await until(() => $('more-text') && $('more-text') !== was && $('more-text').textContent, 60000); const p = $('more-text').querySelector('.rtext p')?.textContent || ''; check(`${k}: a text and a button`, [p.length > 60, !!$('more-text').querySelector('[data-copy-results]'), /NaN|undefined|NA\b|[{}]/.test(p)], [true, true, false]); }
     D.querySelector('#more [data-act="funnel"]').click(); await wait(300); check('the card opens the funnel plot', $('t-funnel').getAttribute('aria-selected'), 'true');
@@ -515,8 +521,8 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     const c = await run(rows, { random: false, common: true }); check('common effect: the plain Q', [c.het.inc_random, c.het.Q_inc.toFixed(2)], [false, '15.22']);
     const two = await run([['S1', 'A', 5, 50], ['S1', 'B', 8, 50], ['S2', 'A', 5, 60], ['S2', 'B', 9, 55]]); check('two treatments: still lists', [two.pairs.k, two.vs_ref.treat.length], [[2], 1]);
     await tab('summary'); await choose('netbin', 'OR'); $('b-example').click(); await until(() => D.querySelector('#p-summary .net-best')); const text = id => until(() => D.querySelector(`${id} .rtext p`)?.textContent, 60000);
-    check('on the screen: Summary', /24 studies of 4 treatments.*P-score/.test(await text('#p-summary')), true); check('which no longer sees disagreement', /disagree somewhere/.test($('p-summary').textContent), false);
-    for (const [k, want] of [['netgraph', /Every pair of treatments/], ['league', /Of the 6 pairs/], ['split', /node-splitting for 6.*p = 0\.70.*low power/]]) { await tab(k); check(`on the screen: ${k}`, want.test(await text(`#${k}-text`)), true); }
+    check('on the screen: Summary', /better results than.*P-score.*24 studies of 4 treatments/.test(await text('#p-summary')), true); check('which no longer sees disagreement', /disagree somewhere/.test($('p-summary').textContent), false);
+    for (const [k, want] of [['netgraph', /Every pair of treatments/], ['league', /Of the 6 pairs/], ['split', /any of the 6 comparisons.*p = 0\.70.*low power/]]) { await tab(k); check(`on the screen: ${k}`, want.test(await text(`#${k}-text`)), true); }
   });
   // The page keeps answers that netmeta asks for again and again: every number must stay what netmeta gives by itself.
   if (new URLSearchParams(location.search).has('net')) for (const [scn, over] of [['netbin', { sm: 'OR' }], ['netcont', { sm: 'MD', method_tau: 'DL', common: true }]]) await step(`networks: the quick way gives the same, ${scn}`, async () => {

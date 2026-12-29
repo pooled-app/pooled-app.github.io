@@ -270,7 +270,13 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     if (x.id === 'sta-text') st.paste = x.value; else if (d.n) { touch(); set(paper(), d.n, x.value); stale(); } else if (d.opt === 'mu') { (st.opts[st.id] ??= {}).mu = x.value; stale(); } else if (d.look && x.type === 'text') { st.look[d.look] = x.value; later(); }
   });
   host.addEventListener('toggle', e => { if (e.target.id === 'sta-look') st.open = e.target.open; }, true);
-  host.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.sta-form input[type=text]')) { e.preventDefault(); go(true); } });
+  host.addEventListener('keydown', e => {
+    const x = e.target, grid = x.closest('.sta-grid'), by = e.shiftKey ? -1 : 1; if (e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (!grid) { if (e.key === 'Enter' && x.matches('.sta-form input[type=text]')) { e.preventDefault(); go(true); } return; }
+    let to;   // as in a spreadsheet: Enter goes down, Tab goes along the row and on to the next one, and only then to the × buttons
+    if (e.key === 'Enter' && x.matches('input')) { e.preventDefault(); to = grid.rows[x.closest('tr').rowIndex + by]?.cells[x.closest('td').cellIndex]?.querySelector('input'); } else if (e.key === 'Tab') { const l = [...grid.querySelectorAll('input'), ...grid.querySelectorAll('button')]; to = l[l.indexOf(x) + by]; if (to) e.preventDefault(); }
+    to?.focus(); to?.select?.();
+  });
   // A result of your own data belongs to the plan, as running it does.
   const mayTake = () => last && (last.example || allow('stats'));
   const file = () => `pooled-${testOf(last.id).name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;

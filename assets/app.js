@@ -428,6 +428,21 @@ if ('IntersectionObserver' in window) {
   const kindsSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { kindsSeen.disconnect(); startEngine().catch(() => {}); } }, { rootMargin: '0px 0px -20% 0px' });
   kindsSeen.observe($('kind-list'));
 }
+// The film on the home page: assets/promo/<language>-<wide or tall>.mp4, with a picture of the same name. It plays, without sound,
+// while it is on the screen, unless the visitor paused it, asked for less motion or is saving data.
+const FILMS = ['en'];   // languages that have a film of their own; the others get the English one
+const film = $('film'), tallFilm = matchMedia('(max-width:700px)');
+let filmOn = false, filmHeld = matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
+const playFilm = () => { if (filmOn && !filmHeld) film.play().catch(() => {}); };
+function setFilm() {
+  const name = `assets/promo/${FILMS.includes(getLang()) ? getLang() : 'en'}-${tallFilm.matches ? 'tall' : 'wide'}`;
+  if (film.getAttribute('src') === `${name}.mp4`) return;
+  film.poster = `${name}.jpg`; film.src = `${name}.mp4`; playFilm();
+}
+setFilm(); onLang.push(setFilm); tallFilm.addEventListener('change', setFilm);
+film.addEventListener('pause', () => { if (filmOn && !document.hidden) filmHeld = true; });
+film.addEventListener('play', () => { if (filmOn) filmHeld = false; });
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { filmOn = es.at(-1).isIntersecting; if (filmOn) playFilm(); else film.pause(); }, { threshold: .4 }).observe(film);
 // warm the engine when someone shows intent to analyse
 document.querySelectorAll('[data-intent]').forEach(a => ['pointerenter', 'focus'].forEach(ev => a.addEventListener(ev, () => startEngine().catch(() => {}), { once: true })));
 

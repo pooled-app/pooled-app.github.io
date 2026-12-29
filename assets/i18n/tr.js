@@ -2021,6 +2021,8 @@ export default {
  "Forest plot maker": "Orman grafiği oluşturma",
  "Network meta-analysis online": "Çevrimiçi ağ meta-analizi",
  "A quick drawing. R draws the finished plot in a few seconds.": "Bu hızlı bir çizim. R, asıl grafiği birkaç saniye içinde çizer.",
+ "See Pooled in one minute": "Pooled’u bir dakikada tanıyın",
+ "Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script": "Sessiz film: makalelerdeki sayıları dönüştürme, şekilleri okuma, iki değerlendiricinin tablolarını karşılaştırma, çalışmaları birleştirme, grafikler ve R betiği",
  "SD = standard deviation": "SS = standart sapma",
  "SE = standard error": "SH = standart hata",
  "SEM = standard error of the mean": "SEM = ortalamanın standart hatası",

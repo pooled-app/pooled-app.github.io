@@ -57,6 +57,8 @@ export default {
  "Median to mean and SD": "من الوسيط إلى المتوسط والانحراف المعياري",
  "Forest plot maker": "رسم مخطط الغابة",
  "Network meta-analysis online": "التحليل التلوي الشبكي عبر الإنترنت",
+ "See Pooled in one minute": "تعرّف على Pooled في دقيقة واحدة",
+ "Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script": "فيلم بلا صوت: تحويل الأرقام الواردة في الأبحاث، وقراءة الرسوم، ومقارنة جدولي مراجعَين، ودمج الدراسات، والمخططات، ونص R",
  "Feedback": "الملاحظات",
  "Sign out": "تسجيل الخروج",
  "Account": "الحساب",

@@ -28,7 +28,7 @@
      'unsafe-eval' is there because R (webR) does not start without it. No code of Pooled uses eval.
      Changed one of the scripts written in this page, or a library's version? Its code here (sha256-…, or sha384-… in the importmap) has to change too:
      tests/pages.html says which one and prints the new code. README, "What the page may load". -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-trFzQzd4GeDed/FqB0vGGsc9h+5g0ydRSPSD3pnU57s=' 'sha256-hHLZthNkGbc7/m+GGzlhVzeE1wVBkpNxiDimpzRh+Jo=' 'sha256-d8EAnP63zu7Qlqt8T4kxavIMuMim552kHIIH78zvEK8=' 'unsafe-eval' blob: https://cdn.jsdelivr.net/npm/webr@0.6.1/ https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/; worker-src 'self' blob:; connect-src 'self' blob: data: https://oymkrqhxyznjfiyuolie.supabase.co https://cdn.jsdelivr.net https://repo.r-wasm.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' blob: data:; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-trFzQzd4GeDed/FqB0vGGsc9h+5g0ydRSPSD3pnU57s=' 'sha256-hHLZthNkGbc7/m+GGzlhVzeE1wVBkpNxiDimpzRh+Jo=' 'sha256-d8EAnP63zu7Qlqt8T4kxavIMuMim552kHIIH78zvEK8=' 'unsafe-eval' blob: https://cdn.jsdelivr.net/npm/webr@0.6.1/ https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/; worker-src 'self' blob:; connect-src 'self' blob: data: https://oymkrqhxyznjfiyuolie.supabase.co https://cdn.jsdelivr.net https://repo.r-wasm.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'">
 <script type="importmap">
 {"integrity": {
   "https://cdn.jsdelivr.net/npm/webr@0.6.1/dist/webr.js": "sha384-hVVb9SM9V0PokFivGXRjnKUepaCT0IW0RBVRKPkFvufM1tpmwWyaPzS8w3b9nfza",
@@ -139,6 +139,13 @@ translateHome();
       <svg id="hero-plot" class="hero-plot" role="img" aria-labelledby="hero-cap"></svg>
       <figcaption><span id="hero-cap">Deaths within 28 days in critically ill COVID-19 patients, steroids vs no steroids. Seven trials, random-effects risk ratio.</span> <a href="https://doi.org/10.1001/jama.2020.17023" target="_blank" rel="noopener" data-no-i18n><bdi>WHO REACT, JAMA 2020</bdi></a></figcaption>
     </figure>
+  </div>
+
+  <div class="band film">
+    <div class="wrap">
+      <h2>See Pooled in one minute</h2>
+      <video id="film" class="plate" muted loop playsinline controls preload="none" aria-label="Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script"></video>
+    </div>
   </div>
 
   <div class="band curve">

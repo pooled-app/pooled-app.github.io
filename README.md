@@ -11,12 +11,13 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/vendor/` | Supabase's own sign-in library, unchanged (`dist/umd/supabase.js` of the npm package) and its licence. Kept here because it holds people's sessions. New version: replace the file, and its name in `account.js`. |
 | `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google sign-in is shown. Also the address and number of the counting service. |
 | `assets/plan.js` | What is free and what each paid plan opens, and the window that says so. |
+| `assets/runs.js` | The free analyses of Analyze: how many are left and what uses one. |
 | `assets/count.js` | Counts pages opened, the steps of starting R, and downloads by file type, on the live site only. See *Counting visits*. |
 | `.github/workflows/test-site.yml` | Sends a copy of every branch but `main` to the test site. |
 | `_headers` | Tells Cloudflare Pages to keep the test copies out of search engines. GitHub Pages ignores it. |
 | `supabase/schema.sql` | The database: tables, access rules (row-level security), per-plan limits, account deletion. Run once in Supabase (not uploaded). |
 | `supabase/projects.sql` | The same for saved projects: their table, the private bucket for figure pictures, access rules and limits. Run after `schema.sql`. |
-| `supabase/plans.sql` | The paid plans: who has which, until when, and how much each may save. Only on `pooled-staging` until sales start. Run after the other two, and again after either is run again. |
+| `supabase/plans.sql` | The paid plans: who has which, until when, how much each may save, and the free analyses used this month. Only on `pooled-staging` until sales start. Run after the other two, and again after either is run again. |
 | `supabase/feedback.sql`, `supabase/functions/feedback/` | The Feedback page: how many messages an account can send in a day, and the function on Supabase that mails them. See *Feedback*. |
 | `assets/app.js` | The interface: data table, checks, results, plot settings, exports. |
 | `assets/ggforest.js` | The ggplot2 forest plot, as R code (made from `tools/ggforest/ggforest.R`; see below). |
@@ -325,16 +326,20 @@ Being built; the live site is free for everyone. `PLANS` in `assets/config.js` t
 
 | | Free | Student | Researcher |
 |---|---|---|---|
-| Every result on the screen, R script, tables, PNG up to 300 dpi | yes | yes | yes |
+| Analyze: pooled result, forest, funnel and leave-one-out plots, R script, tables, PNG up to 300 dpi | 10 tables a month, 3 without an account | no limit | no limit |
+| Convert, Graph Reader; every example and guided tour, also of the paid parts | yes | yes | yes |
+| The other analyses under More analyses, subgroup and covariate columns; several outcomes in one figure; Extraction Comparison | | yes | yes |
 | PDF, SVG, TIFF, 600 dpi; many conversions at once; following a curve by its colour, rebuilt patients | | yes | yes |
-| Files of network and trial sequential figures | | | yes |
+| Networks and trial sequential analysis of your own data | | | yes |
 | Saved analyses / projects | 20 / 2 | 200 / 20 | 5,000 / 50 |
 
 - **Who has what:** `paid_plan` (`student` or `researcher`) counts until `paid_until`, both in `profiles`. `plan = 'pro'` is Researcher given by hand, without an end. The website can only read them.
+- **Student or Researcher:** which part needs which plan is one line, `TOP` in `plan.js`. It is not settled yet; the texts follow it by themselves.
+- **Free analyses** (`runs.js`): a table uses one the first time it is run. Running it again after a correction, with more studies (at least half of its old rows still there), or with other settings uses none; neither do examples and tours. The number is kept for each account by the database (`free_runs`, `use_analysis()`), for a visitor in the browser. The limits are `FREE` in `runs.js`.
 - **What is enforced:** the numbers of saved analyses and projects, by the database. The rest runs in the visitor's browser, so its locks can be got around by someone who changes the code.
 - **To lock something new:** add its reason to `WHY` in `plan.js` (and to `TOP` if only Researcher has it), call `allow('reason')` before the work, and put `paidMark('reason')` in the button's tag.
 - **When a plan ends** nothing is deleted: people keep what they saved and cannot add more. Over the limit, deleting asks first, because Undo would be refused.
-- **Before sales start:** the payment company's webhook, prices, and terms and refund pages; reword the forest plot guide page, which promises free PDF and TIFF; run `plans.sql` on the live database; then switch `PLANS` on.
+- **Before sales start:** the payment company's webhook, prices, and terms and refund pages; reword the guide pages that promise something free that is paid by then (forest plot: PDF and TIFF; network; trial sequential; Kaplan-Meier; "Free, with no account"); run `plans.sql` on the live database; then switch `PLANS` on.
 
 ## Feedback
 

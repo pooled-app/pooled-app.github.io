@@ -21,13 +21,23 @@ const look = () => [$('p-summary').classList.contains('stale'), $('p-forest').cl
 await step('an error in the data', async () => {
   await example('binary'); const big = $('p-summary').querySelector('.big').textContent; check('a result that is up to date', look(), [false, false, false]);
   const was = await type('n.e', 'abc'); check('the old result is faded, and says so', look(), [true, true, true]); check('it is still there to read', $('p-summary').querySelector('.big').textContent, big);
-  check('the words', $('res-old').textContent, 'These results are from before your last change.');
+  check('the words', $('res-old').textContent, 'These results are from before your last change. Press Run analysis to update them.');
   $('results').scrollIntoView(); W.scrollTo(0, 0); await wait(100); check('no floating result meanwhile', $('res-chip').hidden, true);
   await type('n.e', was); await until(() => !$('p-summary').classList.contains('stale')); check('once it is put right, all is normal', look(), [false, false, false]);
   await type('n.e', 'abc'); $('b-clear').click(); await wait(900); check('an empty table has nothing old', [$('res-old').hidden, $('p-summary').classList.contains('stale')], [true, false]);
 });
+await step('only the button runs the analysis', async () => {
+  await example('binary'); const res = () => $('p-summary').querySelector('.big').textContent, first = res(), was = await type('event.e', '1'); await wait(700);
+  check('a change alone leaves the result, marked as old', [res(), look()], [first, [true, true, true]]); check('and says what to press', $('res-status').textContent, 'Press Run analysis to update the results.');
+  await type('event.e', was); check('taken back: it is right again, without a run', look(), [false, false, false]); await type('event.e', '1');
+  $('b-run').click(); await until(() => res() !== first && !$('p-summary').classList.contains('stale')); check('the button brings the new result', look(), [false, false, false]);
+  $('c-hk').click(); await wait(200); check('a setting waits too', look(), [true, true, true]); $('c-hk').click(); check('there is no switch for running by itself', !!$('c-auto'), false);
+  const own = $('grid').rows.length; D.querySelector('#scn-tabs [data-scn="mean"]').click(); await wait(100); D.querySelector('#scn-tabs [data-scn="binary"]').click(); await wait(900);
+  check('your own table, opened again, waits for the button', [$('p-summary').textContent.includes('Results appear here'), $('res-status').textContent, $('forest-host').textContent, $('grid').rows.length], [true, 'Press Run analysis to see the results.', 'Press Run analysis to draw this plot.', own]);
+  $('b-run').click(); await until(() => $('p-summary').querySelector('.big')); check('and then shows it', res() !== first, true); $('b-clear').click(); await wait(200); check('an empty table says so at once', $('res-status').textContent, 'Waiting for your studies.');
+});
 // R may take over from the preview while this runs, so each step waits for the result instead of a fixed time.
-const common = async () => { if (!$('c-common').checked) $('c-common').click(); await until(() => !$('p-summary').classList.contains('stale') && /Common effect: /.test($('p-summary').textContent), 40000); };
+const common = async () => { if (!$('c-common').checked) $('c-common').click(); $('b-run').click(); await until(() => !$('p-summary').classList.contains('stale') && /Common effect: /.test($('p-summary').textContent), 40000); };
 await step('one group', async () => {
   for (const scn of ['proportion', 'mean']) { await example(scn); await common(); check(`${scn}: a common effect, and no p value that is not there`, [/Common effect: /.test($('p-summary').textContent), /\bNA\b|\bp [=<]/.test($('p-summary').querySelector('.key').textContent)], [true, false]); }
   await example('binary'); await common(); check('two groups keep theirs', /Common effect: .*, p [=<] [\d<.]/.test($('p-summary').textContent), true);

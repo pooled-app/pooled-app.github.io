@@ -27,7 +27,7 @@ export function initFigure(h) {
   }
   function frame() {
     $('fig-body').innerHTML = `<p class="hint">${esc(t('Collect the plots of your outcomes here and get one figure, drawn with ggplot2. Each panel is a copy: change an analysis and add it again to update it.'))}</p>
-      <div class="tools"><button type="button" class="btn sm" data-fig="add">${esc(t('Add this plot'))}</button><button type="button" class="linkish" data-tour="figure">${esc(t('Show me how'))}</button></div>
+      <div class="tools"><button type="button" class="btn sm" data-fig="add"${paidMark('figure')}>${esc(t('Add this plot'))}</button><button type="button" class="linkish" data-tour="figure">${esc(t('Show me how'))}</button></div>
       <div id="fig-list"></div>
       <div class="tools"><button type="button" class="btn sm primary" data-fig="draw" id="fig-draw">${esc(t('Draw the figure'))}</button></div>
       <div id="fig-out" aria-live="polite"></div>`;
@@ -61,6 +61,7 @@ export function initFigure(h) {
   box.addEventListener('click', async e => {
     const b = e.target.closest('[data-fig]'); if (!b) return;
     const f = F(), i = +b.dataset.i, act = b.dataset.fig;
+    if ((act === 'add' || act === 'draw') && !h.may()) return;
     if (act === 'add') {
       const p = h.current(); if (!p) { toast(t('Run the analysis first, then add its plot.')); return; }
       if (!p.title) { let n = 1; const name = () => t('Outcome {n}', { n }); while (f.panels.some(x => x.title === name())) n++; p.title = name(); }

@@ -64,9 +64,9 @@ en: The prediction interval shows where the true effect of a new, similar study 
 tr: Tahmin aralığı, benzer yeni bir çalışmanın gerçek etkisinin nerede olabileceğini gösterir. Yaklaşık beşten az çalışma varsa dikkatle yorumlayın.
 ar: تبيّن فترة التنبؤ أين يُرجَّح أن يقع التأثير الحقيقي لدراسة جديدة مشابهة. اقرأها بحذر إذا كان عدد الدراسات أقل من خمس تقريبًا.
 
-en: Pooled runs the analysis again after every change, and explains the new result here.
-tr: Pooled her değişiklikten sonra analizi yeniden çalıştırır ve yeni sonucu burada açıklar.
-ar: يعيد Pooled التحليل بعد كل تغيير، ويشرح النتيجة الجديدة هنا.
+en: After a change, press Run analysis. Pooled explains the new result here.
+tr: Bir değişiklikten sonra Analizi çalıştır düğmesine basın. Pooled yeni sonucu burada açıklar.
+ar: بعد أي تغيير، اضغط «شغّل التحليل». يشرح Pooled النتيجة الجديدة هنا.
 
 en: Each square is one study and its line is the confidence interval. A larger square carries more weight. The diamond is the pooled result, as wide as its interval.
 tr: Her kare bir çalışmadır, çizgisi de güven aralığıdır. Büyük karenin ağırlığı daha fazladır. Elmas, havuzlanmış sonuçtur; genişliği güven aralığı kadardır.

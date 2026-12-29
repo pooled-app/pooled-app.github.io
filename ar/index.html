@@ -228,7 +228,7 @@ translateHome();
   <div class="an-head band">
     <div class="an-title">
       <h1 id="an-h">Analysis</h1>
-      <p id="an-sub">Choose your data type, enter one study per row, and the results update as you type.</p>
+      <p id="an-sub">Choose your data type, enter one study per row, and press Run analysis.</p>
       <div class="file-tools">
         <button class="btn sm quiet" type="button" id="b-save" title="Download this analysis as a file (Ctrl+S)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 15.5h12"/></svg>Download analysis</button>
         <button class="btn sm quiet cloud-only" type="button" id="b-cloud" title="Save this analysis to your Pooled account"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 15.5h8.5a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5.3 9.6 3 3 0 0 0 6 15.5z"/><path d="M10 13.5V8.8M7.9 10.8 10 8.7l2.1 2.1"/></svg><span id="b-cloud-t" data-no-i18n>Save to account</span></button>
@@ -275,6 +275,10 @@ translateHome();
           </span>
         </div>
         <ul class="checks" id="checks" aria-live="polite"></ul>
+        <div class="run-row">
+          <button class="btn primary" type="button" id="b-run">Run analysis</button>
+          <p class="runs-left" id="runs-left" aria-live="polite" data-no-i18n hidden></p>
+        </div>
       </section>
 
       <details class="card fold" id="card-labels" open>
@@ -311,10 +315,6 @@ translateHome();
           <label class="chk wide" id="w-hk"><input type="checkbox" id="c-hk"> Hartung-Knapp adjustment for the confidence interval</label>
           <label class="chk wide" id="w-pred"><input type="checkbox" id="c-pred" checked> Prediction interval</label>
         </div>
-        <div class="run-row">
-          <button class="btn primary" type="button" id="b-run">Run analysis</button>
-          <label class="chk"><input type="checkbox" id="c-auto" checked> Update as I type</label>
-        </div>
       </details>
     </div>
 
@@ -336,7 +336,7 @@ translateHome();
         <button role="tab" type="button" id="t-export" aria-controls="p-export" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
       </div>
       <div class="res-line"><p class="res-status" id="res-status" aria-live="polite"></p><button class="linkish" type="button" id="tour-here" data-tour="" data-no-i18n hidden></button></div>
-      <p class="res-old" id="res-old" hidden>These results are from before your last change.</p>
+      <p class="res-old" id="res-old" hidden>These results are from before your last change. Press Run analysis to update them.</p>
 
       <div class="boot" id="boot" hidden>
         <h2>Starting R in your browser</h2>

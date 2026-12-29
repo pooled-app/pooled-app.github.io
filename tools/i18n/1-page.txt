@@ -135,9 +135,9 @@ en: Analysis
 tr: Analiz
 ar: التحليل
 
-en: Choose your data type, enter one study per row, and the results update as you type.
-tr: Veri türünüzü seçin, her satıra bir çalışma girin; sonuçlar siz yazdıkça güncellenir.
-ar: اختر نوع بياناتك، وأدخل دراسة واحدة في كل صف، وستتحدّث النتائج أثناء الكتابة.
+en: Choose your data type, enter one study per row, and press Run analysis.
+tr: Veri türünüzü seçin, her satıra bir çalışma girin ve Analizi çalıştır düğmesine basın.
+ar: اختر نوع بياناتك، وأدخل دراسة في كل صف، ثم اضغط «شغّل التحليل».
 
 en: Download this analysis as a file (Ctrl+S)
 tr: Bu analizi dosya olarak indir (Ctrl+S)
@@ -311,9 +311,6 @@ en: Run analysis
 tr: Analizi çalıştır
 ar: شغّل التحليل
 
-en: Update as I type
-tr: Yazdıkça güncelle
-ar: حدّث أثناء الكتابة
 
 en: Drag to resize. Double-click to reset.
 tr: Boyutlandırmak için sürükleyin. Sıfırlamak için çift tıklayın.

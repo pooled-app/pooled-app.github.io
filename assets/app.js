@@ -12,7 +12,9 @@ import { initPractice } from './practice.js';
 import { initViewer } from './viewer.js';
 import { initLearn, TRY } from './learn.js';
 import { svgToCanvas, canvasToTIFF, pageColour } from './raster.js';
-import { paid, allow, paidMark, plotNeeds } from './plan.js';
+import { paid, has, why, allow, tell, paidMark, plotNeeds, onPlan } from './plan.js';
+import { initRuns, FREE } from './runs.js';
+import { PLANS } from './config.js';
 import { parseTable, isHeader, namedGroups, plainNumber, unclearComma, sameNames, linkedGroups } from './table.js';
 import { initAccount, saveToAccount, renderLibrary, renderProfile, renderFeedback, dataGate, accountsOn, accountKit, storedUser } from './account.js';
 import * as Own from './owner.js';
@@ -150,7 +152,7 @@ function cleanStart(k, m) {
 const COLS = () => colsOf(st.scn, cur());
 const isNet = (scn = st.scn) => Boolean(SCENARIOS[scn]?.network);
 function freshState() {
-  const st = { v: 1, scn: 'binary', auto: true, tab: 'summary', plot: { ...PLOT_DEFAULTS }, data: {}, model: {}, customOpen: true, looCustomOpen: true, moreCustomOpen: true, layout: 'stack', inW: 440, pv: 3, figure: emptyFigure() };
+  const st = { v: 1, scn: 'binary', tab: 'summary', plot: { ...PLOT_DEFAULTS }, data: {}, model: {}, customOpen: true, looCustomOpen: true, moreCustomOpen: true, layout: 'stack', inW: 440, pv: 3, figure: emptyFigure() };
   for (const k of SKEYS) {
     st.model[k] = defaultsFor(k);
     st.data[k] = blankRows(k, st.model[k]);
@@ -231,7 +233,14 @@ const saveNow = () => { try { Own.analyzeStore(owner).write(toKeep()); return tr
 try { window.claude?.hot?.snapshot?.(() => ({ pooled: toKeep() })); } catch { /* not in claude.ai */ }
 
 const cur = () => st.model[st.scn];
-const cfg = () => ({ ...cur(), plot: st.plot, scn: st.scn });
+// The examples and the tours show every paid part to everyone. Your own table needs the plan (plan.js), so without it the extra columns are not used.
+const sample = () => Boolean(tourSaved) || isExample();
+const mine = m => (sample() || has('advanced') ? m : { ...m, use_sub: false, use_cov: false });
+const cfg = () => ({ ...mine(cur()), plot: st.plot, scn: st.scn });
+// The settings of the last run, which the results on the page belong to. Plots are drawn with these: R still holds that
+// run's model. The heading of the effect column and the numbers of the trial sequential analysis are asked beside the plots, so they are live.
+const ran = () => { const m = lastFit?.net ? lastFit.model : lastFit?.m; return m ? { ...m, tsa: cur().tsa, labels: { ...m.labels, smlab: cur().labels.smlab } } : cur(); };
+const drawn = () => ({ ...ran(), plot: st.plot, scn: st.scn });
 const rows = () => st.data[st.scn];
 
 // ---------------------------------------------------------------- router
@@ -270,7 +279,7 @@ function route(e) {
   if (view === 'compare') showCompare();
   if (view === 'analyze' && SCENARIOS[part]) { history.replaceState(history.state, '', '#analyze'); openType(part, key === 'example'); }   // #analyze/netbin/example, from the pages in tools/guides
   countPage(view === 'home' ? '' : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
-  if (view === 'analyze') { startEngine().catch(() => {}); if (!lastFit) schedule(0); requestAnimationFrame(showActiveTab); }
+  if (view === 'analyze') { startEngine().catch(() => {}); if (ranWith === null && running === null) begin(); requestAnimationFrame(showActiveTab); }
   const y = left; left = undefined; numberStep();
   if (y !== undefined) { scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); return; }   // twice: a page can draw itself again just after it opens
   const note = noteAt();
@@ -357,6 +366,7 @@ async function savedAnalyses() {
 // The Extraction Comparison page (compare-page.js). The agreed table can take the place of the extraction table.
 function showCompare() {
   const host = $('cp-host'), store = Own.compareStore(owner);
+  if (!has('compare')) { comparer = null; host.innerHTML = `<div class="paid-box"><p>${esc(why('compare'))}</p></div>`; return; }   // what was opened with a plan stays kept
   comparer ??= import('./compare-page.js').then(m => m.initCompare({
     host, store, t, toast, at: TABLE_AT, go: to => { location.hash = to; }, save: saveFile, table: async () => { const x = await extraction(); if (!x && !signedOut()) throw new Error('no table'); return x; }, projects: async () => (await saved(x => x.mine())) || null, analyses: savedAnalyses,
     // Graph Reader in a window of this page. The one on its own page puts its figure away first, so that the same figure is never open twice.
@@ -562,7 +572,7 @@ function highlightR(code) {
 
 // ---------------------------------------------------------------- analyze: scenario + grid
 function renderScnTabs() {
-  $('scn-tabs').innerHTML = SKEYS.map(k => `<button role="tab" type="button" data-scn="${k}" aria-selected="${k === st.scn}" tabindex="${k === st.scn ? 0 : -1}">${esc(t(SCENARIOS[k].name))}</button>`).join('');
+  $('scn-tabs').innerHTML = SKEYS.map(k => `<button role="tab" type="button" data-scn="${k}" aria-selected="${k === st.scn}" tabindex="${k === st.scn ? 0 : -1}"${SCENARIOS[k].network ? paidMark('network') : ''}>${esc(t(SCENARIOS[k].name))}</button>`).join('');
   showActiveTab();
 }
 // On narrow screens the tab row scrolls: bring the active data type into view.
@@ -589,7 +599,7 @@ function setScenario(k, example = false) {
   $('loo-read').textContent = ''; $('loo-table').innerHTML = ''; $('egger').textContent = ''; $('funnel-text').innerHTML = $('loo-text').innerHTML = ''; $('forest-meta').textContent = '';
   ['netgraph-read', 'league-read', 'split-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
   syncTabs(); selectTab(st.tab); renderExport();
-  schedule(0);
+  runId++; ranWith = running = null; begin();
 }
 
 const undoStack = [];
@@ -656,6 +666,7 @@ function renderGrid() {
   // Extra columns exist for the two-group and one-group data types only.
   $('col-tools').hidden = isNet();
   drawSource();
+  for (const id of ['b-col-sub', 'b-col-cov']) $(id).dataset.paid = t('Paid');
   $('b-col-sub').setAttribute('aria-pressed', String(Boolean(m.use_sub)));
   $('b-col-cov').setAttribute('aria-pressed', String(Boolean(m.use_cov)));
   $('b-col-sub').querySelector('span').textContent = t(m.use_sub ? 'Remove subgroup column' : 'Subgroup column');
@@ -664,7 +675,8 @@ function renderGrid() {
 }
 // Switch an extra column on or off. Turned on over the example table, it fills in example values.
 function toggleExtra(which) {
-  const m = cur(), key = which === 'sub' ? 'use_sub' : 'use_cov', col = which === 'sub' ? 'subgroup' : 'cov';
+  const m = cur(), key = which === 'sub' ? 'use_sub' : 'use_cov'; if (!m[key] && !sample() && !allow('advanced')) return;
+  const col = which === 'sub' ? 'subgroup' : 'cov';
   pushHistory();
   m[key] = !m[key];
   const ex = EXTRA_EXAMPLE[st.scn], R = rows(), E = SCENARIOS[st.scn].example.rows;
@@ -674,7 +686,7 @@ function toggleExtra(which) {
     if (which === 'cov' && !m.labels.cov) m.labels.cov = ex.covName;
   }
   renderGrid(); renderModel(); changed();
-  if (m[key]) toast(t(which === 'sub' ? 'Subgroup column added. Results now show each subgroup and the test for subgroup differences.' : 'Covariate column added. See More analyses for the meta-regression.'));
+  if (m[key]) toast(t(which === 'sub' ? 'Subgroup column added. Press Run analysis to see each subgroup and the test for subgroup differences.' : 'Covariate column added. Press Run analysis, then see More analyses for the meta-regression.'));
 }
 $('b-col-sub').addEventListener('click', () => toggleExtra('sub'));
 $('b-col-cov').addEventListener('click', () => toggleExtra('cov'));
@@ -738,7 +750,7 @@ function fromExtraction({ scn, sm, labels, sub, rows: list }, replace) {
 }
 function loadExample() {
   pushHistory(); unlinkType(st.scn); applyExample(st.scn);
-  renderGrid(); renderModel(); changed(); toast(t('Example loaded: {title}', { title: t(SCENARIOS[st.scn].example.title) }));
+  renderGrid(); renderModel(); changed(); schedule(0); toast(t('Example loaded: {title}', { title: t(SCENARIOS[st.scn].example.title) }));
 }
 // The example from the home page or from a link (#analyze/binary/example) opens on its plot, the reward for trying it.
 const toResults = () => setTimeout(() => $('results').scrollIntoView(), 60);   // after route() has shown the page
@@ -951,11 +963,23 @@ function openAnalysis(text, name, link = null) {
 $('b-save').addEventListener('click', saveAnalysis);
 
 // ---- the account (assets/account.js): save to it, and which saved analysis each data type's table came from
+// The free analyses left this month, under Run analysis. Only where there are paid plans, and only without one.
+const runs = initRuns({ user: () => accountKit.user(), client: () => accountKit.client(), changed: () => paintRuns() });
+const signInRuns = () => accountKit.needUser(t('Sign in or create a free account for {n} free analyses a month.', { n: FREE.account }), () => {});
+function paintRuns() {
+  const el = $('runs-left'); el.hidden = !PLANS || paid(); if (el.hidden) return;
+  el.innerHTML = `${esc(t('{n} of {max} free analyses left this month', { n: runs.left(), max: runs.max() }))}${accountKit.user() ? '' : ` · <button class="linkish" type="button" id="runs-in">${esc(t('Sign in for {n}', { n: FREE.account }))}</button>`}`;
+}
+$('runs-left').addEventListener('click', e => { if (e.target.id === 'runs-in') signInRuns(); });
+async function noneLeft() {
+  const inside = Boolean(accountKit.user()), free = t('You can still correct the tables you have run, and open the examples.');
+  if (await tell(t('No free analyses left this month'), `${free} ${t(inside ? 'With a paid plan there is no limit.' : 'With a free account you get {n} a month.', { n: FREE.account })}`, inside ? '' : t('Sign in'))) signInRuns();
+}
 const exactWaiters = [];   // run once R's exact result is in (a save made while only the preview was showing)
 function unlinkType(k) { if (st.cloud?.[k]) { delete st.cloud[k]; persist(); paintCloud(); } }
 function cloudSummary() {
   const f = lastFit;
-  if (!f || f.preview || f.scn !== st.scn) return '';
+  if (!f || f.preview || f.scn !== st.scn || ranWith !== input()) return '';   // not run since the last change
   if (f.net) return `${f.n} ${t('treatments')} · ${t('best')}: ${netBest(f)}`;
   const P = f.random ? f.pooled_random : f.pooled_common, d = st.plot.digits ?? 2;
   const isProp = SM_NAME[f.sm] === 'Proportion', show = x => isProp ? fmt(x, Math.max(d, 2)) : fmt(x, d);
@@ -980,7 +1004,7 @@ if (accountsOn()) Own.settle().catch(() => {}).then(() => { if (owner) Own.bring
 initAccount({
   toast, onLang: fn => onLang.push(fn),
   analysis: analysisFile,
-  k: () => lastFit && !lastFit.preview ? lastFit.k : clean.rows.length,
+  k: () => lastFit && !lastFit.preview && ranWith === input() ? lastFit.k : clean.rows.length,
   summary: cloudSummary,
   defaultTitle: cloudTitle,
   typeNames: () => Object.fromEntries(SKEYS.map(k => [k, t(SCENARIOS[k].name)])),
@@ -993,7 +1017,7 @@ initAccount({
   whenExact: fn => exactWaiters.push(fn),
   scn: () => st.scn,
   paintCloud,
-  accountChanged: switchOwner, deleted: uid => { Own.forget(uid).catch(() => {}); },
+  accountChanged: x => { switchOwner(x); runs.sync(); }, deleted: uid => { Own.forget(uid).catch(() => {}); runs.forget(uid); },
   // Fails when the code for it could not load, so that the account is not deleted without its pictures.
   beforeDelete: async () => { let ran = false; const any = await saved(x => { ran = true; return x.wipe(); }); if (!ran) throw new Error('not loaded'); return any; },
 });
@@ -1188,7 +1212,7 @@ function renderModel() {
   document.querySelector('.extra-cov').hidden = net || !m.use_cov;
   $('l-sub').value = m.labels.sub || ''; $('l-cov').value = m.labels.cov || '';
   $('c-random').checked = m.random; $('c-common').checked = m.common;
-  $('c-hk').checked = m.hk; $('c-pred').checked = m.prediction; $('c-auto').checked = st.auto;
+  $('c-hk').checked = m.hk; $('c-pred').checked = m.prediction;
   const glmm = st.scn === 'proportion' && m.method === 'GLMM';
   $('w-tau').hidden = !m.random || glmm;
   $('w-hk').hidden = !m.random || net; $('w-pred').hidden = !m.random || net;
@@ -1218,7 +1242,6 @@ $('s-per').addEventListener('change', e => { cur().per = +e.target.value; update
     if (!cur().random && !cur().common) { cur()[k === 'random' ? 'common' : 'random'] = true; toast(t('At least one model must be shown.')); }
     renderModel(); changed();
   }));
-$('c-auto').addEventListener('change', e => { st.auto = e.target.checked; persist(); });
 [['l-e', 'e'], ['l-c', 'c'], ['l-xlab', 'xlab'], ['l-left', 'left'], ['l-right', 'right'], ['l-unit', 'unit']].forEach(([id, k]) =>
   $(id).addEventListener('input', e => { cur().labels[k] = e.target.value; updateSums(); changed(); }));
 // One-line summaries shown when the Labels and Model cards are folded.
@@ -1330,10 +1353,10 @@ $('lay').addEventListener('click', e => {
   addEventListener('resize', debounce(applyLayout, 120));
 }
 applyLayout();
-$('b-run').addEventListener('click', () => schedule(0, true));
+$('b-run').addEventListener('click', () => schedule(0));
 
 // ---------------------------------------------------------------- running
-let lastFit = null, noPool = null, runId = 0, dirty = {}, plots = {};
+let lastFit = null, noPool = null, ranWith = null, running = null, runId = 0, dirty = {}, plots = {};
 const markDirty = () => { dirty = { forest: true, funnel: true, loo: true, more: true, netgraph: true, split: true }; };
 markDirty();
 // The reference treatment list follows the treatments typed into a network table.
@@ -1343,16 +1366,36 @@ function refreshRef() {
   const html = T.map(x => `<option value="${esc(x)}"${x === ref ? ' selected' : ''}>${esc(x)}</option>`).join('');
   if (sel.innerHTML !== html) sel.innerHTML = html;
 }
-function changed() { persist(); drawSource(); validate(); refreshRef(); markDirty(); renderCode(); if (st.auto) schedule(500); }
-let schedT;
-function schedule(ms, force = false) {
-  clearTimeout(schedT);
-  schedT = setTimeout(() => { if (st.auto || force) run(); }, ms);
+// The analysis runs only when Run analysis is pressed. A change marks the results as old, until it is run or taken back.
+function changed() {
+  persist(); drawSource(); validate(); refreshRef(); renderCode();
+  if (isBlank(rows(), COLS())) blank(); else compare();
 }
+// What a run reads: the studies and the settings, without what ran() takes live. ranWith: what the results on the page were made
+// from. running: the same for a run that is still going.
+const input = () => { const m = cur(); return JSON.stringify([st.scn, clean.ok, clean.rows, { ...m, tsa: 0, labels: { ...m.labels, smlab: 0 } }]); };
+let doneFn = () => '', busyFn = doneFn;
+function compare() {
+  if (running !== null && running === input()) { stale(!lastFit?.preview); setStatus(busyFn, true); return; }
+  const old = ranWith !== input(), shown = !$('p-summary').querySelector('.empty');
+  stale(old && shown, old && shown);
+  setStatus(!old ? doneFn : !clean.ok ? () => t('Fix the items marked in red to run the analysis.') : shown ? () => t('Press Run analysis to update the results.') : () => t('Press Run analysis to see the results.'));
+}
+function done(key, status) { ranWith = key; running = null; doneFn = status; compare(); }
+function blank() { clearTimeout(schedT); clearResults(); if (isNet()) warmNet(); }
+// A table that has just been opened. An example shows its results at once; your own table waits for the button.
+function begin() {
+  validate();
+  if (isExample()) schedule(0);
+  else if (isBlank(rows(), COLS())) blank();
+  else { clearPlots(t('Press Run analysis to draw this plot.'), t('Press Run analysis to see these analyses.')); renderEmpty(); compare(); }
+}
+let schedT;
+function schedule(ms) { clearTimeout(schedT); schedT = setTimeout(run, ms); }
 // The status line; kept as a function so it can be redrawn in another language.
 let statusFn = () => '', statusBusy = false;
 function setStatus(msg, busy = false) {
-  statusFn = typeof msg === 'function' ? msg : () => msg; statusBusy = busy;
+  statusFn = typeof msg === 'function' ? msg : () => msg; statusBusy = busy; if (busy) busyFn = statusFn;
   const el = $('res-status'); el.textContent = statusFn(); el.classList.toggle('busy', busy);
 }
 onLang.push(() => setStatus(statusFn, statusBusy));
@@ -1361,7 +1404,7 @@ function stale(on, old = false) { document.querySelectorAll('#results .panel').f
 
 // An empty table: no results, just the invitation to add studies or load the example.
 function clearResults() {
-  runId++; stale(false);
+  runId++; ranWith = running = null; stale(false);
   setStatus(() => t('Waiting for your studies.'));
   renderEmpty();
   clearPlots(t('Add your studies to draw this plot.'), t('Add your studies to see these analyses.'));
@@ -1377,14 +1420,17 @@ function clearPlots(plotText, moreText) {
 async function run() {
   if (location.hash !== '#analyze') return;
   const v = validate();
-  if (!v.ok && isBlank(rows(), COLS())) { clearResults(); if (isNet()) warmNet(); return; }
-  if (!v.ok) { setStatus(() => t('Fix the items marked in red to run the analysis.')); runId++; stale(!!lastFit, !!lastFit); if (!lastFit) renderEmpty(); return; }
-  const id = ++runId;
-  const scn = st.scn, m = clone(cur());
+  if (!v.ok && isBlank(rows(), COLS())) { blank(); return; }
+  if (!v.ok) { setStatus(() => t('Fix the items marked in red to run the analysis.')); runId++; running = null; stale(!!lastFit, !!lastFit); if (!lastFit) renderEmpty(); return; }
+  const own = !sample();
+  if (own && isNet() && !allow('network')) return;
+  if (own && !runs.may(v.rows)) { noneLeft(); return; }
+  const id = ++runId, key = running = input();
+  const scn = st.scn, m = clone(mine(cur()));
   stale(true);
   setStatus(() => t('Running in R…'), true);
   const t0 = performance.now();
-  if (isNet(scn)) return runNet(id, scn, m, v, t0);
+  if (isNet(scn)) return runNet(id, scn, m, v, t0, key);
   // While R is still loading, show an approximate answer computed in JavaScript at once.
   if (engineState().phase !== 'ready') {
     let pf = null;
@@ -1402,19 +1448,20 @@ async function run() {
     const fit = await fitModel(dataFrameCode(scn, v.rows, m), modelCode(scn, m));
     if (id !== runId) return;
     stale(false); noPool = null;
-    if (!fit.ok) { lastFit = null; renderError(fit.error, fit.notes); setStatus(() => t('R stopped with an error.')); return; }
-    if (!(fit.value.k >= 2)) { renderNoPool(fit.value, v.rows.length); renderCode(); selectTab('summary'); return; }
+    if (!fit.ok) { lastFit = null; renderError(fit.error, fit.notes); done(key, () => t('R stopped with an error.')); return; }
+    if (!(fit.value.k >= 2)) { renderNoPool(fit.value, v.rows.length); done(key, () => t('Nothing to pool.')); renderCode(); selectTab('summary'); return; }
     lastFit = { ...fit.value, notes: fit.notes, scn, m, rows: v.rows };
+    if (own) runs.count(v.rows);
     if (exactWaiters.length) setTimeout(() => exactWaiters.splice(0).forEach(fn => fn(scn)), 0);
     renderSummary(); renderCode(); renderExport();
     markDirty();
     const vv = engineVersions();
     const secs = ((performance.now() - t0) / 1000).toFixed(1), k = lastFit.k;
-    setStatus(() => t('Computed by meta {v} in {s} s · {k} studies', { v: vv?.meta ?? '', s: secs, k }));
+    done(key, () => t('Computed by meta {v} in {s} s · {k} studies', { v: vv?.meta ?? '', s: secs, k }));
     await renderVisiblePlot();
   } catch (err) {
     if (id !== runId) return;
-    stale(false);
+    running = null; stale(false);
     setStatus(() => t('R is not available.'));
     console.error(err);
   }
@@ -1423,7 +1470,7 @@ async function run() {
 // An empty network table: load what the first analysis needs while the person fills it in. Matrix alone takes two seconds.
 const warmNet = () => ensurePackages(['netmeta']).then(() => runR('loadNamespace("Matrix"); TRUE')).catch(() => {});   // runNet says what went wrong
 // A network: netmeta loads the first time, then the model runs like any other.
-async function runNet(id, scn, m, v, t0) {
+async function runNet(id, scn, m, v, t0, key) {
   try {
     if (!lastFit || lastFit.scn !== scn) renderNetWaiting();
     await startEngine();
@@ -1435,27 +1482,27 @@ async function runNet(id, scn, m, v, t0) {
     const fit = await runR(code);
     if (id !== runId) return;
     stale(false);
-    if (!fit.ok) { lastFit = null; renderError(fit.error, fit.notes); setStatus(() => t('R stopped with an error.')); return; }
+    if (!fit.ok) { lastFit = null; renderError(fit.error, fit.notes); done(key, () => t('R stopped with an error.')); return; }
     lastFit = { ...fit.value, notes: fit.notes, scn, model: m, rows: v.rows };
     renderSummary(); renderCode(); renderExport(); markDirty();
     const secs = ((performance.now() - t0) / 1000).toFixed(1), F = lastFit;
-    setStatus(() => t('Computed by netmeta {v} in {s} s · {k} studies, {n} treatments', { v: F.version ?? '', s: secs, k: F.k, n: F.n }));
+    done(key, () => t('Computed by netmeta {v} in {s} s · {k} studies, {n} treatments', { v: F.version ?? '', s: secs, k: F.k, n: F.n }));
     await renderVisiblePlot();
   } catch (err) {
     if (id !== runId) return;
-    stale(false);
+    running = null; stale(false);
     setStatus(() => t('R is not available.'));
     console.error(err);
   }
 }
 function renderNetWaiting() {
-  $('p-summary').innerHTML = `<div class="empty"><h2>${t('Network meta-analysis')}</h2><p>${t('The first network analysis loads the netmeta package into R, which takes a few seconds. After that, results update as you type.')}</p></div>`;
+  $('p-summary').innerHTML = `<div class="empty"><h2>${t('Network meta-analysis')}</h2><p>${t('The first network analysis loads the netmeta package into R, which takes a few seconds.')}</p></div>`;
 }
 
 // ---------------------------------------------------------------- summary
 const modelName = f => t(f.random && !f.common ? 'Random-effects model' : f.common && !f.random ? 'Common-effect model' : 'Random- and common-effect models');
 function renderEmpty() {
-  $('p-summary').innerHTML = `<div class="empty"><h2>${t('Results appear here')}</h2><p>${t('Enter at least two studies in the Data table. The pooled estimate, heterogeneity and plots update as you type.')}</p></div>`;
+  $('p-summary').innerHTML = `<div class="empty"><h2>${t('Results appear here')}</h2><p>${t('Enter at least two studies in the Data table, then press Run analysis.')}</p></div>`;
 }
 // R ran, but fewer than two studies carry information about this effect measure, so there is no pooled result to describe.
 function renderNoPool(f, n) {
@@ -1633,7 +1680,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-copy
 
 // Subgroups: each subgroup's pooled estimate and the test for subgroup differences.
 function subgroupHTML(f, show) {
-  const G = f.subgroup, name = cur().labels.sub || t('Subgroup');
+  const G = f.subgroup, name = ran().labels.sub || t('Subgroup');
   const H = [name, 'k', smName(f.sm), t('95% CI'), 'I²'].map(esc);
   const sig = G.p_b < 0.05;
   const rowsH = G.levels.map((g, i) => `<tr><td data-l="${H[0]}">${ltr(esc(g))}</td><td data-l="${H[1]}">${G.k[i]}</td><td data-l="${H[2]}">${ltr(show(G.est[i]))}</td><td data-l="${H[3]}">${ltr(`[${show(G.lower[i])}; ${show(G.upper[i])}]`)}</td><td data-l="${H[4]}">${G.I2[i] == null ? '—' : ltr(fmt(G.I2[i] * 100, 1) + '%')}</td></tr>`).join('');
@@ -1698,8 +1745,8 @@ function renderNetSummary() {
 
 // ---------------------------------------------------------------- more analyses
 const more = initMore({
-  $, t, esc, fmt, fmtP, pText, ltr, smName, toast, persist, renderCode, cfg, mountSVG, ensurePackages, forestSVG, plotSVG, runR,
-  fit: () => lastFit, cur, scn: () => st.scn, words: () => wordsFor(lastFit), article: articleBox,
+  $, t, esc, fmt, fmtP, pText, ltr, smName, toast, persist, renderCode, cfg: drawn, mountSVG, ensurePackages, forestSVG, plotSVG, runR,
+  locked: k => (sample() || has(k) ? '' : why(k)), fit: () => lastFit, cur, ran, scn: () => st.scn, words: () => wordsFor(lastFit), article: articleBox,
   glyphs: { ...Object.fromEntries(ADVANCED.map(([, , g], i) => [['sub', 'reg', 'tf', 'cum', 'tsa'][i], g])), ...LOOKS },
   toggleExtra: w => toggleExtra(w), selectTab: k => selectTab(k), note: (...ids) => noteLink(...ids), downloadPlot: (...a) => downloadPlot(...a),
   custom: kind => moreCustom(kind), customOpen: () => st.moreCustomOpen, picked: () => paintTourHere(),
@@ -1721,6 +1768,7 @@ function tryNote(id) {
     if (!R.length) loadExample();
     if (pick === 'sub' && !cur().use_sub) toggleExtra('sub');
     if (pick === 'reg' && !cur().use_cov) toggleExtra('cov');
+    schedule(0);
   }
   if (tab === 'more') { more.choose(pick); dirty.more = true; }
   selectTab(tab); location.hash = 'analyze'; toResults();
@@ -1753,15 +1801,15 @@ const tour = initTour({
   // T: a tour from tours.js. The plots start from the default look, so a tour never shows what you have switched off.
   openExample: T => {
     if (T.tool) { if (toolAt() !== T.at) location.hash = TOOL_AT[T.at]; (T.at === 'data' && signedOut() ? $('data-gate') : toursLine()).after($('practice')); practice.open(T.tool); return; }
-    const k = T.scn, own = ['scn', 'tab', 'plot', 'figure', 'cloud', 'auto', 'customOpen', 'looCustomOpen', 'moreCustomOpen'];
+    const k = T.scn, own = ['scn', 'tab', 'plot', 'figure', 'cloud', 'customOpen', 'looCustomOpen', 'moreCustomOpen'];
     tourSaved = { ...Object.fromEntries(own.map(x => [x, st[x]])), k, data: st.data[k], model: st.model[k], pick: more.picked() };
     if (st.cloud?.[k]) { st.cloud = { ...st.cloud }; delete st.cloud[k]; }   // "Save changes" must not put the example over your saved analysis
-    Object.assign(st, { tab: T.tab || 'summary', plot: { ...PLOT_DEFAULTS, plot_lang: st.plot.plot_lang }, figure: { ...st.figure, panels: [] }, auto: true });
+    Object.assign(st, { tab: T.tab || 'summary', plot: { ...PLOT_DEFAULTS, plot_lang: st.plot.plot_lang }, figure: { ...st.figure, panels: [] } });
     if (location.hash !== '#analyze') location.hash = 'analyze';
     more.choose(T.more || null); more.reset(); figure.reset();
     const m = st.model[k] = { ...defaultsFor(k), use_sub: Boolean(T.sub), use_cov: Boolean(T.cov) };
     if (T.data) { st.data[k] = clone(TABLES[T.data].rows); Object.assign(m.labels, TABLES[T.data].labels); } else applyExample(k);
-    setScenario(k);
+    setScenario(k); schedule(0);
   },
   part: to => practice.part(to),   // all studies or one outcome, in a tour's copy of the extraction table
   openPanel: () => { st.customOpen = st.looCustomOpen = st.moreCustomOpen = true; syncCustomToggles(); more.panel(); },
@@ -1880,7 +1928,7 @@ async function drawForest(quiet = false) {
   dirty.forest = false;
   const host = $('forest-host');
   if (!quiet) host.closest('.plate').classList.add('stale');
-  const call = isNet() ? netForestCode(cfg()) : forestCode(cfg());
+  const call = isNet() ? netForestCode(drawn()) : forestCode(drawn());
   const gg = !isNet() && st.plot.layout === 'ggplot';   // drawn by ggplot2, which gives its own size
   const r = await (gg ? panelSVG(call) : forestSVG(call));
   host.closest('.plate').classList.remove('stale');
@@ -1894,7 +1942,7 @@ async function drawNetgraph() {
   dirty.netgraph = false;
   const f = lastFit, host = $('netgraph-host');
   $('netgraph-text').innerHTML = articleBox(netgraphText(f, wordsFor(f)));
-  const call = netgraphCode(cfg(), rows());
+  const call = netgraphCode(drawn(), lastFit.rows);
   const r = await plotSVG(call, 7, 6.2);
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the network graph: {error}', { error: r.error })); plots.netgraph = null; return; }
   plots.netgraph = { svg: mountSVG(host, r.value, r.size, t('Network graph')), size: r.size, call };
@@ -1927,7 +1975,7 @@ async function drawSplit() {
   const nBad = flag.filter(Boolean).length;
   $('split-read').innerHTML = t('Node-splitting compares, for each pair of treatments, the estimate from studies that compared them directly with the estimate the rest of the network implies.') + ' ' +
     (nBad ? t(nBad === 1 ? '<b>1 comparison</b> shows a difference at p < 0.05 (highlighted), a sign of inconsistency worth discussing.' : '<b>{n} comparisons</b> show a difference at p < 0.05 (highlighted), a sign of inconsistency worth discussing.', { n: nBad }) : t('No comparison shows a clear difference between direct and indirect evidence.'));
-  const call = netsplitForestCode(cfg());
+  const call = netsplitForestCode(drawn());
   const r = await forestSVG(call);
   if (!r.ok) { plotPlaceholder($('split-host'), t('R could not draw the plot: {error}', { error: r.error })); plots.split = null; return; }
   plots.split = { svg: mountSVG($('split-host'), r.value, r.size, t('Direct and indirect estimates')), size: r.size, call };
@@ -1936,7 +1984,7 @@ const BIAS_TEST = { Egger: 'Egger’s test', Harbord: 'Harbord’s test', Pustej
 async function drawFunnel() {
   dirty.funnel = false;
   const host = $('funnel-host');
-  const call = funnelCode(cfg()), sm = lastFit.sm, test = biasMethod(st.scn, sm);
+  const call = funnelCode(drawn()), sm = lastFit.sm, test = biasMethod(st.scn, sm);
   const [r, eg] = [await plotSVG(call, 7, 5.6), test ? await runR(`pooled_bias(m, "${test}")`) : null];
   if (!lastFit) return;
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the funnel plot: {error}', { error: r.error })); plots.funnel = null; }
@@ -1952,8 +2000,7 @@ async function drawFunnel() {
 }
 async function drawLoo() {
   dirty.loo = false;
-  const m = cur();
-  const r = await runR(`${looCode(cfg())}\nm.inf <<- m.inf\npooled_loo(m.inf, m)`);
+  const r = await runR(`${looCode(drawn())}\nm.inf <<- m.inf\npooled_loo(m.inf, m)`);
   if (!lastFit) return;
   $('loo-text').innerHTML = '';
   if (!r.ok) { $('loo-read').textContent = t('R could not run the leave-one-out analysis: {error}', { error: r.error }); return; }
@@ -1977,11 +2024,11 @@ async function drawLoo() {
   const td = (j, v) => `<td data-l="${H[j]}">${v}</td>`;
   $('loo-table').innerHTML = `<thead><tr>${H.filter((_, j) => j !== 3 || withP).map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
     L.studlab.map((s, i) => `<tr${i === k ? ' class="pooled"' : ''}>${td(0, i === k ? esc(t('None (all studies)')) : ltr(esc(strip(s))))}${td(1, show(L.est[i]))}${td(2, ltr(`[${show(L.lower[i])}; ${show(L.upper[i])}]`))}${withP ? td(3, ltr(fmtP(L.p[i]))) : ''}${td(4, L.I2[i] == null ? '' : ltr(fmt(L.I2[i] * 100, 1) + '%'))}${td(5, L.tau2[i] == null ? '' : fmt(L.tau2[i], 4))}</tr>`).join('') + '</tbody>';
-  const call = looForestCode(cfg());
+  const call = looForestCode(drawn());
   const p = await forestSVG(call);
   if (!lastFit) return;
   if (!p.ok) { plotPlaceholder($('loo-host'), t('R could not draw the plot: {error}', { error: p.error })); $('loo-meta').textContent = ''; plots.loo = null; return; }
-  plots.loo = { svg: mountSVG($('loo-host'), p.value, p.size, t('Leave-one-out forest plot')), size: p.size, call: `${looCode(cfg())}\n${call}` };
+  plots.loo = { svg: mountSVG($('loo-host'), p.value, p.size, t('Leave-one-out forest plot')), size: p.size, call: `${looCode(drawn())}\n${call}` };
   $('loo-meta').textContent = t('{w} × {h} in, sized by meta', { w: p.size.w.toFixed(1), h: p.size.h.toFixed(1) });
 }
 
@@ -2134,8 +2181,8 @@ const replot = debounce(() => { refreshAxisNotes(); markDirty(); renderCode(); p
 // Several outcomes in one figure: a copy of the analysis on screen becomes a panel.
 const figure = initFigure({
   $, t, esc, toast, persist, smName, mountSVG, ensurePackages, panelSVG, saveFile, figure: () => st.figure, plot: () => st.plot,
-  current: () => (isNet() || !clean.ok || !lastFit || lastFit.preview ? null : { title: (cur().labels.xlab || '').trim(), scn: st.scn, rows: clean.rows, model: cur(), axis: Object.fromEntries(FIG_AXIS.map(k => [k, st.plot[k]])) }),
-  downloadPlot: (...a) => downloadPlot(...a),
+  current: () => (isNet() || !lastFit || lastFit.preview ? null : { title: (ran().labels.xlab || '').trim(), scn: st.scn, rows: lastFit.rows, model: ran(), axis: Object.fromEntries(FIG_AXIS.map(k => [k, st.plot[k]])) }),
+  may: () => Boolean(tourSaved) || allow('figure'), downloadPlot: (...a) => downloadPlot(...a),
 });
 onLang.push(() => figure.relabel());
 const unitOf = k => (/(plotwidth|colgap)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize)$/.test(k) ? '×' : '');
@@ -2241,7 +2288,7 @@ $('b-dl-r').addEventListener('click', () => saveFile('pooled-analysis.R', curren
 function renderExport() {
   const row = (title, sub, btns) => `<div class="ex-row"><div><b>${t(title)}</b><span>${t(sub)}</span></div><div class="tools">${btns}</div></div>`;
   const b = (act, l, need) => `<button class="btn sm" type="button" data-ex="${act}"${need ? paidMark(need) : ''}>${t(l)}</button>`;
-  const plotBtns = k => b(`${k}:png`, 'PNG', isNet() && 'network') + ['SVG', 'PDF', 'TIFF'].map(x => b(`${k}:${x.toLowerCase()}`, x, isNet() ? 'network' : 'files')).join('');
+  const plotBtns = k => b(`${k}:png`, 'PNG') + ['SVG', 'PDF', 'TIFF'].map(x => b(`${k}:${x.toLowerCase()}`, x, 'files')).join('');
   const dpiSel = `<div class="ex-opts">${sel('export_dpi', 'PNG and TIFF resolution', [[150, '150 dpi (screen)'], [300, '300 dpi (most journals)'], [600, '600 dpi (line art)']])}</div>`;
   if (isNet()) {
     $('export').innerHTML = `
@@ -2285,7 +2332,7 @@ $('export').addEventListener('click', async e => {
     if (what === 'league') return saveFile('pooled-league-table.csv', leagueCSV(), 'text/csv');
     if (what === 'r') return saveFile('pooled-analysis.R', currentScript(), 'text/plain', 'pooled-analysis.R.txt');
     if (what === 'theme') return saveFile('pooled-theme.json', JSON.stringify({ pooled_theme: 1, plot: plotDiff(st.plot) }, null, 2), 'application/json');
-    if (!mayDownload(what, fmtx)) return;
+    if (!mayDownload(fmtx)) return;
     if (dirty[what] || !plots[what]) {
       toast(t('Drawing the plot first…'));
       const draw = { forest: () => drawForest(true), funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit }[what];
@@ -2293,14 +2340,14 @@ $('export').addEventListener('click', async e => {
     }
     const P = plots[what]; if (!P) { toast(t('That plot is not available.')); return; }
     const name = `pooled-${{ loo: 'leave-one-out', netgraph: 'network-graph', split: 'direct-indirect' }[what] || what}`;
-    await downloadPlot(P, name, fmtx, what === 'loo' ? `${looCode(cfg())}\n${looForestCode(cfg())}` : P.call);
+    await downloadPlot(P, name, fmtx, what === 'loo' ? `${looCode(drawn())}\n${looForestCode(drawn())}` : P.call);
   } finally { btn.disabled = false; }
 });
-// Asks before the plot is drawn. A figure of several outcomes is never a network, whatever is on the screen.
-const mayDownload = (name, fmt) => allow(plotNeeds({ fmt, dpi: st.plot.export_dpi || 300, net: isNet() && name !== 'pooled-figure', tsa: name === 'pooled-trial-sequential-analysis' }));
+// Asks before the plot is drawn.
+const mayDownload = fmt => allow(plotNeeds({ fmt, dpi: st.plot.export_dpi || 300 }));
 // Save a drawn plot as SVG, PDF (drawn again by R), PNG or TIFF.
 async function downloadPlot(P, name, fmtx, call = P.call) {
-    if (!mayDownload(name, fmtx)) return;
+    if (!mayDownload(fmtx)) return;
     if (fmtx === 'svg') return saveFile(`${name}.svg`, P.svg, 'image/svg+xml');
     if (fmtx === 'pdf') {
       const r = await plotPDF(call, P.size.w, P.size.h);
@@ -2472,4 +2519,8 @@ document.documentElement.classList.remove('i18n-wait');
 addEventListener('claude:export', e => {
   e.detail?.setRows?.('#grid', rows().map(r => Object.fromEntries(COLS().map(c => [colLabel(c), String(r[c.key] ?? '')]))));
 });
+
+// ---------------------------------------------------------------- another plan: after signing in or out, or when it was read again
+onPlan.push(() => { if (location.hash.startsWith('#compare')) showCompare(); if (st.tab === 'more') { dirty.more = true; renderVisiblePlot(); } renderCode(); runs.sync(); });
+onLang.push(paintRuns); runs.sync();
 }

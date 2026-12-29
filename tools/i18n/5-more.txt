@@ -97,13 +97,13 @@ en: e.g. Publication year
 tr: örn. Yayın yılı
 ar: مثلًا: سنة النشر
 
-en: Subgroup column added. Results now show each subgroup and the test for subgroup differences.
-tr: Alt grup sütunu eklendi. Sonuçlar artık her alt grubu ve alt gruplar arası fark testini gösteriyor.
-ar: أُضيف عمود المجموعة الفرعية. تعرض النتائج الآن كل مجموعة فرعية واختبار الفروق بينها.
+en: Subgroup column added. Press Run analysis to see each subgroup and the test for subgroup differences.
+tr: Alt grup sütunu eklendi. Her alt grubu ve alt gruplar arası fark testini görmek için Analizi çalıştır düğmesine basın.
+ar: أُضيف عمود المجموعة الفرعية. اضغط «شغّل التحليل» لترى كل مجموعة فرعية واختبار الفروق بينها.
 
-en: Covariate column added. See More analyses for the meta-regression.
-tr: Ortak değişken sütunu eklendi. Meta-regresyon için Diğer analizler sekmesine bakın.
-ar: أُضيف عمود المتغيّر المصاحب. انظر «تحليلات إضافية» للانحدار التلوي.
+en: Covariate column added. Press Run analysis, then see More analyses for the meta-regression.
+tr: Ortak değişken sütunu eklendi. Analizi çalıştır düğmesine basın, ardından meta-regresyon için Diğer analizler sekmesine bakın.
+ar: أُضيف عمود المتغيّر المصاحب. اضغط «شغّل التحليل»، ثم انظر «تحليلات إضافية» للانحدار التلوي.
 
 en: {name}: a study needs at least two arms (one row per treatment).
 tr: {name}: bir çalışmanın en az iki kolu olmalı (her tedavi için bir satır).
@@ -169,9 +169,9 @@ en: Network meta-analysis
 tr: Ağ meta-analizi
 ar: التحليل التلوي الشبكي
 
-en: The first network analysis loads the netmeta package into R, which takes a few seconds. After that, results update as you type.
-tr: İlk ağ analizi netmeta paketini R’a yükler; bu birkaç saniye sürer. Sonrasında sonuçlar siz yazdıkça güncellenir.
-ar: يحمّل أول تحليل شبكي حزمة netmeta في R، ويستغرق ذلك بضع ثوانٍ. بعد ذلك تتحدث النتائج أثناء الكتابة.
+en: The first network analysis loads the netmeta package into R, which takes a few seconds.
+tr: İlk ağ analizi netmeta paketini R’a yükler; bu birkaç saniye sürer.
+ar: يحمّل أول تحليل شبكي حزمة netmeta في R، ويستغرق ذلك بضع ثوانٍ.
 
 en: I², heterogeneity
 tr: I², heterojenlik

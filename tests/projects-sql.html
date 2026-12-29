@@ -147,6 +147,9 @@ await step('the paid plans', async () => {
   check('what is there can still be changed', await as(C, "update public.projects set title = 'New' where title = 'P0'"), 1); await as(C, "delete from public.projects where title = 'New'"); check('but nothing added', [(await save(C)).error, (await add(C, 'Again')).error], ['P0001', 'P0001']);
   await db.query("update public.profiles set plan = 'pro' where id = $1", [D]); await many(D, saves[1]); check('given by hand: Researcher, without an end', await save(D), 1);
   check('a person reads their own plan and end', (await as(C, 'select paid_plan, paid_until < now() as over from public.profiles')), [{ paid_plan: 'researcher', over: true }]);
+  const use = async who => (await as(who, 'select public.use_analysis() as n'))[0]?.n, runs = who => as(who, 'select used from public.free_runs'); check('free analyses are counted for each account', [await use(C), await use(C), await use(D), await runs(C), await runs(D)], [1, 2, 1, [{ used: 2 }], [{ used: 1 }]]);
+  await db.query("update public.free_runs set month = '2020-01-01' where user_id = $1", [C]); check('a new month starts again', await use(C), 1);
+  for (const q of ["update public.free_runs set used = 0", "delete from public.free_runs", "insert into public.free_runs values (auth.uid(), now(), 0)"]) check('nobody can take one away', (await as(C, q)).error, '42501'); check('a visitor cannot count', (await as(null, 'select public.use_analysis()')).error, '42501');
   for (const who of [C, null]) { check('nobody can give themselves time', (await as(who, "update public.profiles set paid_until = 'infinity'")).error, '42501'); check('nor a plan', (await as(who, "update public.profiles set paid_plan = 'researcher'")).error, '42501'); check('nor ask what somebody has', (await as(who, 'select public.plan_of($1)', [D])).error, '42501'); }
 });
 document.getElementById('sum').textContent = `${pass} passed, ${fails.length} failed. DONE`;

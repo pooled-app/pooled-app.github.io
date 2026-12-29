@@ -24,7 +24,8 @@ export function initMore(h) {
   let pick = null;
   try { const p = localStorage.getItem('pooled.more'); if (KINDS.some(([k]) => k === p)) pick = p; } catch { /* storage unavailable */ }
 
-  const dl = key => `<div class="tools dl" data-plot="${key}">${['PNG', 'SVG', 'PDF'].map(f => `<button class="btn sm" type="button" data-fmt="${f.toLowerCase()}"${key === 'tsa' ? paidMark('tsa') : f !== 'PNG' ? paidMark('files') : ''}>${f}</button>`).join('')}</div>`;
+  const dl = key => `<div class="tools dl" data-plot="${key}">${['PNG', 'SVG', 'PDF'].map(f => `<button class="btn sm" type="button" data-fmt="${f.toLowerCase()}"${f !== 'PNG' ? paidMark('files') : ''}>${f}</button>`).join('')}</div>`;
+  const need = k => (k === 'tsa' ? 'tsa' : 'advanced'), closed = () => (pick ? h.locked(need(pick)) : '');   // why the chosen one cannot run on your own table without a plan, or ''
   const sec = (id, title, body) => `<section class="more-sec" id="more-${id}" aria-labelledby="more-${id}-h"><h3 id="more-${id}-h">${esc(t(title))}</h3>${body}<div id="more-text"></div>${NOTE[id] ? h.note(NOTE[id]) : ''}</section>`;
   // The plot, with its settings beside it. The panel belongs to app.js, which owns the plot settings.
   const plate = key => `<div class="plot-bench"><div class="plot-col"><div class="plot-bar"><span class="plot-meta"></span><button class="btn sm" type="button" id="b-more-custom" aria-controls="more-custom">${esc(t('Customise'))}</button></div>
@@ -39,12 +40,12 @@ export function initMore(h) {
   }
 
   function frame() {
-    const f = h.fit(), m = h.cur(), scn = h.scn();
+    const f = h.fit(), m = h.ran(), scn = h.scn();
     const tsaOk = tsaAvailable(scn, m.sm);
     const T = { ...TSA_DEFAULTS, ...(m.tsa || {}) };
     const ratio = ['RR', 'OR'].includes(m.sm);
     const mcPh = ratio ? '0.8' : m.sm === 'RD' ? '-0.05' : '5';
-    const cards = KINDS.map(([k, title, d]) => `<button type="button" class="mp" data-pick="${k}" aria-pressed="${pick === k}">${h.glyphs[k] || ''}<span class="mp-t">${esc(t(title))}</span><span class="mp-d">${esc(t(d))}</span></button>`);
+    const cards = KINDS.map(([k, title, d]) => `<button type="button" class="mp" data-pick="${k}" aria-pressed="${pick === k}"${paidMark(need(k))}>${h.glyphs[k] || ''}<span class="mp-t">${esc(t(title))}</span><span class="mp-d">${esc(t(d))}</span></button>`);
     // The test is part of the Funnel plot tab. People look for it here too, so this card opens it there.
     cards.splice(3, 0, `<button type="button" class="mp" data-act="funnel">${h.glyphs.egg}<span class="mp-t">${esc(t('Egger’s test'))}</span><span class="mp-d">${esc(t('Is the funnel plot lopsided? Opens the Funnel plot tab.'))}</span></button>`);
     const S = {
@@ -74,7 +75,7 @@ export function initMore(h) {
     $('more').innerHTML = `
       <p class="readout">${t('Choose an analysis. It runs in R on the same studies and model.')}</p>
       <div class="more-pick" role="group" aria-label="${esc(t('More analyses'))}">${cards.join('')}</div>
-      ${pick ? S[pick]() : `<p class="ph more-none">${esc(t('Pick one of the analyses above to see it here.'))}</p>`}`;
+      ${closed() ? sec(pick, KINDS.find(([k]) => k === pick)[1], `<p>${esc(closed())}</p>`) : pick ? S[pick]() : `<p class="ph more-none">${esc(t('Pick one of the analyses above to see it here.'))}</p>`}`;
     panel();
     void f;
   }
@@ -111,11 +112,11 @@ export function initMore(h) {
     const G = f.subgroup;
     box.innerHTML = `<p class="readout">${t('<b>Test for subgroup differences:</b> Q = {q}, df = {df}, {p}.', { q: fmt(G.Q_b, 2), df: G.df_b, p: pText(G.p_b) })} ${t(G.p_b < 0.05 ? 'The pooled effect differs between subgroups more than chance would explain.' : 'No clear evidence that the effect differs between subgroups.')}</p>
       <p>${t('Each subgroup’s pooled estimate is in Summary, and the forest plot shows the studies grouped by subgroup. You can customise it there.')} <button class="linkish" type="button" data-act="forest">${esc(t('Open the forest plot'))}</button></p>`;
-    say(subgroupText(G, h.cur().labels.sub || '', h.words()));
+    say(subgroupText(G, h.ran().labels.sub || '', h.words()));
   }
 
   async function metareg() {
-    const f = h.fit(), m = h.cur(), box = $('more-reg-body'); if (!box) return; say('');
+    const f = h.fit(), m = h.ran(), box = $('more-reg-body'); if (!box) return; say('');
     const r = await h.runR(`${metaregCode(m)}\nmr <<- mr\npooled_metareg(mr, m)`);
     if (!box.isConnected) return;
     if (!r.ok) { box.innerHTML = `<p class="err-box">${esc(t('R could not run the meta-regression: {error}', { error: r.error }))}</p>`; return; }
@@ -136,7 +137,7 @@ export function initMore(h) {
   }
 
   async function trimfill() {
-    const m = h.cur(), f = h.fit(), box = $('more-tf-body'); if (!box) return; say('');
+    const m = h.ran(), f = h.fit(), box = $('more-tf-body'); if (!box) return; say('');
     const cannot = text => { box.innerHTML = `<p class="readout">${text}</p>`; $('more-tf').querySelectorAll('.plot-bench').forEach(x => { x.hidden = true; }); plots.tf = null; };
     if (f.k < 3) return cannot(t('Trim-and-fill needs at least 3 studies that can be pooled, and there are {k}.', { k: f.k }));
     const r = await h.runR(`${trimfillCode()}\ntf <<- tf\npooled_trimfill(tf, m)`);
@@ -153,7 +154,7 @@ export function initMore(h) {
   }
 
   async function cumulative() {
-    const m = h.cur(), f = h.fit(), box = $('more-cum-body'); if (!box) return; say('');
+    const m = h.ran(), f = h.fit(), box = $('more-cum-body'); if (!box) return; say('');
     const r = await h.runR(`${cumCode(h.cfg())}\nm.cum <<- m.cum\npooled_cum(m.cum, m)`);
     if (!box.isConnected) return;
     if (!r.ok) { box.innerHTML = `<p class="err-box">${esc(t('R could not run the cumulative meta-analysis: {error}', { error: r.error }))}</p>`; return; }
@@ -169,7 +170,7 @@ export function initMore(h) {
     const box = $('more-tsa-body'); if (!box) return;
     if (!run && !tsaOn) return;
     tsaOn = true; say('');
-    const m = h.cur(), scn = h.scn();
+    const m = h.ran(), scn = h.scn();
     if (tsaMC(scn, h.cfg()) == null) { box.innerHTML = `<p class="err-box">${esc(t('Enter the smallest difference worth detecting first. Trial sequential analysis needs it, and only you can judge it for this outcome.'))}</p>`; $('tsa-mc').focus(); return; }
     box.innerHTML = `<p class="ph">${esc(t('Loading the RTSA package (first time only) and running…'))}</p>`;
     try { await h.ensurePackages(['RTSA']); } catch (e) { box.innerHTML = `<p class="err-box">${esc(t('The RTSA package could not be loaded: {error}', { error: String(e?.message || e) }))}</p>`; return; }
@@ -227,10 +228,10 @@ export function initMore(h) {
     return `${out.length ? t('Outside the 95% lines: {n} of {k} studies ({names}).', { n: out.length, k: G.k, names: some }) : t('All {k} studies lie inside the 95% lines.', { k: G.k })} ${t('If the studies differed only by chance, about 1 in 20 would lie outside. The middle line is the common effect, and larger studies are further right.')}`;
   }, (G, W) => galbraithText(outside(G), G.k, W), drawGalbraith);
   const labbe = () => studies('lab', 'pooled_labbe(m)', V => {
-    const m = h.cur(), e = esc(m.labels.e || t('the experimental group')), both = m.common && m.random;
+    const m = h.ran(), e = esc(m.labels.e || t('the experimental group')), both = m.common && m.random;
     return `${t('The event rate was lower with {e} in {a} of {k} studies, and higher in {b}.', { e, a: V.lower, b: V.higher, k: V.k })} ${t('Studies below the diagonal had fewer events with {e}, and larger circles weigh more.', { e })} ${both
       ? t('The solid line is the random effects result and the dashed line the common effect result.') : t('The line is the pooled result.')} ${t('If the studies follow it from left to right, the effect is much the same at low and high event rates.')}`;
-  }, (V, W) => labbeText(V, h.cur().labels.e || t('the experimental group'), h.cur().labels.c || t('the control group'), W), drawLabbe);
+  }, (V, W) => labbeText(V, h.ran().labels.e || t('the experimental group'), h.ran().labels.c || t('the control group'), W), drawLabbe);
 
   async function render() {
     if (!h.fit() || h.fit().net) return;
@@ -238,8 +239,9 @@ export function initMore(h) {
     await run();
   }
   async function run() {
+    if (closed()) return;
     if (pick === 'sub') subgroup();
-    else if (pick === 'reg' && h.cur().use_cov) await metareg();
+    else if (pick === 'reg' && h.ran().use_cov) await metareg();
     else if (pick === 'tf') await trimfill();
     else if (pick === 'cum') await cumulative();
     else if (pick === 'tsa') await tsa(false);

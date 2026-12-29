@@ -405,9 +405,9 @@ en: Fix the items marked in red to run the analysis.
 tr: Analizi çalıştırmak için kırmızıyla işaretli öğeleri düzeltin.
 ar: صحّح العناصر المعلَّمة بالأحمر لتشغيل التحليل.
 
-en: These results are from before your last change.
-tr: Bu sonuçlar son değişikliğinizden öncesine aittir.
-ar: هذه النتائج تعود إلى ما قبل آخر تغيير أجريته.
+en: These results are from before your last change. Press Run analysis to update them.
+tr: Bu sonuçlar son değişikliğinizden öncesine aittir. Güncellemek için Analizi çalıştır düğmesine basın.
+ar: هذه النتائج تعود إلى ما قبل آخر تغيير أجريته. اضغط «شغّل التحليل» لتحديثها.
 
 en: Running in R…
 tr: R’da çalışıyor…
@@ -453,9 +453,9 @@ en: Results appear here
 tr: Sonuçlar burada görünür
 ar: تظهر النتائج هنا
 
-en: Enter at least two studies in the Data table. The pooled estimate, heterogeneity and plots update as you type.
-tr: Veri tablosuna en az iki çalışma girin. Havuzlanmış tahmin, heterojenlik ve grafikler siz yazdıkça güncellenir.
-ar: أدخل دراستين على الأقل في جدول البيانات. يتحدّث التقدير المجمّع وعدم التجانس والمخططات أثناء الكتابة.
+en: Enter at least two studies in the Data table, then press Run analysis.
+tr: Veri tablosuna en az iki çalışma girin, ardından Analizi çalıştır düğmesine basın.
+ar: أدخل دراستين على الأقل في جدول البيانات، ثم اضغط «شغّل التحليل».
 
 en: R could not fit this model
 tr: R bu modeli uyduramadı
@@ -1364,3 +1364,19 @@ ar: الدراسة التي لا أحداث في أيٍّ من مجموعتيه�
 en: Check the numbers in the table.
 tr: Tablodaki sayıları kontrol edin.
 ar: تحقّق من الأرقام في الجدول.
+
+en: Press Run analysis to update the results.
+tr: Sonuçları güncellemek için Analizi çalıştır düğmesine basın.
+ar: اضغط «شغّل التحليل» لتحديث النتائج.
+
+en: Press Run analysis to see the results.
+tr: Sonuçları görmek için Analizi çalıştır düğmesine basın.
+ar: اضغط «شغّل التحليل» لرؤية النتائج.
+
+en: Press Run analysis to draw this plot.
+tr: Bu grafiği çizmek için Analizi çalıştır düğmesine basın.
+ar: اضغط «شغّل التحليل» لرسم هذا المخطط.
+
+en: Press Run analysis to see these analyses.
+tr: Bu analizleri görmek için Analizi çalıştır düğmesine basın.
+ar: اضغط «شغّل التحليل» لرؤية هذه التحليلات.

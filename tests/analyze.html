@@ -86,6 +86,7 @@ async function open(lang = 'en') {
   frame.src = `../index.html?lang=${lang}&t=${Date.now()}#analyze`; document.getElementById('host').append(frame);
   await new Promise(r => { frame.onload = r; }); W = frame.contentWindow; D = frame.contentDocument;
   await until(() => D.querySelector('#scn-tabs [data-scn]'));
+  W.setInterval(() => { if (/^Press Run analysis to (see|update)/.test($('res-status').textContent) || $('res-status').textContent.startsWith('اضغط')) $('b-run').click(); }, 200);   // the person here presses the button after every change; tests/results.html checks that nothing runs without it
 }
 const choose = async (scn, sm) => {
   D.querySelector(`#scn-tabs [data-scn="${scn}"]`).click(); $('b-clear').click();

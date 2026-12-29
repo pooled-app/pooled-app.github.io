@@ -29,18 +29,47 @@ async function load(hash, { row = null, was = null, query = '?plans&lang=en', ro
 const $ = s => D.querySelector(s), box = () => $('#dlg-pro'), text = s => $(s).textContent.replace(/\s+/g, ' ').trim(), closed = () => { const was = box().open; $('#pro-no').click(); return was; }, locked = () => D.documentElement.classList.contains('plan-free');
 
 await step('which file needs what', async () => {
-  const { plotNeeds } = await import('../assets/plan.js'), n = (fmt, dpi = 300, x = {}) => plotNeeds({ fmt, dpi, ...x });
+  const { plotNeeds } = await import('../assets/plan.js'), n = (fmt, dpi = 300) => plotNeeds({ fmt, dpi });
   check('PNG up to 300 dpi is free, the rest is not', [n('png', 150), n('png'), n('png', 600), n('svg'), n('pdf'), n('tiff'), n('tiff', 600)], ['', '', 'dpi', 'files', 'files', 'files', 'files']);
-  check('networks and trial sequential figures are paid in every form', [n('png', 150, { net: true }), n('pdf', 300, { net: true }), n('png', 150, { tsa: true })], ['network', 'network', 'tsa']);
 });
 await step('what a Student may still not save', async () => {
   const row = { plan: 'free', paid_plan: 'student', paid_until: soon(5) }; await load('#convert', { row, was: row }); const m = await W.eval("import(new URL('assets/plan.js', location.href).href)"), ask = w => { const ok = m.allow(w); if (box().open) closed(); return ok; };
-  check('Student', ['', 'files', 'dpi', 'many', 'trace', 'patients', 'network', 'tsa'].map(ask), [true, true, true, true, true, true, false, false]); m.allow('network'); check('and is sent to the Researcher plan', [closed(), /come with the Researcher plan/.test(text('#pro-p'))], [true, true]);
+  check('Student', ['', 'files', 'dpi', 'many', 'trace', 'patients', 'advanced', 'compare', 'figure', 'network', 'tsa'].map(ask), [true, true, true, true, true, true, true, true, true, false, false]); m.allow('network'); check('and is sent to the Researcher plan', [closed(), /comes with the Researcher plan/.test(text('#pro-p'))], [true, true]);
   check('only those buttons are marked for them', [m.paidMark('files'), m.paidMark('tsa')], [' data-paid="Paid"', ' data-paid="Paid" data-top']);
+});
+await step('what uses a free analysis', async () => {
+  const { initRuns } = await import(`../assets/runs.js?${Math.random()}`), P = await import('../assets/plan.js'); let who = null, sent = 0, answer = 0; localStorage.clear();
+  // This page has no ?plans, so paid() is true here and nothing may be counted.
+  const client = async () => ({ rpc: async () => { sent++; return { data: answer }; }, from: () => ({ select: () => ({ maybeSingle: async () => ({ data: null }) }) }) }), R = initRuns({ user: () => who, client, changed: () => {} }), T = (n, k = 0) => Array.from({ length: n }, (_, i) => ({ studlab: `S${i}`, x: i + k, n: 50 }));
+  await R.count(T(4)); check('with the plans off nothing is counted', [P.paid(), R.left(), sent, localStorage.length], [true, 3, 0, 0]);
+});
+const box2 = async (hash, o) => { await load(hash, o); return W.eval("import(new URL('assets/runs.js', location.href).href)"); };
+await step('what uses a free analysis, with the plans on', async () => {
+  const { initRuns } = await box2('#convert'); let who = null, sent = 0, answer = 0; const client = async () => ({ rpc: async () => { sent++; return { data: answer }; }, from: () => ({ select: () => ({ maybeSingle: async () => ({ data: { month: new Date().toISOString().slice(0, 7) + '-01', used: 9 } }) }) }) });
+  const R = initRuns({ user: () => who, client, changed: () => {} }), T = (n, k = 0) => Array.from({ length: n }, (_, i) => ({ studlab: `S${i}`, x: i + k, n: 50 }));
+  check('a visitor has 3', [R.left(), R.max()], [3, 3]); await R.count(T(4)); check('a new table uses one', R.left(), 2); await R.count(T(4)); check('again: none', R.left(), 2);
+  const fix = T(4); fix[0].x = 99; fix[1].studlab = 'New name'; await R.count(fix); await R.count([...fix, ...T(3, 500)]); check('a correction and three more studies: none', R.left(), 2);
+  await R.count(T(4, 1000)); await R.count(T(4, 2000)); check('two other outcomes: none left', R.left(), 0); check('a new one may not run, an old one may', [R.may(T(4, 3000)), R.may(T(4, 2000))], [false, true]); check('nothing is sent for a visitor', sent, 0);
+  who = { id: 'a' }; answer = 7; check('an account has its own 10', [R.left(), R.may(T(4, 3000))], [10, true]); await R.count(T(4)); check('the database knows of more, from another device', [R.left(), sent], [3, 1]); await R.sync(); check('and is asked after signing in', R.left(), 1);
+  const k = Object.keys(W.localStorage).find(x => x === 'pooled.runs:a'), old = JSON.parse(W.localStorage.getItem(k)); W.localStorage.setItem(k, JSON.stringify({ ...old, month: '2020-01' })); check('a new month starts again', R.left(), 10); R.forget('a'); check('an account that is deleted leaves nothing', W.localStorage.getItem(k), null);
+});
+const fill = rows => { D.querySelector('#b-clear').click(); const e = D.querySelector('#grid input'), d = new W.DataTransfer(); d.setData('text/plain', rows.map(r => r.join('\t')).join('\n')); e.dispatchEvent(new W.ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); };
+const MINE = [['A 2020', 10, 100, 20, 100], ['B 2020', 20, 200, 41, 200], ['C 2020', 15, 150, 30, 150]], used = n => JSON.stringify({ month: new Date().toISOString().slice(0, 7), used: n, tables: [] });
+await step('Analyze', async () => {
+  await load('#analyze/binary', { on: { 'pooled.runs:': used(1) } }); await until(() => $('#grid input')); check('the counter under the button', [text('#runs-left'), $('#b-run').parentElement.contains($('#runs-left'))], ['2 of 3 free analyses left this month · Sign in for 10', true]);
+  fill(MINE); await wait(300); $('#b-col-sub').click(); check('a subgroup column on your own table', [closed(), /example is open to everyone/.test(text('#pro-p')), !!$('#th-subgroup')], [true, true, false]);
+  $('#t-more').click(); await wait(200); check('the ordinary analyses run', [box().open, (($('#b-run').click(), await wait(400)), box().open)], [false, false]);
+  await load('#analyze/binary', { on: { 'pooled.runs:': used(3) } }); await until(() => $('#grid input')); fill(MINE); await wait(200); $('#b-run').click(); await until(() => box().open); check('none left: what is still free', [text('#pro-h'), /correct the tables you have run/.test(text('#pro-p')), text('#pro-ok')], ['No free analyses left this month', true, 'Sign in']); closed(); check('nothing ran', text('#res-status'), 'Press Run analysis to see the results.');
+  await load('#analyze/netbin', { row: { plan: 'free' }, was: { plan: 'free' } }); await until(() => $('#grid input')); check('an account sees its own number', text('#runs-left'), '10 of 10 free analyses left this month'); fill([['A', 'x', 5, 50], ['A', 'y', 6, 50], ['B', 'x', 5, 50], ['B', 'z', 9, 50]]); await wait(200); $('#b-run').click(); await until(() => box().open); check('your own network needs a plan', /comes with the Researcher plan/.test(text('#pro-p')), true); closed();
+  const row = { plan: 'free', paid_plan: 'student', paid_until: soon(5) }; await load('#analyze/binary', { row, was: row }); await until(() => $('#grid input')); check('no counter with a plan', $('#runs-left').hidden, true); fill(MINE); await wait(200); $('#b-col-sub').click(); check('and the column comes', [box().open, !!$('#th-subgroup')], [false, true]);
+});
+await step('Extraction Comparison', async () => {
+  await load('#compare'); await until(() => $('.paid-box')); check('a visitor reads what it needs', [text('.paid-box p'), !!$('.cp-drop')], ['This comes with the Student and Researcher plans. The guided tour shows how it works.', false]); $('[data-tour="compare"]').click(); await until(() => $('#practice .cp-sides')); check('the tour is open to everyone', !!$('#practice .cp-sides'), true);
+  const row = { plan: 'pro' }; await load('#compare', { row, was: row }); await until(() => $('#cp-host').children.length); check('with a plan the page is there', !!$('.paid-box'), false);
 });
 await step('Convert', async () => {
   await load('#convert/calc/hr'); const many = () => $('[data-mode="many"]'), pressed = () => [...D.querySelectorAll('.cv-mode button')].map(b => b.getAttribute('aria-pressed')).join(); await until(many);
-  many().click(); check('a visitor: a window says what is paid and what is free', [box().open, text('#pro-h'), text('#pro-p')], [true, 'This is part of a paid plan', 'Converting many studies at once comes with the Student and Researcher plans. One at a time is free.']);
+  many().click(); check('a visitor: a window says what is paid and what is free', [box().open, text('#pro-h'), text('#pro-p')], [true, 'This is part of a paid plan', 'This comes with the Student and Researcher plans. Converting one study at a time is free.']);
   check('only a button to close it, with the focus', [$('#pro-ok').hidden, text('#pro-no'), D.activeElement.id], [true, 'Close', 'pro-no']); closed(); check('it stays with one at a time', [pressed(), !!$('.mr')], ['true,false', false]);
   check('the button is marked', W.getComputedStyle(many(), '::after').content, '"Paid"');
   const row = { plan: 'free', paid_plan: 'student', paid_until: soon(5) }; await load('#convert/calc/hr', { row, was: row }); await until(many); many().click(); check('with the Student plan it opens', [box().open, pressed(), !!$('.mr')], [false, 'false,true', true]); check('and nothing is marked', W.getComputedStyle(many(), '::after').content, 'none');
@@ -50,7 +79,7 @@ await step('Convert', async () => {
 await step('Graph Reader', async () => {
   const km = async () => { await until(() => $('[data-eg="km"]')); $('[data-eg="km"]').click(); await until(() => $('[data-act="step"][data-step="points"]')); await wait(300); $('[data-act="step"][data-step="points"]').click(); await wait(300); if ($('[data-act="curve-again"]')) $('[data-act="curve-again"]').click(); await until(() => $('[data-pick]:not(#cv-pick)')); return $('.gr-side [data-pick]'); };
   await load('#graph'); let pick = await km(); check('a visitor clicks each drop', pick.value, 'hand'); check('and is told so', /click the bottom of each drop/.test(text('.gr-ask')), true); check('the other way is marked', pick.options[0].textContent, 'Follow it by its colour (paid)');
-  pick.value = 'auto'; pick.dispatchEvent(new W.Event('change', { bubbles: true })); check('choosing it says what is free', [closed(), text('#pro-p')], [true, 'Following a line by its colour comes with the Student and Researcher plans. Clicking each drop or drawing the line yourself is free.']); check('and it goes back', $('.gr-side [data-pick]').value, 'hand');
+  pick.value = 'auto'; pick.dispatchEvent(new W.Event('change', { bubbles: true })); check('choosing it says what is free', [closed(), text('#pro-p')], [true, 'This comes with the Student and Researcher plans. Clicking each drop or drawing the line yourself is free.']); check('and it goes back', $('.gr-side [data-pick]').value, 'hand');
   pick = $('.gr-side [data-pick]'); pick.value = 'pen'; pick.dispatchEvent(new W.Event('change', { bubbles: true })); check('drawing it is free', [box().open, $('.gr-side [data-pick]').value], [false, 'pen']);
   const row = { plan: 'pro', paid_until: null }; await load('#graph', { row, was: row }); pick = await km(); check('a paid plan follows the colour', [pick.value, pick.options[0].textContent], ['auto', 'Follow it by its colour']);
 });
@@ -67,7 +96,7 @@ await step('the account', async () => {
   await load('#library', { was: { plan: 'pro' } }); await wait(300); check('but not for a visitor', locked(), true);
 });
 await step('with the plans off, as on the live site', async () => {
-  await load('#convert/calc/hr', { query: '?lang=en' }); await until(() => $('[data-mode="many"]')); $('[data-mode="many"]').click(); check('everything is open', [locked(), box().open, !!$('.mr')], [false, false, true]);
+  await load('#convert/calc/hr', { query: '?lang=en' }); check('no counter', $('#runs-left').hidden, true); await until(() => $('[data-mode="many"]')); $('[data-mode="many"]').click(); check('everything is open', [locked(), box().open, !!$('.mr')], [false, false, true]);
   await load('#library', { query: '?lang=en', row: { plan: 'free' }, rows: [] }); await until(() => $('.lib-count')); await until(() => asked.some(x => /profiles/.test(x))); check('the old number, and no question the live database cannot answer', [text('.lib-count'), asked.some(x => /paid_/.test(x))], ['0 of 200 saved · Free plan', false]);
 });
 open?.remove(); localStorage.clear(); for (const [k, v] of Object.entries(kept)) localStorage.setItem(k, v);

@@ -39,3 +39,26 @@ begin
   end if;
   return new;
 end $$;
+
+-- How many free analyses an account has used this month. The page shows and refuses (FREE in assets/runs.js); this only
+-- keeps the number, so that it is the same on every device. A person can read it and add one, never take one away.
+create table if not exists public.free_runs (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  month   date not null,
+  used    integer not null
+);
+alter table public.free_runs enable row level security;
+drop policy if exists "Users read their own free analyses" on public.free_runs;
+create policy "Users read their own free analyses" on public.free_runs for select to authenticated using ((select auth.uid()) = user_id);
+revoke all on public.free_runs from anon, authenticated;
+grant select on public.free_runs to authenticated;
+
+create or replace function public.use_analysis()
+returns integer language sql security definer set search_path = '' as $$
+  insert into public.free_runs as f (user_id, month, used)
+  select auth.uid(), date_trunc('month', now() at time zone 'utc')::date, 1 where auth.uid() is not null
+  on conflict (user_id) do update set used = case when f.month = excluded.month then least(f.used + 1, 1000000) else 1 end, month = excluded.month
+  returning used
+$$;
+revoke execute on function public.use_analysis() from public, anon;
+grant execute on function public.use_analysis() to authenticated;

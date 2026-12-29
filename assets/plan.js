@@ -11,7 +11,9 @@ let pro = false, bought = 0, until = 0;     // pro: Researcher given by hand, wi
 const level = () => (pro ? 2 : until > Date.now() ? bought : 0);
 export const planName = () => NAMES[level()];
 export const paid = (least = 1) => !PLANS || level() >= least;
-const show = () => { const c = document.documentElement.classList; c.toggle('plan-free', !paid()); c.toggle('plan-student', PLANS && level() === 1); };
+export const onPlan = [];     // called when the plan has become another one
+let shown = -1;
+const show = () => { const c = document.documentElement.classList; c.toggle('plan-free', !paid()); c.toggle('plan-student', PLANS && level() === 1); if (shown !== level()) { shown = level(); onPlan.forEach(fn => fn()); } };
 
 // row: { plan, paid_plan, paid_until } from the profiles table, or null for a visitor.
 export function setPlan(uid, row) {
@@ -24,25 +26,32 @@ export function recallPlan(uid) {
 }
 
 // Why a plot cannot be saved this way without paying, or '' when it can.
-export const plotNeeds = ({ fmt, dpi, net, tsa }) => net ? 'network' : tsa ? 'tsa' : fmt !== 'png' ? 'files' : dpi > 300 ? 'dpi' : '';
+export const plotNeeds = ({ fmt, dpi }) => (fmt !== 'png' ? 'files' : dpi > 300 ? 'dpi' : '');
 
-const TOP = ['network', 'tsa'];   // only in the Researcher plan; the rest is in both
-const least = what => (TOP.includes(what) ? 2 : 1);
+// The paid parts, each with what is free instead. Those in TOP need the Researcher plan, the rest open with either plan:
+// to move a part from one plan to the other, change TOP and nothing else.
+const TOP = ['network', 'tsa'];
 const WHY = {
-  files: 'PDF, SVG and TIFF files come with the Student and Researcher plans. PNG files are free up to 300 dpi.',
-  dpi: '600 dpi comes with the Student and Researcher plans. PNG files are free up to 300 dpi: choose it above the buttons.',
-  network: 'Files of network figures come with the Researcher plan. The figures on the screen, the tables and the R script are free.',
-  tsa: 'Files of this figure come with the Researcher plan. The figure on the screen and the R script are free.',
-  many: 'Converting many studies at once comes with the Student and Researcher plans. One at a time is free.',
-  trace: 'Following a line by its colour comes with the Student and Researcher plans. Clicking each drop or drawing the line yourself is free.',
-  patients: 'The list of rebuilt patients comes with the Student and Researcher plans. The hazard ratio and its CSV file are free.',
+  files: 'PNG files are free up to 300 dpi.',
+  dpi: 'PNG files are free up to 300 dpi: choose it above the buttons.',
+  network: 'Its example is open to everyone.',
+  tsa: 'Its example is open to everyone.',
+  advanced: 'Its example is open to everyone.',
+  compare: 'The guided tour shows how it works.',
+  figure: 'The guided tour shows how it works.',
+  many: 'Converting one study at a time is free.',
+  trace: 'Clicking each drop or drawing the line yourself is free.',
+  patients: 'The hazard ratio and its CSV file are free.',
 };
+const least = what => (TOP.includes(what) ? 2 : 1);
+export const has = what => paid(least(what));
+export const why = what => `${t(least(what) > 1 ? 'This comes with the Researcher plan.' : 'This comes with the Student and Researcher plans.')} ${t(WHY[what])}`;
 // Goes into the tag of a button that needs a paid plan. site.css writes the word behind its label while the plan is too low.
 export const paidMark = what => ` data-paid="${t('Paid')}"${least(what) > 1 ? ' data-top' : ''}`;
 // true when the person may go on. Otherwise a window says what is paid and what is free instead.
 export function allow(what) {
-  if (!what || paid(least(what))) return true;
-  tell(t('This is part of a paid plan'), t(WHY[what])); return false;
+  if (!what || has(what)) return true;
+  tell(t('This is part of a paid plan'), why(what)); return false;
 }
 // One window for both: a message, or a question when ok (the name of the button) is given. → was ok pressed?
 export function tell(title, text, ok = '') {

@@ -1874,6 +1874,44 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .ex-agreed{white-space:pre-line}
 .cp .cv-err{color:var(--acc)}
 
+/* the Statistics page (stats-page.js) */
+.sta-data{margin-bottom:clamp(20px,3vw,36px)}
+.sta-data .btn.file.primary{color:var(--acc-ink)}
+.sta-stay{margin:12px 0 0}
+.sta-name{margin:0 0 8px}
+.sta-how{display:flex;flex-wrap:wrap;align-items:end;gap:8px 24px;margin-bottom:10px}
+.sta-paste{margin:12px 0}
+.sta-paste textarea{width:100%;margin-bottom:10px}
+.sta-prev{border:1px solid var(--rule);border-radius:var(--r);margin-bottom:14px}
+.sta-prev .data th,.sta-prev .data td,.sta-prev .data td:first-child{text-align:start;white-space:nowrap;font-family:var(--sans)}
+.sta-prev .data thead th{color:var(--ink);border:0;padding-bottom:2px}
+.sta-prev select{min-width:118px;min-height:34px;padding-block:4px;font-size:13px}
+.sta-prev tbody tr:last-child td{border:0}
+.sta .run-row .cv-err{margin:0;flex:1 1 220px}
+.sta-out{margin-top:clamp(16px,2vw,24px)}
+.sta-out .key p{margin:0}
+.sta-out .key .lbl{margin-bottom:6px}
+.sta-out .key .ci,.sta-out .key .p{margin-top:10px}
+.sta-out .key .big{font-size:clamp(44px,5.4vw,72px)}
+.sta-out .key .big small{font-size:.26em}
+.sta-out .key .ci{font-family:var(--sans)}
+[dir="rtl"] .sta-out .key [dir="ltr"]{text-align:right}
+.sta-out .data tbody th{font:400 14px/1.4 var(--sans);color:var(--ink);border-bottom:1px solid var(--rule-2);white-space:pre-wrap;min-width:120px}
+.sta-out .data td{white-space:nowrap}
+.sta-out .data+.hint,.sta-out .scroll+.hint{margin-top:8px;max-width:74ch}
+.sta-out .rtext{margin:24px 0}
+.sta-files{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sta-vars{display:grid;gap:2px 24px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));max-height:340px;overflow:auto;margin-bottom:12px}
+.sta-var{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
+.sta-var select{min-height:36px;padding-block:4px;font-size:13.5px}
+.sta-test>.cv-note{margin-bottom:18px}
+.sta-form .cv-row,.sta-out .cv-row{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.sta-form .table-wrap{width:fit-content;max-width:100%;margin-bottom:10px}
+.sta-grid thead .t{background:var(--sheet)}
+.sta-grid tbody th{position:static}
+.sta-grid td .btn{min-height:32px;padding:0 10px}
+.sta-grid td:not(.t,.x) input{width:104px}
+
 .nav-s{display:none}
 /* The menu on narrower screens: a line of its own under the name, which stays in sight while the name scrolls away.
    --mast is the height of the part that stays. Another link in the menu may need a larger max-width here; tests/pages.html measures it. */

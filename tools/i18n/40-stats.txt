@@ -1,0 +1,1377 @@
+# Pooled translations: the Statistics page (assets/stats.js, stats-text.js, stats-page.js, stats-examples.js).
+# Each entry: en (exact English key), tr, ar. Keep {placeholders} and HTML tags.
+
+en: Statistics
+tr: İstatistik
+ar: الإحصاء
+
+en: Stats
+tr: Testler
+ar: إحصاء
+
+en: The everyday tests for a study of your own: pick a test, and Pooled gives the result, a plot, a sentence for your article and the R script.
+tr: Kendi çalışmanız için en sık kullanılan testler: bir test seçin; Pooled sonucu, grafiği, makaleniz için bir cümleyi ve R betiğini versin.
+ar: الاختبارات الشائعة لدراستك أنت: اختر اختبارًا، فيعطيك Pooled النتيجة ومخططًا وجملة جاهزة لبحثك ونص R.
+
+# ---- the list of tests
+en: Tests
+tr: Testler
+ar: الاختبارات
+
+en: Choose a test
+tr: Test seçin
+ar: اختر اختبارًا
+
+en: Compare groups
+tr: Grupları karşılaştır
+ar: مقارنة المجموعات
+
+en: Before and after
+tr: Önce ve sonra
+ar: قبل وبعد
+
+en: Look for a relation
+tr: İlişki ara
+ar: البحث عن علاقة
+
+en: Describe the sample
+tr: Örneklemi tanımla
+ar: وصف العينة
+
+en: t test
+tr: t testi
+ar: اختبار t
+
+en: two groups, means
+tr: iki grup, ortalamalar
+ar: مجموعتان، المتوسطات
+
+en: Mann-Whitney U test
+tr: Mann-Whitney U testi
+ar: اختبار مان-ويتني U
+
+en: two groups, ranks
+tr: iki grup, sıralar
+ar: مجموعتان، الرتب
+
+en: One-way ANOVA
+tr: Tek yönlü ANOVA
+ar: تحليل التباين الأحادي (ANOVA)
+
+en: three or more groups, means
+tr: üç veya daha çok grup, ortalamalar
+ar: ثلاث مجموعات أو أكثر، المتوسطات
+
+en: Kruskal-Wallis test
+tr: Kruskal-Wallis testi
+ar: اختبار كروسكال-واليس
+
+en: three or more groups, ranks
+tr: üç veya daha çok grup, sıralar
+ar: ثلاث مجموعات أو أكثر، الرتب
+
+en: Chi-square test
+tr: Ki-kare testi
+ar: اختبار مربع كاي
+
+en: chi-square test
+tr: ki-kare testi
+ar: اختبار مربع كاي
+
+en: Chi-square
+tr: Ki-kare
+ar: مربع كاي
+
+en: counts and percentages
+tr: sayılar ve yüzdeler
+ar: الأعداد والنسب المئوية
+
+en: Fisher’s exact test
+tr: Fisher’in kesin testi
+ar: اختبار فيشر الدقيق
+
+en: small counts
+tr: küçük sayılar
+ar: الأعداد الصغيرة
+
+en: Paired t test
+tr: Eşleştirilmiş t testi
+ar: اختبار t للعينات المترابطة
+
+en: the same people twice, means
+tr: aynı kişiler iki kez, ortalamalar
+ar: الأشخاص أنفسهم مرتين، المتوسطات
+
+en: Wilcoxon signed-rank test
+tr: Wilcoxon işaretli sıralar testi
+ar: اختبار ويلكوكسون للرتب المؤشرة
+
+en: the same people twice, ranks
+tr: aynı kişiler iki kez, sıralar
+ar: الأشخاص أنفسهم مرتين، الرتب
+
+en: McNemar’s test
+tr: McNemar testi
+ar: اختبار ماكنمار
+
+en: exact McNemar test
+tr: kesin McNemar testi
+ar: اختبار ماكنمار الدقيق
+
+en: Exact McNemar test
+tr: Kesin McNemar testi
+ar: اختبار ماكنمار الدقيق
+
+en: the same people twice, yes or no
+tr: aynı kişiler iki kez, evet veya hayır
+ar: الأشخاص أنفسهم مرتين، نعم أو لا
+
+en: Pearson, Spearman, Kendall
+tr: Pearson, Spearman, Kendall
+ar: بيرسون وسبيرمان وكيندال
+
+en: One-sample t test
+tr: Tek örneklem t testi
+ar: اختبار t لعينة واحدة
+
+en: a mean against a known value
+tr: bilinen bir değere karşı ortalama
+ar: متوسط مقابل قيمة معروفة
+
+en: Descriptive statistics
+tr: Tanımlayıcı istatistikler
+ar: الإحصاء الوصفي
+
+en: mean, median, normality
+tr: ortalama, medyan, normallik
+ar: المتوسط والوسيط والتوزيع الطبيعي
+
+en: Table 1
+tr: Tablo 1
+ar: الجدول 1
+
+en: who was in the study
+tr: çalışmada kimler vardı
+ar: من شارك في الدراسة
+
+en: Who was in the study
+tr: Çalışmada kimler vardı
+ar: من شارك في الدراسة
+
+# ---- when to use each
+en: Compares the mean of two separate groups, such as a treated group and a control group.
+tr: Tedavi ve kontrol grubu gibi iki ayrı grubun ortalamasını karşılaştırır.
+ar: يقارن متوسط مجموعتين منفصلتين، مثل مجموعة العلاج والمجموعة الضابطة.
+
+en: Compares two separate groups by the order of their values. Use it for scores, or for a few people whose values are not normal.
+tr: İki ayrı grubu değerlerinin sırasına göre karşılaştırır. Puanlar için ya da kişi sayısı az ve değerler normal dağılmıyorsa kullanın.
+ar: يقارن مجموعتين منفصلتين بحسب ترتيب قيمهما. استخدمه للدرجات، أو عندما يكون عدد الأشخاص قليلًا وقيمهم غير طبيعية التوزيع.
+
+en: Compares the means of three or more separate groups, then every two groups with each other.
+tr: Üç veya daha çok ayrı grubun ortalamalarını, sonra da grupları ikişer ikişer karşılaştırır.
+ar: يقارن متوسطات ثلاث مجموعات منفصلة أو أكثر، ثم كل مجموعتين معًا.
+
+en: Compares three or more separate groups by the order of their values. Use it for scores, or for values that are not normal.
+tr: Üç veya daha çok ayrı grubu değerlerinin sırasına göre karşılaştırır. Puanlar için ya da değerler normal dağılmıyorsa kullanın.
+ar: يقارن ثلاث مجموعات منفصلة أو أكثر بحسب ترتيب قيمها. استخدمه للدرجات، أو للقيم غير طبيعية التوزيع.
+
+en: Compares percentages between groups, such as how many people recovered in each.
+tr: Gruplar arasında yüzdeleri karşılaştırır; örneğin her grupta kaç kişinin iyileştiğini.
+ar: يقارن النسب المئوية بين المجموعات، مثل نسبة من تعافوا في كل منها.
+
+en: Compares percentages between groups when some counts are small.
+tr: Bazı sayılar küçükken gruplar arasında yüzdeleri karşılaştırır.
+ar: يقارن النسب المئوية بين المجموعات عندما تكون بعض الأعداد صغيرة.
+
+en: Compares two measurements of the same people, such as before and after a treatment.
+tr: Aynı kişilerin iki ölçümünü karşılaştırır; örneğin tedaviden önce ve sonra.
+ar: يقارن قياسين للأشخاص أنفسهم، مثل ما قبل العلاج وما بعده.
+
+en: Compares two measurements of the same people by ranks. Use it for scores, or for changes that are not normal.
+tr: Aynı kişilerin iki ölçümünü sıralara göre karşılaştırır. Puanlar için ya da değişimler normal dağılmıyorsa kullanın.
+ar: يقارن قياسين للأشخاص أنفسهم بحسب الرتب. استخدمه للدرجات، أو للتغيّرات غير طبيعية التوزيع.
+
+en: Compares a yes or no answer that the same people gave twice.
+tr: Aynı kişilerin iki kez verdiği evet veya hayır yanıtını karşılaştırır.
+ar: يقارن إجابة بنعم أو لا أعطاها الأشخاص أنفسهم مرتين.
+
+en: Shows whether two measurements rise and fall together.
+tr: İki ölçümün birlikte artıp azalıp azalmadığını gösterir.
+ar: يبيّن هل يرتفع قياسان وينخفضان معًا.
+
+en: Compares the mean of one group with a value you already know, such as a normal value.
+tr: Bir grubun ortalamasını, normal değer gibi önceden bildiğiniz bir değerle karşılaştırır.
+ar: يقارن متوسط مجموعة واحدة بقيمة تعرفها مسبقًا، مثل القيمة الطبيعية.
+
+en: Sums up each column, and shows whether its values are normally distributed.
+tr: Her sütunu özetler ve değerlerinin normal dağılıp dağılmadığını gösterir.
+ar: يلخّص كل عمود، ويبيّن هل تتوزع قيمه توزيعًا طبيعيًا.
+
+en: The table that opens most papers: who was in the study, for each group.
+tr: Çoğu makalenin ilk tablosu: her grupta çalışmaya kimlerin katıldığı.
+ar: الجدول الذي تبدأ به معظم الأبحاث: من شارك في الدراسة، لكل مجموعة.
+
+# ---- the data card
+en: Your data
+tr: Verileriniz
+ar: بياناتك
+
+en: Paste a table
+tr: Tablo yapıştır
+ar: لصق جدول
+
+en: Pasted table
+tr: Yapıştırılan tablo
+ar: جدول ملصوق
+
+en: One row for each person, one column for each thing you measured. An Excel or CSV file works. Until you open yours, each test shows a published example.
+tr: Her kişi için bir satır, ölçtüğünüz her şey için bir sütun. Excel veya CSV dosyası olur. Siz kendi dosyanızı açana kadar her test yayımlanmış bir örnek gösterir.
+ar: صف لكل شخص، وعمود لكل شيء قسته. يصلح ملف Excel أو CSV. وإلى أن تفتح ملفك، يعرض كل اختبار مثالًا منشورًا.
+
+en: Your data stays in this browser. It is not sent or saved anywhere, and it is gone when you close or reload the page.
+tr: Verileriniz bu tarayıcıda kalır. Hiçbir yere gönderilmez veya kaydedilmez; sayfayı kapattığınızda ya da yenilediğinizde silinir.
+ar: تبقى بياناتك في هذا المتصفح. لا تُرسل ولا تُحفظ في أي مكان، وتزول عند إغلاق الصفحة أو إعادة تحميلها.
+
+en: Copy your table in Excel or Google Sheets, with the names of the columns, and paste it here.
+tr: Tablonuzu sütun adlarıyla birlikte Excel veya Google E-Tablolar’da kopyalayıp buraya yapıştırın.
+ar: انسخ جدولك من Excel أو جداول Google مع أسماء الأعمدة، والصقه هنا.
+
+en: Paste a table with at least two rows.
+tr: En az iki satırlı bir tablo yapıştırın.
+ar: الصق جدولًا من صفين على الأقل.
+
+en: Remove my data
+tr: Verilerimi kaldır
+ar: إزالة بياناتي
+
+en: {n} rows, {k} columns
+tr: {n} satır, {k} sütun
+ar: عدد الصفوف: {n}، عدد الأعمدة: {k}
+
+en: The first row holds the names of the columns
+tr: İlk satırda sütun adları var
+ar: يحتوي الصف الأول على أسماء الأعمدة
+
+en: The first rows of your table
+tr: Tablonuzun ilk satırları
+ar: الصفوف الأولى من جدولك
+
+en: What “{name}” holds
+tr: “{name}” sütununun içeriği
+ar: محتوى «{name}»
+
+en: Groups
+tr: Gruplar
+ar: المجموعات
+
+en: Not used
+tr: Kullanılmıyor
+ar: غير مستخدم
+
+en: There are no values in this sheet.
+tr: Bu sayfada değer yok.
+ar: لا توجد قيم في هذه الورقة.
+
+en: Here are the first {k} of {n} columns. Every column can be used below.
+tr: Burada {n} sütunun ilk {k} tanesi var. Aşağıda her sütun kullanılabilir.
+ar: تظهر هنا أول {k} من {n} من الأعمدة. ويمكن استخدام كل الأعمدة في الأسفل.
+
+en: “{name}” has values that are not numbers. They count as missing: {list}
+tr: “{name}” sütununda sayı olmayan değerler var. Bunlar eksik sayılır: {list}
+ar: يحتوي «{name}» على قيم ليست أرقامًا، وتُعد مفقودة: {list}
+
+en: “{name}” may show who a person is. No test needs it.
+tr: “{name}” bir kişinin kim olduğunu gösterebilir. Hiçbir test buna ihtiyaç duymaz.
+ar: قد يكشف «{name}» هوية الشخص، ولا يحتاج إليه أي اختبار.
+
+# ---- the choices of a test
+en: Outcome (numbers)
+tr: Sonuç (sayılar)
+ar: النتيجة (أرقام)
+
+en: Outcome (answers)
+tr: Sonuç (yanıtlar)
+ar: النتيجة (إجابات)
+
+en: First measurement
+tr: İlk ölçüm
+ar: القياس الأول
+
+en: Second measurement
+tr: İkinci ölçüm
+ar: القياس الثاني
+
+en: Choose a column
+tr: Sütun seçin
+ar: اختر عمودًا
+
+en: No groups, everyone together
+tr: Grup yok, herkes birlikte
+ar: بلا مجموعات، الجميع معًا
+
+en: Show separately for the groups of
+tr: Şu sütunun gruplarını ayrı göster
+ar: اعرض كل مجموعة على حدة بحسب
+
+en: Compare this group
+tr: Bu grubu
+ar: قارن هذه المجموعة
+
+en: with (the control group)
+tr: şununla karşılaştır (kontrol grubu)
+ar: بهذه (المجموعة الضابطة)
+
+en: Answer to report
+tr: Bildirilecek yanıt
+ar: الإجابة المطلوب عرضها
+
+en: The other answer
+tr: Diğer yanıt
+ar: الإجابة الأخرى
+
+en: Compare the mean with
+tr: Ortalamayı şununla karşılaştır
+ar: قارن المتوسط بالقيمة
+
+en: Show first
+tr: Önce göster
+ar: اعرض أولًا
+
+en: Take the spread as equal in all groups (the classic version)
+tr: Yayılımı tüm gruplarda eşit say (klasik sürüm)
+ar: اعتبر التشتت متساويًا في كل المجموعات (الصيغة التقليدية)
+
+en: Rows of the table
+tr: Tablonun satırları
+ar: صفوف الجدول
+
+en: Columns to describe
+tr: Tanımlanacak sütunlar
+ar: الأعمدة المطلوب وصفها
+
+en: How to show “{name}”
+tr: “{name}” nasıl gösterilsin
+ar: طريقة عرض «{name}»
+
+en: Add p values
+tr: p değerlerini ekle
+ar: أضف القيم الاحتمالية p
+
+en: Leave them out for a randomised trial: chance is the only thing that can make its groups differ, so the CONSORT guideline advises against these p values.
+tr: Randomize bir çalışmada eklemeyin: gruplar arasında yalnızca şans fark yaratabilir; bu yüzden CONSORT kılavuzu bu p değerlerini önermez.
+ar: لا تضفها في تجربة عشوائية: فالصدفة وحدها هي ما يجعل مجموعاتها تختلف، ولذلك تنصح إرشادات CONSORT بعدم عرض هذه القيم.
+
+en: This is an example.
+tr: Bu bir örnektir.
+ar: هذا مثال.
+
+en: Open your data to compare two of its columns, or use the example under “Numbers from a paper”.
+tr: İki sütununu karşılaştırmak için verilerinizi açın ya da “Bir makaledeki sayılar” altındaki örneği kullanın.
+ar: افتح بياناتك لمقارنة عمودين منها، أو استخدم المثال ضمن «أرقام من بحث».
+
+en: A table of people
+tr: Kişilerin tablosu
+ar: جدول أشخاص
+
+en: Numbers from a paper
+tr: Bir makaledeki sayılar
+ar: أرقام من بحث
+
+en: Run the test
+tr: Testi çalıştır
+ar: نفّذ الاختبار
+
+en: Make the table
+tr: Tabloyu oluştur
+ar: أنشئ الجدول
+
+en: Describe the data
+tr: Verileri tanımla
+ar: صف البيانات
+
+en: Empty the boxes
+tr: Kutuları boşalt
+ar: إفراغ المربعات
+
+en: Remove “{name}”
+tr: “{name}” satırını veya sütununu kaldır
+ar: إزالة «{name}»
+
+en: Add an answer
+tr: Yanıt ekle
+ar: أضف إجابة
+
+en: Answer {n}
+tr: Yanıt {n}
+ar: الإجابة {n}
+
+en: Name of group {n}
+tr: {n}. grubun adı
+ar: اسم المجموعة {n}
+
+en: Name of answer {n}
+tr: {n}. yanıtın adı
+ar: اسم الإجابة {n}
+
+en: Type how many people are in each cell, not percentages.
+tr: Her hücreye yüzde değil, kişi sayısı yazın.
+ar: اكتب عدد الأشخاص في كل خلية، لا النسب المئوية.
+
+en: First time
+tr: İlk sefer
+ar: المرة الأولى
+
+en: Second time
+tr: İkinci sefer
+ar: المرة الثانية
+
+en: First
+tr: İlk
+ar: الأول
+
+en: Second
+tr: İkinci
+ar: الثاني
+
+en: The paper gives only the SDs before and after?
+tr: Makale yalnızca önceki ve sonraki SS’leri mi veriyor?
+ar: هل يذكر البحث الانحراف المعياري قبل وبعد فقط؟
+
+en: Work out the SD of the change
+tr: Değişimin SS’sini hesapla
+ar: احسب الانحراف المعياري للتغيّر
+
+# ---- what stops a test
+en: Open your data first.
+tr: Önce verilerinizi açın.
+ar: افتح بياناتك أولًا.
+
+en: Choose the columns first.
+tr: Önce sütunları seçin.
+ar: اختر الأعمدة أولًا.
+
+en: Choose two different columns.
+tr: İki farklı sütun seçin.
+ar: اختر عمودين مختلفين.
+
+en: Choose two different groups.
+tr: İki farklı grup seçin.
+ar: اختر مجموعتين مختلفتين.
+
+en: There is only one group with values.
+tr: Değeri olan yalnızca bir grup var.
+ar: لا توجد قيم إلا في مجموعة واحدة.
+
+en: The group “{g}” has fewer than 2 values.
+tr: “{g}” grubunda 2’den az değer var.
+ar: في المجموعة «{g}» أقل من قيمتين.
+
+en: Every value is the same, so there is nothing to compare.
+tr: Bütün değerler aynı; karşılaştırılacak bir şey yok.
+ar: كل القيم متساوية، فلا يوجد ما يُقارن.
+
+en: All values within a group are the same, so this test cannot measure the spread.
+tr: Bir grubun içindeki tüm değerler aynı; bu test yayılımı ölçemez.
+ar: كل القيم داخل إحدى المجموعات متساوية، فلا يستطيع هذا الاختبار قياس التشتت.
+
+en: The outcome is the same for everyone, so there is nothing to compare.
+tr: Sonuç herkeste aynı; karşılaştırılacak bir şey yok.
+ar: النتيجة واحدة لدى الجميع، فلا يوجد ما يُقارن.
+
+en: Both columns must hold the same two answers, such as yes and no. These hold: {list}
+tr: İki sütunda da evet ve hayır gibi aynı iki yanıt olmalı. Bu sütunlardakiler: {list}
+ar: يجب أن يحتوي العمودان على الإجابتين نفسيهما، مثل نعم ولا. وهذان يحتويان على: {list}
+
+en: Nobody changed between the two times, so there is nothing to test.
+tr: İki zaman arasında kimse değişmedi; test edilecek bir şey yok.
+ar: لم يتغيّر أحد بين المرتين، فلا يوجد ما يُختبر.
+
+en: Everyone changed by the same amount, so there is nothing to test.
+tr: Herkes aynı miktarda değişti; test edilecek bir şey yok.
+ar: تغيّر الجميع بالمقدار نفسه، فلا يوجد ما يُختبر.
+
+en: This needs at least 2 people with both values.
+tr: Bunun için iki değeri de olan en az 2 kişi gerekir.
+ar: يحتاج هذا إلى شخصين على الأقل لديهما القيمتان.
+
+en: This needs at least 4 people with both values.
+tr: Bunun için iki değeri de olan en az 4 kişi gerekir.
+ar: يحتاج هذا إلى 4 أشخاص على الأقل لديهم القيمتان.
+
+en: This needs at least 2 values.
+tr: Bunun için en az 2 değer gerekir.
+ar: يحتاج هذا إلى قيمتين على الأقل.
+
+en: Type the value to compare with.
+tr: Karşılaştırılacak değeri yazın.
+ar: اكتب القيمة المطلوب المقارنة بها.
+
+en: Tick at least one column.
+tr: En az bir sütun işaretleyin.
+ar: حدّد عمودًا واحدًا على الأقل.
+
+en: Fill in the mean, the SD and N of each group.
+tr: Her grubun ortalamasını, SS’sini ve N değerini girin.
+ar: أدخل المتوسط والانحراف المعياري والعدد N لكل مجموعة.
+
+en: Fill in the mean change, its SD and N.
+tr: Ortalama değişimi, SS’sini ve N değerini girin.
+ar: أدخل متوسط التغيّر وانحرافه المعياري والعدد N.
+
+en: Fill in the mean, the SD and N.
+tr: Ortalamayı, SS’yi ve N değerini girin.
+ar: أدخل المتوسط والانحراف المعياري والعدد N.
+
+en: An SD must be above 0.
+tr: SS 0’dan büyük olmalıdır.
+ar: يجب أن يكون الانحراف المعياري أكبر من 0.
+
+en: N must be a whole number, 2 or more.
+tr: N, 2 veya daha büyük bir tam sayı olmalıdır.
+ar: يجب أن يكون العدد N عددًا صحيحًا، 2 أو أكثر.
+
+en: Give each group a name of its own.
+tr: Her gruba ayrı bir ad verin.
+ar: أعطِ كل مجموعة اسمًا خاصًا بها.
+
+en: Fill in every count. Write 0 where there was nobody.
+tr: Bütün sayıları girin. Kimse yoksa 0 yazın.
+ar: أدخل كل الأعداد، واكتب 0 حيث لا يوجد أحد.
+
+en: Counts must be whole numbers, 0 or more.
+tr: Sayılar 0 veya daha büyük tam sayılar olmalıdır.
+ar: يجب أن تكون الأعداد أعدادًا صحيحة، 0 أو أكثر.
+
+en: Every row and every column needs at least one person.
+tr: Her satırda ve her sütunda en az bir kişi olmalıdır.
+ar: يجب أن يكون في كل صف وكل عمود شخص واحد على الأقل.
+
+en: “{x}” is not clear. Write it without the comma, or with a point: 1234 or 1.234.
+tr: “{x}” açık değil. Virgülsüz ya da noktayla yazın: 1234 veya 1.234.
+ar: «{x}» غير واضح. اكتبه بلا فاصلة أو بنقطة: 1234 أو 1.234.
+
+en: R could not finish this test.
+tr: R bu testi tamamlayamadı.
+ar: لم يستطع R إكمال هذا الاختبار.
+
+# ---- the result
+en: You changed something above. Run it again to update this result.
+tr: Yukarıda bir şeyi değiştirdiniz. Bu sonucu güncellemek için yeniden çalıştırın.
+ar: غيّرت شيئًا في الأعلى. نفّذ مرة أخرى لتحديث هذه النتيجة.
+
+en: The table is ready.
+tr: Tablo hazır.
+ar: الجدول جاهز.
+
+en: Open {name}
+tr: Şunu aç: {name}
+ar: افتح {name}
+
+en: For your article
+tr: Makaleniz için
+ar: لبحثك
+
+en: Take it with you
+tr: İndir ve kullan
+ar: خذها معك
+
+en: Copy the table for Word
+tr: Tabloyu Word için kopyala
+ar: نسخ الجدول إلى Word
+
+en: Results (CSV)
+tr: Sonuçlar (CSV)
+ar: النتائج (CSV)
+
+en: Data for the script (CSV)
+tr: Betiğin verileri (CSV)
+ar: بيانات النص (CSV)
+
+en: See the R code
+tr: R kodunu gör
+ar: عرض كود R
+
+en: The groups
+tr: Gruplar
+ar: المجموعات
+
+en: The counts
+tr: Sayılar
+ar: الأعداد
+
+en: The test
+tr: Test
+ar: الاختبار
+
+en: The tests
+tr: Testler
+ar: الاختبارات
+
+en: Test
+tr: Test
+ar: الاختبار
+
+en: All
+tr: Tümü
+ar: الجميع
+
+en: Missing
+tr: Eksik
+ar: المفقود
+
+en: missing: {n}
+tr: eksik: {n}
+ar: المفقود: {n}
+
+en: Lowest
+tr: En düşük
+ar: الأدنى
+
+en: Highest
+tr: En yüksek
+ar: الأعلى
+
+en: n (%)
+tr: n (%)
+ar: العدد (%)
+
+en: mean (SD)
+tr: ortalama (SS)
+ar: المتوسط (الانحراف المعياري)
+
+en: median (Q1 to Q3)
+tr: medyan (Q1–Q3)
+ar: الوسيط (Q1 إلى Q3)
+
+en: Median (Q1 to Q3)
+tr: Medyan (Q1–Q3)
+ar: الوسيط (Q1 إلى Q3)
+
+en: Shapiro-Wilk p
+tr: Shapiro-Wilk p
+ar: قيمة p لاختبار شابيرو-ويلك
+
+en: A small Shapiro-Wilk p means that the values are not normally distributed. With hundreds of people it is small for harmless departures too, so look at the plot.
+tr: Küçük bir Shapiro-Wilk p değeri, değerlerin normal dağılmadığını gösterir. Yüzlerce kişi olduğunda önemsiz sapmalarda da küçük çıkar; bu yüzden grafiğe bakın.
+ar: تعني قيمة p الصغيرة في اختبار شابيرو-ويلك أن القيم لا تتوزع توزيعًا طبيعيًا. ومع مئات الأشخاص تصغر حتى مع انحرافات لا تضر، لذا انظر إلى المخطط.
+
+en: {k} of {n} rows were left out, because their group is missing.
+tr: {n} satırdan {k} tanesi, grubu eksik olduğu için dışarıda bırakıldı.
+ar: استُبعد {k} من {n} من الصفوف لأن مجموعتها مفقودة.
+
+en: Rows left out: {k} of {n}. A value is missing there.
+tr: Dışarıda bırakılan satırlar: {k} / {n}. Bu satırlarda bir değer eksik.
+ar: الصفوف المستبعدة: {k} من {n}. تنقصها قيمة.
+
+en: Rows left out: {k} of {n}. A value is missing there, or the row belongs to a group that is not compared.
+tr: Dışarıda bırakılan satırlar: {k} / {n}. Bu satırlarda bir değer eksik ya da satır karşılaştırılmayan bir gruba ait.
+ar: الصفوف المستبعدة: {k} من {n}. تنقصها قيمة، أو تنتمي إلى مجموعة لا تُقارن.
+
+en: A difference this large would be unusual if the groups did not differ ({p}).
+tr: Gruplar farklı olmasaydı bu kadar büyük bir fark beklenmezdi ({p}).
+ar: فرق بهذا الحجم غير معتاد لو لم تكن المجموعات مختلفة ({p}).
+
+en: The data do not show a clear difference ({p}). That is not proof that there is none.
+tr: Veriler belirgin bir fark göstermiyor ({p}). Bu, fark olmadığının kanıtı değildir.
+ar: لا تُظهر البيانات فرقًا واضحًا ({p}). وليس هذا دليلًا على عدم وجود فرق.
+
+en: A change this large would be unusual if nothing had changed ({p}).
+tr: Hiçbir şey değişmemiş olsaydı bu kadar büyük bir değişim beklenmezdi ({p}).
+ar: تغيّر بهذا الحجم غير معتاد لو لم يتغيّر شيء ({p}).
+
+en: The data do not show a clear change ({p}). That is not proof that there is none.
+tr: Veriler belirgin bir değişim göstermiyor ({p}). Bu, değişim olmadığının kanıtı değildir.
+ar: لا تُظهر البيانات تغيّرًا واضحًا ({p}). وليس هذا دليلًا على عدم وجود تغيّر.
+
+en: Percentages this different would be unusual if the groups did not differ ({p}).
+tr: Gruplar farklı olmasaydı bu kadar farklı yüzdeler beklenmezdi ({p}).
+ar: نسب مئوية بهذا الاختلاف غير معتادة لو لم تكن المجموعات مختلفة ({p}).
+
+en: Normality: no sign of a problem (Shapiro-Wilk, {p}).
+tr: Normallik: sorun belirtisi yok (Shapiro-Wilk, {p}).
+ar: التوزيع الطبيعي: لا علامة على مشكلة (شابيرو-ويلك، {p}).
+
+en: Normality: the values are not quite normal (Shapiro-Wilk, {p}). With {n} people or more in each group, this test usually copes with that. Look at the Q-Q plot for values far off the line.
+tr: Normallik: değerler tam normal dağılmıyor (Shapiro-Wilk, {p}). Her grupta en az {n} kişi varken bu test genellikle bundan etkilenmez. Çizgiden çok uzak değerler için Q-Q grafiğine bakın.
+ar: التوزيع الطبيعي: القيم ليست طبيعية التوزيع تمامًا (شابيرو-ويلك، {p}). ومع {n} شخصًا أو أكثر في كل مجموعة، يتحمّل هذا الاختبار ذلك عادةً. ابحث في مخطط Q-Q عن قيم بعيدة عن الخط.
+
+en: Normality: the values are not normal (Shapiro-Wilk, {p}), and there are few people. A test on ranks is safer.
+tr: Normallik: değerler normal dağılmıyor (Shapiro-Wilk, {p}) ve kişi sayısı az. Sıralara dayanan bir test daha güvenlidir.
+ar: التوزيع الطبيعي: القيم غير طبيعية التوزيع (شابيرو-ويلك، {p}) وعدد الأشخاص قليل. الاختبار المبني على الرتب أكثر أمانًا.
+
+en: Equal spread: no sign of a problem (Levene’s test around the median, {p}).
+tr: Eşit yayılım: sorun belirtisi yok (medyana göre Levene testi, {p}).
+ar: تساوي التشتت: لا علامة على مشكلة (اختبار ليفين حول الوسيط، {p}).
+
+en: Equal spread: the groups differ in spread (Levene’s test around the median, {p}). Use Welch’s version.
+tr: Eşit yayılım: grupların yayılımı farklı (medyana göre Levene testi, {p}). Welch sürümünü kullanın.
+ar: تساوي التشتت: يختلف تشتت المجموعات (اختبار ليفين حول الوسيط، {p}). استخدم صيغة ويلش.
+
+en: Equal spread: the groups differ in spread (Levene’s test around the median, {p}). Welch’s version allows for that.
+tr: Eşit yayılım: grupların yayılımı farklı (medyana göre Levene testi, {p}). Welch sürümü bunu hesaba katar.
+ar: تساوي التشتت: يختلف تشتت المجموعات (اختبار ليفين حول الوسيط، {p}). وصيغة ويلش تراعي ذلك.
+
+# t test
+en: Student’s t test
+tr: Student t testi
+ar: اختبار t لستيودنت
+
+en: Welch’s t test
+tr: Welch t testi
+ar: اختبار t لويلش
+
+en: Mean difference, {a} minus {b}
+tr: Ortalama fark: {a} eksi {b}
+ar: فرق المتوسطين: {a} ناقص {b}
+
+en: Mean difference (95% CI)
+tr: Ortalama fark (%95 GA)
+ar: فرق المتوسطين (فترة الثقة 95%)
+
+en: The two means are the same.
+tr: İki ortalama aynı.
+ar: المتوسطان متساويان.
+
+en: The mean was {d} higher in “{a}” than in “{b}”.
+tr: Ortalama, “{a}” grubunda “{b}” grubuna göre {d} daha yüksekti.
+ar: كان المتوسط أعلى بمقدار {d} في «{a}» منه في «{b}».
+
+en: The mean was {d} lower in “{a}” than in “{b}”.
+tr: Ortalama, “{a}” grubunda “{b}” grubuna göre {d} daha düşüktü.
+ar: كان المتوسط أقل بمقدار {d} في «{a}» منه في «{b}».
+
+en: Welch (spread may differ)
+tr: Welch (yayılım farklı olabilir)
+ar: ويلش (قد يختلف التشتت)
+
+en: Student (equal spread)
+tr: Student (eşit yayılım)
+ar: ستيودنت (تشتت متساوٍ)
+
+en: Cohen’s d = {d}: the difference in SDs, with the pooled SD.
+tr: Cohen d = {d}: birleştirilmiş SS cinsinden fark.
+ar: ‏Cohen’s d = {d}: الفرق مقيسًا بالانحراف المعياري المجمّع.
+
+en: {y}: the mean was {m1} (SD {s1}, n = {n1}) in the {a} group and {m2} (SD {s2}, n = {n2}) in the {b} group. The mean difference was {d} ({ci}; {how}, {stat}, {p}).
+tr: {y}: ortalama, {a} grubunda {m1} (SS {s1}, n = {n1}), {b} grubunda {m2} (SS {s2}, n = {n2}) idi. Ortalama fark {d} bulundu ({ci}; {how}, {stat}, {p}).
+ar: {y}: كان المتوسط {m1} (الانحراف المعياري {s1}، العدد {n1}) في مجموعة {a}، و{m2} (الانحراف المعياري {s2}، العدد {n2}) في مجموعة {b}. وبلغ فرق المتوسطين {d} ({ci}؛ {how}، {stat}، {p}).
+
+# Mann-Whitney
+en: Typical difference, {a} minus {b}
+tr: Tipik fark: {a} eksi {b}
+ar: الفرق النموذجي: {a} ناقص {b}
+
+en: Typical difference (95% CI)
+tr: Tipik fark (%95 GA)
+ar: الفرق النموذجي (فترة الثقة 95%)
+
+en: The median was {m1} in “{a}” and {m2} in “{b}”.
+tr: Medyan, “{a}” grubunda {m1}, “{b}” grubunda {m2} idi.
+ar: كان الوسيط {m1} في «{a}» و{m2} في «{b}».
+
+en: Rank-biserial correlation
+tr: Sıra-biserial korelasyon
+ar: ارتباط الرتب الثنائي
+
+en: The typical difference is the Hodges-Lehmann estimate: the middle of all differences between a person in one group and a person in the other. It is not the difference between the two medians.
+tr: Tipik fark, Hodges-Lehmann tahminidir: bir gruptaki bir kişi ile diğer gruptaki bir kişi arasındaki tüm farkların ortancası. İki medyanın farkı değildir.
+ar: الفرق النموذجي هو تقدير هودجز-ليمان: وسيط كل الفروق بين شخص من مجموعة وشخص من الأخرى. وليس الفرق بين الوسيطين.
+
+en: The p value is exact.
+tr: p değeri kesindir.
+ar: القيمة الاحتمالية p دقيقة.
+
+en: The p value comes from the normal approximation with a correction for ties and continuity, because of ties or 50 people or more in a group.
+tr: Eşit değerler ya da bir grupta 50 veya daha fazla kişi olduğu için p değeri, eşitlik ve süreklilik düzeltmeli normal yaklaşımla hesaplandı.
+ar: حُسبت القيمة الاحتمالية p بالتقريب الطبيعي مع تصحيح للقيم المتساوية والاستمرارية، بسبب وجود قيم متساوية أو 50 شخصًا أو أكثر في مجموعة.
+
+en: {y}: the median was {m1} (Q1 to Q3: {q1}, n = {n1}) in the {a} group and {m2} (Q1 to Q3: {q2}, n = {n2}) in the {b} group (Mann-Whitney U = {U}, {p}).
+tr: {y}: medyan, {a} grubunda {m1} (Q1–Q3: {q1}, n = {n1}), {b} grubunda {m2} (Q1–Q3: {q2}, n = {n2}) idi (Mann-Whitney U = {U}, {p}).
+ar: {y}: كان الوسيط {m1} (Q1 إلى Q3: {q1}، العدد {n1}) في مجموعة {a}، و{m2} (Q1 إلى Q3: {q2}، العدد {n2}) في مجموعة {b} (مان-ويتني U = {U}، {p}).
+
+# ANOVA, Kruskal-Wallis
+en: Welch’s ANOVA
+tr: Welch ANOVA
+ar: تحليل التباين لويلش
+
+en: one-way ANOVA
+tr: tek yönlü ANOVA
+ar: تحليل التباين الأحادي
+
+en: F, Welch’s ANOVA
+tr: F, Welch ANOVA
+ar: ‏F، تحليل التباين لويلش
+
+en: F, one-way ANOVA
+tr: F, tek yönlü ANOVA
+ar: ‏F، تحليل التباين الأحادي
+
+en: The highest mean was {m1} in “{a}”, the lowest {m2} in “{b}”.
+tr: En yüksek ortalama {m1} ile “{a}” grubunda, en düşük ortalama {m2} ile “{b}” grubundaydı.
+ar: كان أعلى متوسط {m1} في «{a}»، وأدناه {m2} في «{b}».
+
+en: The highest median was {m1} in “{a}”, the lowest {m2} in “{b}”.
+tr: En yüksek medyan {m1} ile “{a}” grubunda, en düşük medyan {m2} ile “{b}” grubundaydı.
+ar: كان أعلى وسيط {m1} في «{a}»، وأدناه {m2} في «{b}».
+
+en: Pairs that differ: {list}.
+tr: Farklı olan çiftler: {list}.
+ar: الأزواج المختلفة: {list}.
+
+en: No single pair of groups stands out.
+tr: Öne çıkan bir grup çifti yok.
+ar: لا يبرز أي زوج من المجموعات.
+
+en: Classic ANOVA (equal spread)
+tr: Klasik ANOVA (eşit yayılım)
+ar: تحليل التباين التقليدي (تشتت متساوٍ)
+
+en: η² = {e}: the share of all variation that lies between the groups.
+tr: η² = {e}: toplam değişkenliğin gruplar arasında kalan payı.
+ar: ‏η² = {e}: نصيب ما بين المجموعات من التباين الكلي.
+
+en: Every two groups
+tr: İkili karşılaştırmalar
+ar: كل مجموعتين
+
+en: Games-Howell test. The p values and intervals allow for the number of pairs.
+tr: Games-Howell testi. p değerleri ve aralıklar çift sayısını hesaba katar.
+ar: اختبار جيمس-هويل. تراعي القيم الاحتمالية والفترات عدد الأزواج.
+
+en: Tukey’s test. The p values and intervals allow for the number of pairs.
+tr: Tukey testi. p değerleri ve aralıklar çift sayısını hesaba katar.
+ar: اختبار توكي. تراعي القيم الاحتمالية والفترات عدد الأزواج.
+
+en: Games-Howell
+tr: Games-Howell
+ar: جيمس-هويل
+
+en: Tukey
+tr: Tukey
+ar: توكي
+
+en: Dunn, Holm
+tr: Dunn, Holm
+ar: دَن، هولم
+
+en: {y}: {list}. {how}: {stat}, {p}, η² = {e}.
+tr: {y}: {list}. {how}: {stat}, {p}, η² = {e}.
+ar: {y}: {list}. {how}: {stat}، {p}، ⁦η² = {e}⁩.
+
+en: {y}: {list}. {how}: {stat}, {p}.
+tr: {y}: {list}. {how}: {stat}, {p}.
+ar: {y}: {list}. {how}: {stat}، {p}.
+
+en: {a}, mean {m} (SD {s}, n = {n})
+tr: {a}, ortalama {m} (SS {s}, n = {n})
+ar: {a}، المتوسط {m} (الانحراف المعياري {s}، العدد {n})
+
+en: {a}, median {m} (Q1 to Q3: {q}, n = {n})
+tr: {a}, medyan {m} (Q1–Q3: {q}, n = {n})
+ar: {a}، الوسيط {m} (Q1 إلى Q3: {q}، العدد {n})
+
+en: Groups that differed ({post}): {list}.
+tr: Farklı çıkan gruplar ({post}): {list}.
+ar: المجموعات التي اختلفت ({post}): {list}.
+
+en: H, Kruskal-Wallis test
+tr: H, Kruskal-Wallis testi
+ar: ‏H، اختبار كروسكال-واليس
+
+en: p, adjusted
+tr: p, düzeltilmiş
+ar: ‏p المعدّلة
+
+en: p, not adjusted
+tr: p, düzeltilmemiş
+ar: ‏p غير المعدّلة
+
+en: Dunn’s test, adjusted for the number of pairs by Holm’s method. ε² = {e}: the share of the variation in ranks that lies between the groups.
+tr: Çift sayısına göre Holm yöntemiyle düzeltilmiş Dunn testi. ε² = {e}: sıralardaki değişkenliğin gruplar arasında kalan payı.
+ar: اختبار دَن، معدّلًا لعدد الأزواج بطريقة هولم. ⁦ε² = {e}⁩: نصيب ما بين المجموعات من تباين الرتب.
+
+# counts
+en: {n}%
+tr: %{n}
+ar: {n}%
+
+en: percentage points
+tr: yüzde puanı
+ar: نقطة مئوية
+
+en: Odds ratio, {a} against {b}
+tr: Odds oranı: {a}, {b} ile karşılaştırıldığında
+ar: نسبة الأرجحية: {a} مقابل {b}
+
+en: odds ratio
+tr: odds oranı
+ar: نسبة الأرجحية
+
+en: Odds ratio, exact
+tr: Odds oranı, kesin
+ar: نسبة الأرجحية الدقيقة
+
+en: Difference, {a} minus {b}
+tr: Fark: {a} eksi {b}
+ar: الفرق: {a} ناقص {b}
+
+en: Difference, percentage points
+tr: Fark, yüzde puanı
+ar: الفرق بالنقاط المئوية
+
+en: “{e}” was seen in {p1} of “{a}” ({k1} of {n1}) and in {p2} of “{b}” ({k2} of {n2}).
+tr: “{e}” oranı “{a}” grubunda {p1} ({k1} / {n1}), “{b}” grubunda {p2} ({k2} / {n2}) idi.
+ar: ظهر «{e}» لدى {p1} من «{a}» ({k1} من {n1}) ولدى {p2} من «{b}» ({k2} من {n2}).
+
+en: “{e}” was seen in {k1} of {n1} people ({p1}) in the {a} group and in {k2} of {n2} ({p2}) in the {b} group ({est}; {how}, {p}).
+tr: “{e}”, {a} grubunda {k1} / {n1} kişide ({p1}), {b} grubunda {k2} / {n2} kişide ({p2}) görüldü ({est}; {how}, {p}).
+ar: ظهر «{e}» لدى {k1} من {n1} ({p1}) في مجموعة {a}، ولدى {k2} من {n2} ({p2}) في مجموعة {b} ({est}؛ {how}، {p}).
+
+en: How the two groups compare
+tr: İki grubun karşılaştırması
+ar: مقارنة المجموعتين
+
+en: In a study that picked people because they had the outcome (case-control), only the odds ratio has a meaning.
+tr: Kişilerin sonuca göre seçildiği bir çalışmada (vaka-kontrol) yalnızca odds oranı anlamlıdır.
+ar: في دراسة اختارت الأشخاص لأن النتيجة حدثت لهم (الحالات والشواهد)، لا معنى إلا لنسبة الأرجحية.
+
+en: p value, Fisher’s exact test
+tr: p değeri, Fisher’in kesin testi
+ar: القيمة الاحتمالية p، اختبار فيشر الدقيق
+
+en: Cramér’s V
+tr: Cramér V
+ar: معامل كرامر V
+
+en: Cramér’s V, from 0 (no relation) to 1
+tr: Cramér V, 0 (ilişki yok) ile 1 arasında
+ar: معامل كرامر V، من 0 (لا علاقة) إلى 1
+
+en: Comparison of the groups: {how} ({stat}{p}; n = {n}; Cramér’s V = {v}).
+tr: Grupların karşılaştırılması: {how} ({stat}{p}; n = {n}; Cramér V = {v}).
+ar: مقارنة المجموعات: {how} ({stat}{p}؛ العدد {n}؛ معامل كرامر V = {v}).
+
+en: Chi-square with Yates’ correction
+tr: Yates düzeltmeli ki-kare
+ar: مربع كاي مع تصحيح ييتس
+
+en: The table is too large for the exact sum, so the p value comes from 100,000 simulated tables.
+tr: Tablo kesin hesap için fazla büyük; bu yüzden p değeri 100.000 benzetim tablosundan elde edildi.
+ar: الجدول أكبر من أن يُحسب بدقة، لذا جاءت القيمة الاحتمالية p من 100,000 جدول محاكى.
+
+en: The counts are large enough for the chi-square test too.
+tr: Sayılar ki-kare testi için de yeterince büyük.
+ar: الأعداد كبيرة بما يكفي لاختبار مربع كاي أيضًا.
+
+en: The odds ratio is the conditional estimate that belongs to Fisher’s test. It differs a little from the plain one in the table.
+tr: Bu odds oranı, Fisher testine ait koşullu tahmindir. Tablodaki basit orandan biraz farklıdır.
+ar: نسبة الأرجحية هنا هي التقدير الشرطي الخاص باختبار فيشر، وتختلف قليلًا عن النسبة البسيطة في الجدول.
+
+en: Expected counts: {k} of cells are below 5 (lowest {m}). Fisher’s exact test is safer.
+tr: Beklenen sayılar: hücrelerin {k} kadarı 5’in altında (en düşük {m}). Fisher’in kesin testi daha güvenlidir.
+ar: الأعداد المتوقعة: {k} من الخلايا أقل من 5 (الأدنى {m}). اختبار فيشر الدقيق أكثر أمانًا.
+
+en: Expected counts: large enough for this test (lowest {m}).
+tr: Beklenen sayılar: bu test için yeterince büyük (en düşük {m}).
+ar: الأعداد المتوقعة: كبيرة بما يكفي لهذا الاختبار (الأدنى {m}).
+
+# twice
+en: Mean change, second minus first
+tr: Ortalama değişim: ikinci eksi ilk
+ar: متوسط التغيّر: الثاني ناقص الأول
+
+en: Mean change (95% CI)
+tr: Ortalama değişim (%95 GA)
+ar: متوسط التغيّر (فترة الثقة 95%)
+
+en: On average nothing changed.
+tr: Ortalamada hiçbir şey değişmedi.
+ar: لم يتغيّر شيء في المتوسط.
+
+en: On average the value went up by {d}.
+tr: Değer ortalama {d} arttı.
+ar: ارتفعت القيمة في المتوسط بمقدار {d}.
+
+en: On average the value went down by {d}.
+tr: Değer ortalama {d} azaldı.
+ar: انخفضت القيمة في المتوسط بمقدار {d}.
+
+en: The two measurements
+tr: İki ölçüm
+ar: القياسان
+
+en: The change
+tr: Değişim
+ar: التغيّر
+
+en: Correlation between the two: r = {r}
+tr: İkisi arasındaki korelasyon: r = {r}
+ar: الارتباط بين القياسين: r = {r}
+
+en: Cohen’s d of the change = {d}: the mean change divided by the SD of the changes.
+tr: Değişimin Cohen d değeri = {d}: ortalama değişimin, değişimlerin SS’sine bölümü.
+ar: ‏Cohen’s d للتغيّر = {d}: متوسط التغيّر مقسومًا على الانحراف المعياري للتغيّرات.
+
+en: The mean was {m1} (SD {s1}) for “{a}” and {m2} (SD {s2}) for “{b}” (n = {n}). The mean change was {d} ({ci}; paired t test, {stat}, {p}).
+tr: Ortalama, “{a}” için {m1} (SS {s1}), “{b}” için {m2} (SS {s2}) idi (n = {n}). Ortalama değişim {d} bulundu ({ci}; eşleştirilmiş t testi, {stat}, {p}).
+ar: كان المتوسط {m1} (الانحراف المعياري {s1}) في «{a}» و{m2} (الانحراف المعياري {s2}) في «{b}» (العدد {n}). وبلغ متوسط التغيّر {d} ({ci}؛ اختبار t للعينات المترابطة، {stat}، {p}).
+
+en: The mean change was {d} ({ci}; paired t test, {stat}, {p}; n = {n}).
+tr: Ortalama değişim {d} bulundu ({ci}; eşleştirilmiş t testi, {stat}, {p}; n = {n}).
+ar: بلغ متوسط التغيّر {d} ({ci}؛ اختبار t للعينات المترابطة، {stat}، {p}؛ العدد {n}).
+
+en: Typical change, second minus first
+tr: Tipik değişim: ikinci eksi ilk
+ar: التغيّر النموذجي: الثاني ناقص الأول
+
+en: Typical change (95% CI)
+tr: Tipik değişim (%95 GA)
+ar: التغيّر النموذجي (فترة الثقة 95%)
+
+en: The value went up in {u} people, down in {d} and stayed the same in {z}.
+tr: Değer {u} kişide arttı, {d} kişide azaldı, {z} kişide aynı kaldı.
+ar: عدد من ارتفعت قيمتهم {u}، ومن انخفضت {d}، ومن بقيت كما هي {z}.
+
+en: The typical change is the Hodges-Lehmann estimate, not the difference between the two medians. People whose value stayed the same do not count in this test.
+tr: Tipik değişim, Hodges-Lehmann tahminidir; iki medyanın farkı değildir. Değeri aynı kalan kişiler bu testte sayılmaz.
+ar: التغيّر النموذجي هو تقدير هودجز-ليمان، لا الفرق بين الوسيطين. ومن بقيت قيمته كما هي لا يُحسب في هذا الاختبار.
+
+en: The p value comes from the normal approximation with a correction for ties and continuity, the classic method that jamovi uses too. R itself, from version 4.6, can give a slightly different one.
+tr: p değeri, jamovi’nin de kullandığı klasik yöntemle, eşitlik ve süreklilik düzeltmeli normal yaklaşımla hesaplandı. R, 4.6 sürümünden itibaren biraz farklı bir değer verebilir.
+ar: حُسبت القيمة الاحتمالية p بالتقريب الطبيعي مع تصحيح للقيم المتساوية والاستمرارية، وهي الطريقة التقليدية التي يستخدمها jamovi أيضًا. وقد يعطي R نفسه، منذ الإصدار 4.6، قيمة مختلفة قليلًا.
+
+en: The median was {m1} (Q1 to Q3: {q1}) for “{a}” and {m2} (Q1 to Q3: {q2}) for “{b}” (n = {n}; Wilcoxon signed-rank test, V = {V}, {p}).
+tr: Medyan, “{a}” için {m1} (Q1–Q3: {q1}), “{b}” için {m2} (Q1–Q3: {q2}) idi (n = {n}; Wilcoxon işaretli sıralar testi, V = {V}, {p}).
+ar: كان الوسيط {m1} (Q1 إلى Q3: {q1}) في «{a}» و{m2} (Q1 إلى Q3: {q2}) في «{b}» (العدد {n}؛ اختبار ويلكوكسون للرتب المؤشرة، V = {V}، {p}).
+
+en: Change in “{e}”, second minus first
+tr: “{e}” oranındaki değişim: ikinci eksi ilk
+ar: التغيّر في «{e}»: الثاني ناقص الأول
+
+en: “{e}” went from {p1} to {p2}: {w} people gained it and {l} lost it.
+tr: “{e}” oranı {p1} iken {p2} oldu: {w} kişi bu yanıta geçti, {l} kişi bu yanıttan vazgeçti.
+ar: انتقلت نسبة «{e}» من {p1} إلى {p2}: عدد من تحوّلوا إليها {w}، وعدد من تركوها {l}.
+
+en: Odds ratio of gaining to losing it: {o}
+tr: Bu yanıta geçmenin vazgeçmeye odds oranı: {o}
+ar: نسبة أرجحية التحوّل إليها إلى تركها: {o}
+
+en: Only {n} people changed, so the exact version of the test is shown.
+tr: Yalnızca {n} kişi değişti; bu yüzden testin kesin sürümü gösteriliyor.
+ar: لم يتغيّر إلا {n}، لذا تُعرض الصيغة الدقيقة من الاختبار.
+
+en: {e} changed from {p1} to {p2} (n = {n}), a change of {d} percentage points ({ci}; {how}, {stat}{p}).
+tr: “{e}” oranı {p1} iken {p2} oldu (n = {n}); değişim {d} yüzde puanı ({ci}; {how}, {stat}{p}).
+ar: تغيّرت نسبة «{e}» من {p1} إلى {p2} (العدد {n})، أي بمقدار {d} نقطة مئوية ({ci}؛ {how}، {stat}{p}).
+
+# one group
+en: The mean is exactly {mu}.
+tr: Ortalama tam olarak {mu}.
+ar: المتوسط يساوي {mu} تمامًا.
+
+en: The mean was {d} above {mu}.
+tr: Ortalama, {mu} değerinin {d} üzerindeydi.
+ar: كان المتوسط أعلى من {mu} بمقدار {d}.
+
+en: The mean was {d} below {mu}.
+tr: Ortalama, {mu} değerinin {d} altındaydı.
+ar: كان المتوسط أقل من {mu} بمقدار {d}.
+
+en: A mean this far off would be unusual if the true mean were {mu} ({p}).
+tr: Gerçek ortalama {mu} olsaydı bu kadar uzak bir ortalama beklenmezdi ({p}).
+ar: متوسط بهذا البعد غير معتاد لو كان المتوسط الحقيقي {mu} ({p}).
+
+en: The data do not show a clear difference from {mu} ({p}). That is not proof that there is none.
+tr: Veriler, {mu} değerinden belirgin bir fark göstermiyor ({p}). Bu, fark olmadığının kanıtı değildir.
+ar: لا تُظهر البيانات فرقًا واضحًا عن {mu} ({p}). وليس هذا دليلًا على عدم وجود فرق.
+
+en: Cohen’s d = {d}: the distance from {mu} in SDs.
+tr: Cohen d = {d}: {mu} değerine SS cinsinden uzaklık.
+ar: ‏Cohen’s d = {d}: البعد عن {mu} مقيسًا بالانحراف المعياري.
+
+en: {y}: the mean was {m} (SD {s}, n = {n}; {ci}), compared with {mu} (one-sample t test, {stat}, {p}).
+tr: {y}: ortalama {m} idi (SS {s}, n = {n}; {ci}); {mu} değeriyle karşılaştırıldı (tek örneklem t testi, {stat}, {p}).
+ar: {y}: كان المتوسط {m} (الانحراف المعياري {s}، العدد {n}؛ {ci})، مقارنةً بالقيمة {mu} (اختبار t لعينة واحدة، {stat}، {p}).
+
+# correlation
+en: Pearson’s r
+tr: Pearson r
+ar: ارتباط بيرسون r
+
+en: Spearman’s ρ
+tr: Spearman ρ
+ar: ارتباط سبيرمان ρ
+
+en: Kendall’s τ
+tr: Kendall τ
+ar: ارتباط كيندال τ
+
+en: The two do not move together.
+tr: İkisi birlikte hareket etmiyor.
+ar: لا يتحرك القياسان معًا.
+
+en: People with a higher “{x}” tend to have a higher “{y}”.
+tr: “{x}” değeri yüksek olanlarda “{y}” değeri de yüksek olma eğilimindedir.
+ar: من يرتفع لديهم «{x}» يميل «{y}» لديهم إلى الارتفاع.
+
+en: People with a higher “{x}” tend to have a lower “{y}”.
+tr: “{x}” değeri yüksek olanlarda “{y}” değeri düşük olma eğilimindedir.
+ar: من يرتفع لديهم «{x}» يميل «{y}» لديهم إلى الانخفاض.
+
+en: A relation this strong would be unusual if there were none ({p}). It does not show that one causes the other.
+tr: İlişki olmasaydı bu kadar güçlü bir ilişki beklenmezdi ({p}). Bu, birinin diğerine neden olduğunu göstermez.
+ar: علاقة بهذه القوة غير معتادة لو لم تكن هناك علاقة ({p}). ولا يعني ذلك أن أحدهما يسبب الآخر.
+
+en: The data do not show a clear relation ({p}). That is not proof that there is none.
+tr: Veriler belirgin bir ilişki göstermiyor ({p}). Bu, ilişki olmadığının kanıtı değildir.
+ar: لا تُظهر البيانات علاقة واضحة ({p}). وليس هذا دليلًا على عدم وجودها.
+
+en: The three correlations
+tr: Üç korelasyon
+ar: معاملات الارتباط الثلاثة
+
+en: Pearson measures a straight line. Spearman and Kendall use ranks, so they suit any steady rise or fall and scores. Their intervals follow Bonett and Wright (2000). r² = {v}: the share of the variation that a straight line explains.
+tr: Pearson düz bir çizgiyi ölçer. Spearman ve Kendall sıraları kullanır; bu yüzden sürekli her artışa veya azalışa ve puanlara uygundur. Aralıkları Bonett ve Wright’a (2000) göredir. r² = {v}: değişkenliğin düz bir çizgiyle açıklanan payı.
+ar: يقيس بيرسون العلاقة الخطية. ويستخدم سبيرمان وكيندال الرتب، فيناسبان أي ارتفاع أو انخفاض مطّرد والدرجات. وتتبع فتراتهما بونيت ورايت (2000). ⁦r² = {v}⁩: نصيب التباين الذي يفسره خط مستقيم.
+
+en: Pearson and Spearman differ. A few extreme values or a curved relation may be the reason: look at the plot.
+tr: Pearson ve Spearman farklı. Nedeni birkaç uç değer ya da eğri bir ilişki olabilir: grafiğe bakın.
+ar: يختلف بيرسون عن سبيرمان. قد يكون السبب بضع قيم متطرفة أو علاقة منحنية: انظر إلى المخطط.
+
+en: Look at the plot: one correlation can stand for very different patterns.
+tr: Grafiğe bakın: aynı korelasyon çok farklı örüntülerden çıkabilir.
+ar: انظر إلى المخطط: فالارتباط نفسه قد ينتج من أنماط مختلفة جدًا.
+
+en: {x} and {y}: {name} = {r} ({ci}; {p}; n = {n}).
+tr: {x} ve {y}: {name} = {r} ({ci}; {p}; n = {n}).
+ar: {x} و{y}: {name} = {r} ({ci}؛ {p}؛ العدد {n}).
+
+# ---- the plot
+en: Drawing the plot…
+tr: Grafik çiziliyor…
+ar: يُرسم المخطط…
+
+en: Change the plot
+tr: Grafiği değiştir
+ar: تعديل المخطط
+
+en: Kind of plot
+tr: Grafik türü
+ar: نوع المخطط
+
+en: Size
+tr: Boyut
+ar: الحجم
+
+en: Title
+tr: Başlık
+ar: العنوان
+
+en: Name of the horizontal axis
+tr: Yatay eksenin adı
+ar: اسم المحور الأفقي
+
+en: Name of the vertical axis
+tr: Dikey eksenin adı
+ar: اسم المحور الرأسي
+
+en: Write the result on the plot
+tr: Sonucu grafiğe yaz
+ar: اكتب النتيجة على المخطط
+
+en: Box plot with every person
+tr: Her kişiyi gösteren kutu grafiği
+ar: مخطط صندوقي مع كل شخص
+
+en: Violin plot
+tr: Keman grafiği
+ar: مخطط الكمان
+
+en: Means with 95% CI
+tr: %95 GA’lı ortalamalar
+ar: المتوسطات مع فترة الثقة 95%
+
+en: Mean and 95% CI
+tr: Ortalama ve %95 GA
+ar: المتوسط وفترة الثقة 95%
+
+en: {y}, mean and 95% CI
+tr: {y}, ortalama ve %95 GA
+ar: {y}، المتوسط وفترة الثقة 95%
+
+en: Q-Q plot (is it normal?)
+tr: Q-Q grafiği (normal mi?)
+ar: مخطط Q-Q (هل التوزيع طبيعي؟)
+
+en: Q-Q plot of the changes
+tr: Değişimlerin Q-Q grafiği
+ar: مخطط Q-Q للتغيّرات
+
+en: Bars side by side
+tr: Yan yana çubuklar
+ar: أعمدة متجاورة
+
+en: Stacked bars
+tr: Yığılmış çubuklar
+ar: أعمدة متراكمة
+
+en: A line for each person
+tr: Her kişi için bir çizgi
+ar: خط لكل شخص
+
+en: Histogram
+tr: Histogram
+ar: مدرّج تكراري
+
+en: Histogram of the changes
+tr: Değişimlerin histogramı
+ar: مدرّج تكراري للتغيّرات
+
+en: Points with a line
+tr: Çizgili noktalar
+ar: نقاط مع خط
+
+en: One colour
+tr: Tek renk
+ar: لون واحد
+
+en: Greys
+tr: Griler
+ar: درجات الرمادي
+
+en: Black only
+tr: Yalnızca siyah
+ar: أسود فقط
+
+en: Medium
+tr: Orta
+ar: متوسط
+
+en: Wide
+tr: Geniş
+ar: عريض
+
+en: One journal column
+tr: Bir dergi sütunu
+ar: عمود واحد في مجلة
+
+en: Number of people
+tr: Kişi sayısı
+ar: عدد الأشخاص
+
+en: Expected if normal
+tr: Normal dağılımda beklenen
+ar: المتوقع في التوزيع الطبيعي
+
+en: Percentage of the group
+tr: Grubun yüzdesi
+ar: النسبة المئوية من المجموعة
+
+# ---- the examples
+en: 189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, Applied Logistic Regression, 1989).
+tr: 1986’da ABD’nin Springfield kentindeki 189 doğum (Hosmer ve Lemeshow, Applied Logistic Regression, 1989).
+ar: ‏189 ولادة في سبرينغفيلد بالولايات المتحدة عام 1986 ⁦(Hosmer and Lemeshow, Applied Logistic Regression, 1989)⁩.
+
+en: 72 young women treated for anorexia, weighed before and after (Hand and others, A Handbook of Small Data Sets, 1993).
+tr: Anoreksiya tedavisi gören, önce ve sonra tartılan 72 genç kadın (Hand ve diğerleri, A Handbook of Small Data Sets, 1993).
+ar: ‏72 شابة عولجن من فقدان الشهية العصبي ووُزنّ قبل العلاج وبعده ⁦(Hand and others, A Handbook of Small Data Sets, 1993)⁩.
+
+en: 1,600 Americans who were asked twice whether they approve of the president (Agresti, Categorical Data Analysis, 1990).
+tr: Başkanı onaylayıp onaylamadığı iki kez sorulan 1.600 Amerikalı (Agresti, Categorical Data Analysis, 1990).
+ar: ‏1,600 أمريكي سُئلوا مرتين هل يؤيدون الرئيس ⁦(Agresti, Categorical Data Analysis, 1990)⁩.
+
+en: Smoking in pregnancy
+tr: Gebelikte sigara
+ar: التدخين أثناء الحمل
+
+en: Smoker
+tr: Sigara içen
+ar: مدخنة
+
+en: Non-smoker
+tr: Sigara içmeyen
+ar: غير مدخنة
+
+en: Birth weight (g)
+tr: Doğum ağırlığı (g)
+ar: وزن المولود (غ)
+
+en: Size at birth
+tr: Doğumdaki kilo
+ar: الحجم عند الولادة
+
+en: Low weight
+tr: Düşük kilo
+ar: وزن منخفض
+
+en: Normal weight
+tr: Normal kilo
+ar: وزن طبيعي
+
+en: Ethnic group
+tr: Etnik grup
+ar: المجموعة العرقية
+
+en: White
+tr: Beyaz
+ar: بيض
+
+en: Black
+tr: Siyah
+ar: سود
+
+en: Mother’s age (years)
+tr: Annenin yaşı (yıl)
+ar: عمر الأم (بالسنوات)
+
+en: Mother’s weight (lb)
+tr: Annenin ağırlığı (lb)
+ar: وزن الأم (رطل)
+
+en: Blood pressure before
+tr: Önceki tansiyon
+ar: ضغط الدم سابقًا
+
+en: High blood pressure
+tr: Yüksek tansiyon
+ar: ضغط دم مرتفع
+
+en: Normal blood pressure
+tr: Normal tansiyon
+ar: ضغط دم طبيعي
+
+en: Usual care
+tr: Olağan bakım
+ar: الرعاية المعتادة
+
+en: Cognitive therapy
+tr: Bilişsel terapi
+ar: العلاج المعرفي
+
+en: Family therapy
+tr: Aile terapisi
+ar: العلاج الأسري
+
+en: Weight before (lb)
+tr: Önceki ağırlık (lb)
+ar: الوزن قبل العلاج (رطل)
+
+en: Weight after (lb)
+tr: Sonraki ağırlık (lb)
+ar: الوزن بعد العلاج (رطل)
+
+en: First survey
+tr: İlk anket
+ar: الاستطلاع الأول
+
+en: Second survey
+tr: İkinci anket
+ar: الاستطلاع الثاني
+
+en: Approve
+tr: Onaylıyor
+ar: يؤيد
+
+en: Disapprove
+tr: Onaylamıyor
+ar: لا يؤيد

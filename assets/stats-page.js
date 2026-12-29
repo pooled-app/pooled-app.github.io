@@ -232,7 +232,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   function split(x) { st.split = Math.max(35, Math.min(65, x)); $('.ws').style.setProperty('--split', `${st.split}%`); $('.ws-line').ariaValueNow = Math.round(st.split); }
   function page(table = null) {
     host.innerHTML = `<div class="ws">
-      <p class="ws-plan">${T('You are looking at a published example. Running tests on your own data comes with the Researcher plan.')}</p>
+      <p class="ws-plan">${T('Anyone can run the published examples. Running tests on your own data comes with the Researcher plan.')}</p>
       <div class="ws-tabs seg" role="group" aria-label="${T('Statistics')}">${[['data', 'Data'], ['test', 'Test'], ['out', 'Results']].map(([v, l]) => `<button class="ws-tab" type="button" data-see="${v}">${T(l)}</button>`).join('')}</div>
       <section class="ws-left"><div class="ws-bar"><div class="ws-switch seg" role="group" aria-label="${T('Left side')}"><button type="button" data-left="data">${T('Data sheet')}</button><button type="button" data-left="test">${T('Test and choices')}</button></div>${wide('left')}</div>
         <div class="ws-data"><div class="ws-top"></div><div class="sh"></div><div class="ws-foot"></div></div><div class="ws-test sta-test"></div></section>

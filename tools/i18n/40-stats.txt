@@ -1669,9 +1669,9 @@ en: Drag to make a side wider. Press twice for the usual width.
 tr: Bir tarafı genişletmek için sürükleyin. Normal genişlik için çift tıklayın.
 ar: اسحب لتوسيع أحد الجانبين، وانقر مرتين للعودة إلى العرض المعتاد.
 
-en: You are looking at a published example. Running tests on your own data comes with the Researcher plan.
-tr: Yayımlanmış bir örneğe bakıyorsunuz. Kendi verilerinizle test yapmak Araştırmacı planıyla gelir.
-ar: ما تراه مثال منشور. تشغيل الاختبارات على بياناتك متاح مع خطة الباحث.
+en: Anyone can run the published examples. Running tests on your own data comes with the Researcher plan.
+tr: Yayımlanmış örnekleri herkes çalıştırabilir. Kendi verilerinizle test yapmak Araştırmacı planıyla gelir.
+ar: يمكن للجميع تشغيل الأمثلة المنشورة. أما تشغيل الاختبارات على بياناتك فمتاح مع خطة الباحث.
 
 en: One row for each person, one column for each thing you measured. Type here, paste from Excel, or drop a file.
 tr: Her kişi için bir satır, ölçtüğünüz her şey için bir sütun. Buraya yazın, Excel’den yapıştırın ya da bir dosya bırakın.

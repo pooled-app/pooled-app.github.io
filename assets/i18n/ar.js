@@ -2813,7 +2813,7 @@ export default {
  "Make this side wide": "وسّع هذا الجانب",
  "Width of the two sides": "عرض الجانبين",
  "Drag to make a side wider. Press twice for the usual width.": "اسحب لتوسيع أحد الجانبين، وانقر مرتين للعودة إلى العرض المعتاد.",
- "You are looking at a published example. Running tests on your own data comes with the Researcher plan.": "ما تراه مثال منشور. تشغيل الاختبارات على بياناتك متاح مع خطة الباحث.",
+ "Anyone can run the published examples. Running tests on your own data comes with the Researcher plan.": "يمكن للجميع تشغيل الأمثلة المنشورة. أما تشغيل الاختبارات على بياناتك فمتاح مع خطة الباحث.",
  "One row for each person, one column for each thing you measured. Type here, paste from Excel, or drop a file.": "صف لكل شخص، وعمود لكل شيء قسته. اكتب هنا، أو الصق من Excel، أو أفلت ملفًا.",
  "Paste from Excel": "الصق من Excel",
  "Paste": "لصق",

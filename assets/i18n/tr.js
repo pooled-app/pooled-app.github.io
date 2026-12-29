@@ -2799,7 +2799,7 @@ export default {
  "Make this side wide": "Bu tarafı genişlet",
  "Width of the two sides": "İki tarafın genişliği",
  "Drag to make a side wider. Press twice for the usual width.": "Bir tarafı genişletmek için sürükleyin. Normal genişlik için çift tıklayın.",
- "You are looking at a published example. Running tests on your own data comes with the Researcher plan.": "Yayımlanmış bir örneğe bakıyorsunuz. Kendi verilerinizle test yapmak Araştırmacı planıyla gelir.",
+ "Anyone can run the published examples. Running tests on your own data comes with the Researcher plan.": "Yayımlanmış örnekleri herkes çalıştırabilir. Kendi verilerinizle test yapmak Araştırmacı planıyla gelir.",
  "One row for each person, one column for each thing you measured. Type here, paste from Excel, or drop a file.": "Her kişi için bir satır, ölçtüğünüz her şey için bir sütun. Buraya yazın, Excel’den yapıştırın ya da bir dosya bırakın.",
  "Paste from Excel": "Excel’den yapıştır",
  "Paste": "Yapıştır",

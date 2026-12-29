@@ -268,7 +268,7 @@ function route(e) {
   if (view === 'graph') showGraph(part);
   if (view === 'compare') showCompare();
   if (view === 'analyze' && SCENARIOS[part]) { history.replaceState(history.state, '', '#analyze'); openType(part, key === 'example'); }   // #analyze/netbin/example, from the pages in tools/guides
-  countPage(view === 'home' ? '' : view === 'analyze' ? `analyze/${st.scn}` : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
+  countPage(view === 'home' ? '' : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
   if (view === 'analyze') { startEngine().catch(() => {}); if (!lastFit) schedule(0); requestAnimationFrame(showActiveTab); }
   const y = left; left = undefined; numberStep();
   if (y !== undefined) { scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); return; }   // twice: a page can draw itself again just after it opens
@@ -588,7 +588,6 @@ function setScenario(k, example = false) {
   ['netgraph-read', 'league-read', 'split-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
   syncTabs(); selectTab(st.tab); renderExport();
   schedule(0);
-  if (location.hash === '#analyze') countPage(`analyze/${k}`);
 }
 
 const undoStack = [];

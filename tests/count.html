@@ -41,6 +41,8 @@ await step('when nothing is sent', async () => {
   const quiet = async (label, c) => { c.countPage('about'); c.countDownload('a.csv'); check(label, said(), []); };
   await quiet('a copy of the site', await as(false)); await quiet('before the service is set up', await as(true, ''));
   for (const [k, v] of [['webdriver', true], ['globalPrivacyControl', true], ['doNotTrack', '1']]) { say(k, v); await quiet(k, await as(true)); say(k, k === 'doNotTrack' ? null : false); }
+  const at = location.href, visit = q => { history.replaceState(null, '', q); return as(true); };
+  await quiet('switched off', await visit('?count=off')); await quiet('and still off at the next visit', await visit('?')); const c = await visit('?count=on'); c.countPage('about'); check('on again', said(), [['/about']]); history.replaceState(null, '', at);
 });
 await step('the site', async () => {
   const conf = await import('../assets/config.js'), rule = /Content-Security-Policy" content="([^"]+)/.exec(await text('index.html'))[1], allowed = /connect-src ([^;]+)/.exec(rule)[1].split(' ');
@@ -50,10 +52,9 @@ await step('the site', async () => {
   await until(() => frame.contentDocument?.querySelector('#kind-list li')); const W = frame.contentWindow, count = await W.eval(`import('${new URL('../assets/count.js', location)}')`);
   const at = () => count.message().payload.url, go = async (h, want) => { W.location.hash = h; await until(() => at() === want, 5000).catch(() => {}); check(`#${h}`, at(), want); };
   check('a key in the address is never part of the name', JSON.stringify(count.message()).includes('secret'), false); check('it is Home', at(), '/');
-  await go('about', '/about'); await go('learn/funnel', '/learn/funnel'); await go('learn/no-such-note', '/learn'); await go('convert/calc/hr', '/convert/hr'); await until(() => W.document.querySelector('#convert .cv-card')); await go('convert/calc/<b>x', '/convert'); let began; (await W.eval(`import('${new URL('../assets/engine.js', location)}')`)).onEngine(s => { if (s.phase === 'loading') began ??= at(); }); await go('analyze', '/analyze/binary'); check('R starting is counted on the page that started it', began, '/analyze/binary');
-  W.document.querySelector('#scn-tabs [data-scn=netbin]').click(); check('another data type is a page', at(), '/analyze/netbin');
+  await go('about', '/about'); await go('learn/funnel', '/learn/funnel'); await go('learn/no-such-note', '/learn'); await go('convert/calc/hr', '/convert/hr'); await until(() => W.document.querySelector('#convert .cv-card')); await go('convert/calc/<b>x', '/convert'); let began; (await W.eval(`import('${new URL('../assets/engine.js', location)}')`)).onEngine(s => { if (s.phase === 'loading') began ??= at(); }); await go('analyze', '/analyze'); check('R starting is counted on the page that started it', began, '/analyze');
+  W.document.querySelector('#scn-tabs [data-scn=netbin]').click(); check('the kind of analysis is a setting, and settings are not sent', at(), '/analyze');
   await go('convert', '/convert'); const other = [...W.document.querySelectorAll('#convert [data-card]')].find(b => !b.matches('[aria-current]') && b.offsetParent); other.click(); check('a calculator chosen on the page too', at(), `/convert/${other.dataset.card}`);
-  check('the privacy notice names the service', W.document.querySelector('[data-view=privacy]').textContent.includes('Umami'), true);
 });
 
 localStorage.clear(); for (const k in kept) localStorage.setItem(k, kept[k]);

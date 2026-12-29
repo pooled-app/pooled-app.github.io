@@ -1,10 +1,14 @@
 // Counts pages opened, the steps of starting R, and downloads, so that we know which tools people use. Live site only.
 // It sends the few words below to the counting service itself, so no outside script runs in the page. Never sent: anything
-// typed, file names, the account, or the address as it stands (after a sign-in it can hold a key). The privacy notice says all this.
+// typed, file names, the account, or the address as it stands (after a sign-in it can hold a key).
 import { LIVE, COUNT_URL, COUNT_ID } from './config.js';
 
+// Opening the site once with ?count=off leaves this browser out from then on (for the owner's own visits); ?count=on takes it back.
+const KEY = 'pooled.count', asked = new URLSearchParams(location.search).get('count');
+try { if (asked === 'off') localStorage.setItem(KEY, 'off'); else if (asked === 'on') localStorage.removeItem(KEY); } catch { /* storage unavailable */ }
+const chosenOff = () => { try { return localStorage.getItem(KEY) === 'off'; } catch { return false; } };
 const asksNotTo = nav => nav.globalPrivacyControl === true || nav.doNotTrack === '1';   // a setting some browsers have
-export const mayCount = (nav = navigator, live = LIVE) => live && !!COUNT_URL && !!COUNT_ID && !nav.webdriver && !asksNotTo(nav);
+export const mayCount = (nav = navigator, live = LIVE) => live && !!COUNT_URL && !!COUNT_ID && !nav.webdriver && !asksNotTo(nav) && !chosenOff();
 
 // The service makes a visitor's code from the network address, the browser and this word. A new word each week (Sunday, UTC)
 // means people coming back are known within a week, and as someone new after it.

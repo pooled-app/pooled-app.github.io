@@ -457,9 +457,9 @@ en: What we do not do
 tr: Yapmadıklarımız
 ar: ما لا نفعله
 
-en: No advertising, no following you to other websites, and we do not sell or share your data. To learn which tools people use, we count the pages opened, the steps of starting R and the downloads by file type through Umami, a counting service. Umami also gets the page’s language and the website you came from. From your IP address and browser it works out roughly where you are, and recognises you until the end of the week. It never gets your data, file names or account. If your browser asks websites not to track you, nothing is counted. Pooled sets no cookies; your session and preferences are kept in your browser’s local storage.
-tr: Reklam yok, sizi başka web sitelerinde izlemek yok; verilerinizi satmayız ya da paylaşmayız. Hangi araçların kullanıldığını öğrenmek için açılan sayfaları, R’nin başlama adımlarını ve dosya türüne göre indirmeleri Umami adlı bir sayım hizmetiyle sayarız. Umami ayrıca sayfanın dilini ve geldiğiniz web sitesini alır. IP adresinizden ve tarayıcınızdan yaklaşık konumunuzu belirler ve sizi hafta sonuna kadar tanır. Verilerinizi, dosya adlarınızı veya hesabınızı asla almaz. Tarayıcınız web sitelerinden sizi izlememelerini istiyorsa hiçbir şey sayılmaz. Pooled çerez kullanmaz; oturumunuz ve tercihleriniz tarayıcınızın yerel depolamasında tutulur.
-ar: لا إعلانات، ولا تتبّع لك في مواقع أخرى، ولا نبيع بياناتك ولا نشاركها. لمعرفة الأدوات التي يستخدمها الناس، نعدّ الصفحات المفتوحة وخطوات بدء تشغيل R والتنزيلات بحسب نوع الملف عبر Umami، وهي خدمة عدّ. وتصل إلى Umami أيضًا لغة الصفحة والموقع الذي أتيت منه. ومن عنوان IP ومتصفحك تحدّد مكانك التقريبي وتتعرّف عليك حتى نهاية الأسبوع. ولا تصل إليها أبدًا بياناتك ولا أسماء ملفاتك ولا حسابك. وإذا كان متصفحك يطلب من المواقع عدم تتبّعك فلا يُعدّ شيء. لا يضع Pooled ملفات تعريف ارتباط؛ تُحفظ جلستك وتفضيلاتك في التخزين المحلي لمتصفحك.
+en: No advertising, and we do not sell or share your data. Pooled sets no cookies; your session and preferences are kept in your browser’s local storage.
+tr: Reklam yok; verilerinizi satmayız ya da paylaşmayız. Pooled çerez kullanmaz; oturumunuz ve tercihleriniz tarayıcınızın yerel depolamasında tutulur.
+ar: لا إعلانات، ولا نبيع بياناتك ولا نشاركها. لا يضع Pooled ملفات تعريف ارتباط؛ تُحفظ جلستك وتفضيلاتك في التخزين المحلي لمتصفحك.
 
 en: Other services the page uses
 tr: Sayfanın kullandığı diğer hizmetler

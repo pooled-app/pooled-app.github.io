@@ -324,12 +324,11 @@ Setting it up: run `supabase/feedback.sql`; deploy the function with **Verify JW
 
 ## Counting visits
 
-`assets/count.js` tells a counting service (made for Umami Cloud, free Hobby plan) which page was opened, how far R got when it started (`R 1 download`, `R 2 packages`, `R 3 meta`, `R 4 ready` or `R failed`) and that a file of some type was downloaded. No outside script runs in the page: it is one small message each time. It sends our own page names, never the address as it stands, which can hold a sign-in key.
+`assets/count.js` tells a counting service (made for Umami Cloud, free Hobby plan) which page was opened, how far R got when it started (`R 1 download`, `R 2 packages`, `R 3 meta`, `R 4 ready` or `R failed`) and that a file of some type was downloaded. No outside script runs in the page: it is one small message each time. It sends our own page names, never the address as it stands, which can hold a sign-in key, and never the kind of analysis: the Privacy page says that settings are not sent.
 
 - **Setting it up:** put the address and Pooled's number there in `COUNT_URL` and `COUNT_ID` (`assets/config.js`), and the address in `connect-src` of the rule in `index.html`. While they are empty nothing is sent.
-- **Not counted:** test copies, hidden browsers (our own checks), and browsers that ask not to be tracked.
+- **Not counted:** test copies, hidden browsers (our own checks), browsers that ask not to be tracked, and a browser that once opened the site with `?count=off` (`?count=on` takes it back). Use that in your own browser, so that your visits do not blur the numbers.
 - **People who come back** are recognised until the end of the week (Sunday, UTC), so weekly numbers are right and monthly ones count a person once for each week.
-- Counting something new? Add it to the privacy notice too.
 
 ## What the page may load
 

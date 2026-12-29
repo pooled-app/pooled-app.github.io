@@ -150,6 +150,11 @@ await step('the paid plans', async () => {
   const use = async who => (await as(who, 'select public.use_analysis() as n'))[0]?.n, runs = who => as(who, 'select used from public.free_runs'); check('free analyses are counted for each account', [await use(C), await use(C), await use(D), await runs(C), await runs(D)], [1, 2, 1, [{ used: 2 }], [{ used: 1 }]]);
   await db.query("update public.free_runs set month = '2020-01-01' where user_id = $1", [C]); check('a new month starts again', await use(C), 1);
   for (const q of ["update public.free_runs set used = 0", "delete from public.free_runs", "insert into public.free_runs values (auth.uid(), now(), 0)"]) check('nobody can take one away', (await as(C, q)).error, '42501'); check('a visitor cannot count', (await as(null, 'select public.use_analysis()')).error, '42501');
+  check('the live database has no way to change your own plan', (await as(C, "select public.test_plan('researcher')")).error, '42883');
+  await db.exec(await file('../supabase/test-site-only.sql')); const now = async who => (await db.query('select public.plan_of($1) as p', [who])).rows[0].p, theirs = await now(D), seen = [];
+  for (const p of ['student', 'researcher', 'free']) { await use(C); await as(C, `select public.test_plan('${p}')`); seen.push(await now(C), (await runs(C)).length); }
+  check('on the test site you can, and the free analyses start again', seen, ['student', 0, 'researcher', 0, 'free', 0]); check('only your own', await now(D), theirs);
+  check('not a made-up plan, and not a visitor', [(await as(C, "select public.test_plan('pro')")).error, (await as(null, "select public.test_plan('student')")).error], ['P0001', '42501']);
   for (const who of [C, null]) { check('nobody can give themselves time', (await as(who, "update public.profiles set paid_until = 'infinity'")).error, '42501'); check('nor a plan', (await as(who, "update public.profiles set paid_plan = 'researcher'")).error, '42501'); check('nor ask what somebody has', (await as(who, 'select public.plan_of($1)', [D])).error, '42501'); }
 });
 document.getElementById('sum').textContent = `${pass} passed, ${fails.length} failed. DONE`;

@@ -95,8 +95,13 @@ await step('the account', async () => {
   await load('#library', { row: 'offline', was: { plan: 'free', paid_plan: 'student', paid_until: soon(3) } }); await wait(800); check('without a connection a paid plan still counts', locked(), false);
   await load('#library', { was: { plan: 'pro' } }); await wait(300); check('but not for a visitor', locked(), true);
 });
+await step('changing your own plan on the test site', async () => {
+  await load('#convert'); await until(() => $('#test-plan button')); $('#test-plan button').click(); await until(() => $('#dlg-auth').open); check('a visitor signs in first', $('#dlg-auth').open, true);
+  const row = { plan: 'free', paid_plan: 'student', paid_until: soon(5) }; await load('#convert', { row, was: row, on: { 'pooled.runs:11111111-1111-4111-8111-111111111111': '{}' } }); const s = await until(() => $('#test-plan select')); check('it shows the plan you have', [s.value, s.options.length], ['student', 3]);
+  const first = D; s.value = 'free'; s.dispatchEvent(new W.Event('change', { bubbles: true })); await until(() => asked.some(x => /rpc\/test_plan/.test(x))); await until(() => open.contentDocument !== first); check('the page opens again with the free analyses from the start', localStorage.getItem('pooled.runs:11111111-1111-4111-8111-111111111111'), null);
+});
 await step('with the plans off, as on the live site', async () => {
-  await load('#convert/calc/hr', { query: '?lang=en' }); check('no counter', $('#runs-left').hidden, true); await until(() => $('[data-mode="many"]')); $('[data-mode="many"]').click(); check('everything is open', [locked(), box().open, !!$('.mr')], [false, false, true]);
+  await load('#convert/calc/hr', { query: '?lang=en' }); check('no counter', $('#runs-left').hidden, true); check('no switch', $('#test-plan'), null); await until(() => $('[data-mode="many"]')); $('[data-mode="many"]').click(); check('everything is open', [locked(), box().open, !!$('.mr')], [false, false, true]);
   await load('#library', { query: '?lang=en', row: { plan: 'free' }, rows: [] }); await until(() => $('.lib-count')); await until(() => asked.some(x => /profiles/.test(x))); check('the old number, and no question the live database cannot answer', [text('.lib-count'), asked.some(x => /paid_/.test(x))], ['0 of 200 saved · Free plan', false]);
 });
 open?.remove(); localStorage.clear(); for (const [k, v] of Object.entries(kept)) localStorage.setItem(k, v);

@@ -2741,6 +2741,7 @@ export default {
  "Second survey": "الاستطلاع الثاني",
  "Approve": "يؤيد",
  "Disapprove": "لا يؤيد",
+ "The table of people you open on the Statistics page is not kept anywhere, not even on this device: it is gone when you close or reload the page.": "جدول الأشخاص الذي تفتحه في صفحة الإحصاء لا يُحفظ في أي مكان، ولا حتى على هذا الجهاز: يزول عند إغلاق الصفحة أو إعادة تحميلها.",
  "Network, events": "شبكة، أحداث",
  "Network, means": "شبكة، متوسطات",
  "Events / total in each arm, three or more treatments": "الأحداث / الإجمالي في كل ذراع، ثلاثة علاجات أو أكثر",

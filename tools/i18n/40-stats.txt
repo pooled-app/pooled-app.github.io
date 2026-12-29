@@ -1375,3 +1375,7 @@ ar: يؤيد
 en: Disapprove
 tr: Onaylamıyor
 ar: لا يؤيد
+
+en: The table of people you open on the Statistics page is not kept anywhere, not even on this device: it is gone when you close or reload the page.
+tr: İstatistik sayfasında açtığınız kişi tablosu hiçbir yerde, bu cihazda bile saklanmaz: sayfayı kapattığınızda veya yenilediğinizde silinir.
+ar: جدول الأشخاص الذي تفتحه في صفحة الإحصاء لا يُحفظ في أي مكان، ولا حتى على هذا الجهاز: يزول عند إغلاق الصفحة أو إعادة تحميلها.

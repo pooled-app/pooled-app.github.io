@@ -2726,6 +2726,7 @@ export default {
  "Second survey": "İkinci anket",
  "Approve": "Onaylıyor",
  "Disapprove": "Onaylamıyor",
+ "The table of people you open on the Statistics page is not kept anywhere, not even on this device: it is gone when you close or reload the page.": "İstatistik sayfasında açtığınız kişi tablosu hiçbir yerde, bu cihazda bile saklanmaz: sayfayı kapattığınızda veya yenilediğinizde silinir.",
  "Network, events": "Ağ, olaylar",
  "Network, means": "Ağ, ortalamalar",
  "Events / total in each arm, three or more treatments": "Her koldaki olay / toplam, üç veya daha fazla tedavi",

@@ -10,7 +10,7 @@ const named = (r, facts, y, g) => {
     { ...facts, ...(facts.levels && g && { levels: facts.levels.map(G) }), ...(facts.ys && y && { ys: facts.ys.map(l => full(y, l)) }) }];
 };
 // Three decimals below 0.1, and one more around 0.05, so that a p value never looks to be on the other side of it.
-const pOf = p => (p === null || p === undefined || !Number.isFinite(p) ? '–' : p < 0.0001 ? '< 0.0001' : p.toFixed(p < 0.001 || (p >= 0.0495 && p < 0.0505) ? 4 : p < 0.1 ? 3 : 2));
+export const pOf = p => (p === null || p === undefined || !Number.isFinite(p) ? '–' : p < 0.0001 ? '< 0.0001' : p.toFixed(p < 0.001 || (p >= 0.0495 && p < 0.0505) ? 4 : p < 0.1 ? 3 : 2));
 export function words(id, r, facts, opts, { t, iso = s => s, rtl = false, names = {} }) {
   const { y = '', g = '' } = names, fmtP = p => iso(pOf(p)), C = rtl ? '، ' : ', ', S = rtl ? '؛ ' : '; ', P = p => (p !== null && p < 0.0001 ? 'p\u00a0<\u00a00.0001' : `p\u00a0=\u00a0${pOf(p)}`), list = x => (x === null || x === undefined ? [] : [].concat(x));
   [r, facts] = named(r, facts, y, g);

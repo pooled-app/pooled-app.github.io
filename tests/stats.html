@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Statistics: tests</title>
+<style>body{font:15px/1.5 system-ui;margin:24px}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left}iframe{width:1200px;height:900px;border:1px solid #ddd}</style>
+<h1>Statistics: tests</h1><p id="sum">Running…</p><table id="bad"></table><div id="host"></div>
+<script type="module">
+// Tests the Statistics page (assets/stats.js, stats-text.js, stats-page.js): how a table is read, what stops a test, what the
+// page asks and locks. Add ?r&cdn=1 to run every test, plot and script in R (about a minute): the numbers below were compared with
+// jamovi's package jmv 2.8.0, R's own functions, epitools and effectsize, and with published results. window.pageResult holds the outcome.
+let pass = 0; const fails = [];
+const check = (label, got, want) => { JSON.stringify(got) === JSON.stringify(want) ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
+const step = async (name, fn) => { try { await fn(); } catch (e) { check(name, `crashed: ${e.message}`, 'no crash'); } };
+const wait = ms => new Promise(r => setTimeout(r, ms)), until = async (fn, ms = 15000) => { for (const t0 = Date.now(); Date.now() - t0 < ms; await wait(40)) { const v = fn(); if (v) return v; } throw new Error(`waited too long for ${fn}`); };
+const S = await import('../assets/stats.js'), { example } = await import('../assets/stats-examples.js'), { words, pOf } = await import('../assets/stats-text.js');
+const t = (s, v = {}) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m), sheet = s => s.split('\n').map(l => l.split('|').map(c => c.trim()));
+const read = (s, head) => S.readData(sheet(s), head), col = (s, i = 0) => read(s).cols[i];
+
+await step('reading a table', () => {
+  const d = read('Arm | Age | Weight | Note\nDrug | 30 | 70,5 | a\nPlacebo | NA | 81,25 | b\nDrug | forty | 66 | c\nPlacebo | 41 | 1,5 | d\n | | |\nDrug | 52 | 90 | e\nDrug | 33 | 77 | f\nDrug | 34 | 71 | g');
+  check('names from the first row, empty rows left out', [d.named, d.n, d.cols.map(c => c.name)], [true, 7, ['Arm', 'Age', 'Weight', 'Note']]);
+  check('what each column holds', d.cols.slice(0, 3).map(c => c.type), ['group', 'number', 'number']);
+  check('NA is missing, a word among numbers is reported', [d.cols[1].nums.slice(0, 4), d.cols[1].bad], [[30, null, null, 41], ['forty']]); check('decimal commas', d.cols[2].nums.slice(0, 4), [70.5, 81.25, 66, 1.5]);
+  check('1,234 is not guessed at', col('x\n1,234\n2,345\n17').nums, [null, null, 17]); check('Arabic digits, and a real minus', col('x\n١٢٫٥\n−3\n4').nums, [12.5, -3, 4]);
+  check('no names in the first row', [read('1 | 2\n3 | 4').named, read('1 | 2\n3 | 4').cols[0].name], [false, 'Column 1']); check('unless you say so', read('1 | 2\n3 | 4', true).cols.map(c => c.name), ['1', '2']);
+  check('two columns with one name', read('a | a\nx | 1\ny | 2', true).cols.map(c => c.name), ['a', 'a (2)']); check('yes and no as 0 and 1 are groups', col('x\n0\n1\n0').type, 'group');
+  check('columns that show who a person is', ['Patient name', 'Phone', 'Adı', 'الاسم', 'e-mail', 'MRN', 'Drug', 'Weight', 'Admission', 'Named nurse'].map(n => col(`${n}\nx\ny`).personal), [true, true, true, true, true, true, false, false, false, false]); check('also by what they hold', col('x\na@b.co\nc@d.org').personal, true);
+  check('the control group stands second', [['Drug', 'Placebo'], ['No', 'Yes'], ['Kontrol', 'İlaç'], ['المجموعة الضابطة', 'العلاج'], ['A', 'B']].map(l => S.pair(l)), [['Drug', 'Placebo'], ['Yes', 'No'], ['İlaç', 'Kontrol'], ['العلاج', 'المجموعة الضابطة'], ['B', 'A']]);
+  check('p values', [0.5, 0.0499, 0.05, 0.034, 0.0005, 0.00001].map(p => pOf(p)), ['0.50', '0.0499', '0.0500', '0.034', '0.0005', '< 0.0001']);
+});
+await step('what stops a test', () => {
+  const why = (id, o) => S.build(id, o).stop?.[0] ?? 'runs', T = s => read(s).cols, two = (y, g = 'aabb') => ({ cols: T(`y | g | z\n${[...g].map((x, i) => `${y[i]} | ${x} | ${i}`).join('\n')}`).map((c, i) => (i === 1 ? c : S.retype(c, 'number'))), pick: { y: 0, g: 1 }, opts: { first: 'a', second: 'b' } });
+  check('nothing open', why('t2', {}), 'Open your data first.'); check('enough', why('t2', two([1, 2, 3, 4])), 'runs'); check('no columns chosen', why('t2', { ...two([1, 2, 3, 4]), pick: {} }), 'Choose the columns first.');
+  check('one person in a group', why('t2', two([1, 2, 3], 'aab')), 'The group “{g}” has fewer than 2 values.'); check('the same value for everyone', why('mw', two([1, 1, 1, 1])), 'Every value is the same, so there is nothing to compare.');
+  check('no spread within the groups', why('t2', two([1, 1, 2, 2])), 'All values within a group are the same, so this test cannot measure the spread.'); check('one group left', why('kw', two([1, 2, 'NA', 'NA'])), 'There is only one group with values.');
+  const n = (id, nums, opts) => why(id, { nums, opts }), m = (a, b) => ({ rows: [a, b].map(([mean, sd, n], i) => ({ name: 'AB'[i], mean, sd, n })) });
+  check('numbers from a paper', [n('t2', m([1, 2, 10], [2, 2, 10])), n('t2', m([1, 2, null], [2, 2, 10])), n('t2', m([1, -2, 10], [2, 2, 10])), n('t2', m([1, 2, 1], [2, 2, 10])), n('chi', { rows: ['a', 'b'], cols: ['c', 'd'], cells: [[1, 2], [3, 4.5]] }), n('chi', { rows: ['a', 'b'], cols: ['c', 'd'], cells: [[0, 0], [3, 4]] }), n('t1', { mean: 1, sd: 1, n: 9 }, { mu: null })],
+    ['runs', 'Fill in the mean, the SD and N of each group.', 'An SD must be above 0.', 'N must be a whole number, 2 or more.', 'Counts must be whole numbers, 0 or more.', 'Every row and every column needs at least one person.', 'Type the value to compare with.']);
+  const nasty = S.build('t2', { cols: T('y "q" | g\n1 | a"); q("no\n2 | a"); q("no\n3 | b\\\n5 | b\\').map((c, i) => (i ? c : S.retype(c, 'number'))), pick: { y: 0, g: 1 }, opts: { first: 'a"); q("no', second: 'b\\' } });
+  check('names cannot break out of the code', [nasty.code.includes('a"); q('), nasty.code.includes('"a\\"); q(\\"no"'), nasty.code.includes('"b\\\\"')], [false, true, true]);
+  const B = S.build('t2', two([1.25, 2.5, 3.75, 4.125])); check('the script reads a file, and holds nobody’s values', [B.script('T', null).includes('read.csv("data.csv"'), B.script('T', null).includes('4.125'), B.code.includes('4.125')], [true, false, true]);
+});
+
+// The page itself.
+let D, W; const $ = s => D.querySelector(s), text = s => $(s).textContent.replace(/[\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim(), picked = () => [...D.querySelectorAll('.sta-form select')].map(x => x.selectedOptions[0]?.text);
+async function load(query, hash = '#stats') {
+  $f?.remove(); $f = document.createElement('iframe'); $f.src = `../index.html${query}&t=${Math.random()}${hash}`; document.getElementById('host').append($f);
+  await until(() => $f.contentDocument?.querySelector('[data-act="run"]')); W = $f.contentWindow; D = $f.contentDocument;
+}
+let $f = null; const CSV = 'Patient name,Arm,Age,Pain before,Pain after,Cured\n' + Array.from({ length: 12 }, (_, i) => `Ann ${i},${i % 2 ? 'Placebo' : 'Drug'},${30 + (i * 7) % 11},${50 + (i * 5) % 9},${40 + (i * 3) % 13},${i % 3 ? 'Yes' : 'No'}`).join('\n');
+const paste = async s => { $('[data-act="paste"]').click(); const b = $('#sta-text'); b.value = s; b.dispatchEvent(new W.Event('input', { bubbles: true })); $('[data-act="use"]').click(); await wait(30); };
+const pick = id => { $(`[data-test="${id}"]`).click(); return wait(30); };
+await step('the page', async () => {
+  await load('?lang=en'); check('every test is in the list', [...D.querySelectorAll('[data-test]')].map(b => b.dataset.test), S.TESTS.map(x => x.id)); check('it says that the example is an example', /This is an example/.test(text('.sta-form').concat(text('#st-host'))), true);
+  await paste(CSV); check('the table is shown', text('.sta-name'), 'Pasted table · 12 rows, 6 columns'); check('a column with names is pointed out', D.querySelectorAll('[data-drop]').length, 1);
+  await pick('t2'); check('columns are chosen for you: numbers, groups, the control second', picked(), ['Age', 'Arm', 'Drug', 'Placebo']); await pick('tpair'); check('before and after find each other', picked(), ['Pain before', 'Pain after']); await pick('chi'); check('chi-square', picked().slice(0, 2).sort(), ['Arm', 'Cured']);
+  $('[data-drop]').click(); await wait(30); check('the column with names is gone', [...D.querySelectorAll('.sta-prev thead th')].some(x => x.textContent === 'Patient name'), false);
+  const kept = JSON.stringify({ ...W.localStorage }) + JSON.stringify({ ...W.sessionStorage }); check('nothing about the people is stored', /Ann \d|Placebo|Pain before/.test(kept), false);
+  $('[data-act="clear"]').click(); await wait(30); check('removing the data brings the example back', [!!$('.sta-prev'), /This is an example/.test(text('#st-host'))], [false, true]);
+  await pick('t2'); $('[data-mode="paper"]').click(); await wait(30); const b = $('[data-n="rows.0.1"]'); b.value = 'abc'; b.dispatchEvent(new W.Event('input', { bubbles: true })); $('[data-act="run"]').click(); await wait(30); check('a word is not a mean', text('#sta-stop'), '“abc” is not a number.');
+});
+await step('the Researcher plan', async () => {
+  await load('?plans&lang=en'); check('the example is open to everyone', [$('#dlg-pro').open, /This is an example/.test(text('#st-host'))], [false, true]);
+  await paste(CSV); await pick('t2'); $('[data-act="run"]').click(); await wait(60); check('your own table needs the plan', $('#dlg-pro').open, true);
+  await load('?lang=en'); await paste(CSV); await pick('t2'); $('[data-act="run"]').click(); await wait(60); check('until there are plans, it is open', [$('#dlg-pro').open, text('#sta-stop')], [false, '']);
+});
+for (const lang of ['tr', 'ar']) await step(lang, async () => { await load(`?lang=${lang}`); check(`${lang}: the list is translated`, text('[data-test="corr"] b, [data-test="corr"]').includes('Correlation'), false); });
+$f?.remove();
+
+if (new URLSearchParams(location.search).has('r')) await step('in R', async () => {
+  const { startEngine, results, ensurePackages } = await import('../assets/engine.js'); await startEngine();
+  const b = S.readData(example('birth', t)).cols, w = S.readData(example('weight', t)).cols, name = i => i && i.name, clean = s => s.replace(/\u00a0/g, ' ');
+  const run = async (id, inp) => { const B = S.build(id, inp); if (B.stop) return { stop: B.stop }; const r = await results(B.code); if (!r.ok) return { error: r.error }; const c = inp.cols || [], p = inp.pick || {}, x = words(id, r.value, B.facts, inp.opts || {}, { t, names: { x: name(c[p.x]), y: name(c[p.y]), g: name(c[p.g]) } }); return { B, r: r.value, big: x.big, ci: clean(x.ci), note: clean(x.note), rows: x.tables.map(q => q.rows.map(l => l.map(clean).join(' | '))) }; };
+  const smoke = { first: 'Smoker', second: 'Non-smoker' }, ALL = {
+    t2: [{ cols: b, pick: { y: 1, g: 0 }, opts: smoke }, ['-283.8', '95% CI -489.0 to -78.6', 'p = 0.007 · t(170.1) = -2.73']], 't2 classic': [{ cols: b, pick: { y: 1, g: 0 }, opts: { ...smoke, equal: true } }, ['-283.8', '95% CI -494.8 to -72.8', 'p = 0.009 · t(187) = -2.65']],
+    mw: [{ cols: b, pick: { y: 5, g: 2 }, opts: { first: 'Low weight', second: 'Normal weight' } }, ['-10.0', '95% CI -17.0 to -2.0', 'p = 0.013 · U = 2967.5']],
+    anova: [{ cols: b, pick: { y: 1, g: 3 } }, ['5.06', 'p = 0.009', 'F(2, 72.4) = 5.06']], 'anova classic': [{ cols: b, pick: { y: 1, g: 3 }, opts: { equal: true } }, ['4.91', 'p = 0.008', 'F(2, 186) = 4.91']], kw: [{ cols: b, pick: { y: 5, g: 3 } }, ['13.96', 'p = 0.0009', 'H(2) = 13.96']],
+    chi: [{ cols: b, pick: { y: 2, g: 0 }, opts: { event: 'Low weight', second: 'Non-smoker' } }, ['15.3', '95% CI 1.6 to 29.0', 'p = 0.026 · χ²(1) = 4.92']], fisher: [{ cols: b, pick: { y: 2, g: 6 }, opts: { event: 'Low weight', second: 'Normal blood pressure' } }, ['3.34', '95% CI 0.87 to 13.99', 'p = 0.052']],
+    tpair: [{ cols: w, pick: { before: 1, after: 2 } }, ['2.76', '95% CI 0.89 to 4.64', 'p = 0.004 · t(71) = 2.94']], wilcox: [{ cols: w, pick: { before: 1, after: 2 } }, ['2.5', '95% CI 0.6 to 4.8', 'p = 0.011 · V = 1724.5']],
+    corr: [{ cols: b, pick: { x: 5, y: 1 } }, ['0.19', '95% CI 0.04 to 0.32', 'p = 0.011 · n = 189']], t1: [{ cols: b, pick: { y: 1 }, opts: { mu: 3000 } }, ['2944.6', '95% CI 2840.0 to 3049.2', 'p = 0.30 · t(188) = -1.04']],
+    desc: [{ cols: b, pick: { vars: [1, 4], by: 0 } }], table1: [{ cols: b, pick: { vars: [4, 5, 3, 6], by: 0 }, opts: { tests: true } }], 'table1 everyone': [{ cols: b, pick: { vars: [4, 3] } }],
+    // Published: R's PlantGrowth (Dobson 1983), the tea of Fisher (1935), Agresti (1990), Student's sleep data (1908).
+    'anova paper': [{ nums: { rows: [['ctrl', 5.032, 0.5830914], ['trt1', 4.661, 0.7936757], ['trt2', 5.526, 0.4425733]].map(([name, mean, sd]) => ({ name, mean, sd, n: 10 })) }, opts: { equal: true } }, ['4.85', 'p = 0.016', 'F(2, 27) = 4.85']],
+    'fisher paper': [{ nums: { rows: ['Milk', 'Tea'], cols: ['Said milk', 'Said tea'], cells: [[3, 1], [1, 3]] } }, ['6.41', '95% CI 0.21 to 621.93', 'p = 0.49']],
+    'mcnemar paper': [{ nums: { names: ['First', 'Second'], cols: ['Approve', 'Disapprove'], cells: [[794, 150], [86, 570]] } }, ['-4.0', '95% CI -5.9 to -2.1', 'p < 0.0001 · χ²(1) = 17.36']],
+    'tpair paper': [{ nums: { mean: 1.58, sd: 1.229995, n: 10 } }, ['1.58', '95% CI 0.70 to 2.46', 'p = 0.003 · t(9) = 4.06']], 't2 paper': [{ nums: { rows: [{ name: 'S', mean: 2771.9189, sd: 659.6349, n: 74 }, { name: 'N', mean: 3055.6957, sd: 752.6566, n: 115 }] } }, ['-283.8', '95% CI -489.0 to -78.6', 'p = 0.007 · t(170.1) = -2.73']],
+  };
+  await ensurePackages(['ggplot2']); const put = (f, s) => results(`local({ writeLines(enc2utf8(${JSON.stringify(s)}), "/home/web_user/${f}", useBytes = TRUE); list(ok = TRUE) })`);
+  for (const [k, [inp, want]] of Object.entries(ALL)) {
+    const id = k.split(' ')[0], x = await run(id, inp); check(`${k}: runs`, x.stop ?? x.error, undefined); if (!x.B) continue; if (want) check(k, [x.big, x.ci, x.note], want);
+    if (k === 'anova') check('Games-Howell', x.rows[2], ['Black – Other | -85.6 (-455.4 to 284.2) | 0.84', 'Black – White | -383.0 (-736.2 to -29.9) | 0.031', 'Other – White | -297.4 (-570.6 to -24.3) | 0.029']);
+    if (k === 'anova classic') check('Tukey', x.rows[2], ['Black – Other | -85.6 (-475.6 to 304.5) | 0.86', 'Black – White | -383.0 (-756.2 to -9.8) | 0.043', 'Other – White | -297.4 (-566.2 to -28.7) | 0.026']);
+    if (k === 'chi') check('risk and odds ratios', x.rows[1], ['Difference, percentage points | 15.3 | 1.6 to 29.0', 'Risk ratio | 1.61 | 1.06 to 2.44', 'Odds ratio | 2.02 | 1.08 to 3.78']);
+    if (k === 'desc') check('Shapiro-Wilk', x.rows[0].map(l => l.split(' | ').pop()), ['0.33', '0.42', '0.002', '0.002']); if (k === 'table1') check('Table 1', x.rows[0].slice(0, 3), ['Mother’s age (years), mean (SD) | 23.4 (5.5) | 22.9 (5.0) | 0.54 a', 'Mother’s weight (lb), mean (SD) | 130.9 (28.4) | 128.1 (33.8) | 0.56 a', 'Ethnic group, n (%) |  |  | < 0.0001 b']);
+    const kinds = S.kindsOf(id, !inp.nums), plot = kind => ({ kind, title: 'T "q"', sub: 'p', x: 'x', y: 'y', colours: 'colour', w: 6, h: 4.5 });
+    for (const kind of kinds) { const r = await results(`local({ pdf(NULL); on.exit(dev.off()); ${x.B.draw(plot(kind))}; list(ok = TRUE) })`); check(`${k}: plot ${kind}`, r.error, undefined); }
+    if (inp.cols) await put('data.csv', S.dataCSV(inp.cols)); await put('s.R', x.B.script('T', kinds[0] && plot(kinds[0])));
+    const r = await results('local({ old <- setwd("/home/web_user"); on.exit(setwd(old)); pdf(NULL); on.exit(dev.off(), add = TRUE); x <- capture.output(source("s.R", local = new.env())); list(n = length(x)) })'); check(`${k}: the script runs`, r.error, undefined);
+  }
+});
+
+document.getElementById('sum').textContent = `${pass} passed, ${fails.length} failed. DONE`;
+document.getElementById('bad').innerHTML = fails.map(f => `<tr>${f.map(x => `<td>${x.slice(0, 900).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</td>`).join('')}</tr>`).join('');
+window.pageResult = { pass, fails };
+</script></html>

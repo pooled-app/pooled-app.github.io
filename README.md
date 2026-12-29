@@ -6,7 +6,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site: Home, Analyze, Convert, Graph Reader, Learn, About, My analyses, Feedback and Privacy (hash routes). |
+| `index.html` | The whole site: Home, Analyze, Convert, Graph Reader, Statistics, Learn, About, My analyses, Feedback and Privacy (hash routes). |
 | `assets/account.js` | Accounts: sign-in, sign-up, password reset, saving to the account, My analyses. Off unless `assets/config.js` names a Supabase project. |
 | `assets/vendor/` | Supabase's own sign-in library, unchanged (`dist/umd/supabase.js` of the npm package) and its licence. Kept here because it holds people's sessions. New version: replace the file, and its name in `account.js`. |
 | `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google sign-in is shown. Also the address and number of the counting service. |
@@ -23,6 +23,9 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/ggforest.js` | The ggplot2 forest plot, as R code (made from `tools/ggforest/ggforest.R`; see below). |
 | `assets/figure.js`, `assets/figure-page.js` | Several outcomes in one figure: what is in it and the R that draws it, and its section on the page. |
 | `assets/scenarios.js` | The ten data types (eight pairwise, two network), example data, plot themes and the R code builders. |
+| `assets/stats.js` | The Statistics page's tests: how a table of people is read, what stops a test, and the R of each test, plot and script. No page code. |
+| `assets/stats-text.js`, `assets/stats-examples.js` | What each result says in words and tables, and the published examples. |
+| `assets/stats-page.js` | The Statistics page (`#stats`, `#stats/t2`): the table, the list of tests, the choices, the result and its downloads. |
 | `assets/more.js` | The *More analyses* tab: subgroups, meta-regression, trim-and-fill, cumulative meta-analysis, trial sequential analysis, and the Baujat, Galbraith and L’Abbé plots. |
 | `assets/article.js` | The *Interpretation for your article* texts: one short paragraph for each analysis, saying only what the numbers support. |
 | `assets/tour.js` | What runs a guided tour: the card, the highlight, the steps, waiting for R. |
@@ -97,6 +100,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `tests/paper.html` | Checks the reader on about 240 made-up examples and some 2,900 generated ways of writing a result. |
 | `tests/checks.html` | Checks each of the ten checks with made-up tables: ones it must flag, and near misses it must not. |
 | `tests/export.html` | Checks the exported files on made-up tables. Add `?r` to run the exported script in R and compare it with `meta` called by hand. |
+| `tests/stats.html` | The Statistics page: reading tables, what stops a test, the page, and the plan. Add `?r&cdn=1` to run every test, plot and script in R (about a minute) against numbers checked with jamovi's package and published results. |
 | `tests/ggforest.html` | Checks the ggplot2 style and the several-outcome figure. Add `?r` to compare every number it draws with what `meta` reports (about two minutes; the figure needs the network for `patchwork`), and `?r&show` to see the plots. |
 | `tests/plots.html` | Draws the forest plot in every layout and data type, in Turkish and Arabic too, and checks that nothing overlaps, runs off the page or loses its axis numbers. Run it with `?cdn` as well: that loads R from the public server, as the live site does, and the local copy can hide faults there (it hid cut-short fonts once). `?show` keeps the plots on the page. |
 | `tests/patients.html` | Checks the rebuilt patients and the Cox model against trials whose patients are known. |
@@ -239,6 +243,14 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 - **Sheets of ratios** need one heading row (*Study, HR, Lower, Upper*, or *HR (95% CI)* in one column), or two with the outcomes on top.
 - **The site open in two tabs:** each tab takes over what the other saved. Undo in that tab starts again from there.
 
+## The Statistics page
+
+- **One page, one list:** a new test is one entry in `TESTS` (`stats.js`), its R in `body`, its plots in `kindsOf`, its words in `stats-text.js`, and its example in `EG` and its line in `LEAD` (`stats-page.js`).
+- **One R body:** the page and the downloaded script run the same code, so they cannot disagree. Names go into it only through `q()`, which escapes them.
+- **People's rows** stay in memory: never in `localStorage`, an account, the counting or the script. Signing in or out clears them (`switchOwner` in `app.js`).
+- **Choices that differ from jamovi:** Welch is the default for the t test and ANOVA; Levene is around the median; Dunn is adjusted by Holm; the Wilcoxon tests use the classic normal approximation when there are ties, which R changed in 4.6.
+- **Licences:** jamovi is AGPL and its package `jmv` GPL. Nothing is copied from them; `jmv` was only used to compare numbers.
+
 ## Exporting from the extraction table
 
 - **Analyze** fills the matching data type on the Analyze page. If that table holds other studies, Pooled asks first; Undo there brings them back.
@@ -322,7 +334,7 @@ Setting up a project:
 
 ## Paid plans
 
-Being built; the live site is free for everyone. `PLANS` in `assets/config.js` turns them on, only on the test site and on localhost with `?plans` in the address (`node tools/shot.mjs plans '#convert'`).
+Being built; the live site is free for everyone. `PLANS` in `assets/config.js` turns them on, only on the test site and on localhost with `?plans` in the address; `?plans=off` shows a test copy as the live site is now (`node tools/shot.mjs plans '#convert'`).
 
 | | Free | Student | Researcher |
 |---|---|---|---|
@@ -330,7 +342,7 @@ Being built; the live site is free for everyone. `PLANS` in `assets/config.js` t
 | Convert, Graph Reader; every example and guided tour, also of the paid parts | yes | yes | yes |
 | The other analyses under More analyses, subgroup and covariate columns; several outcomes in one figure; Extraction Comparison | | yes | yes |
 | PDF, SVG, TIFF, 600 dpi; many conversions at once; following a curve by its colour, rebuilt patients | | yes | yes |
-| Networks and trial sequential analysis of your own data | | | yes |
+| Networks, trial sequential analysis and the Statistics page with your own data | | | yes |
 | Saved analyses / projects | 20 / 2 | 200 / 20 | 5,000 / 50 |
 
 - **Who has what:** `paid_plan` (`student` or `researcher`) counts until `paid_until`, both in `profiles`. `plan = 'pro'` is Researcher given by hand, without an end. The website can only read them.

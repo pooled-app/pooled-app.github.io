@@ -59,6 +59,7 @@ export default {
  "Network meta-analysis online": "Çevrimiçi ağ meta-analizi",
  "Graph digitizer": "Grafikten veri okuma",
  "See Pooled in one minute": "Pooled’u bir dakikada tanıyın",
+ "From the numbers in a paper to a finished forest plot.": "Makaledeki sayılardan bitmiş orman grafiğine.",
  "Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script": "Sessiz film: makalelerdeki sayıları dönüştürme, şekilleri okuma, iki değerlendiricinin tablolarını karşılaştırma, çalışmaları birleştirme, grafikler ve R betiği",
  "Feedback": "Geri bildirim",
  "Sign out": "Çıkış yap",

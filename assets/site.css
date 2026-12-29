@@ -96,7 +96,7 @@ fieldset.f{border:0;padding:0;margin:0}
 .plate{margin:0;background:#fff;color:#111;border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 40px -18px rgba(40,30,20,.35);border:1px solid light-dark(#e6e0d4,#000)}
 
 /* ---------- HOME ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1440px;margin:auto;min-height:calc(100svh - 61px);padding-block:clamp(28px,5vw,72px)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1440px;margin:auto;min-height:min(calc(100svh - 130px),740px);padding-block:clamp(28px,5vw,72px)}
 .hero h1{max-width:13ch}
 .lede{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--mute);max-width:46ch}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -139,15 +139,19 @@ fieldset.f{border:0;padding:0;margin:0}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
 .sec-head p{color:var(--mute);margin:0}
 @media(max-width:760px){.sec-head{grid-template-columns:minmax(0,1fr)}}
-/* A dark panel sets the film's cream scenes apart, and its light frame the near-black ones. It lies on the page like a sheet, with round corners,
-   and settles into place as it scrolls in and out. Browsers without scroll timelines, and people who ask for less motion, get it still.
-   Only its scale moves, so it stays smooth on phones. The film is never taller than the window, and its title keeps to its width. */
-.film{position:relative;isolation:isolate;color:#ece7dd;padding-block:clamp(36px,5vw,76px)}
-.film::before{content:"";position:absolute;z-index:-1;inset:0 clamp(6px,2.2vw,40px);border-radius:clamp(22px,2.6vw,40px);background:radial-gradient(90% 60% at 50% 0,light-dark(#30333c,#343844),transparent),light-dark(#1b1d22,#22242b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 40px 70px -40px light-dark(rgba(27,29,34,.55),rgba(0,0,0,.8))}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.film{animation:film-sheet linear both;animation-timeline:view()}}}
-@keyframes film-sheet{entry 0%{scale:.88;animation-timing-function:cubic-bezier(.3,.6,.4,1)}entry 100%{scale:1}exit 0%{scale:1;animation-timing-function:cubic-bezier(.6,0,.7,.4)}exit 100%{scale:.92}}
+/* The film plays in a dark browser window, which sets it apart from the page in both themes, in its cream scenes and its near-black ones.
+   The window is never taller than the screen. */
+.film{text-align:center;padding-block:clamp(8px,1.5vw,24px) clamp(48px,7vw,110px)}
 .film .wrap{max-width:clamp(520px,(100svh - 160px)*16/9,1240px)}
-#film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:clamp(10px,1.1vw,16px);border-color:rgba(255,255,255,.45);box-shadow:0 18px 50px -18px rgba(0,0,0,.6);outline-color:#fff}
+.film h2{font-size:clamp(30px,3.8vw,52px);line-height:1.08;margin:0 0 .3em;text-wrap:balance}
+.film .lede{max-width:none;margin:0 0 clamp(20px,2.4vw,36px);text-wrap:balance}
+.film-win{border-radius:14px;background:light-dark(#1d1b1a,#2a2826);padding:0 7px 7px;box-shadow:0 0 0 1px light-dark(#1d1b1a,#45413c),0 50px 90px -40px light-dark(rgba(40,28,14,.65),#000)}
+.film-bar{position:relative;display:flex;align-items:center;justify-content:center;height:40px;direction:ltr}
+.film-bar i{position:absolute;left:9px;width:10px;height:10px;border-radius:50%;background:#5c5752}
+.film-bar i+i{left:26px}
+.film-bar i+i+i{left:43px}
+.film-bar b{font:500 13px/1 var(--sans);color:#cfc8bd;background:rgba(255,255,255,.08);border-radius:99px;padding:7px 26px}
+#film{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;outline-color:#fff}
 @media(max-width:700px){.film .wrap{max-width:clamp(240px,(100svh - 110px)*9/16,520px)}#film{aspect-ratio:9/16}}
 
 .kinds{background:var(--sheet);border-block:1px solid var(--rule)}

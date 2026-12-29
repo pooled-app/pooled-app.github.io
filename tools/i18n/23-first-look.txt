@@ -55,6 +55,10 @@ en: See Pooled in one minute
 tr: Pooled’u bir dakikada tanıyın
 ar: تعرّف على Pooled في دقيقة واحدة
 
+en: From the numbers in a paper to a finished forest plot.
+tr: Makaledeki sayılardan bitmiş orman grafiğine.
+ar: من أرقام البحث إلى مخطط غابة جاهز.
+
 en: Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script
 tr: Sessiz film: makalelerdeki sayıları dönüştürme, şekilleri okuma, iki değerlendiricinin tablolarını karşılaştırma, çalışmaları birleştirme, grafikler ve R betiği
 ar: فيلم بلا صوت: تحويل الأرقام الواردة في الأبحاث، وقراءة الرسوم، ومقارنة جدولي مراجعَين، ودمج الدراسات، والمخططات، ونص R

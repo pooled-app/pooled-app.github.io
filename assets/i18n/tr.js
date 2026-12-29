@@ -2023,6 +2023,7 @@ export default {
  "Graph digitizer": "Grafikten veri okuma",
  "A quick drawing. R draws the finished plot in a few seconds.": "Bu hızlı bir çizim. R, asıl grafiği birkaç saniye içinde çizer.",
  "See Pooled in one minute": "Pooled’u bir dakikada tanıyın",
+ "From the numbers in a paper to a finished forest plot.": "Makaledeki sayılardan bitmiş orman grafiğine.",
  "Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script": "Sessiz film: makalelerdeki sayıları dönüştürme, şekilleri okuma, iki değerlendiricinin tablolarını karşılaştırma, çalışmaları birleştirme, grafikler ve R betiği",
  "SD = standard deviation": "SS = standart sapma",
  "SE = standard error": "SH = standart hata",

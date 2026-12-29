@@ -3,36 +3,18 @@
 //   node tools/test.mjs convert extract  only these pages
 //   node tools/test.mjs "plots?cdn"      a page with options
 // Needs Playwright: npm i -g playwright, or set PLAYWRIGHT to its folder.
-import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
-import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { root, loadPlaywright, serve, filesNow, passedFile } from './shared.mjs';
 
-const root = path.resolve(import.meta.dirname, '..');
-const quick = ['article', 'articles', 'checks', 'compare', 'convert', 'convert-page', 'extract', 'feedback', 'graph', 'many-rows', 'own', 'owner', 'pages', 'paper', 'patients', 'pdf', 'projects', 'reader', 'results', 'sheets', 'tour'];
+const quick = ['tour', 'graph', 'pages', 'results', 'projects', 'owner', 'article', 'articles', 'checks', 'compare', 'convert', 'convert-page', 'extract', 'feedback', 'many-rows', 'own', 'paper', 'patients', 'pdf', 'reader', 'sheets'];   // the slow ones first, so none is left to the end
 const args = process.argv.slice(2), pages = args.length ? args : quick;
-const minutes = Number(process.env.MINUTES || 10), atOnce = Number(process.env.AT_ONCE || 3), showFails = 10;
+const minutes = Number(process.env.MINUTES || 10), atOnce = Number(process.env.AT_ONCE || 4), showFails = 10;
 
-const loadPlaywright = () => {
-  const places = [process.env.PLAYWRIGHT, root, () => execSync('npm root -g').toString().trim()];
-  for (const p of places) {
-    try { const dir = typeof p === 'function' ? p() : p; if (dir) return createRequire(path.join(dir, 'x.js'))('playwright'); } catch { /* try the next place */ }
-  }
-  console.error('Playwright is missing: npm i -g playwright && npx playwright install chromium'); process.exit(2);
-};
-
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.wasm': 'application/wasm', '.pdf': 'application/pdf' };
-const server = http.createServer((req, res) => {
-  const file = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
-  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return res.writeHead(404).end();
-  res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
-  fs.createReadStream(file).pipe(res);
-});
-await new Promise(ok => server.listen(0, '127.0.0.1', ok));
-const base = `http://localhost:${server.address().port}`;
+const { base, close } = await serve();
 const cut = s => String(s).replace(/\s+/g, ' ').slice(0, 200);
 let bad = 0;
+const before = args.length ? '' : filesNow();
 
 const run = async (browser, name) => {
   const [file, query = ''] = name.split('?'), t0 = Date.now(), errors = [];
@@ -60,5 +42,6 @@ const run = async (browser, name) => {
 
 const browser = await loadPlaywright().chromium.launch(), queue = [...pages];
 await Promise.all(Array.from({ length: Math.min(atOnce, queue.length) }, async () => { while (queue.length) await run(browser, queue.shift()); }));
-await browser.close(); server.close();
+await browser.close(); close();
+if (before && !bad && before === filesNow()) fs.writeFileSync(passedFile(), before);   // publish.mjs reads it, so the same files are not tested twice
 process.exit(bad ? 1 : 0);

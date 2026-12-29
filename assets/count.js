@@ -3,10 +3,8 @@
 // typed, file names, the account, or the address as it stands (after a sign-in it can hold a key). The privacy notice says all this.
 import { LIVE, COUNT_URL, COUNT_ID } from './config.js';
 
-const KEY = 'pooled.count';   // 'off' = this person does not want to be counted
-const chosenOff = () => { try { return localStorage.getItem(KEY) === 'off'; } catch { return false; } };
 const asksNotTo = nav => nav.globalPrivacyControl === true || nav.doNotTrack === '1';   // a setting some browsers have
-export const mayCount = (nav = navigator, live = LIVE) => live && !!COUNT_URL && !!COUNT_ID && !nav.webdriver && !asksNotTo(nav) && !chosenOff();
+export const mayCount = (nav = navigator, live = LIVE) => live && !!COUNT_URL && !!COUNT_ID && !nav.webdriver && !asksNotTo(nav);
 
 // The service makes a visitor's code from the network address, the browser and this word. A new word each week (Sunday, UTC)
 // means people coming back are known within a week, and as someone new after it.
@@ -38,11 +36,4 @@ export function engineCounter(tell = send, clock = () => performance.now()) {
     if (name === STEPS[1]) t0 = clock();
     last = name; tell(name, phase === 'ready' ? { seconds: Math.round((clock() - t0) / 1000) } : phase === 'error' ? { step } : undefined);
   };
-}
-
-// The switch in the privacy notice.
-const box = document.getElementById('count-me');
-if (box) {
-  box.disabled = asksNotTo(navigator); box.checked = !box.disabled && !chosenOff();
-  box.addEventListener('change', () => { try { if (box.checked) localStorage.removeItem(KEY); else localStorage.setItem(KEY, 'off'); } catch { /* storage unavailable */ } });
 }

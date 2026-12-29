@@ -41,14 +41,6 @@ await step('when nothing is sent', async () => {
   const quiet = async (label, c) => { c.countPage('about'); c.countDownload('a.csv'); check(label, said(), []); };
   await quiet('a copy of the site', await as(false)); await quiet('before the service is set up', await as(true, ''));
   for (const [k, v] of [['webdriver', true], ['globalPrivacyControl', true], ['doNotTrack', '1']]) { say(k, v); await quiet(k, await as(true)); say(k, k === 'doNotTrack' ? null : false); }
-  localStorage.setItem('pooled.count', 'off'); await quiet('switched off', await as(true)); localStorage.removeItem('pooled.count');
-});
-await step('the switch in the privacy notice', async () => {
-  const box = document.createElement('input'); box.type = 'checkbox'; box.id = 'count-me'; document.body.append(box);
-  const c = await as(true); check('on at first', [box.checked, box.disabled], [true, false]);
-  box.click(); c.countPage('about'); check('off', [localStorage.getItem('pooled.count'), said()], ['off', []]); await as(true); check('it is remembered', box.checked, false);
-  box.click(); c.countPage('learn'); check('on again', [localStorage.getItem('pooled.count'), said()], [null, [['/learn']]]);
-  say('globalPrivacyControl', true); await as(true); check('the browser has already said no', [box.checked, box.disabled], [false, true]); say('globalPrivacyControl', false); box.remove();
 });
 await step('the site', async () => {
   const conf = await import('../assets/config.js'), rule = /Content-Security-Policy" content="([^"]+)/.exec(await text('index.html'))[1], allowed = /connect-src ([^;]+)/.exec(rule)[1].split(' ');
@@ -61,7 +53,7 @@ await step('the site', async () => {
   await go('about', '/about'); await go('learn/funnel', '/learn/funnel'); await go('learn/no-such-note', '/learn'); await go('convert/calc/hr', '/convert/hr'); await until(() => W.document.querySelector('#convert .cv-card')); await go('convert/calc/<b>x', '/convert'); let began; (await W.eval(`import('${new URL('../assets/engine.js', location)}')`)).onEngine(s => { if (s.phase === 'loading') began ??= at(); }); await go('analyze', '/analyze/binary'); check('R starting is counted on the page that started it', began, '/analyze/binary');
   W.document.querySelector('#scn-tabs [data-scn=netbin]').click(); check('another data type is a page', at(), '/analyze/netbin');
   await go('convert', '/convert'); const other = [...W.document.querySelectorAll('#convert [data-card]')].find(b => !b.matches('[aria-current]') && b.offsetParent); other.click(); check('a calculator chosen on the page too', at(), `/convert/${other.dataset.card}`);
-  W.location.hash = 'privacy'; await wait(200); check('the switch is in the notice', [W.document.querySelector('#count-me').offsetParent !== null, W.document.querySelector('#count-me').closest('label').textContent.trim()], [true, 'Count my visits']);
+  check('the privacy notice names the service', W.document.querySelector('[data-view=privacy]').textContent.includes('Umami'), true);
 });
 
 localStorage.clear(); for (const k in kept) localStorage.setItem(k, kept[k]);

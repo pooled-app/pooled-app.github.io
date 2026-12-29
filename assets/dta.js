@@ -92,6 +92,7 @@ export function dtaSummary(f, h) {
     <h3 class="h3">${t('Interpretation')}</h3>
     <ul class="interp">${tips.map(x => `<li>${x}</li>`).join('')}</ul>
     ${copyBox('Results paragraph', dtaText(f, h))}
+    ${copyBox('Interpretation for your article', dtaMeaning(f, h))}
     <h3 class="h3">${t('Studies')}</h3>
     <div class="scroll"><table class="data stack"><thead><tr>${T.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${studies}
       <tr class="pooled"><td data-l="${esc(T[0])}">${t('Summary')}</td><td data-l="${esc(T[1])}">${ltr(`${show(f.sens.est)} ${range(f.sens, show)}`)}</td><td data-l="${esc(T[2])}">${ltr(`${show(f.spec.est)} ${range(f.spec, show)}`)}</td><td data-l="${esc(T[3])}">${sum(S.sens.n)}</td><td data-l="${esc(T[4])}">${sum(S.spec.n)}</td></tr></tbody></table></div>`;
@@ -109,6 +110,42 @@ export function dtaText(f, h) {
     ...(f.lr_pos.est == null ? [] : [t('The positive likelihood ratio was {a}, the negative likelihood ratio {b} and the diagnostic odds ratio {c}.', { a: one(f.lr_pos, num), b: one(f.lr_neg, num), c: one(f.dor, num) })]),
     t(f.kind === 'bivariate' ? 'We used a bivariate random-effects model with an exact binomial likelihood (R package lme4, version {v}).' : 'We used separate logistic models with a random effect for each study where it could be estimated (R package lme4, version {v}).', { v: f.version }),
   ].join(' ');
+}
+// The "Interpretation for your article" of the summary, the forest plot and the ROC plot. As in article.js: made only from the
+// numbers on the page, and never "significant".
+const join = list => list.filter(Boolean).join(' ');
+const few = (f, t) => f.k < 10 && t('With only {k} studies, the differences between them are hard to estimate.', { k: f.k });
+export function dtaMeaning(f, h) {
+  const { t, fmt } = h, P = f.people, typed = prevalences(f.m.prev)?.length, i = typed ? 0 : P.prevalence.length >> 1, a = Math.round(100 * f.sens.est), b = Math.round(100 * f.spec.est);
+  const rule = f.lr_pos.est > 10, out = f.lr_neg.est < 0.1;
+  return join([
+    t('Of 100 people with the condition, the test would find about {a} and miss {b}. Of 100 people without it, about {c} would get a false alarm.', { a, b: 100 - a, c: 100 - b }),
+    P.ppv[i] != null && P.npv[i] != null && t(typed ? 'If {p}% of the people tested have the condition, about {ppv}% of the positive results and {npv}% of the negative results would be right.' : 'If {p}% of the people tested have the condition, as in the median study, about {ppv}% of the positive results and {npv}% of the negative results would be right.', { p: fmt(100 * P.prevalence[i], 1), ppv: fmt(100 * P.ppv[i], 0), npv: fmt(100 * P.npv[i], 0) }),
+    f.lr_pos.est != null && t(rule && out ? 'By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), a positive result is strong evidence for the condition and a negative result is strong evidence against it.'
+      : rule ? 'By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), a positive result is strong evidence for the condition, but a negative result is not strong evidence against it.'
+      : out ? 'By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), a negative result is strong evidence against the condition, but a positive result is not strong evidence for it.'
+      : 'By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), neither a positive nor a negative result is strong evidence on its own.'),
+    t('These figures assume that the studies used similar cut-offs and tested similar people.'), few(f, t),
+  ]);
+}
+export function dtaForestText(f, h) {
+  const { t, fmt } = h, show = shows(h), S = f.studies, ends = x => { const v = x.est.filter(e => e != null); return { lo: show(Math.min(...v)), hi: show(Math.max(...v)) }; };
+  const a = ends(S.sens), b = ends(S.spec), va = f.var_sens == null ? null : fmt(f.var_sens, 2), vb = f.var_spec == null ? null : fmt(f.var_spec, 2);
+  return join([
+    t('Across the {k} studies, sensitivity ranged from {a} to {b} and specificity from {c} to {d}.', { k: f.k, a: a.lo, b: a.hi, c: b.lo, d: b.hi }),
+    va != null && vb != null && t(va === vb ? 'The studies differed about equally in sensitivity and in specificity (variance between studies on the logit scale: {a} and {b}).' : f.var_sens > f.var_spec ? 'The studies differed more in sensitivity than in specificity (variance between studies on the logit scale: {a} and {b}).' : 'The studies differed less in sensitivity than in specificity (variance between studies on the logit scale: {a} and {b}).', { a: va, b: vb }),
+    t('Part of the range is chance, above all in small studies. I² is not given, because it does not take into account that sensitivity and specificity move together.'), few(f, t),
+  ]);
+}
+export function dtaRocArticle(f, h) {
+  const { t, fmt, plot } = h, show = shows(h), v = { level: 100 * f.level }, pred = f.pred && (plot.dta_pred === 'yes' || (plot.dta_pred === 'auto' && f.k >= 10));
+  return join([
+    t('In the ROC plot, the summary point lies at a sensitivity of {a} and a false positive rate (1 − specificity) of {b}.', { a: show(f.sens.est), b: show(1 - f.spec.est) }),
+    pred && t('The {level}% prediction region reaches from {a} to {b} in sensitivity and from {c} to {d} in specificity, so a new study could give results that far apart.', { ...v, a: show(f.pred.sens[0]), b: show(f.pred.sens[1]), c: show(f.pred.spec[0]), d: show(f.pred.spec[1]) }),
+    // shortcut: -0.3 is only where the text starts to call the correlation a trade-off, change it if a guideline names a limit
+    f.curve && f.cor != null && t(f.cor <= -0.3 ? 'Studies with a higher sensitivity tended to have a lower specificity (correlation {r}), as happens when studies use different cut-offs.' : 'The studies showed no clear trade-off between sensitivity and specificity (correlation {r}), so different cut-offs alone may not explain why they differ.', { r: fmt(f.cor, 2) }),
+    t(f.curve ? 'If the studies used different cut-offs, the summary curve describes the test better than the summary point.' : 'No summary curve or regions are given, because the correlation between sensitivity and specificity was not estimated or could not be relied on.'), few(f, t),
+  ]);
 }
 // What stands above the ROC plot.
 export const rocText = (f, h) => {

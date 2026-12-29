@@ -1,5 +1,5 @@
 import { defaultsFor, SCENARIOS, netColour, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
-import { DTA_GROUPS, ROC_GROUPS, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText } from './dta.js';
+import { DTA_GROUPS, ROC_GROUPS, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
 import { startEngine, onEngine, engineState, engineVersions, fitModel, results as runR, forestSVG, plotSVG, panelSVG, plotPDF, ensurePackages } from './engine.js';
@@ -599,7 +599,7 @@ function setScenario(k, example = false) {
   lastFit = noPool = null; plots = {}; markDirty();
   ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host', 'roc-host'].forEach(h => plotPlaceholder($(h), t('Drawing…')));
   $('loo-read').textContent = ''; $('loo-table').innerHTML = ''; $('egger').textContent = ''; $('funnel-text').innerHTML = $('loo-text').innerHTML = ''; $('forest-meta').textContent = '';
-  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
+  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'forest-text', 'roc-text', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
   syncTabs(); selectTab(st.tab); renderExport();
   runId++; ranWith = running = null; begin();
 }
@@ -1437,7 +1437,7 @@ function clearPlots(plotText, moreText) {
   lastFit = noPool = null; plots = {};
   ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host', 'roc-host'].forEach(h => plotPlaceholder($(h), plotText));
   $('loo-read').textContent = ''; $('loo-table').innerHTML = ''; $('egger').textContent = ''; $('funnel-text').innerHTML = $('loo-text').innerHTML = ''; $('forest-meta').textContent = '';
-  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table'].forEach(id => { $(id).innerHTML = ''; });
+  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'forest-text', 'roc-text', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table'].forEach(id => { $(id).innerHTML = ''; });
   $('more').innerHTML = `<p class="ph">${esc(moreText)}</p>`;
 }
 async function run() {
@@ -1969,6 +1969,7 @@ async function drawForest(quiet = false) {
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the forest plot: {error}', { error: r.error })); $('forest-meta').textContent = ''; plots.forest = null; return; }
   plots.forest = { svg: mountSVG(host, r.value, r.size, t('Forest plot')), size: r.size, call: r.call || call };
   $('forest-meta').textContent = t(gg ? '{w} × {h} in, drawn with ggplot2' : isDta() || (isNet() && netColour(st.plot)) ? '{w} × {h} in' : '{w} × {h} in, sized by meta', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) });
+  $('forest-text').innerHTML = lastFit.dta ? articleBox(dtaForestText(lastFit, dtaKit())) : '';
 }
 async function drawRoc() {
   dirty.roc = false;
@@ -1979,6 +1980,7 @@ async function drawRoc() {
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the plot: {error}', { error: r.error })); $('roc-meta').textContent = ''; plots.roc = null; return; }
   plots.roc = { svg: mountSVG(host, r.value, r.size, t('ROC plot')), size: r.size, call };
   $('roc-meta').textContent = t('{w} × {h} in', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) }); $('roc-read').textContent = rocText(lastFit, dtaKit());
+  $('roc-text').innerHTML = articleBox(dtaRocArticle(lastFit, dtaKit()));
 }
 // ---- network plots and tables
 async function drawNetgraph() {

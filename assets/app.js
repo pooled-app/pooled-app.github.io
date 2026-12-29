@@ -423,7 +423,8 @@ document.addEventListener('click', e => {
 if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
 // Keep R and its packages after the first visit (see sw.js).
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  const keep = () => navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if (document.readyState === 'complete') keep(); else addEventListener('load', keep);   // Turkish and Arabic wait for their words, so the page may have loaded already
 }
 // Start R once a visitor scrolls to the data types: they are about to analyse.
 if ('IntersectionObserver' in window) {
@@ -436,7 +437,7 @@ const film = $('film'), tallFilm = matchMedia('(max-width:700px)');
 let filmOn = false, filmHeld = matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
 const playFilm = () => { if (filmOn && !filmHeld) film.play().catch(() => {}); };
 function setFilm() {
-  const name = `assets/promo/${getLang()}-${tallFilm.matches ? 'tall' : 'wide'}`;
+  const name = `/assets/promo/${getLang()}-${tallFilm.matches ? 'tall' : 'wide'}`;
   if (film.getAttribute('src') === `${name}.mp4`) return;
   film.poster = `${name}.jpg`; film.src = `${name}.mp4`; playFilm();
 }
@@ -1740,7 +1741,7 @@ function paintToolTours() {
   line.innerHTML = ids.length === 1 ? b(ids[0], t('Show me how')) : ids.length ? `<span>${esc(t('Show me how:'))}</span> ${ids.map(id => b(id, t(TOURS[id].title))).join(' ')}` : '';
 }
 // The guides in the footer are pages of their own (tools/guides), one set for each language.
-const paintGuides = () => document.querySelectorAll('#foot-guides a').forEach(a => a.setAttribute('href', (getLang() === 'en' ? '' : `${getLang()}/`) + a.getAttribute('href').replace(/^(tr|ar)\//, '')));
+const paintGuides = () => document.querySelectorAll('#foot-guides a').forEach(a => a.setAttribute('href', (getLang() === 'en' ? '' : `/${getLang()}`) + a.getAttribute('href').replace(/^\/(tr|ar)\//, '/')));
 onLang.push(paintGuides); paintGuides();
 onLang.push(paintToolTours, showNavLink, () => { if (!document.querySelector('[data-view=data]').hidden) showData(); });   // and route(), whenever another page opens
 // A tour shows the example for its data type; whatever you had there comes back when it closes.
@@ -2427,6 +2428,7 @@ $('eng-pill').addEventListener('click', () => { location.hash = 'analyze'; });
     restoreStatic();
     await loadLang(l);
     rememberLang(l);
+    if (chosenLang() !== l) history.replaceState(history.state, '', `/${location.hash}`);   // from /tr/ or ?lang=tr: a reload keeps the new choice
     if (l === 'ar' && !document.getElementById('ar-fonts')) {
       const k = document.createElement('link');
       k.rel = 'stylesheet'; k.id = 'ar-fonts';

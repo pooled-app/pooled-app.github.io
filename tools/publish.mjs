@@ -17,7 +17,7 @@ console.log(`Would go live:\n  ${commits}\n  ${files.length} files: ${files.slic
 if (git(['status', '--porcelain'])) stop('Some changes are not committed: git status');
 if (git(['merge-base', 'origin/main', 'HEAD']) !== main) stop(`main has moved on:\n  ${git(['log', '--format=%x20 %h %s', '--no-merges', 'HEAD..origin/main'])}\n  Run: git merge origin/main && ${process.platform === 'win32' ? 'py -3' : 'python3'} tools/build_i18n.py   (when only assets/i18n/*.js clash, that rebuild is the answer), commit, and start again`);
 execFileSync(...(process.platform === 'win32' ? ['py', ['-3', 'tools/build_i18n.py']] : ['python3', ['tools/build_i18n.py']]), { cwd: root, stdio: 'pipe' });
-if (git(['status', '--porcelain'])) stop('The translations were not built. They are now: commit assets/i18n and start again');
+if (git(['status', '--porcelain'])) stop('The translations were not built. They are now: commit assets/i18n, tr/index.html and ar/index.html, and start again');
 console.log('✓ committed, on top of main, translations built');
 if (fs.existsSync(passedFile()) && fs.readFileSync(passedFile(), 'utf8') === filesNow()) console.log('✓ the quick tests passed on exactly these files');
 else {

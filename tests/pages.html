@@ -44,7 +44,7 @@ await step('what the page may load', async () => {   // the rule at the top of i
 await step('the film on the home page', async () => {
   const film = () => $('#film');
   for (const [lang, width, name] of [['en', 1280, 'en-wide'], ['en', 390, 'en-tall'], ['ar', 1280, 'ar-wide'], ['tr', 390, 'tr-tall']]) {
-    await open('', lang, width); check(`${lang} at ${width}px`, [film().getAttribute('src'), film().getAttribute('poster')], [`assets/promo/${name}.mp4`, `assets/promo/${name}.jpg`]);
+    await open('', lang, width); check(`${lang} at ${width}px`, [film().getAttribute('src'), film().getAttribute('poster')], [`/assets/promo/${name}.mp4`, `/assets/promo/${name}.jpg`]);
     check('it is silent, and its files are there', [film().muted, ...await Promise.all([film().src, film().poster].map(u => fetch(u, { method: 'HEAD' }).then(r => r.ok)))], [true, true, true]);
     check('it is not wider than the page', D.documentElement.scrollWidth <= width, true);
   }
@@ -135,7 +135,29 @@ await step('guide pages', async () => {
     }
   }
   const locs = [...(await read(new URL('../sitemap.xml', location.href).href)).querySelectorAll('loc')].map(x => new URL(x.textContent).pathname);
-  check('the sitemap has the home page and every guide', locs.length, 19); check('each address in it opens', (await Promise.all(locs.map(p => fetch(p).then(r => r.ok)))).every(Boolean), true);
+  check('the sitemap has the home page and every guide, in three languages', locs.length, 21); check('each address in it opens', (await Promise.all(locs.map(p => fetch(p).then(r => r.ok)))).every(Boolean), true);
+});
+await step('/tr/ and /ar/, the home page for search engines', async () => {   // made by tools/build_i18n.py from index.html
+  const SITE = 'https://pooled-app.github.io/', parts = '.skip, .mast nav, [data-view=home] h1, [data-view=home] .lede, [data-view=home] h2, [data-view=home] .conv-list, [data-view=home] .ticks, [data-view=home] .trust-grid, .foot';
+  const words = d => [...d.querySelectorAll(parts)].map(e => e.textContent.replace(/\s+/g, ' ').trim()), names = d => [...d.querySelectorAll('.mast [aria-label], [data-view=home] [aria-label], [data-view=home] [alt]')].map(e => e.getAttribute('alt') ?? e.getAttribute('aria-label'));
+  const at = async (address, saved) => { saved ? localStorage.setItem('pooled.lang', saved) : localStorage.removeItem('pooled.lang'); frame?.remove(); frame = document.createElement('iframe'); frame.style.width = '1280px'; frame.src = address; document.getElementById('host').append(frame);
+    await until(() => frame.contentDocument?.querySelector('#kind-list li') && !frame.contentDocument.documentElement.classList.contains('i18n-wait')); W = frame.contentWindow; D = W.document; await wait(150); };
+  await open('', 'en'); const english = [words(D), names(D)], links = d => [...d.querySelectorAll('link[hreflang]')].map(x => [x.hreflang, x.href]);
+  const all = links(new DOMParser().parseFromString(await fetch('/index.html').then(r => r.text()), 'text/html')); check('each language has an address of its own', all, [['en', SITE], ['tr', `${SITE}tr/`], ['ar', `${SITE}ar/`], ['x-default', SITE]]);
+  for (const [l, other] of [['tr', 'ar'], ['ar', 'tr']]) {
+    const raw = new DOMParser().parseFromString(await fetch(`/${l}/`).then(r => r.text()), 'text/html'), meta = s => raw.querySelector(s).content;
+    check(`/${l}/ names itself and the other languages`, [raw.documentElement.lang, raw.documentElement.dir, raw.querySelector('link[rel=canonical]').href, meta('[property="og:url"]'), links(raw)], [l, l === 'ar' ? 'rtl' : 'ltr', `${SITE}${l}/`, `${SITE}${l}/`, all]);
+    await open('', l); const app = [words(D), D.title];
+    check(`/${l}/ says it before any script runs`, [words(raw), raw.title], app);
+    check(`${l}: its description is translated`, [meta('[name=description]'), meta('[property="og:title"]'), meta('[property="og:description"]')].filter(x => l === 'ar' ? !/[\u0600-\u06ff]/.test(x) : !/[çğışöü]/i.test(x)), []);
+    await at(`/${l}/`, other); check(`/${l}/ keeps its language, whatever was chosen before`, [D.documentElement.lang, words(D), D.title], [l, ...app]);
+    const missing = [...D.querySelectorAll('img[src], video[src], a[href]')].map(e => e.src || e.href).filter(u => new URL(u).origin === location.origin); check(`everything /${l}/ links to is there`, (await Promise.all([...new Set(missing.map(u => u.split('#')[0]))].map(async u => (await fetch(u, { method: 'HEAD' })).ok ? '' : u))).filter(Boolean), []);
+    $('.mast nav a[href="#convert"]').click(); await until(() => shown()[0] === 'convert'); check(`the menu stays on /${l}/`, [W.location.pathname, W.location.hash, D.documentElement.lang], [`/${l}/`, '#convert', l]);
+    W.location.hash = ''; await until(() => shown()[0] === 'home'); $('[data-lang=en]').click(); await until(() => D.documentElement.lang === 'en'); await wait(150);
+    check(`from /${l}/ to English: every text is English again, and a reload keeps it`, [words(D), names(D), W.location.pathname, localStorage.getItem('pooled.lang')], [...english, '/', 'en']);
+    await at(`/${l}/#learn`); check(`/${l}/ opens other pages too`, [shown(), D.documentElement.lang], [['learn'], l]);
+    await at(`/?lang=${l}`, 'en'); check(`the older address ?lang=${l} still works`, [D.documentElement.lang, words(D)], [l, app[0]]);
+  }
 });
 await step('old addresses', async () => {
   await open('#convert/graph'); await until(() => $('.gr-start')); check('from outside', [W.location.hash, shown(), $$('#tours-graph [data-tour]').length], ['#graph', ['graph'], 2]);

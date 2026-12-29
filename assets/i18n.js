@@ -5,8 +5,12 @@
 export const LANGS = { en: 'English', tr: 'Türkçe', ar: 'العربية' };
 const KEY = 'pooled.lang';
 
-// ?lang=tr in the address wins, then the visitor's own choice, then the browser's language.
+// /tr/ and /ar/ are the home page already in that language (tools/build_i18n.py makes them from index.html).
+const builtIn = () => /\/(tr|ar)\/(index\.html)?$/.exec(location.pathname)?.[1];
+// Such an address wins, then ?lang=tr, then the visitor's own choice, then the browser's language.
 export function chosenLang() {
+  const built = builtIn();
+  if (built) return built;
   const q = new URLSearchParams(location.search).get('lang');
   if (q && q in LANGS) return q;
   try { const s = localStorage.getItem(KEY); if (s && s in LANGS) return s; } catch { /* storage unavailable */ }
@@ -94,8 +98,9 @@ export function translateStatic(root = document.body) {
 // The first screen in Turkish or Arabic, before app.js and the whole dictionary arrive (called from index.html).
 const HOME = { tr: () => import('./i18n/home-tr.js'), ar: () => import('./i18n/home-ar.js') };
 export async function translateHome() {
-  const l = chosenLang();
-  if (!(l in HOME) || location.hash.length > 1) return; // other pages need the app anyway
+  const l = chosenLang(), built = builtIn();
+  if (built) await adoptHome(built);
+  if (built || !(l in HOME) || location.hash.length > 1) return; // other pages need the app anyway
   const d = await HOME[l]().then(m => m.default, () => null);
   if (!d || full && lang === l) return;
   const was = [dict, lang];
@@ -103,6 +108,15 @@ export async function translateHome() {
   document.querySelectorAll('.skip, .mast, [data-view=home], .foot').forEach(el => translateStatic(el));
   [dict, lang] = was;
   document.documentElement.classList.remove('i18n-wait');
+}
+// On /tr/ and /ar/ the home page is translated already: note the English of each text, so that restoreStatic can put it back.
+async function adoptHome(l) {
+  const english = Object.fromEntries(Object.entries((await HOME[l]()).default).map(([en, s]) => [s, en])), en = s => english[norm(s)];
+  document.querySelectorAll('.skip, .mast, [data-view=home], .foot').forEach(el => walk(el, {
+    attrs: x => ATTRS.forEach(a => { const v = x.getAttribute(a); if (v && en(v)) changed.push([x, 'attr', a, en(v), v]); }),
+    unit: x => { const k = en(x.innerHTML); if (k) changed.push([x, 'html', null, k, x.innerHTML]); return !!k; },
+    text: n => { const k = en(n.data); if (k) changed.push([n, 'text', null, n.data.replace(/^(\s*)[\s\S]*?(\s*)$/, (m, a, b) => a + k + b), n.data]); },
+  }));
 }
 // Put the English back (before switching to another language). Text the app has
 // redrawn since is left alone: it is no longer what was translated here.

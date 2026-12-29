@@ -62,3 +62,16 @@ ar: من أرقام البحث إلى مخطط غابة جاهز.
 en: Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script
 tr: Sessiz film: makalelerdeki sayıları dönüştürme, şekilleri okuma, iki değerlendiricinin tablolarını karşılaştırma, çalışmaları birleştirme, grafikler ve R betiği
 ar: فيلم بلا صوت: تحويل الأرقام الواردة في الأبحاث، وقراءة الرسوم، ومقارنة جدولي مراجعَين، ودمج الدراسات، والمخططات، ونص R
+
+# The title and description of the home page for search engines and shared links (tr/index.html, ar/index.html)
+en: Do your meta-analysis in the browser, with no R and no code. Paste your studies; get the pooled estimate, heterogeneity, forest and funnel plots, leave-one-out analysis and the R script that reproduces them.
+tr: Meta-analizinizi R ve kod bilmeden tarayıcıda yapın. Çalışmalarınızı yapıştırın; havuzlanmış tahmini, heterojenliği, orman ve huni grafiklerini, birini dışarıda bırakma analizini ve bunları yeniden üreten R betiğini alın.
+ar: أجرِ تحليلك التلوي في المتصفح، بلا R وبلا أكواد. الصق دراساتك لتحصل على التقدير المجمّع وعدم التجانس ومخططي الغابة والقمع وتحليل حذف دراسة واحدة في كل مرة ونص R الذي يعيد إنتاجها.
+
+en: Pooled: do your meta-analysis in the browser
+tr: Pooled: meta-analizinizi tarayıcıda yapın
+ar: Pooled: أجرِ تحليلك التلوي في المتصفح
+
+en: No R, no code. Paste your studies; get the pooled result, a forest plot and the R script that reproduces every number.
+tr: R yok, kod yok. Çalışmalarınızı yapıştırın; havuzlanmış sonucu, orman grafiğini ve her sayıyı yeniden üreten R betiğini alın.
+ar: بلا R وبلا أكواد. الصق دراساتك لتحصل على النتيجة المجمّعة ومخطط الغابة ونص R الذي يعيد إنتاج كل رقم.

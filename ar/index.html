@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<!-- Written by tools/build_i18n.py from index.html and tools/i18n: do not edit by hand. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pooled: التحليل التلوي في متصفحك</title>
+<meta name="claude:search" content="Pooled is a meta-analysis tool for systematic reviews: paste or upload a table of studies and it returns the pooled estimate, heterogeneity statistics, forest and funnel plots, a leave-one-out check and a reproducible R script. It runs the R meta package in the browser. The look is a printed medical journal: paper white, black ink, a deep red accent and serif headlines. Also known as a forest plot maker or meta-analysis calculator.">
+<meta name="description" content="أجرِ تحليلك التلوي في المتصفح، بلا R وبلا أكواد. الصق دراساتك لتحصل على التقدير المجمّع وعدم التجانس ومخططي الغابة والقمع وتحليل حذف دراسة واحدة في كل مرة ونص R الذي يعيد إنتاجها.">
+<meta property="og:title" content="Pooled: أجرِ تحليلك التلوي في المتصفح">
+<meta property="og:description" content="بلا R وبلا أكواد. الصق دراساتك لتحصل على النتيجة المجمّعة ومخطط الغابة ونص R الذي يعيد إنتاج كل رقم.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/ar/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="“From the figure in the paper to the forest plot.” beside two survival curves and a forest plot of seven trials.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/ar/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<!-- What this page may load and run. Anything else is refused by the browser, so text slipped into the page cannot run as code.
+     'unsafe-eval' is there because R (webR) does not start without it. No code of Pooled uses eval.
+     Changed one of the scripts written in this page, or a library's version? Its code here (sha256-…, or sha384-… in the importmap) has to change too:
+     tests/pages.html says which one and prints the new code. README, "What the page may load". -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-trFzQzd4GeDed/FqB0vGGsc9h+5g0ydRSPSD3pnU57s=' 'sha256-XgfJwlCuHUydNV7o/GwQSIy4bJrRFjy3uZDaswpGMu4=' 'sha256-ABoG7M5jgMrz7pdKQfkJrmb5B63BBB+UGc3Fzkjl31U=' 'unsafe-eval' blob: https://cdn.jsdelivr.net/npm/webr@0.6.1/ https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/; worker-src 'self' blob:; connect-src 'self' blob: data: https://oymkrqhxyznjfiyuolie.supabase.co https://shcejmiyvbmicbkrnukf.supabase.co https://cdn.jsdelivr.net https://repo.r-wasm.org https://gateway.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'">
+<script type="importmap">
+{"integrity": {
+  "https://cdn.jsdelivr.net/npm/webr@0.6.1/dist/webr.js": "sha384-hVVb9SM9V0PokFivGXRjnKUepaCT0IW0RBVRKPkFvufM1tpmwWyaPzS8w3b9nfza",
+  "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.min.mjs": "sha384-8Nzt4NtLKsO5Ksqwrdc+JzLh0297H8590bi0lcBPKcMRxReio/DNZsRsiBMZydqe",
+  "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.worker.min.mjs": "sha384-h2OX4gf3I6e1sZFfB/7wpAKzqaygzUba1e7GWT5x1gZqWrNDRIrSERQHlEFPSfu+",
+  "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.esm.min.js": "sha384-fDdNU3AFf+hEiUiSjD96lSEFawtCYOWQFSrFyHZOkX2jhwuUQKiSOAgWNfuKg4B6"
+}}
+</script>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<script>
+/* Light or dark, and the language: apply the saved choices before the page draws, so nothing flashes. */
+(function () {
+  var h = document.documentElement, L = { en: 1, tr: 1, ar: 1 }, p = /\/(tr|ar)\/(index\.html)?$/.exec(location.pathname), l = p ? p[1] : new URLSearchParams(location.search).get('lang');
+  try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') h.dataset.theme = m; } catch (e) {}
+  if (!L[l]) { try { l = localStorage.getItem('pooled.lang'); } catch (e) {} }
+  if (!L[l]) { l = 'en'; var ls = navigator.languages || [navigator.language || '']; for (var i = 0; i < ls.length; i++) { var b = String(ls[i]).slice(0, 2).toLowerCase(); if (L[b]) { l = b; break; } } }
+  h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr';
+  if (l !== 'en' && (!p || location.hash.length > 1)) { h.classList.add('i18n-wait'); setTimeout(function () { h.classList.remove('i18n-wait'); }, 3000); }
+  if (l !== 'en') ['home-' + l, l].forEach(function (f) { var p = document.createElement('link'); p.rel = 'modulepreload'; p.href = '/assets/i18n/' + f + '.js'; document.head.appendChild(p); });
+  if (l === 'ar') { var k = document.createElement('link'); k.rel = 'stylesheet'; k.id = 'ar-fonts'; k.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap'; document.head.appendChild(k); }
+})();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module">
+/* Turkish and Arabic: show the home page from its own small dictionary, without waiting for the whole app. */
+import { translateHome } from '/assets/i18n.js';
+translateHome();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="#" aria-label="Pooled، الصفحة الرئيسية">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>
+      <span>Pooled</span>
+    </a>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="#analyze" data-nav="analyze">التحليل</a>
+      <a href="#convert" data-nav="convert">التحويل</a>
+      <a href="#graph" data-nav="graph"><span class="nav-l">قارئ الرسوم</span><span class="nav-s">الرسوم</span></a>
+      <a href="#compare" data-nav="compare">المقارنة</a>
+      <a href="#learn" data-nav="learn">تعلّم</a>
+      <a href="#about" data-nav="about">حول</a>
+    </nav>
+    <div class="lang" id="lang">
+      <button class="lang-btn" id="b-lang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="اللغة" title="اللغة">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.3 3.2 4.8 3.2 7.5s-1 5.2-3.2 7.5c-2.2-2.3-3.2-4.8-3.2-7.5s1-5.2 3.2-7.5z"/></svg>
+        <span class="lang-code" id="lang-code" aria-hidden="true" data-no-i18n>EN</span>
+        <svg class="lang-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>
+      </button>
+      <div class="lang-menu" id="lang-menu" role="menu" aria-labelledby="lang-title">
+        <p class="lang-title" id="lang-title">اللغة</p>
+        <div class="lang-list" data-no-i18n><button class="ln" type="button" role="menuitemradio" aria-checked="true" data-lang="en" tabindex="-1"><span class="ln-name" lang="en">English</span><span class="ln-sub"></span><span class="ln-code" aria-hidden="true">EN</span><svg class="ln-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></button><button class="ln" type="button" role="menuitemradio" aria-checked="false" data-lang="tr" tabindex="-1"><span class="ln-name" lang="tr">Türkçe</span><span class="ln-sub"></span><span class="ln-code" aria-hidden="true">TR</span><svg class="ln-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></button><button class="ln" type="button" role="menuitemradio" aria-checked="false" data-lang="ar" tabindex="-1"><span class="ln-name" lang="ar">العربية</span><span class="ln-sub"></span><span class="ln-code" aria-hidden="true">AR</span><svg class="ln-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></button></div>
+        <p class="lang-note">لتسميات المخططات لغة مستقلة تُختار من بطاقة التسميات.</p>
+      </div>
+    </div>
+    <button class="mode" id="b-mode" type="button" aria-label="وضع الألوان: مطابق للجهاز" title="وضع الألوان: مطابق للجهاز">
+      <svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" class="fill"/></svg>
+      <svg class="i-light" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg>
+      <svg class="i-dark" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z"/></svg>
+    </button>
+    <div class="acct" id="acct" hidden>
+      <button class="acct-btn" id="b-acct" data-no-i18n type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="acct-menu" aria-label="الحساب" title="الحساب">
+        <svg class="acct-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.8-3.2 3.3-5 6.2-5s5.4 1.8 6.2 5"/></svg>
+        <span class="acct-in-t">الحساب</span>
+        <span class="acct-av" id="acct-av" aria-hidden="true" data-no-i18n></span>
+      </button>
+      <div class="acct-menu" id="acct-menu" role="menu" aria-label="الحساب">
+        <div class="acct-who" data-for="in">
+          <span class="acct-email" id="acct-email" data-no-i18n></span>
+          <span class="acct-plan" id="acct-plan" data-no-i18n>الخطة المجانية</span>
+        </div>
+        <button class="acct-it" role="menuitem" type="button" data-act="signin" data-for="out" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.8-3.2 3.3-5 6.2-5s5.4 1.8 6.2 5"/></svg>سجّل الدخول أو أنشئ حسابًا</button>
+        <a class="acct-it" role="menuitem" href="#profile" data-for="in" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.8-3.2 3.3-5 6.2-5s5.4 1.8 6.2 5"/></svg>الملف الشخصي</a>
+        <a class="acct-it" role="menuitem" href="#data" data-nav="data" data-for="in" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM3 8h14M3 12h14M8 8v8"/></svg>بياناتي</a>
+        <a class="acct-it" role="menuitem" href="#library" data-for="in" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h7l3 3v11H5z"/><path d="M12 3v3h3M8 10h5M8 13h5"/></svg>تحليلاتي</a>
+        <a class="acct-it" role="menuitem" href="#feedback" data-for="in" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v10H9l-4 3v-3H3zM6.5 7.5h7M6.5 10.5h4.5"/></svg>الملاحظات</a>
+        <a class="acct-it" role="menuitem" href="#privacy" data-for="in" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6 2.5v4.5c0 3.8-2.6 6.6-6 8-3.4-1.4-6-4.2-6-8V5z"/></svg>الخصوصية</a>
+        <button class="acct-it" role="menuitem" type="button" data-act="signout" data-for="in" tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4v12h4M12 6.5L15.5 10 12 13.5M15.5 10H8"/></svg>تسجيل الخروج</button>
+      </div>
+    </div>
+    <button class="eng" id="eng-pill" type="button" aria-live="polite" title="حالة محرك R">
+      <i aria-hidden="true"></i><span id="eng-pill-text">لم يبدأ R</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HOME ============ -->
+<section class="view" data-view="home" aria-labelledby="home-h">
+  <div class="hero band">
+    <div class="hero-copy">
+      <h1 id="home-h">أجرِ <span class="nb">تحليلك التلوي</span> في المتصفح. <span class="nb">بلا R وبلا أكواد.</span></h1>
+      <p class="lede">الصق دراساتك لتحصل على النتيجة المجمّعة ومخطط الغابة وشرح بلغة واضحة. تحسب حزمة meta في R كل رقم نهائي، وتحصل على النص الذي يعيد إنتاجه.</p>
+      <div class="cta">
+        <a class="btn primary" href="#analyze" data-intent="start">ابدأ تحليلًا</a>
+        <a class="btn ghost" href="#analyze" data-example="binary" data-intent="example">جرّب مثالًا</a>
+      </div>
+      <p class="fine">مجاني، ولا يلزمك حساب. تبقى بياناتك في هذا المتصفح. وبحساب مجاني يمكنك حفظ تحليلك وفتحه على حاسوب آخر.</p>
+    </div>
+    <figure class="plate hero-plate" aria-labelledby="hero-cap">
+      <svg id="hero-plot" class="hero-plot" role="img" aria-labelledby="hero-cap"></svg>
+      <figcaption><span id="hero-cap">الوفيات خلال 28 يومًا لدى مرضى كوفيد-19 ذوي الحالات الحرجة، الستيرويدات مقابل عدم إعطائها. سبع تجارب، نسبة الخطر بنموذج التأثيرات العشوائية.</span> <a href="https://doi.org/10.1001/jama.2020.17023" target="_blank" rel="noopener" data-no-i18n><bdi>WHO REACT, JAMA 2020</bdi></a></figcaption>
+    </figure>
+  </div>
+
+  <div class="band film">
+    <div class="wrap">
+      <h2>تعرّف على Pooled في دقيقة واحدة</h2>
+      <p class="lede">من أرقام البحث إلى مخطط غابة جاهز.</p>
+      <div class="film-win">
+        <div class="film-bar" aria-hidden="true" data-no-i18n><i></i><i></i><i></i><b>pooled-app.github.io</b></div>
+        <video id="film" muted loop playsinline controls preload="none" aria-label="فيلم بلا صوت: تحويل الأرقام الواردة في الأبحاث، وقراءة الرسوم، ومقارنة جدولي مراجعَين، ودمج الدراسات، والمخططات، ونص R"></video>
+      </div>
+    </div>
+  </div>
+
+  <div class="band curve">
+    <div class="wrap split">
+      <figure class="plate"><img src="/assets/km-example.png" width="760" height="560" loading="lazy" alt="منحنيا البقاء لمجموعتين على مدى 96 شهرًا، وتحتهما أعداد المعرّضين للخطر"><figcaption><span>البقاء بعد جراحة سرطان القولون، مع العلاج الكيميائي ومن دونه.</span> <a href="https://doi.org/10.1056/NEJM199002083220602" target="_blank" rel="noopener" data-no-i18n><bdi>Moertel et al., N Engl J Med 1990</bdi></a></figcaption></figure>
+      <div>
+        <h2>البحث يعرض المنحنيات فقط؟ استخرج نسبة المخاطر.</h2>
+        <p>افتح صورة الشكل، وحدّد محوره، ثم انقر على كل منحنى. يتتبّع Pooled الخطوط ويقرأ أعداد المعرّضين للخطر ويحسب نسبة المخاطر.</p>
+        <p class="curve-out"><b><bdi>HR 0.69</bdi></b> <span>فترة الثقة 95%: من 0.55 إلى 0.88، قُرئت من هذه الصورة. وتعطي بيانات المرضى نفسها 0.69 (من 0.55 إلى 0.87).</span></p>
+        <a class="btn ghost" href="#graph">افتح قارئ الرسوم</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band kinds">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>عشرة أنواع من البيانات، من التجارب ذات الذراعين إلى الشبكات الكاملة</h2>
+        <p>اختر نوع البيانات الذي تذكره دراساتك وابدأ بجدول فارغ. أو خذ الجولة: ترافقك خطوة بخطوة في التحليل على بيانات منشورة، ثم تعيد بياناتك عند انتهائها.</p>
+      </div>
+      <ul class="kind-list" id="kind-list"></ul>
+      <p class="kind-more"><span>تحليلات متقدمة</span> <span id="kind-more"></span></p>
+      <div class="tool-tours">
+        <h3>جولات قصيرة لكل أداة</h3>
+        <div id="tours-by-page" data-no-i18n></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band conv">
+    <div class="wrap split">
+      <div>
+        <h2>أداة لكل خطوة قبل التحليل</h2>
+        <p>نادرًا ما تعطي الأبحاث كل الأرقام جاهزة للاستخدام. تستخرج هذه الأدوات الأرقام، وتحوّلها إلى الصيغة التي تحتاجها، وتتحقق منها. ولكل أداة صفحتها الخاصة.</p>
+      </div>
+      <ul class="conv-list">
+        <li><a href="#graph"><b>قارئ الرسوم</b><span>احصل على المتوسطات والانحرافات المعيارية من الرسم، أو على نسبة المخاطر من منحنيات البقاء.</span></a></li>
+        <li><a href="#convert"><b>التحويل</b><span>حوّل الوسيط إلى متوسط، والخطأ المعياري أو فترة الثقة أو قيمة p إلى انحراف معياري.</span></a></li>
+        <li><a href="#compare"><b>مقارنة استخراج البيانات</b><span>اطّلع على كل قيمة تختلف بين جدولَي شخصين، وتحقق من الجدولين بمقارنتهما بالمقالات.</span></a></li>
+        <li><a href="#data"><b>بياناتي</b><span>احتفظ بكل دراساتك في جدول واحد مع مصدر كل رقم. تحتاج إلى حساب مجاني.</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band repro">
+    <div class="wrap split">
+      <div>
+        <h2>كل نتيجة تأتي مع نص R الخاص بها</h2>
+        <p>يكتب Pooled التحليل بلغة R عادية باستخدام حزمة meta، ويشغّل هذا النص نفسه، ثم يسلّمه لك. يستطيع مشرفك قراءة ما شُغّل، ويمكنك لصقه في RStudio للحصول على الأرقام نفسها والمخطط نفسه.</p>
+        <ul class="ticks">
+          <li>نموذجا التأثير المشترك والتأثيرات العشوائية، وREML افتراضيًا، وHartung-Knapp عند الطلب</li>
+          <li>Q، وI² مع فترة ثقته، وτ²، وفترة التنبؤ، كلٌّ منها بلغة واضحة</li>
+          <li>مخططات غابة بتنسيقات meta وRevMan 5 وJAMA، بالشكل الذي تريده</li>
+          <li>مخطط القمع، واختبار عدم تماثله ابتداءً من عشر دراسات، وتحليل حذف دراسة واحدة في كل مرة</li>
+          <li>المجموعات الفرعية، والانحدار التلوي، والتشذيب والملء، والتحليل التراكمي، وتحليل التجارب المتتابعة</li>
+          <li>التحليل التلوي الشبكي باستخدام netmeta: مخطط الشبكة، والترتيب حسب درجة P، وجدول الدوري، وفحوص الاتساق</li>
+          <li>PNG وSVG وPDF وTIFF بدقة المجلات العلمية</li>
+        </ul>
+      </div>
+      <pre class="listing" id="home-code" tabindex="0" role="region" aria-label="مثال على نص R مُولَّد"></pre>
+    </div>
+  </div>
+
+  <div class="band trust">
+    <div class="wrap trust-grid">
+      <div><h3>محسوب بحزمة meta</h3><p>كل رقم ومخطط وملف تصدير نهائي يأتي من حزمة meta (Balduzzi وRücker وSchwarzer)، مع netmeta للشبكات وRTSA لتحليل التجارب المتتابعة، وتعمل جميعها في نسخة حقيقية من R مُترجمة إلى WebAssembly. <a href="#about">كيف يُتحقَّق منه</a></p></div>
+      <div><h3>خصوصية من الأساس</h3><p>يعمل R على جهازك. لا يُرفع أي شيء تلصقه أو تفتحه إلى خادم ولا يُخزَّن فيه، إلا إذا اخترت حفظه في حسابك.</p></div>
+      <div><h3>صراحة بشأن التحميل</h3><p>تظهر نتائجك الأولى فورًا كمعاينة تُحسب في متصفحك. ثم يُحمَّل R وحزمة meta: نحو 10 ثوانٍ في الزيارة الأولى في اختباراتنا باتصال سريع، ونحو 4 ثوانٍ بعد ذلك، لأن Pooled يحتفظ بهما على جهازك. ثم تحلّ أرقام R الدقيقة محل المعاينة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANALYZE ============ -->
+<section class="view" data-view="analyze" aria-labelledby="an-h" hidden>
+  <div class="an-head band">
+    <div class="an-title">
+      <h1 id="an-h">Analysis</h1>
+      <p id="an-sub">Choose your data type, enter one study per row, and the results update as you type.</p>
+      <div class="file-tools">
+        <button class="btn sm quiet" type="button" id="b-save" title="Download this analysis as a file (Ctrl+S)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 15.5h12"/></svg>Download analysis</button>
+        <button class="btn sm quiet cloud-only" type="button" id="b-cloud" title="Save this analysis to your Pooled account"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 15.5h8.5a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5.3 9.6 3 3 0 0 0 6 15.5z"/><path d="M10 13.5V8.8M7.9 10.8 10 8.7l2.1 2.1"/></svg><span id="b-cloud-t" data-no-i18n>Save to account</span></button>
+        <label class="btn sm quiet file" title="Import an analysis file (Ctrl+O), or drop it on this page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V4M6 7.5l4-4 4 4M4 15.5h12"/></svg>Import analysis<input type="file" id="f-open" accept=".json,application/json"></label>
+      </div>
+      <p class="cloud-state cloud-only" id="cloud-state" data-no-i18n hidden></p>
+      <div class="pj-bar an-old" id="an-old" data-no-i18n hidden></div>
+    </div>
+    <div class="an-tools">
+      <div class="seg scroll" role="tablist" aria-label="Data type" id="scn-tabs"></div>
+      <div class="seg lay" role="group" aria-label="Page layout" id="lay">
+        <button type="button" data-layout="stack" aria-pressed="true" title="Data above, results below"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 9.5h15"/></svg><span>Stacked</span></button>
+        <button type="button" data-layout="side" aria-pressed="false" title="Data and results side by side; drag the divider to resize"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M8.5 3.5v13"/></svg><span>Side by side</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bench">
+    <!-- inputs -->
+    <div class="inputs" id="inputs">
+      <section class="card" aria-labelledby="data-h">
+        <div class="card-h">
+          <h2 id="data-h">Data</h2>
+          <div class="tools">
+            <button class="btn sm" type="button" id="b-example">Example</button>
+            <label class="btn sm file">Upload Excel or CSV<input type="file" id="f-csv" accept=".xlsx,.xlsm,.csv,.tsv,.txt,text/csv"></label>
+            <button class="btn sm" type="button" id="b-template" title="Download the studies in the table as a CSV file. If the table is empty, the file holds the example.">Download</button>
+            <button class="linkish" type="button" data-tour="data">Show me how</button>
+          </div>
+        </div>
+        <p class="hint">You can paste your data straight into the table: copy it from Excel or Google Sheets, click the first cell and paste.</p>
+        <div class="table-wrap scroll"><table class="grid" id="grid"></table></div>
+        <p class="hint example-src" id="example-src" data-no-i18n hidden></p>
+        <div class="empty-hint" id="empty-hint" hidden>
+          <p>Type your studies into the table, paste them straight from Excel, or upload an Excel or CSV file. To see how Pooled works first, press Example to fill the table with a published meta-analysis.</p>
+        </div>
+        <div class="row-tools">
+          <button class="btn sm" type="button" id="b-add">Add study</button>
+          <button class="btn sm" type="button" id="b-undo" disabled>Undo</button>
+          <button class="btn sm quiet" type="button" id="b-clear">Clear table</button>
+          <span class="col-tools" id="col-tools">
+            <button class="btn sm quiet" type="button" id="b-col-sub" aria-pressed="false" title="Add a column that puts each study in a subgroup, for subgroup analysis"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><span>Subgroup column</span></button>
+            <button class="btn sm quiet" type="button" id="b-col-cov" aria-pressed="false" title="Add a numeric column (for example publication year or mean age), for meta-regression"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg><span>Covariate column</span></button>
+          </span>
+        </div>
+        <ul class="checks" id="checks" aria-live="polite"></ul>
+      </section>
+
+      <details class="card fold" id="card-labels" open>
+        <summary class="card-h"><h2 id="labels-h">Labels</h2><span class="sum" id="labels-sum"></span></summary>
+        <div class="fields">
+          <label class="f arm"><span>Experimental group</span><input id="l-e" type="text" autocomplete="off" placeholder="e.g. Drug"></label>
+          <label class="f arm"><span>Control group</span><input id="l-c" type="text" autocomplete="off" placeholder="e.g. Placebo"></label>
+          <label class="f wide"><span>Outcome (axis title)</span><input id="l-xlab" type="text" autocomplete="off" placeholder="e.g. All-cause mortality"></label>
+          <label class="f"><span>Left of the null line</span><input id="l-left" type="text" autocomplete="off" placeholder="e.g. Favours drug"></label>
+          <label class="f"><span>Right of the null line</span><input id="l-right" type="text" autocomplete="off" placeholder="e.g. Favours placebo"></label>
+          <label class="f extra-sub"><span>Subgroup column name</span><input id="l-sub" type="text" autocomplete="off" placeholder="e.g. Study design"></label>
+          <label class="f extra-cov"><span>Covariate name</span><input id="l-cov" type="text" autocomplete="off" placeholder="e.g. Publication year"></label>
+          <label class="f wide"><span>Plot language</span><select id="s-plotlang"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="ar" lang="ar">العربية</option></select></label>
+          <p class="hint wide" id="plotlang-hint">The words R draws in the plots (Study, Weight, Random effects model…) and in the R script. The labels you type above are used as written.</p>
+        </div>
+      </details>
+
+      <details class="card fold" id="card-model" open>
+        <summary class="card-h"><h2 id="model-h">Model</h2><span class="sum" id="model-sum"></span></summary>
+        <p class="hint"><a class="more" href="#learn/models">What do these settings mean?</a> <button class="linkish" type="button" data-tour="model">Show me how</button></p>
+        <div class="fields">
+          <label class="f wide"><span>Effect measure</span><select id="s-sm"></select></label>
+          <label class="f rate-only" id="w-per"><span>Show rates per</span><select id="s-per"></select></label>
+          <label class="f rate-only" id="w-unit"><span>Unit of the time you entered</span><input id="l-unit" type="text" autocomplete="off" placeholder="person-years"></label>
+          <label class="f wide" id="w-method"><span>Pooling method</span><select id="s-method"></select></label>
+          <label class="f wide net-only" id="w-ref"><span>Reference treatment</span><select id="s-ref"></select></label>
+          <label class="f wide net-only" id="w-small"><span>For ranking, smaller values of the outcome are</span><select id="s-small"><option value="desirable">Better (for example pain, deaths)</option><option value="undesirable">Worse (for example quitting smoking, recovery)</option></select></label>
+          <fieldset class="f wide checks-row">
+            <legend>Models to show</legend>
+            <label class="chk"><input type="checkbox" id="c-random" checked> Random effects</label>
+            <label class="chk"><input type="checkbox" id="c-common"> Common effect</label>
+          </fieldset>
+          <label class="f wide" id="w-tau"><span>Between-study variance (τ²) estimator</span><select id="s-tau"></select></label>
+          <label class="chk wide" id="w-hk"><input type="checkbox" id="c-hk"> Hartung-Knapp adjustment for the confidence interval</label>
+          <label class="chk wide" id="w-pred"><input type="checkbox" id="c-pred" checked> Prediction interval</label>
+        </div>
+        <div class="run-row">
+          <button class="btn primary" type="button" id="b-run">Run analysis</button>
+          <label class="chk"><input type="checkbox" id="c-auto" checked> Update as I type</label>
+        </div>
+      </details>
+    </div>
+
+    <div class="gutter" id="gutter" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="inputs" aria-label="Resize the data panel" aria-valuemin="320" aria-valuemax="900" aria-valuenow="440" title="Drag to resize. Double-click to reset."><i></i></div>
+
+    <!-- results -->
+    <button class="res-chip" type="button" id="res-chip" hidden><span id="res-chip-v"></span><span class="go">See results</span></button>
+    <div class="results" id="results">
+      <div class="res-tabs scroll" role="tablist" aria-label="Results" id="res-tabs">
+        <button role="tab" type="button" id="t-summary" aria-controls="p-summary" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h9M5 18h6"/></svg>Summary</button>
+        <button role="tab" type="button" id="t-forest" aria-controls="p-forest" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 7h10M8 11h11M5 15h8"/><rect x="7.5" y="5.5" width="3" height="3"/><rect x="12" y="9.5" width="3" height="3"/><path d="M9 19l3-1.8 3 1.8-3 1.8z"/></svg>Forest plot</button>
+        <button role="tab" type="button" id="t-funnel" aria-controls="p-funnel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L4 20h16z"/><path d="M12 4v16"/></svg>Funnel plot</button>
+        <button role="tab" type="button" id="t-loo" aria-controls="p-loo" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M15 9l4 6M19 9l-4 6"/></svg>Leave-one-out</button>
+        <button role="tab" type="button" id="t-more" aria-controls="p-more" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg>More analyses</button>
+        <button role="tab" type="button" id="t-netgraph" aria-controls="p-netgraph" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.4"/><circle cx="18" cy="7" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8.4 7h7.2M7.2 9.1l3.6 6.8M16.8 9.1l-3.6 6.8"/></svg>Network graph</button>
+        <button role="tab" type="button" id="t-league" aria-controls="p-league" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg>League table</button>
+        <button role="tab" type="button" id="t-split" aria-controls="p-split" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5l3-6 3 12 3-6h2"/></svg>Consistency</button>
+        <button role="tab" type="button" id="t-code" aria-controls="p-code" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>R script</button>
+        <button role="tab" type="button" id="t-export" aria-controls="p-export" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
+      </div>
+      <div class="res-line"><p class="res-status" id="res-status" aria-live="polite"></p><button class="linkish" type="button" id="tour-here" data-tour="" data-no-i18n hidden></button></div>
+      <p class="res-old" id="res-old" hidden>These results are from before your last change.</p>
+
+      <div class="boot" id="boot" hidden>
+        <h2>Starting R in your browser</h2>
+        <p id="boot-detail">This happens once per visit.</p>
+        <ol class="boot-steps" id="boot-steps">
+          <li data-s="1"><b>Start R</b><span>Downloading the R runtime</span></li>
+          <li data-s="2"><b>Install meta</b><span>The meta package and its dependencies</span></li>
+          <li data-s="3"><b>Ready</b><span>Load meta and run your first analysis</span></li>
+        </ol>
+        <div class="boot-bar" role="progressbar" aria-label="R engine loading" aria-valuemin="0" aria-valuemax="100" id="boot-bar"><i></i></div>
+      </div>
+
+      <div role="tabpanel" id="p-summary" aria-labelledby="t-summary" class="panel"></div>
+      <div role="tabpanel" id="p-forest" aria-labelledby="t-forest" class="panel" hidden>
+        <div class="plot-bench">
+          <div class="plot-col">
+            <div class="net-look" id="forest-look" data-no-i18n hidden></div>
+            <div class="plot-bar">
+              <span class="plot-meta" id="forest-meta"></span>
+              <button class="btn sm" type="button" id="b-custom" aria-expanded="true" aria-controls="custom">Customise</button>
+            </div>
+            <figure class="plate result-plate" id="forest-plate"><div class="plot-host" id="forest-host"></div></figure>
+            <p class="note-links"><a data-note="reading" href="#learn/reading" data-no-i18n></a> <a data-note="pi" href="#learn/pi" data-no-i18n></a></p>
+            <details class="fig" id="fig"><summary><span id="fig-t">Several outcomes in one figure</span> <b class="fig-count" id="fig-count"></b></summary><div class="fig-body" id="fig-body"></div></details>
+          </div>
+          <aside class="custom" id="custom" aria-label="Forest plot settings"></aside>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-funnel" aria-labelledby="t-funnel" class="panel" hidden>
+        <div class="plot-bench">
+          <div class="plot-col">
+            <div class="egger" id="egger"></div>
+            <figure class="plate result-plate"><div class="plot-host" id="funnel-host"></div></figure>
+            <div id="funnel-text" data-no-i18n></div>
+            <p class="note-links"><a data-note="funnel" href="#learn/funnel" data-no-i18n></a></p>
+          </div>
+          <aside class="custom" id="funnel-custom" aria-label="Funnel plot settings"></aside>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-loo" aria-labelledby="t-loo" class="panel" hidden>
+        <div id="loo-read" class="readout"></div>
+        <p class="note-links"><a data-note="loo" href="#learn/loo" data-no-i18n></a></p>
+        <div class="plot-bench">
+          <div class="plot-col">
+            <div class="plot-bar">
+              <span class="plot-meta" id="loo-meta"></span>
+              <button class="btn sm" type="button" id="b-loo-custom" aria-expanded="true" aria-controls="loo-custom">Customise</button>
+            </div>
+            <figure class="plate result-plate"><div class="plot-host" id="loo-host"></div></figure>
+            <div id="loo-text" data-no-i18n></div>
+            <h3 class="sub-h">Leave-one-out results</h3>
+            <div class="scroll"><table class="data stack" id="loo-table"></table></div>
+          </div>
+          <aside class="custom" id="loo-custom" aria-label="Leave-one-out plot settings"></aside>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-more" aria-labelledby="t-more" class="panel" hidden><div id="more" class="more"></div></div>
+      <div role="tabpanel" id="p-netgraph" aria-labelledby="t-netgraph" class="panel" hidden>
+        <div id="netgraph-read" class="readout"></div>
+        <p class="note-links"><a data-note="nma" href="#learn/nma" data-no-i18n></a></p>
+        <div class="net-look" id="netgraph-look" data-no-i18n></div>
+        <figure class="plate result-plate"><div class="plot-host" id="netgraph-host"></div></figure>
+        <div id="netgraph-text" data-no-i18n></div>
+      </div>
+      <div role="tabpanel" id="p-league" aria-labelledby="t-league" class="panel" hidden>
+        <div id="league-read" class="readout"></div>
+        <p class="note-links"><a data-note="nma" href="#learn/nma" data-no-i18n></a></p>
+        <div class="scroll"><table class="league" id="league-table"></table></div>
+        <div id="league-text" data-no-i18n></div>
+      </div>
+      <div role="tabpanel" id="p-split" aria-labelledby="t-split" class="panel" hidden>
+        <div id="split-read" class="readout"></div>
+        <p class="note-links"><a data-note="nma" href="#learn/nma" data-no-i18n></a></p>
+        <div class="scroll"><table class="data stack" id="split-table"></table></div>
+        <h3 class="sub-h">Direct and indirect estimates</h3>
+        <div class="net-look" id="split-look" data-no-i18n></div>
+        <figure class="plate result-plate"><div class="plot-host" id="split-host"></div></figure>
+        <div id="split-text" data-no-i18n></div>
+      </div>
+      <div role="tabpanel" id="p-code" aria-labelledby="t-code" class="panel" hidden>
+        <div class="code-bar">
+          <p>This is the exact script Pooled ran. Paste it into R or RStudio to get the same results.</p>
+          <div class="tools">
+            <button class="btn sm" type="button" id="b-copy">Copy</button>
+            <button class="btn sm" type="button" id="b-dl-r">Download</button>
+          </div>
+        </div>
+        <pre class="listing code" id="code"></pre>
+      </div>
+      <div role="tabpanel" id="p-export" aria-labelledby="t-export" class="panel" hidden>
+        <div class="export" id="export"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section class="view" data-view="convert" aria-labelledby="conv-h" hidden>
+  <div class="band cv-band">
+    <h1 id="conv-h">Convert</h1>
+    <p class="lede">Papers often give medians, standard errors or p values. Turn them into the means and standard deviations (SDs) a meta-analysis needs: pick what the paper gives, type the numbers and copy the result.</p>
+    <p class="cv-tours" id="tours-convert" data-no-i18n></p>
+    <div id="practice" data-no-i18n hidden></div>
+    <div class="pj-bar an-old" id="cv-old" data-no-i18n hidden></div>
+    <div id="convert"></div>
+  </div>
+</section>
+
+<section class="view" data-view="data" aria-labelledby="mydata-h" hidden>
+  <div class="band cv-band">
+    <h1 id="mydata-h">My Data</h1>
+    <p class="lede">One table for all your studies: their details, their results and where each number came from. Graph Reader can add to it.</p>
+    <div id="data-gate" data-no-i18n hidden></div>
+    <div id="data-in">
+      <p class="cv-tours" id="tours-data" data-no-i18n></p>
+      <div class="pj-bar" id="data-old" data-no-i18n hidden></div>
+      <div class="pj-bar" id="project" data-no-i18n hidden></div>
+      <div id="extract" data-no-i18n></div>
+      <div class="lib-projects" id="lib-projects" data-no-i18n aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="graph" aria-labelledby="graph-h" hidden>
+  <div class="band cv-band">
+    <h1 id="graph-h">Graph Reader</h1>
+    <p class="lede">Some results are only in a figure. Open a picture of the graph and click its points to get means and SDs, or follow survival curves to get a hazard ratio.</p>
+    <p class="cv-tours" id="tours-graph" data-no-i18n></p>
+    <div id="gr-host"></div>
+  </div>
+</section>
+
+<section class="view" data-view="compare" aria-labelledby="cmp-h" hidden>
+  <div class="band cv-band">
+    <h1 id="cmp-h">Extraction Comparison</h1>
+    <p class="lede">Two people extract the same studies, each in their own file. Open both files, and Pooled shows every value that differs.</p>
+    <p class="cv-tours" id="tours-compare" data-no-i18n></p>
+    <div id="cp-host"></div>
+  </div>
+</section>
+
+<section class="view" data-view="learn" aria-labelledby="learn-h" hidden>
+  <nav class="rail" id="learn-rail" aria-label="Contents">
+    <p class="rail-h">Contents</p>
+    <ol>
+        <li><a href="#learn/reading" data-to="reading"><span class="tn">01</span><span class="rt">Reading a forest plot</span></a></li>
+        <li><a href="#learn/models" data-to="models"><span class="tn">02</span><span class="rt">Common vs random effects</span></a></li>
+        <li><a href="#learn/het" data-to="het"><span class="tn">03</span><span class="rt">I², τ² and Q</span></a></li>
+        <li><a href="#learn/pi" data-to="pi"><span class="tn">04</span><span class="rt">Prediction intervals</span></a></li>
+        <li><a href="#learn/tau" data-to="tau"><span class="tn">05</span><span class="rt">τ² estimators and Hartung-Knapp</span></a></li>
+        <li><a href="#learn/measures" data-to="measures"><span class="tn">06</span><span class="rt">Choosing an effect measure</span></a></li>
+        <li><a href="#learn/correlations" data-to="correlations"><span class="tn">07</span><span class="rt">Pooling correlations</span></a></li>
+        <li><a href="#learn/rates" data-to="rates"><span class="tn">08</span><span class="rt">Event rates and time at risk</span></a></li>
+        <li><a href="#learn/zero" data-to="zero"><span class="tn">09</span><span class="rt">Zero cells</span></a></li>
+        <li><a href="#learn/funnel" data-to="funnel"><span class="tn">10</span><span class="rt">Funnel plots and Egger’s test</span></a></li>
+        <li><a href="#learn/loo" data-to="loo"><span class="tn">11</span><span class="rt">Leave-one-out</span></a></li>
+        <li><a href="#learn/baujat" data-to="baujat"><span class="tn">12</span><span class="rt">Baujat plot</span></a></li>
+        <li><a href="#learn/galbraith" data-to="galbraith"><span class="tn">13</span><span class="rt">Galbraith plot</span></a></li>
+        <li><a href="#learn/labbe" data-to="labbe"><span class="tn">14</span><span class="rt">L’Abbé plot</span></a></li>
+        <li><a href="#learn/subgroups" data-to="subgroups"><span class="tn">15</span><span class="rt">Subgroup analysis</span></a></li>
+        <li><a href="#learn/metareg" data-to="metareg"><span class="tn">16</span><span class="rt">Meta-regression</span></a></li>
+        <li><a href="#learn/trimfill" data-to="trimfill"><span class="tn">17</span><span class="rt">Trim-and-fill</span></a></li>
+        <li><a href="#learn/cumulative" data-to="cumulative"><span class="tn">18</span><span class="rt">Cumulative meta-analysis</span></a></li>
+        <li><a href="#learn/tsa" data-to="tsa"><span class="tn">19</span><span class="rt">Trial sequential analysis</span></a></li>
+        <li><a href="#learn/nma" data-to="nma"><span class="tn">20</span><span class="rt">Network meta-analysis</span></a></li>
+        <li><a href="#learn/from-paper" data-to="from-paper"><span class="tn">21</span><span class="rt">Finding results in a paper</span></a></li>
+        <li><a href="#learn/from-graph" data-to="from-graph"><span class="tn">22</span><span class="rt">Reading numbers off a graph</span></a></li>
+        <li><a href="#learn/medians" data-to="medians"><span class="tn">23</span><span class="rt">Medians, standard errors and confidence intervals</span></a></li>
+        <li><a href="#learn/many-studies" data-to="many-studies"><span class="tn">24</span><span class="rt">Converting many studies the same way</span></a></li>
+        <li><a href="#learn/baseline" data-to="baseline"><span class="tn">25</span><span class="rt">Change from baseline</span></a></li>
+        <li><a href="#learn/hazard" data-to="hazard"><span class="tn">26</span><span class="rt">Hazard ratios from papers and curves</span></a></li>
+        <li><a href="#learn/risk-numbers" data-to="risk-numbers"><span class="tn">27</span><span class="rt">Numbers at risk under a curve</span></a></li>
+        <li><a href="#learn/survival-at" data-to="survival-at"><span class="tn">28</span><span class="rt">Survival at one point in time</span></a></li>
+        <li><a href="#learn/several" data-to="several"><span class="tn">29</span><span class="rt">One study, several results</span></a></li>
+        <li><a href="#learn/two-people" data-to="two-people"><span class="tn">30</span><span class="rt">Comparing two people’s extraction</span></a></li>
+        <li><a href="#learn/in-articles" data-to="in-articles"><span class="tn">31</span><span class="rt">Checking a sheet against the articles</span></a></li>
+        <li><a href="#learn/figure-data" data-to="figure-data"><span class="tn">32</span><span class="rt">Choosing what a figure shows</span></a></li>
+        <li><a href="#learn/wording" data-to="wording"><span class="tn">33</span><span class="rt">Wording the result for your article</span></a></li>
+    </ol>
+    <i class="rail-fill" aria-hidden="true"></i>
+  </nav>
+  <button class="toc-pill" id="learn-pill" type="button" data-to="learn-toc"><span class="tn" id="learn-pill-n">01</span><span class="pl-of">/ 33</span><span class="pl-t">Contents</span></button>
+  <div class="band doc">
+    <div class="doc-in">
+      <h1 id="learn-h">Learn the numbers on your forest plot</h1>
+      <p class="lede">Short, plain-English notes on what Pooled shows you and the choices behind it. Each ends with what to do.</p>
+      <nav class="toc" id="learn-toc" aria-label="On this page">
+        <div class="tg">
+          <h2 class="tg-h">Reading the result</h2>
+          <ol class="tl">
+          <li><a href="#learn/reading" data-to="reading"><span class="tn">01</span><span class="tx"><span class="tt">Reading a forest plot</span><span class="td">Squares, lines and the diamond.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/models" data-to="models"><span class="tn">02</span><span class="tx"><span class="tt">Common vs random effects</span><span class="td">Which model to choose, and why.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/het" data-to="het"><span class="tn">03</span><span class="tx"><span class="tt">I², τ² and Q</span><span class="td">How much the studies disagree.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/pi" data-to="pi"><span class="tn">04</span><span class="tx"><span class="tt">Prediction intervals</span><span class="td">Where a new study’s effect might fall.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          </ol>
+        </div>
+        <div class="tg">
+          <h2 class="tg-h">Model choices</h2>
+          <ol class="tl">
+          <li><a href="#learn/tau" data-to="tau"><span class="tn">05</span><span class="tx"><span class="tt">τ² estimators and Hartung-Knapp</span><span class="td">REML, DerSimonian-Laird and safer intervals.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/measures" data-to="measures"><span class="tn">06</span><span class="tx"><span class="tt">Choosing an effect measure</span><span class="td">Odds, risks, means and proportions.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/correlations" data-to="correlations"><span class="tn">07</span><span class="tx"><span class="tt">Pooling correlations</span><span class="td">How strongly two things go together, and why Fisher’s z.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/rates" data-to="rates"><span class="tn">08</span><span class="tx"><span class="tt">Event rates and time at risk</span><span class="td">When people are followed for different lengths of time.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/zero" data-to="zero"><span class="tn">09</span><span class="tx"><span class="tt">Zero cells</span><span class="td">Studies with no events in one arm.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          </ol>
+        </div>
+        <div class="tg">
+          <h2 class="tg-h">Checking the result</h2>
+          <ol class="tl">
+          <li><a href="#learn/funnel" data-to="funnel"><span class="tn">10</span><span class="tx"><span class="tt">Funnel plots and Egger’s test</span><span class="td">Looking for small-study effects.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/loo" data-to="loo"><span class="tn">11</span><span class="tx"><span class="tt">Leave-one-out</span><span class="td">Does one study drive the result?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/baujat" data-to="baujat"><span class="tn">12</span><span class="tx"><span class="tt">Baujat plot</span><span class="td">Which studies cause the differences?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/galbraith" data-to="galbraith"><span class="tn">13</span><span class="tx"><span class="tt">Galbraith plot</span><span class="td">Which studies lie outside what chance explains?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/labbe" data-to="labbe"><span class="tn">14</span><span class="tx"><span class="tt">L’Abbé plot</span><span class="td">Does the effect change with the event rate?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          </ol>
+        </div>
+        <div class="tg">
+          <h2 class="tg-h">Further analyses</h2>
+          <ol class="tl">
+          <li><a href="#learn/subgroups" data-to="subgroups"><span class="tn">15</span><span class="tx"><span class="tt">Subgroup analysis</span><span class="td">Does the effect differ between groups of studies?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/metareg" data-to="metareg"><span class="tn">16</span><span class="tx"><span class="tt">Meta-regression</span><span class="td">Does a study-level number explain the differences?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/trimfill" data-to="trimfill"><span class="tn">17</span><span class="tx"><span class="tt">Trim-and-fill</span><span class="td">What if small studies are missing?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/cumulative" data-to="cumulative"><span class="tn">18</span><span class="tx"><span class="tt">Cumulative meta-analysis</span><span class="td">How did the evidence build up, study by study?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/tsa" data-to="tsa"><span class="tn">19</span><span class="tx"><span class="tt">Trial sequential analysis</span><span class="td">Is there enough evidence to be conclusive?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/nma" data-to="nma"><span class="tn">20</span><span class="tx"><span class="tt">Network meta-analysis</span><span class="td">Three or more treatments compared at once.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          </ol>
+        </div>
+        <div class="tg">
+          <h2 class="tg-h">From paper to table</h2>
+          <ol class="tl">
+          <li><a href="#learn/from-paper" data-to="from-paper"><span class="tn">21</span><span class="tx"><span class="tt">Finding results in a paper</span><span class="td">Tables, sentences and figures, and what to check.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/from-graph" data-to="from-graph"><span class="tn">22</span><span class="tx"><span class="tt">Reading numbers off a graph</span><span class="td">Points, error bars, and how exact a reading is.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/medians" data-to="medians"><span class="tn">23</span><span class="tx"><span class="tt">Medians, standard errors and confidence intervals</span><span class="td">Turning what a paper prints into a mean and SD.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/many-studies" data-to="many-studies"><span class="tn">24</span><span class="tx"><span class="tt">Converting many studies the same way</span><span class="td">The same rule for every row, and which rows to check.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/baseline" data-to="baseline"><span class="tn">25</span><span class="tx"><span class="tt">Change from baseline</span><span class="td">What the correlation r does, and what to do without it.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/hazard" data-to="hazard"><span class="tn">26</span><span class="tx"><span class="tt">Hazard ratios from papers and curves</span><span class="td">Which numbers to trust most.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/risk-numbers" data-to="risk-numbers"><span class="tn">27</span><span class="tx"><span class="tt">Numbers at risk under a curve</span><span class="td">What they add, and how to check what Pooled read.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/survival-at" data-to="survival-at"><span class="tn">28</span><span class="tx"><span class="tt">Survival at one point in time</span><span class="td">Reading any month off a curve, and when not to trust it.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/several" data-to="several"><span class="tn">29</span><span class="tx"><span class="tt">One study, several results</span><span class="td">Time points, extra groups and counting people once.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/two-people" data-to="two-people"><span class="tn">30</span><span class="tx"><span class="tt">Comparing two people’s extraction</span><span class="td">Finding the slips before they reach your analysis.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/in-articles" data-to="in-articles"><span class="tn">31</span><span class="tx"><span class="tt">Checking a sheet against the articles</span><span class="td">Is each number really in the paper?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          </ol>
+        </div>
+        <div class="tg">
+          <h2 class="tg-h">Showing the result</h2>
+          <ol class="tl">
+          <li><a href="#learn/figure-data" data-to="figure-data"><span class="tn">32</span><span class="tx"><span class="tt">Choosing what a figure shows</span><span class="td">Columns, lines, and several outcomes in one figure.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/wording" data-to="wording"><span class="tn">33</span><span class="tx"><span class="tt">Wording the result for your article</span><span class="td">What a confidence interval lets you say.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <article id="reading">
+        <h2>Reading a forest plot</h2>
+        <p>Each row is one study. The square is that study’s estimate, and its size shows how much weight the study gets in the pooled result: bigger studies with tighter estimates get bigger squares. The horizontal line through the square is the study’s 95% confidence interval.</p>
+        <p>The vertical line marks no effect: 1 for ratios (odds, risk and hazard ratios), 0 for differences. The diamond at the bottom is the pooled estimate; its centre is the estimate and its width is the 95% confidence interval. If the diamond does not touch the no-effect line, the pooled result is statistically significant at the 5% level.</p>
+        <p class="do">What to do: read the diamond first, then check whether the studies roughly agree with each other. If the squares scatter widely, look at the heterogeneity statistics before you trust the diamond. The size of the effect and the width of its interval matter more than which side of 5% the p value falls.</p>
+      </article>
+
+      <article id="models">
+        <h2>Common-effect vs random-effects models</h2>
+        <p>A common-effect model (also called fixed-effect) assumes every study estimates one true effect, and differences between studies are only chance. A random-effects model assumes the true effect varies from study to study, for example with different patients, doses or settings, and estimates the average of those effects.</p>
+        <p>In clinical reviews the studies almost always differ in some way, so random effects is the usual choice and is Pooled’s default. When the studies agree closely, the two models give nearly the same answer. When they disagree, random effects gives small studies relatively more weight and a wider confidence interval.</p>
+        <p class="do">What to do: choose the model before you look at the results, say which one you used in your methods, and keep random effects unless you have a specific reason to believe all studies share one true effect.</p>
+      </article>
+
+      <article id="het">
+        <h2>I², τ² and Q</h2>
+        <p><b>Q</b> tests whether the studies differ more than chance alone would explain. A small p value suggests real differences, but the test has little power with few studies, so a large p value does not prove the studies agree.</p>
+        <p><b>I²</b> is the percentage of the variation in estimates that comes from real differences between studies rather than chance. The Cochrane Handbook gives rough, overlapping bands: 0 to 40% might not be important, 30 to 60% may be moderate, 50 to 90% may be substantial and 75 to 100% is considerable. With few studies I² is very uncertain, which is why Pooled shows its confidence interval.</p>
+        <p><b>τ²</b> (tau squared) is the variance of the true effects across studies, on the scale of the analysis (log scale for ratios). τ is its square root, and unlike I² it does not depend on how big the studies are.</p>
+        <p class="do">What to do: report I² with its confidence interval and τ², and when heterogeneity is substantial, look for a clinical explanation (population, dose, follow-up, risk of bias) rather than only reporting the number.</p>
+      </article>
+
+      <article id="pi">
+        <h2>Prediction intervals</h2>
+        <p>The confidence interval around the diamond describes uncertainty about the <i>average</i> effect. The prediction interval describes where the true effect in a <i>new</i> study, similar to these, would probably fall. When studies differ, it is much wider than the confidence interval, and it can cross the no-effect line even when the pooled result is significant.</p>
+        <p class="do">What to do: show the prediction interval with random-effects results, but rely on it only when you have about five or more studies and the funnel plot is not clearly lopsided. Pooled draws it from three studies, but with so few it can be far too wide or too narrow.</p>
+      </article>
+
+      <article id="tau">
+        <h2>τ² estimators and the Hartung-Knapp adjustment</h2>
+        <p>Random-effects models need an estimate of τ². DerSimonian-Laird is the classic method and is still common, but it tends to underestimate τ² when there are few studies. Restricted maximum likelihood (REML), meta’s default and Pooled’s, performs better in most simulation studies. Paule-Mandel is another well-regarded choice.</p>
+        <p>The Hartung-Knapp adjustment computes the confidence interval of the pooled effect with a t distribution and a variance estimate that reflects how much the studies disagree. It usually gives wider, more honest intervals than the classic method. But it can be too narrow when τ² is zero, and extremely wide with only two studies.</p>
+        <p class="do">What to do: keep REML unless your protocol says otherwise. Use Hartung-Knapp when you have more than two studies and τ² is above zero; otherwise Pooled shows the classic interval and says so. With three studies, report the classic interval as well and compare them. Name the τ² estimator and the interval method in your methods; the R script shows both.</p>
+      </article>
+
+      <article id="measures">
+        <h2>Choosing an effect measure</h2>
+        <p><b>Binary outcomes.</b> Risk ratios are easiest to explain to clinicians. Odds ratios have better mathematical properties and suit case-control studies. Risk differences give absolute effects but are often heterogeneous across studies with different baseline risks.</p>
+        <p><b>Continuous outcomes.</b> Use the mean difference when all studies measure the outcome on the same scale, such as QRS duration in milliseconds. Use the standardised mean difference (Hedges’ g) when studies use different scales for the same concept, such as different pain scores.</p>
+        <p><b>Single proportions.</b> meta’s default, a logit transformation pooled with a random intercept logistic model (GLMM), handles proportions near 0% or 100% well. The Freeman-Tukey transformation was popular but can give seriously misleading back-transformed results (Schwarzer and colleagues, 2019), so use it only if you have a reason.</p>
+        <p><b>Ratios from papers.</b> When studies report a hazard ratio with a 95% CI, Pooled pools the log ratio and works out each standard error from the confidence interval, as meta’s <code>metagen()</code> does. Enter the ratio itself, not its logarithm.</p>
+        <p><b>Single means.</b> When each study measures one group, Pooled pools the means as reported. For values that are always above 0 and skewed, such as length of stay, choose the log mean.</p>
+        <p><b>Correlations and rates.</b> These have notes of their own, right after this one.</p>
+        <p class="do">What to do: choose the measure in your protocol, before you see the results. If you pool odds ratios or risk ratios, give the absolute effect as well, because it shows what the result means for patients. Convert works it out from a control risk.</p>
+      </article>
+      <article id="correlations">
+        <h2>Pooling correlations</h2>
+        <p>A correlation (r) says how closely two measurements go together in the same people. It runs from −1 to 1, and 0 means that they do not rise or fall together in a straight line. Cohen’s rough guide calls 0.1 small, 0.3 medium and 0.5 large, but what counts as large depends on the question.</p>
+        <p>Pooled turns each r into Fisher’s z, pools the z values and turns the result back into r. The reason is that the standard error of r depends on r itself: a strong correlation looks more precise than a weak one from the same number of people. The standard error of z depends only on the number of people. That is also why Pooled runs no funnel plot test on untransformed correlations.</p>
+        <p class="do">What to do: enter r and the number of people for each study, and keep Fisher’s z unless your protocol says otherwise. Pool one kind of correlation, and leave out values that were adjusted for other factors. If a questionnaire scores in the opposite direction from the others, change the sign of its r. A correlation does not show that one thing causes the other.</p>
+      </article>
+
+      <article id="rates">
+        <h2>Event rates and time at risk</h2>
+        <p>A risk counts the people who had an event. A rate counts the events and divides them by the time people were followed, such as 4 infections per 1,000 catheter days. Use a rate when follow-up differs between people or groups, or when the same person can have the event more than once.</p>
+        <p>With two groups, Pooled pools the incidence rate ratio: the rate in one group divided by the rate in the other. The unit of time cancels out, so one study can count in days and another in years. A rate difference, or the rate of a single group, keeps its unit, so every study must use the same one.</p>
+        <p>A rate treats 100 people followed for 1 year like 10 people followed for 10 years. That is fair only if the risk stays about the same over time. A study with no events in either group says nothing about a ratio, but the random-effects result still counts it, with half an event added to each group. Pooled warns you when your table has such a study.</p>
+        <p class="do">What to do: take the number of events and the total time at risk of each group from the paper. The number of people is not the time at risk. If people can have several events, do not enter the number of events as if it were the number of people who had one. Say in your methods which unit of time you used.</p>
+      </article>
+
+      <article id="zero">
+        <h2>Zero cells</h2>
+        <p>A study with no events in one arm has an undefined odds or risk ratio. By default meta adds 0.5 to every cell of such a study (a continuity correction) so it can still contribute. Studies with no events in either arm carry no information about a ratio and are left out of the pooled odds or risk ratio; they still count toward a risk difference.</p>
+        <p class="do">What to do: if several studies have zero cells, mention the correction in your methods. When events are rare (below about 1%), repeat the analysis with the Peto odds ratio, as long as the groups are similar in size and the effect is not very large. Avoid the risk difference for rare events: its intervals are too wide and it can miss real effects.</p>
+      </article>
+
+      <article id="funnel">
+        <h2>Funnel plots and Egger’s test</h2>
+        <p>A funnel plot shows each study’s estimate against its precision. Without bias, the points form a symmetrical funnel: small studies scatter widely, large ones cluster near the pooled effect. A missing corner, usually small studies with null results, can suggest publication bias, but asymmetry also has other causes, including genuine differences between small and large studies.</p>
+        <p>Egger’s test checks for asymmetry statistically. It has very low power with few studies, so the Cochrane Handbook advises against funnel-plot tests with fewer than ten studies. Pooled shows the funnel plot for any number of studies but runs a test only from ten. The Handbook also advises against the original Egger test for odds ratios and standardised mean differences. These are linked to their own standard errors, so the plot can look asymmetric even when no studies are missing.</p>
+        <p class="do">What to do: name the test you report. It is on the Funnel plot tab, and Pooled picks it from the effect measure: Harbord’s test for odds ratios, Pustejovsky’s for standardised mean differences and Egger’s for the rest. It runs no test on odds ratios taken from papers, because Harbord’s needs the number of events in each group.</p>
+      </article>
+
+      <article id="loo">
+        <h2>Leave-one-out analysis</h2>
+        <p>Leave-one-out repeats the meta-analysis once for each study, leaving that study out. If one study changes the pooled estimate, its significance or the heterogeneity a lot, your conclusion depends on it, and you should say so and examine why that study is different.</p>
+        <p class="do">What to do: report the lowest and highest pooled estimate, and name any study that changes your conclusion. Do not drop a study only because it changes the result. Leave one out of the main analysis only for a reason that has nothing to do with its result, such as a high risk of bias.</p>
+      </article>
+      <article id="baujat">
+        <h2>Baujat plot</h2>
+        <p>When I² is high, the Baujat plot helps you find out where the heterogeneity comes from. Each dot is a study. The further right it is, the more it adds to the heterogeneity. The higher it is, the more the pooled result changes when you leave that study out.</p>
+        <p>A study can be far to the right for two reasons: its result is far from the pooled one, or it is so precise that even a modest difference counts. A study near the top right does both things, so look at it first. Some study is always the furthest out, so the plot alone does not show that anything is wrong with it.</p>
+        <p class="do">What to do: open the papers of the studies that stand out. Check the numbers you entered, then compare the patients, doses, follow-up and risk of bias with the other studies. Do not remove a study only because of this plot. If you have another reason to leave it out, show the result with and without it.</p>
+      </article>
+
+      <article id="galbraith">
+        <h2>Galbraith plot</h2>
+        <p>The Galbraith plot, also called a radial plot, shows the studies of your forest plot in another way. Precise studies are on the right. The height is the study’s result divided by its standard error, and the slope of the middle line is the common-effect result. A study that agrees with that result lies close to the line, whatever its size.</p>
+        <p>The two dashed lines leave room for chance. If the studies differed only by chance, about 1 in 20 would lie outside them. When many more do, the studies really differ, and the plot shows you which ones.</p>
+        <p class="do">What to do: count the studies outside the lines and read those papers again, as with the Baujat plot. Being outside is not a mistake, and it is no reason to remove a study. Report I² and τ² as well, because the plot does not replace them.</p>
+      </article>
+
+      <article id="labbe">
+        <h2>L’Abbé plot</h2>
+        <p>The L’Abbé plot is for two groups with events. Each circle is a study: read its event rate in the control group along the bottom, and in the treatment group up the side. Larger circles carry more weight. On the diagonal both groups did equally well. Below it, the event was less common with the treatment.</p>
+        <p>The plot shows how much the studies differ in how common the event was, and whether the effect stays the same. If the circles follow the line of the pooled result from left to right, it does. The line is straight for a risk ratio and curved for an odds ratio.</p>
+        <p class="do">What to do: use the plot to look, not to prove. Be careful when the benefit seems larger where the event is more common. Chance alone can produce that pattern, because the control group’s rate is part of both numbers. For the same reason, do not use the control group’s rate as the covariate in a meta-regression.</p>
+      </article>
+      <article id="subgroups">
+        <h2>Subgroup analysis</h2>
+        <p>Subgroup analysis pools the studies in each group separately, for example trials against observational studies, and then asks whether the pooled effects differ by more than chance would explain (the test for subgroup differences). Add a subgroup column to the table to run it.</p>
+        <p>Read it with care: subgroups are observational comparisons across studies, a difference can come from anything else that differs between the groups, and many subgroup tests will find something by chance. Plan subgroups in your protocol and report every one you looked at.</p>
+        <p class="do">What to do: judge a difference by the test for subgroup differences, not by one subgroup being significant and another not. Treat a difference you did not plan to look for as an idea for later research, not as a finding.</p>
+      </article>
+      <article id="metareg">
+        <h2>Meta-regression</h2>
+        <p>Meta-regression asks whether a number that describes each study, such as publication year, mean age or dose, explains why the studies’ effects differ. Pooled runs metareg() from meta, which uses metafor’s mixed-effects model with the same τ² estimator as your main analysis.</p>
+        <p>The slope says how much the effect changes for each one-unit increase in the covariate, and R² how much of the between-study variance it explains. With fewer than about 10 studies per covariate the test has little power, and like subgroups it is observational: it cannot show cause.</p>
+        <p class="do">What to do: choose one or two covariates in your protocol, with a reason for each. Be careful with averages such as mean age: a pattern across studies may not hold for the patients within them.</p>
+      </article>
+      <article id="trimfill">
+        <h2>Trim-and-fill</h2>
+        <p>Trim-and-fill looks for asymmetry in the funnel plot, imputes the studies that would make it symmetric (drawn as open circles), and recomputes the pooled estimate with them. It is a sensitivity analysis, not a correction: asymmetry can come from real differences between small and large studies, not only from missing studies.</p>
+        <p class="do">What to do: report it beside your main result, never in its place. If the two differ a lot, say that small-study effects, such as missing studies, could have changed your result.</p>
+      </article>
+      <article id="cumulative">
+        <h2>Cumulative meta-analysis</h2>
+        <p>A cumulative meta-analysis adds the studies one at a time and recomputes the pooled estimate at each step. Sorted by year, it shows how the evidence grew, and how much each new study changed the result. Pooled adds the studies in the order of your table, so sort it first.</p>
+        <p class="do">What to do: use it to describe how the evidence grew, not to decide when it became conclusive. Every added study is another look at the data, so the result can become significant by chance along the way. Trial sequential analysis, the next note, allows for this.</p>
+      </article>
+      <article id="tsa">
+        <h2>Trial sequential analysis</h2>
+        <p>Each time a new trial is added and the meta-analysis is updated, there is another chance of a false positive. Trial sequential analysis works out the number of participants a conclusive meta-analysis needs (the required information size, adjusted for heterogeneity) and draws monitoring boundaries that allow for the repeated looks.</p>
+        <p>If the cumulative Z-curve crosses a boundary, the evidence supports an effect even after allowing for repeated looks. That does not settle risk of bias or differences between the studies. If it has not crossed, and the information size is not yet reached, there is not enough evidence yet. The answer depends heavily on the smallest effect worth detecting, so choose it from clinical reasoning before looking at the data. Pooled uses the RTSA package by Anne Lyngholm Soerensen and Markus Harboe Olsen, which implements the trial sequential analysis method of Wetterslev, Thorlund, Brok and Gluud.</p>
+        <p class="do">What to do: plan it in your protocol and report it as a secondary analysis. The Cochrane Handbook discourages it in most reviews and says not to base your main conclusions on it.</p>
+      </article>
+      <article id="nma">
+        <h2>Network meta-analysis</h2>
+        <p>A network meta-analysis compares three or more treatments at once, combining direct evidence (trials that compared two treatments head to head) with indirect evidence through common comparators. Enter one row per arm: each study has a row for each treatment it included. Pooled runs the netmeta package by Gerta Rücker, Guido Schwarzer and colleagues, which uses the frequentist graph-theoretical method. The Colourful look gives each treatment its own colour, the same in the network graph and the forest plot.</p>
+        <p>P-scores rank the treatments from 0 to 1; they are the frequentist analogue of SUCRA, and say nothing about the size of the differences, so always read them with the estimates. The league table gives every pair. Network meta-analysis assumes consistency: that direct and indirect evidence agree. Check it with the test between designs and the node-splitting table, and look for clinical reasons if they disagree.</p>
+        <p>It also assumes transitivity: apart from the treatments they compare, the trials should be alike, on average, in everything that could change the effect. Ask whether the patients in any one trial could have been in any of the others.</p>
+        <p class="do">What to do: compare the trials’ patients, doses and settings before you run the network. Report the estimates with their intervals, not the ranking alone. If the consistency test finds no disagreement, do not take that as proof that the evidence agrees: these tests have little power.</p>
+      </article>
+      <article id="from-paper">
+        <h2>Finding results in a paper</h2>
+        <p>The numbers you need can be in a table, in a sentence or only in a figure. Many results are printed in just one of these places, so read the whole paper, its supplement and any other report of the same study. A study counts once, however many papers describe it.</p>
+        <p>My Data, in the account menu once you sign in, keeps your results by study and outcome. Each number can keep its source: the page, the table and the words of the paper. Whoever checks your work can then find it at once.</p>
+        <p class="do">What to do: before you add a result, check in the paper which group and time point it belongs to, whether the number beside it is an SD, an SE or the quartiles (IQR), and how many people were analysed. That can be fewer than were randomised. If a result you need is missing, ask the authors.</p>
+      </article>
+      <article id="from-graph">
+        <h2>Reading numbers off a graph</h2>
+        <p>Some results are only in a figure. In Graph Reader you mark two numbers on the axis, which sets the scale, and then click each point and the end of its error bar. The Cochrane Handbook calls software more convenient and accurate than a ruler or judging by eye.</p>
+        <p>Look closely at the error bars. They can show the SD, the SE or a 95% confidence interval, and only the text under the figure or the methods can tell you which. A reading is also only as fine as the picture. Error bars are short, so an SD read from them is less exact than a mean.</p>
+        <p class="do">What to do: use the sharpest copy of the figure, and mark two numbers that are far apart. If the paper does not say what the bars show, ask the authors. Say in your methods which results came from figures, and repeat the analysis without them.</p>
+      </article>
+      <article id="medians">
+        <h2>Medians, standard errors and confidence intervals</h2>
+        <p>A meta-analysis of means needs three numbers from each group: the mean, the standard deviation (SD) and the number of people. The SD describes how much people differ from each other. The standard error (SE) describes how precisely the mean is known: it is the SD divided by the square root of the number of people. So the SE is the smaller of the two, and entering an SE as an SD gives a study far too much weight.</p>
+        <p>A confidence interval for one group’s mean holds the same information as the SE, so the calculator on the Convert page can turn either into the SD. A median with its quartiles or range gives only an estimate. The usual methods assume the data are roughly symmetric, and papers often report a median because they are not.</p>
+        <p class="do">What to do: check in the paper whether ± means SD or SE. Say in your methods which numbers you converted and how. When Pooled warns that a median looks skewed, try a method for skewed data, or repeat the analysis without that study.</p>
+      </article>
+      <article id="many-studies">
+        <h2>Converting many studies the same way</h2>
+        <p>When several studies report medians, or standard errors, convert them all by the same method. Otherwise part of the difference between the studies can come from how you converted them.</p>
+        <p>Every calculator on the Convert page can work on many studies at once. Choose Many at once, paste one row per study from Excel, and the result appears beside each row. The choices above the table, such as the method, count for every row. Use one table for each kind of number: one for medians, one for standard errors.</p>
+        <p class="do">What to do: look at every row that Pooled marks before you copy the results. Download the CSV too, because it names the method used in each row. Then repeat the analysis without the studies whose mean or SD is only an estimate.</p>
+      </article>
+      <article id="baseline">
+        <h2>Change from baseline</h2>
+        <p>Some papers give the mean and SD at the start and at the end, but not the SD of the change. That SD depends on the correlation, r: how closely each person’s two measurements go together. The higher r is, the smaller the SD of the change, and the more weight the study gets.</p>
+        <p>If a study gives the SD at the start, at the end and of the change, Pooled can work out its r, and you can use it for similar studies. Otherwise r is an assumption. Pooled starts at 0.5, a common choice, but no single value is right for every outcome. An r of 0 treats the start and the end as unrelated, which usually makes the SD of the change too large.</p>
+        <p class="do">What to do: in a randomised trial, you can often avoid the problem by comparing the final values instead. If you assume r, say so and repeat the analysis with 0.2, 0.5 and 0.8; the R script you download from My Data does this for you. You can pool changes and final values together as mean differences, but not as standardised mean differences.</p>
+      </article>
+      <article id="hazard">
+        <h2>Hazard ratios from papers and curves</h2>
+        <p>A hazard ratio compares how quickly an event, such as death or relapse, happens in two groups during follow-up. It is not a risk ratio, and a single hazard ratio assumes that the difference between the groups stays about the same over time.</p>
+        <p>The best source is the hazard ratio with its confidence interval. Without the interval, Pooled can work from log-rank results, or from the hazard ratio with the number of events or a p value. A survival curve is the last resort. Graph Reader can read one and rebuild an approximate list of patients, but the result depends on a clear figure and on the numbers at risk printed below it.</p>
+        <p class="do">What to do: use the most direct source each paper gives, and record which one it was. Check which group each ratio compares with which, so that a value below 1 means the same thing in every study. If some results come from curves, repeat the analysis without them.</p>
+      </article>
+      <article id="risk-numbers">
+        <h2>Numbers at risk under a curve</h2>
+        <p>The small numbers under a Kaplan-Meier curve say how many people were still being followed at each time. They are not survival. They fall when someone has the event, and also when someone’s follow-up ends without it.</p>
+        <p>They matter when you work out a hazard ratio from a curve. In the study that introduced the usual method, the rebuilt hazard ratios were close to the real ones when the paper gave the numbers at risk. When it gave neither these nor the total number of events, they were too far off to use.</p>
+        <p>Once you have clicked both curves in Graph Reader, Pooled reads the numbers at risk from the picture. It follows each line by its colour. Both can go wrong: a row can land beside the wrong group, and a line can jump to the other one where the two touch. Swap the two rows puts the first right, and Correct this line the second.</p>
+        <p class="do">What to do: compare every number at risk with the paper, and check that each row is with its group. Then look along both lines, above all where they touch. If the paper gives no numbers at risk, repeat the analysis without that study. If it reports the hazard ratio with its interval, use that instead.</p>
+      </article>
+      <article id="survival-at">
+        <h2>Survival at one point in time</h2>
+        <p>Papers often give survival at one or two times, such as 5 years, and each paper chooses its own. A Kaplan-Meier curve shows it at every time, so you can read the same time from each study. In Graph Reader you type any time, even one without a mark on the axis.</p>
+        <p>The curve allows for people who left the study early, so the percentage is an estimate, not a count. Its right-hand end is the least certain, because few people are still followed there. With the numbers at risk, Pooled adds the interval and says how many people are left.</p>
+        <p>Survival can never rise, so one point clicked too low holds down everything after it. Pooled points out such places, and you decide whether to leave them out. If you have values of your own, you can also draw their curve over the study’s and see how far apart the two are.</p>
+        <p class="do">What to do: choose the time in your protocol, before you see the results. Do not turn the percentage into a number of events unless you know what happened to everyone up to that time. To compare the groups over the whole follow-up, use the hazard ratio.</p>
+      </article>
+      <article id="several">
+        <h2>One study, several results</h2>
+        <p>An analysis should count each person once. A study that reports an outcome at 6 and at 12 months measured the same people twice, so only one of those results belongs in an analysis. Pooled takes the study’s first row unless you choose another.</p>
+        <p>A trial with two treatment groups and one control group raises the same problem. If you compare each treatment with the control and pool both results, the control group counts twice. The Cochrane Handbook recommends combining the treatment groups into one in most cases. Splitting the control group between them only partly solves it. If you want to compare the treatments with each other, use a network meta-analysis.</p>
+        <p class="do">What to do: choose the time point in your protocol, before you see the results. To combine two groups, for events or for means, use Several subgroups on the Convert page. If Pooled warns about a shared control group, deal with it before you pool.</p>
+      </article>
+      <article id="two-people">
+        <h2>Comparing two people’s extraction</h2>
+        <p>It is easy to make a slip when you copy numbers from papers. The Cochrane Handbook says that at least two people should extract the outcome data independently, so neither sees the other’s numbers first.</p>
+        <p>Open both files on the Compare page. Pooled matches the sheets, the studies and the columns, and shows every value that differs. A difference is not always a slip: one person may have taken another time point, or the SE instead of the SD. So Pooled never chooses for you.</p>
+        <p>It also shows how often the two files agree. That does not tell you the numbers are right, because two people can make the same mistake. For that, check the sheet against the articles, as in the next note.</p>
+        <p class="do">What to do: decide in your protocol how you will settle differences. Go back to the paper for each one and write down the reason. If you still cannot agree, ask a third person or the authors. Report how many people extracted the data, and whether they worked independently.</p>
+      </article>
+      <article id="in-articles">
+        <h2>Checking a sheet against the articles</h2>
+        <p>Two people can make the same slip, so compare your sheet with the papers too. On the Compare page, add the articles as PDF or Word files, and Pooled looks for every number of your sheet in the article of its study. One sheet is enough, and the articles are not sent anywhere.</p>
+        <p>A number that is not found can still be right. The paper may print a median where your sheet has a mean, or the values before and after where your sheet has the change. Pooled tries the usual conversions and shows the printed numbers, the method and any correlation it assumed. If a value is only in a graph, you can read the graph there and compare the two.</p>
+        <p>A number that is found can still be wrong. It may belong to another group, outcome or time point, and a short number such as 14 is often printed somewhere by chance. Pooled cannot search a scan that has no text, and it tells you when an article is one.</p>
+        <p class="do">What to do: open the place in the article for every number that is not found, and for all the numbers of your main outcome. Correct the sheet only after you have read the paper. The check does not replace a second person, because it cannot tell whether a number answers your question.</p>
+      </article>
+      <article id="figure-data">
+        <h2>Choosing what a figure shows</h2>
+        <p>A good forest plot lets readers check it. It shows each study’s own numbers, its effect with the interval, the pooled result, and how much the studies disagree. Under Customise, Data shown lets you choose the columns and the lines under the plot. A theme changes only the look, never the data.</p>
+        <p>You can put several outcomes in one figure, with a panel for each. Every panel shows the same data as its plot alone, and the outcomes are not pooled together. Panels can share one x-axis only when they are on the same scale. A ratio and a difference in days cannot.</p>
+        <p class="do">What to do: keep the studies’ numbers and the heterogeneity line unless the journal asks you to leave them out. Say in the legend which effect measure and model you used, and which side favours which treatment. Show every outcome you planned, whatever its result.</p>
+      </article>
+      <article id="wording">
+        <h2>Wording the result for your article</h2>
+        <p>Under each analysis, Pooled writes a paragraph that you can copy into your article. It gives the numbers with their 95% confidence intervals. It never calls a result significant, because the Cochrane Handbook advises against that word: the size of the effect and the width of the interval tell readers more.</p>
+        <p>An interval that includes no effect does not show that a treatment does not work. If it is wide, the treatment could help or harm, and you do not know which. Only a narrow interval close to no effect supports saying that there is little or no difference.</p>
+        <p>The Handbook also ties the words to how certain the evidence is. With high certainty a treatment “reduces” deaths, with moderate certainty it “probably reduces” them, and with low certainty it “may reduce” them. Pooled does not know the certainty, so its text leaves this to you.</p>
+        <p class="do">What to do: read the copied text beside your result, and change the words to fit your question. Add how large an effect matters to patients, the risk of bias in the studies and the certainty of the evidence. Then imagine that the result pointed the other way. If you would word it differently, change it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" data-view="about" aria-labelledby="about-h" hidden>
+  <div class="band doc">
+    <div class="doc-in">
+      <h1 id="about-h">About Pooled</h1>
+      <p class="lede">Pooled is a free meta-analysis tool for people writing their first systematic review who need a correct forest plot without learning R first, and for R users who want a quick check or a starting script.</p>
+
+      <h2>How the numbers are produced</h2>
+      <p>For an analysis, Pooled does no statistics of its own. It writes your data and settings as an R script that calls the meta package (netmeta for network meta-analysis, metafor through meta for meta-regression, RTSA for trial sequential analysis), runs that script in R compiled to WebAssembly (webR), and shows what meta returns. The script on the R script tab is the one that ran.</p>
+      <p>The Convert page is different: its formulas run in Pooled’s own code, and each one is tested against R, the Cochrane Handbook’s formulas or the original paper. The McGrath and Cai methods run in R’s estmeansd package.</p>
+      <p class="versions" id="about-versions">R and meta versions appear here once R has started.</p>
+
+      <h2>How it is checked</h2>
+      <p>Each data type is tested against the same data run directly through meta: the pooled estimate, its confidence interval, τ², I² and Q must match to six decimal places, as must each setting combination (effect measure, common vs random, REML vs DerSimonian-Laird, Hartung-Knapp on or off).</p>
+
+      <h2>Privacy</h2>
+      <p>R runs inside your browser. The data you enter is not sent to a server unless you choose to save an analysis to your account. Otherwise it is stored only as a draft on this device, if your browser allows it, so a reload does not lose your table. The <a href="#privacy">privacy notice</a> has the details.</p>
+
+      <h2>How to cite</h2>
+      <p>Please cite the meta package, which does the analysis:</p>
+      <blockquote>Balduzzi S, Rücker G, Schwarzer G. How to perform a meta-analysis with R: a practical tutorial. <i>Evidence-Based Mental Health</i>. 2019;22:153–160.</blockquote>
+      <p>For a network meta-analysis, also cite the netmeta package (Rücker G, Krahn U, König J, Efthimiou O, Davies A, Papakonstantinou T, Schwarzer G. netmeta: Network Meta-Analysis using Frequentist Methods; R package), and for a trial sequential analysis the RTSA package (Lyngholm Soerensen A, Harboe Olsen M. RTSA: Trial Sequential Analysis for Error Control and Inference in Sequential Meta-Analyses; R package). The R script tab names the versions that ran.</p>
+      <p>And, if you wish, R itself (R Core Team, R: A language and environment for statistical computing) and Pooled by name.</p>
+
+      <h2>Who built it</h2>
+      <p>Pooled was built by Ahmed as an open tool for students and junior doctors doing systematic reviews.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MY ANALYSES ============ -->
+<section class="view" data-view="library" aria-labelledby="lib-h" hidden>
+  <div class="band doc lib">
+    <div class="doc-in lib-in">
+      <p class="kicker">Your account</p>
+      <h1 id="lib-h">My analyses</h1>
+      <div id="lib-root" data-no-i18n aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="view" data-view="profile" aria-labelledby="prof-h" hidden>
+  <div class="band doc lib">
+    <div class="doc-in lib-in">
+      <p class="kicker">Your account</p>
+      <h1 id="prof-h">Profile</h1>
+      <div id="prof-gate" data-no-i18n></div>
+      <section class="lib-account" id="lib-account" aria-label="Account details" hidden>
+        <dl>
+          <div><dt>Email</dt><dd id="lib-acc-email" data-no-i18n></dd></div>
+          <div><dt>Plan</dt><dd id="lib-acc-plan" data-no-i18n>Free plan</dd></div>
+          <div><dt>Sign-in</dt><dd id="lib-acc-via" data-no-i18n></dd></div>
+          <div><dt>Saved analyses</dt><dd id="lib-acc-used" data-no-i18n><a href="#library">My analyses</a></dd></div>
+        </dl>
+        <div class="lib-acc-acts">
+          <button class="btn sm" type="button" data-lib="password">Change password</button>
+          <button class="btn sm" type="button" data-lib="signout">Sign out</button>
+          <button class="btn sm" type="button" data-lib="signout-all">Sign out on all devices</button>
+        </div>
+        <p class="fld-hint">Left Pooled open on another computer? Sign out on all devices ends it there too. A page that is open there now can keep working for a short time.</p>
+        <div class="lib-danger">
+          <h2>Delete account</h2>
+          <p>Deletes your account and every analysis and project saved in it. This cannot be undone.</p>
+          <button class="btn sm danger" type="button" data-lib="delete-account">Delete account</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="view" data-view="feedback" aria-labelledby="fb-h" hidden>
+  <div class="band doc lib">
+    <div class="doc-in lib-in">
+      <p class="kicker">Your account</p>
+      <h1 id="fb-h">Feedback</h1>
+      <div id="fb-gate" data-no-i18n></div>
+      <form id="fb-form" class="fb" novalidate hidden>
+        <p class="lede">Ask a question, or tell us what would make Pooled better for you.</p>
+        <fieldset>
+          <legend class="fld-l">What are you sending?</legend>
+          <label class="cp-pick"><input type="radio" name="kind" value="question" checked><span>A question</span></label>
+          <label class="cp-pick"><input type="radio" name="kind" value="suggestion"><span>A suggestion</span></label>
+        </fieldset>
+        <div class="fld">
+          <label class="fld-l" for="fb-text">Your message</label>
+          <textarea id="fb-text" rows="8" dir="auto" aria-describedby="fb-hint fb-err"></textarea>
+          <p class="fld-hint" id="fb-hint">Leave out anything that could identify a patient.</p>
+        </div>
+        <p class="auth-err" id="fb-err" role="alert" hidden></p>
+        <div class="fb-end">
+          <button class="btn primary" type="submit" id="fb-go">Send</button>
+          <p class="fld-hint" id="fb-from" data-no-i18n></p>
+        </div>
+      </form>
+      <div class="lib-gate" id="fb-done" tabindex="-1" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M16 24.5l6 6 11-12"/></svg>
+        <h2>Thank you, your message is sent</h2>
+        <p id="fb-done-p" data-no-i18n></p>
+        <div class="cta"><button class="btn ghost" type="button" id="fb-again">Send another</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section class="view" data-view="privacy" aria-labelledby="priv-h" hidden>
+  <div class="band doc">
+    <div class="doc-in">
+      <h1 id="priv-h">Privacy notice</h1>
+      <p class="lede">Pooled works without an account. If you create one, this is what is stored, where, and how to remove it.</p>
+
+      <h2>Without an account</h2>
+      <p>The analysis runs in R inside your browser. Your table, settings and plots are not sent to any server. A draft is kept on this device so a reload does not lose your work; clearing your browser’s site data removes it. Papers you open on the Convert page also stay on this device, until you remove them there. So do figures, unless you save a project to your account.</p>
+
+      <h2>With an account</h2>
+      <p>We store your email address, your password in hashed form (never readable, even by us), the analyses and projects you choose to save to your account, and your plan. What you do not save stays only in your browser, where each account has its own My Data, Analyze page and calculators.</p>
+      <p>A project holds your extraction table and the pictures of its figures. It never holds the papers, only the page and place of each number. From a figure you read on a page of a paper, only the part around the graph is saved.</p>
+      <p>Accounts, saved analyses and projects are held by Supabase, our database provider. The database only lets you read, change or delete your own; nobody else signed in to Pooled can see them.</p>
+      <p>If you sign in with Google, Google tells us your email address and name. We do not get your Google password or access to anything else in your Google account.</p>
+      <p>When you send a message from the Feedback page, it goes with your email address to our mailbox at Google (Gmail). Resend, a mail service, carries it there and keeps a copy for 30 days. Our database notes only that you sent one and when, to limit how many can be sent. Deleting your account does not delete messages you have sent; write to us and we will delete them.</p>
+
+      <h2>What we do not do</h2>
+      <p>No advertising, and we do not sell or share your data. Pooled sets no cookies; your session and preferences are kept in your browser’s local storage.</p>
+
+      <h2>Other services the page uses</h2>
+      <p>Like most websites, the page loads files from other services, which see your IP address when it does: fonts from Google Fonts, and R, its packages and program code (including Tesseract.js, when you read survival curves) from jsDelivr and the R-universe/webR repositories. They do not see your data.</p>
+
+      <h2>Deleting your data</h2>
+      <p>Delete any saved analysis from My analyses and any saved project from My Data, or delete your whole account under Profile: your account, everything saved in it and its data in the browser you use are removed at once. You cannot undo this. The pictures of a deleted project are removed a few seconds later. If you close the page before that, they are removed when you open My Data again, a day or more after they were saved.</p>
+      <p>Every night we make a locked copy of the accounts and everything saved in them, in case the database is ever lost. What you delete stays in those copies for up to 30 days, then it is gone from them too. GitHub stores the copies and cannot open them.</p>
+
+      <h2>Questions</h2>
+      <p>Write to <a href="mailto:pooledmeta@gmail.com">pooledmeta@gmail.com</a>, use the <a href="#feedback">Feedback page</a> when you are signed in, or open an issue on <a href="https://github.com/pooled-app/pooled-app.github.io/issues" rel="noopener">Pooled’s GitHub page</a>, which anyone can read.</p>
+      <p class="fine">Last updated 29 December 2026.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span class="brand small"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</span>
+    <p>الإحصاءات بحزمة meta للغة R. وR في المتصفح بواسطة webR.</p>
+    <nav aria-label="تذييل الصفحة"><a href="#analyze">التحليل</a><a href="#convert">التحويل</a><a href="#data" data-for="in">بياناتي</a><a href="#graph">قارئ الرسوم</a><a href="#compare">مقارنة استخراج البيانات</a><a href="#learn">تعلّم</a><a href="#about">حول</a><a href="#feedback" data-for="in">الملاحظات</a><a href="#privacy">الخصوصية</a></nav>
+    <nav class="foot-guides" id="foot-guides" aria-label="أدلة"><a href="/ar/hazard-ratio-from-kaplan-meier-curve/">نسبة المخاطر من منحنى البقاء</a><a href="/ar/median-iqr-to-mean-sd/">من الوسيط إلى المتوسط والانحراف المعياري</a><a href="/ar/forest-plot-maker/">رسم مخطط الغابة</a><a href="/ar/network-meta-analysis/">التحليل التلوي الشبكي عبر الإنترنت</a><a href="/ar/graph-digitizer/">استخراج الأرقام من الرسوم البيانية</a><a href="/ar/trial-sequential-analysis/">تحليل التجارب المتتابعة</a></nav>
+  </div>
+</footer>
+
+<!-- a plot at full size, with zoom (assets/viewer.js) -->
+<dialog id="plot-viewer" class="pv" aria-labelledby="pv-title">
+  <div class="pv-head">
+    <h2 id="pv-title">Plot</h2>
+    <div class="pv-tools" role="group" aria-label="Zoom">
+      <button class="btn sm" type="button" data-pv="out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+      <span class="pv-pct" aria-live="polite">100%</span>
+      <button class="btn sm" type="button" data-pv="in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      <button class="btn sm" type="button" data-pv="fit" title="Fit to the window (0)">Fit</button>
+      <button class="btn sm" type="button" data-pv="actual" title="Actual size (1)">100%</button>
+      <button class="btn sm pv-x" type="button" data-pv="close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    </div>
+  </div>
+  <div class="pv-stage"><div class="pv-canvas plate"></div></div>
+  <p class="pv-hint pv-hint-desk">Ctrl + scroll to zoom; drag to move around.</p>
+  <p class="pv-hint pv-hint-phone">Turn your phone sideways for a larger view; use + to zoom and drag to move around.</p>
+</dialog>
+
+<!-- text fallback when a download is blocked -->
+<dialog id="dlg-text" aria-labelledby="dlg-text-h">
+  <form method="dialog" class="dlg">
+    <h2 id="dlg-text-h">Copy this file</h2>
+    <p id="dlg-text-p">This browser did not allow the download. Copy the contents instead.</p>
+    <textarea id="dlg-text-area" rows="10" spellcheck="false" readonly aria-label="File contents"></textarea>
+    <div class="dlg-row">
+      <button class="btn" value="close" type="submit">Close</button>
+      <button class="btn primary" id="dlg-text-copy" type="button">Copy</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- sign in / create account -->
+<dialog id="dlg-auth" class="auth" aria-labelledby="auth-h" data-mode="signin">
+  <div class="auth-in">
+    <button class="dlg-x" type="button" id="auth-x" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+    <div id="auth-main">
+      <div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 4l10 10-10 10L4 14z"/></svg><span>Pooled</span></div>
+      <h2 id="auth-h" data-no-i18n>Sign in</h2>
+      <p class="auth-sub" id="auth-sub" data-no-i18n></p>
+      <p class="auth-why" id="auth-why" data-no-i18n hidden></p>
+      <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Account">
+        <button type="button" role="tab" data-m="signin" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" data-m="signup" aria-selected="false">Create account</button>
+      </div>
+      <button class="btn google" id="auth-google" type="button" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>Continue with Google</button>
+      <div class="auth-or" id="auth-or" hidden><span>or with email</span></div>
+      <form id="auth-form" novalidate>
+        <label class="fld" id="auth-f-email"><span class="fld-l">Email</span><input type="email" id="auth-email" autocomplete="email" inputmode="email" spellcheck="false" dir="ltr" required></label>
+        <label class="fld" id="auth-f-old" hidden><span class="fld-l">Current password</span><input type="password" id="auth-old" autocomplete="current-password" dir="ltr"></label>
+        <div class="fld" id="auth-f-pass">
+          <label class="fld-l" for="auth-pass" id="auth-pass-l" data-no-i18n>Password</label>
+          <div class="pw"><input type="password" id="auth-pass" autocomplete="current-password" dir="ltr" required aria-describedby="auth-pass-hint"><button class="pw-eye" id="auth-eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10z"/><circle cx="10" cy="10" r="2.6"/></svg></button></div>
+          <p class="fld-hint" id="auth-pass-hint" data-no-i18n hidden></p>
+        </div>
+        <p class="auth-err" id="auth-err" data-no-i18n role="alert" hidden></p>
+        <button class="btn primary auth-go" id="auth-go" type="submit"><span class="spin" aria-hidden="true"></span><span id="auth-go-t" data-no-i18n>Sign in</span></button>
+        <div class="auth-links">
+          <button class="linkish" type="button" id="auth-forgot">Forgot your password?</button>
+          <button class="linkish" type="button" id="auth-back" hidden>Back to sign in</button>
+        </div>
+      </form>
+      <p class="auth-legal" id="auth-legal" hidden>Accounts are optional: Pooled works fully without one. See the <a href="#privacy">privacy notice</a> for what we store.</p>
+    </div>
+    <div class="auth-sent" id="auth-sent" hidden>
+      <svg class="auth-env" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="M7 13l17 13 17-13"/></svg>
+      <h2>Check your email</h2>
+      <p id="auth-sent-p" data-no-i18n></p>
+      <p class="auth-why-not" id="auth-sent-why">No mail? You may already have an account. Go back and sign in with your password or with Google.</p>
+      <div class="dlg-row center">
+        <button class="btn" type="button" id="auth-sent-back">Back to sign in</button>
+        <button class="btn primary" type="button" id="auth-resend">Send again</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- which sheet of an Excel file -->
+<dialog id="dlg-sheet" class="pj-ask" aria-labelledby="dlg-sheet-h">
+  <form method="dialog" class="dlg">
+    <h2 id="dlg-sheet-h">Which sheet has your studies?</h2>
+    <p>Only that sheet is read. It takes the place of the table on the page.</p>
+    <ul id="sheet-list" data-no-i18n></ul>
+    <div class="dlg-row"><button class="btn" value="" type="submit">Cancel</button></div>
+  </form>
+</dialog>
+
+<!-- name an analysis -->
+<dialog id="dlg-name" aria-labelledby="dlg-name-h">
+  <form method="dialog" class="dlg">
+    <h2 id="dlg-name-h" data-no-i18n>Save to your account</h2>
+    <label class="fld"><span class="fld-l">Name</span><input type="text" id="name-in" maxlength="200" required></label>
+    <div class="dlg-row">
+      <button class="btn" value="cancel" type="submit" formnovalidate>Cancel</button>
+      <button class="btn primary" id="name-ok" data-no-i18n value="ok" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- delete account -->
+<dialog id="dlg-del" aria-labelledby="dlg-del-h">
+  <form method="dialog" class="dlg">
+    <h2 id="dlg-del-h">Delete your account?</h2>
+    <p id="del-n" data-no-i18n></p>
+    <p id="del-google" hidden>First sign in with Google again, so that we know it is you. Then you confirm here.</p>
+    <label class="fld" id="del-f-pass" hidden><span class="fld-l">Current password</span><input type="password" id="del-pass" autocomplete="current-password" dir="ltr"></label>
+    <p class="auth-err" id="del-err" data-no-i18n role="alert" hidden></p>
+    <div class="dlg-row">
+      <button class="btn" value="cancel" type="submit">Keep my account</button>
+      <button class="btn danger-fill" id="del-go" value="ok" type="submit" data-no-i18n>Delete account</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="toast-a" hidden></button></div>
+<div class="drop" id="drop" hidden><div><b>Drop to open</b><span>A saved Pooled analysis, or an Excel or CSV file of your studies</span></div></div>
+
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>

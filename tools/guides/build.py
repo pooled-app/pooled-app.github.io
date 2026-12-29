@@ -21,14 +21,14 @@ for g in GUIDES:   # a missing translation or step stops the build
 
 
 def alternates(slug, tag='<link rel="alternate" hreflang="{}" href="{}">'):
-    return '\n'.join(tag.format(c, f'{SITE}/{d}{slug}/') for c, d in [(c, d) for c, _, d in LANGS] + [('x-default', '')])
+    return '\n'.join(tag.format(c, f'{SITE}/{d}{slug}') for c, d in [(c, d) for c, _, d in LANGS] + [('x-default', '')])
 
 
 def page(g, i):
     code, _, folder = LANGS[i]
     L = {k: v[i] for k, v in LABELS.items()}
     title, desc, slug = f"{g['title'][i]} | Pooled", escape(g['desc'][i]), g['slug']
-    url = f'{SITE}/{folder}{slug}/'
+    url, home = f'{SITE}/{folder}{slug}/', f'/{folder}' if folder else '/?lang=en'   # ?lang=en: / alone follows the visitor's earlier choice
     figure = ''
     if 'img' in g:
         src, w, h = g['img']
@@ -36,7 +36,7 @@ def page(g, i):
     here = lambda n: ' aria-current="page"' if n == i else ''
     langs = ''.join(f'<a href="/{d}{slug}/" lang="{c}" hreflang="{c}"{here(n)}>{name}</a>' for n, (c, name, d) in enumerate(LANGS))
     steps = '\n'.join(f'<li>{s}</li>' for s in g['steps'][i])
-    more = '\n'.join(f'<h2>{h[i]}</h2>\n<p>{p[i].replace("{L}", code).replace("{G}", "/" + folder)}</p>' for h, p in g['more'])
+    more = '\n'.join(f'<h2>{h[i]}</h2>\n<p>{p[i].replace("/?lang={L}", home).replace("{G}", "/" + folder)}</p>' for h, p in g['more'])
     others = ''.join(f'<li><a href="/{folder}{o["slug"]}/">{o["link"][i]}</a></li>' for o in GUIDES if o is not g)
     return f'''<!DOCTYPE html>
 <!-- Written by tools/guides/build.py from tools/guides/text.py: do not edit by hand. -->
@@ -54,7 +54,7 @@ def page(g, i):
 <meta property="og:image" content="{SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
-{alternates(slug)}
+{alternates(slug + '/')}
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -70,13 +70,13 @@ def page(g, i):
 </head>
 <body>
 <header>
-<a class="brand" href="/?lang={code}"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<a class="brand" href="{home}"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
 <nav aria-label="{L['lang']}">{langs}</nav>
 </header>
 <main>
 <h1>{g['h1'][i]}</h1>
 <p class="lede">{g['lede'][i]}</p>
-<a class="btn" href="/?lang={code}{g['go'][0]}">{g['go'][1][i]}</a>
+<a class="btn" href="{home}{g['go'][0]}">{g['go'][1][i]}</a>
 <p class="fine">{L['free']}</p>{figure}
 <p class="out"><b><bdi>{g['out'][0]}</bdi></b> <span>{g['out'][1][i]}</span></p>
 <h2>{L['how']}</h2>
@@ -87,7 +87,7 @@ def page(g, i):
 <h2>{L['more']}</h2>
 <ul class="next">{others}</ul>
 </main>
-<footer><a href="/?lang={code}">{L['foot']}</a><a href="/?lang={code}#about">{L['about']}</a></footer>
+<footer><a href="{home}">{L['foot']}</a><a href="{home}#about">{L['about']}</a></footer>
 </body>
 </html>
 '''
@@ -95,7 +95,7 @@ def page(g, i):
 
 def sitemap():
     tag = '<xhtml:link rel="alternate" hreflang="{}" href="{}"/>'
-    urls = [f'<url><loc>{SITE}/</loc></url>'] + [f"<url><loc>{SITE}/{d}{g['slug']}/</loc>\n{alternates(g['slug'], tag)}</url>" for g in GUIDES for _, _, d in LANGS]
+    urls = [f'<url><loc>{SITE}/{d}{p}</loc>\n{alternates(p, tag)}</url>' for p in [''] + [g['slug'] + '/' for g in GUIDES] for _, _, d in LANGS]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n'
 
 

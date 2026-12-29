@@ -17,18 +17,18 @@
 <meta property="og:image:alt" content="“From the figure in the paper to the forest plot.” beside two survival curves and a forest plot of seven trials.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pooled-app.github.io/">
-<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/?lang=en">
-<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/?lang=tr">
-<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/?lang=ar">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/">
 <link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
 <!-- What this page may load and run. Anything else is refused by the browser, so text slipped into the page cannot run as code.
      'unsafe-eval' is there because R (webR) does not start without it. No code of Pooled uses eval.
      Changed one of the scripts written in this page, or a library's version? Its code here (sha256-…, or sha384-… in the importmap) has to change too:
      tests/pages.html says which one and prints the new code. README, "What the page may load". -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-trFzQzd4GeDed/FqB0vGGsc9h+5g0ydRSPSD3pnU57s=' 'sha256-hHLZthNkGbc7/m+GGzlhVzeE1wVBkpNxiDimpzRh+Jo=' 'sha256-d8EAnP63zu7Qlqt8T4kxavIMuMim552kHIIH78zvEK8=' 'unsafe-eval' blob: https://cdn.jsdelivr.net/npm/webr@0.6.1/ https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/; worker-src 'self' blob:; connect-src 'self' blob: data: https://oymkrqhxyznjfiyuolie.supabase.co https://shcejmiyvbmicbkrnukf.supabase.co https://cdn.jsdelivr.net https://repo.r-wasm.org https://gateway.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-trFzQzd4GeDed/FqB0vGGsc9h+5g0ydRSPSD3pnU57s=' 'sha256-XgfJwlCuHUydNV7o/GwQSIy4bJrRFjy3uZDaswpGMu4=' 'sha256-ABoG7M5jgMrz7pdKQfkJrmb5B63BBB+UGc3Fzkjl31U=' 'unsafe-eval' blob: https://cdn.jsdelivr.net/npm/webr@0.6.1/ https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/; worker-src 'self' blob:; connect-src 'self' blob: data: https://oymkrqhxyznjfiyuolie.supabase.co https://shcejmiyvbmicbkrnukf.supabase.co https://cdn.jsdelivr.net https://repo.r-wasm.org https://gateway.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'">
 <script type="importmap">
 {"integrity": {
   "https://cdn.jsdelivr.net/npm/webr@0.6.1/dist/webr.js": "sha384-hVVb9SM9V0PokFivGXRjnKUepaCT0IW0RBVRKPkFvufM1tpmwWyaPzS8w3b9nfza",
@@ -37,27 +37,27 @@
   "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.esm.min.js": "sha384-fDdNU3AFf+hEiUiSjD96lSEFawtCYOWQFSrFyHZOkX2jhwuUQKiSOAgWNfuKg4B6"
 }}
 </script>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
 <script>
 /* Light or dark, and the language: apply the saved choices before the page draws, so nothing flashes. */
 (function () {
-  var h = document.documentElement, L = { en: 1, tr: 1, ar: 1 }, l = new URLSearchParams(location.search).get('lang');
+  var h = document.documentElement, L = { en: 1, tr: 1, ar: 1 }, p = /\/(tr|ar)\/(index\.html)?$/.exec(location.pathname), l = p ? p[1] : new URLSearchParams(location.search).get('lang');
   try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') h.dataset.theme = m; } catch (e) {}
   if (!L[l]) { try { l = localStorage.getItem('pooled.lang'); } catch (e) {} }
   if (!L[l]) { l = 'en'; var ls = navigator.languages || [navigator.language || '']; for (var i = 0; i < ls.length; i++) { var b = String(ls[i]).slice(0, 2).toLowerCase(); if (L[b]) { l = b; break; } } }
   h.lang = l; h.dir = l === 'ar' ? 'rtl' : 'ltr';
-  if (l !== 'en') { h.classList.add('i18n-wait'); setTimeout(function () { h.classList.remove('i18n-wait'); }, 3000); }
-  if (l !== 'en') ['home-' + l, l].forEach(function (f) { var p = document.createElement('link'); p.rel = 'modulepreload'; p.href = 'assets/i18n/' + f + '.js'; document.head.appendChild(p); });
+  if (l !== 'en' && (!p || location.hash.length > 1)) { h.classList.add('i18n-wait'); setTimeout(function () { h.classList.remove('i18n-wait'); }, 3000); }
+  if (l !== 'en') ['home-' + l, l].forEach(function (f) { var p = document.createElement('link'); p.rel = 'modulepreload'; p.href = '/assets/i18n/' + f + '.js'; document.head.appendChild(p); });
   if (l === 'ar') { var k = document.createElement('link'); k.rel = 'stylesheet'; k.id = 'ar-fonts'; k.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap'; document.head.appendChild(k); }
 })();
 </script>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="/assets/site.css">
 <script type="module">
 /* Turkish and Arabic: show the home page from its own small dictionary, without waiting for the whole app. */
-import { translateHome } from './assets/i18n.js';
+import { translateHome } from '/assets/i18n.js';
 translateHome();
 </script>
 </head>
@@ -154,7 +154,7 @@ translateHome();
 
   <div class="band curve">
     <div class="wrap split">
-      <figure class="plate"><img src="assets/km-example.png" width="760" height="560" loading="lazy" alt="Survival curves of two groups over 96 months, with the numbers at risk printed below them"><figcaption><span>Survival after surgery for colon cancer, with chemotherapy and without.</span> <a href="https://doi.org/10.1056/NEJM199002083220602" target="_blank" rel="noopener" data-no-i18n><bdi>Moertel et al., N Engl J Med 1990</bdi></a></figcaption></figure>
+      <figure class="plate"><img src="/assets/km-example.png" width="760" height="560" loading="lazy" alt="Survival curves of two groups over 96 months, with the numbers at risk printed below them"><figcaption><span>Survival after surgery for colon cancer, with chemotherapy and without.</span> <a href="https://doi.org/10.1056/NEJM199002083220602" target="_blank" rel="noopener" data-no-i18n><bdi>Moertel et al., N Engl J Med 1990</bdi></a></figcaption></figure>
       <div>
         <h2>The paper shows only the curves? Get the hazard ratio.</h2>
         <p>Open a picture of the figure, mark its axis and click each curve. Pooled follows the lines, reads the numbers at risk and works out the hazard ratio.</p>
@@ -954,7 +954,7 @@ translateHome();
     <span class="brand small"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</span>
     <p>Statistics by the meta package for R. R in the browser by webR.</p>
     <nav aria-label="Footer"><a href="#analyze">Analyze</a><a href="#convert">Convert</a><a href="#data" data-for="in">My Data</a><a href="#graph">Graph Reader</a><a href="#compare">Extraction Comparison</a><a href="#learn">Learn</a><a href="#about">About</a><a href="#feedback" data-for="in">Feedback</a><a href="#privacy">Privacy</a></nav>
-    <nav class="foot-guides" id="foot-guides" aria-label="Guides"><a href="hazard-ratio-from-kaplan-meier-curve/">Hazard ratio from a survival curve</a><a href="median-iqr-to-mean-sd/">Median to mean and SD</a><a href="forest-plot-maker/">Forest plot maker</a><a href="network-meta-analysis/">Network meta-analysis online</a><a href="graph-digitizer/">Graph digitizer</a><a href="trial-sequential-analysis/">Trial sequential analysis</a></nav>
+    <nav class="foot-guides" id="foot-guides" aria-label="Guides"><a href="/hazard-ratio-from-kaplan-meier-curve/">Hazard ratio from a survival curve</a><a href="/median-iqr-to-mean-sd/">Median to mean and SD</a><a href="/forest-plot-maker/">Forest plot maker</a><a href="/network-meta-analysis/">Network meta-analysis online</a><a href="/graph-digitizer/">Graph digitizer</a><a href="/trial-sequential-analysis/">Trial sequential analysis</a></nav>
   </div>
 </footer>
 
@@ -1074,6 +1074,6 @@ translateHome();
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="toast-a" hidden></button></div>
 <div class="drop" id="drop" hidden><div><b>Drop to open</b><span>A saved Pooled analysis, or an Excel or CSV file of your studies</span></div></div>
 
-<script type="module" src="assets/app.js"></script>
+<script type="module" src="/assets/app.js"></script>
 </body>
 </html>

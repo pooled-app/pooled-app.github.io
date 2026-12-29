@@ -752,10 +752,6 @@ en: Cohen’s d = {d}: the difference in SDs, with the pooled SD.
 tr: Cohen d = {d}: birleştirilmiş SS cinsinden fark.
 ar: ‏Cohen’s d = {d}: الفرق مقيسًا بالانحراف المعياري المجمّع.
 
-en: {y}: the mean was {m1} (SD {s1}, n = {n1}) in the {a} group and {m2} (SD {s2}, n = {n2}) in the {b} group. The mean difference was {d} ({ci}; {how}, {stat}, {p}).
-tr: {y}: ortalama, {a} grubunda {m1} (SS {s1}, n = {n1}), {b} grubunda {m2} (SS {s2}, n = {n2}) idi. Ortalama fark {d} bulundu ({ci}; {how}, {stat}, {p}).
-ar: {y}: كان المتوسط {m1} (الانحراف المعياري {s1}، العدد {n1}) في مجموعة {a}، و{m2} (الانحراف المعياري {s2}، العدد {n2}) في مجموعة {b}. وبلغ فرق المتوسطين {d} ({ci}؛ {how}، {stat}، {p}).
-
 # Mann-Whitney
 en: Typical difference, {a} minus {b}
 tr: Tipik fark: {a} eksi {b}
@@ -784,10 +780,6 @@ ar: القيمة الاحتمالية p دقيقة.
 en: The p value comes from the normal approximation with a correction for ties and continuity, because of ties or 50 people or more in a group.
 tr: Eşit değerler ya da bir grupta 50 veya daha fazla kişi olduğu için p değeri, eşitlik ve süreklilik düzeltmeli normal yaklaşımla hesaplandı.
 ar: حُسبت القيمة الاحتمالية p بالتقريب الطبيعي مع تصحيح للقيم المتساوية والاستمرارية، بسبب وجود قيم متساوية أو 50 شخصًا أو أكثر في مجموعة.
-
-en: {y}: the median was {m1} (Q1 to Q3: {q1}, n = {n1}) in the {a} group and {m2} (Q1 to Q3: {q2}, n = {n2}) in the {b} group (Mann-Whitney U = {U}, {p}).
-tr: {y}: medyan, {a} grubunda {m1} (Q1–Q3: {q1}, n = {n1}), {b} grubunda {m2} (Q1–Q3: {q2}, n = {n2}) idi (Mann-Whitney U = {U}, {p}).
-ar: {y}: كان الوسيط {m1} (Q1 إلى Q3: {q1}، العدد {n1}) في مجموعة {a}، و{m2} (Q1 إلى Q3: {q2}، العدد {n2}) في مجموعة {b} (مان-ويتني U = {U}، {p}).
 
 # ANOVA, Kruskal-Wallis
 en: Welch’s ANOVA
@@ -854,14 +846,6 @@ en: Dunn, Holm
 tr: Dunn, Holm
 ar: دَن، هولم
 
-en: {y}: {list}. {how}: {stat}, {p}, η² = {e}.
-tr: {y}: {list}. {how}: {stat}, {p}, η² = {e}.
-ar: {y}: {list}. {how}: {stat}، {p}، ⁦η² = {e}⁩.
-
-en: {y}: {list}. {how}: {stat}, {p}.
-tr: {y}: {list}. {how}: {stat}, {p}.
-ar: {y}: {list}. {how}: {stat}، {p}.
-
 en: {a}, mean {m} (SD {s}, n = {n})
 tr: {a}, ortalama {m} (SS {s}, n = {n})
 ar: {a}، المتوسط {m} (الانحراف المعياري {s}، العدد {n})
@@ -869,10 +853,6 @@ ar: {a}، المتوسط {m} (الانحراف المعياري {s}، العدد
 en: {a}, median {m} (Q1 to Q3: {q}, n = {n})
 tr: {a}, medyan {m} (Q1–Q3: {q}, n = {n})
 ar: {a}، الوسيط {m} (Q1 إلى Q3: {q}، العدد {n})
-
-en: Groups that differed ({post}): {list}.
-tr: Farklı çıkan gruplar ({post}): {list}.
-ar: المجموعات التي اختلفت ({post}): {list}.
 
 en: H, Kruskal-Wallis test
 tr: H, Kruskal-Wallis testi
@@ -923,10 +903,6 @@ en: “{e}” was seen in {p1} of “{a}” ({k1} of {n1}) and in {p2} of “{b}
 tr: “{e}” oranı “{a}” grubunda {p1} ({k1} / {n1}), “{b}” grubunda {p2} ({k2} / {n2}) idi.
 ar: ظهر «{e}» لدى {p1} من «{a}» ({k1} من {n1}) ولدى {p2} من «{b}» ({k2} من {n2}).
 
-en: “{e}” was seen in {k1} of {n1} people ({p1}) in the {a} group and in {k2} of {n2} ({p2}) in the {b} group ({est}; {how}, {p}).
-tr: “{e}”, {a} grubunda {k1} / {n1} kişide ({p1}), {b} grubunda {k2} / {n2} kişide ({p2}) görüldü ({est}; {how}, {p}).
-ar: ظهر «{e}» لدى {k1} من {n1} ({p1}) في مجموعة {a}، ولدى {k2} من {n2} ({p2}) في مجموعة {b} ({est}؛ {how}، {p}).
-
 en: How the two groups compare
 tr: İki grubun karşılaştırması
 ar: مقارنة المجموعتين
@@ -946,10 +922,6 @@ ar: معامل كرامر V
 en: Cramér’s V, from 0 (no relation) to 1
 tr: Cramér V, 0 (ilişki yok) ile 1 arasında
 ar: معامل كرامر V، من 0 (لا علاقة) إلى 1
-
-en: Comparison of the groups: {how} ({stat}{p}; n = {n}; Cramér’s V = {v}).
-tr: Grupların karşılaştırılması: {how} ({stat}{p}; n = {n}; Cramér V = {v}).
-ar: مقارنة المجموعات: {how} ({stat}{p}؛ العدد {n}؛ معامل كرامر V = {v}).
 
 en: Chi-square with Yates’ correction
 tr: Yates düzeltmeli ki-kare
@@ -1012,14 +984,6 @@ en: Cohen’s d of the change = {d}: the mean change divided by the SD of the ch
 tr: Değişimin Cohen d değeri = {d}: ortalama değişimin, değişimlerin SS’sine bölümü.
 ar: ‏Cohen’s d للتغيّر = {d}: متوسط التغيّر مقسومًا على الانحراف المعياري للتغيّرات.
 
-en: The mean was {m1} (SD {s1}) for “{a}” and {m2} (SD {s2}) for “{b}” (n = {n}). The mean change was {d} ({ci}; paired t test, {stat}, {p}).
-tr: Ortalama, “{a}” için {m1} (SS {s1}), “{b}” için {m2} (SS {s2}) idi (n = {n}). Ortalama değişim {d} bulundu ({ci}; eşleştirilmiş t testi, {stat}, {p}).
-ar: كان المتوسط {m1} (الانحراف المعياري {s1}) في «{a}» و{m2} (الانحراف المعياري {s2}) في «{b}» (العدد {n}). وبلغ متوسط التغيّر {d} ({ci}؛ اختبار t للعينات المترابطة، {stat}، {p}).
-
-en: The mean change was {d} ({ci}; paired t test, {stat}, {p}; n = {n}).
-tr: Ortalama değişim {d} bulundu ({ci}; eşleştirilmiş t testi, {stat}, {p}; n = {n}).
-ar: بلغ متوسط التغيّر {d} ({ci}؛ اختبار t للعينات المترابطة، {stat}، {p}؛ العدد {n}).
-
 en: Typical change, second minus first
 tr: Tipik değişim: ikinci eksi ilk
 ar: التغيّر النموذجي: الثاني ناقص الأول
@@ -1040,10 +1004,6 @@ en: The p value comes from the normal approximation with a correction for ties a
 tr: p değeri, jamovi’nin de kullandığı klasik yöntemle, eşitlik ve süreklilik düzeltmeli normal yaklaşımla hesaplandı. R, 4.6 sürümünden itibaren biraz farklı bir değer verebilir.
 ar: حُسبت القيمة الاحتمالية p بالتقريب الطبيعي مع تصحيح للقيم المتساوية والاستمرارية، وهي الطريقة التقليدية التي يستخدمها jamovi أيضًا. وقد يعطي R نفسه، منذ الإصدار 4.6، قيمة مختلفة قليلًا.
 
-en: The median was {m1} (Q1 to Q3: {q1}) for “{a}” and {m2} (Q1 to Q3: {q2}) for “{b}” (n = {n}; Wilcoxon signed-rank test, V = {V}, {p}).
-tr: Medyan, “{a}” için {m1} (Q1–Q3: {q1}), “{b}” için {m2} (Q1–Q3: {q2}) idi (n = {n}; Wilcoxon işaretli sıralar testi, V = {V}, {p}).
-ar: كان الوسيط {m1} (Q1 إلى Q3: {q1}) في «{a}» و{m2} (Q1 إلى Q3: {q2}) في «{b}» (العدد {n}؛ اختبار ويلكوكسون للرتب المؤشرة، V = {V}، {p}).
-
 en: Change in “{e}”, second minus first
 tr: “{e}” oranındaki değişim: ikinci eksi ilk
 ar: التغيّر في «{e}»: الثاني ناقص الأول
@@ -1059,10 +1019,6 @@ ar: نسبة أرجحية التحوّل إليها إلى تركها: {o}
 en: Only {n} people changed, so the exact version of the test is shown.
 tr: Yalnızca {n} kişi değişti; bu yüzden testin kesin sürümü gösteriliyor.
 ar: لم يتغيّر إلا {n}، لذا تُعرض الصيغة الدقيقة من الاختبار.
-
-en: {e} changed from {p1} to {p2} (n = {n}), a change of {d} percentage points ({ci}; {how}, {stat}{p}).
-tr: “{e}” oranı {p1} iken {p2} oldu (n = {n}); değişim {d} yüzde puanı ({ci}; {how}, {stat}{p}).
-ar: تغيّرت نسبة «{e}» من {p1} إلى {p2} (العدد {n})، أي بمقدار {d} نقطة مئوية ({ci}؛ {how}، {stat}{p}).
 
 # one group
 en: The mean is exactly {mu}.
@@ -1088,10 +1044,6 @@ ar: لا تُظهر البيانات فرقًا واضحًا عن {mu} ({p}). و
 en: Cohen’s d = {d}: the distance from {mu} in SDs.
 tr: Cohen d = {d}: {mu} değerine SS cinsinden uzaklık.
 ar: ‏Cohen’s d = {d}: البعد عن {mu} مقيسًا بالانحراف المعياري.
-
-en: {y}: the mean was {m} (SD {s}, n = {n}; {ci}), compared with {mu} (one-sample t test, {stat}, {p}).
-tr: {y}: ortalama {m} idi (SS {s}, n = {n}; {ci}); {mu} değeriyle karşılaştırıldı (tek örneklem t testi, {stat}, {p}).
-ar: {y}: كان المتوسط {m} (الانحراف المعياري {s}، العدد {n}؛ {ci})، مقارنةً بالقيمة {mu} (اختبار t لعينة واحدة، {stat}، {p}).
 
 # correlation
 en: Pearson’s r
@@ -1141,10 +1093,6 @@ ar: يختلف بيرسون عن سبيرمان. قد يكون السبب بضع
 en: Look at the plot: one correlation can stand for very different patterns.
 tr: Grafiğe bakın: aynı korelasyon çok farklı örüntülerden çıkabilir.
 ar: انظر إلى المخطط: فالارتباط نفسه قد ينتج من أنماط مختلفة جدًا.
-
-en: {x} and {y}: {name} = {r} ({ci}; {p}; n = {n}).
-tr: {x} ve {y}: {name} = {r} ({ci}; {p}; n = {n}).
-ar: {x} و{y}: {name} = {r} ({ci}؛ {p}؛ العدد {n}).
 
 # ---- the plot
 en: Drawing the plot…
@@ -1379,3 +1327,367 @@ ar: لا يؤيد
 en: The table of people you open on the Statistics page is not kept anywhere, not even on this device: it is gone when you close or reload the page.
 tr: İstatistik sayfasında açtığınız kişi tablosu hiçbir yerde, bu cihazda bile saklanmaz: sayfayı kapattığınızda veya yenilediğinizde silinir.
 ar: جدول الأشخاص الذي تفتحه في صفحة الإحصاء لا يُحفظ في أي مكان، ولا حتى على هذا الجهاز: يزول عند إغلاق الصفحة أو إعادة تحميلها.
+
+
+# ---- the text for the article: the finding first, then the values, then what the interval allows for.
+# The names in it are the user's own words, so no ending may be glued to them.
+
+en: mean difference
+tr: ortalama fark
+ar: فرق المتوسطين
+
+en: mean change
+tr: ortalama değişim
+ar: متوسط التغيّر
+
+en: mean
+tr: ortalama
+ar: المتوسط
+
+en: difference
+tr: fark
+ar: الفرق
+
+en: change
+tr: değişim
+ar: التغيّر
+
+en: Hodges-Lehmann difference
+tr: Hodges-Lehmann farkı
+ar: فرق هودجز-ليمان
+
+en: Hodges-Lehmann change
+tr: Hodges-Lehmann değişimi
+ar: تغيّر هودجز-ليمان
+
+en: paired t test
+tr: eşleştirilmiş t testi
+ar: اختبار t للعينات المرتبطة
+
+en: one-sample t test
+tr: tek örneklem t testi
+ar: اختبار t لعينة واحدة
+
+en: very small
+tr: çok küçük
+ar: صغير جدًا
+
+en: small
+tr: küçük
+ar: صغير
+
+en: medium
+tr: orta büyüklükte
+ar: متوسط
+
+en: large
+tr: büyük
+ar: كبير
+
+en: very weak
+tr: çok zayıf
+ar: ضعيف جدًا
+
+en: weak
+tr: zayıf
+ar: ضعيف
+
+en: moderate
+tr: orta
+ar: متوسط القوة
+
+en: strong
+tr: güçlü
+ar: قوي
+
+en: {list}; and {last}
+tr: {list}; ve {last}
+ar: {list}؛ و{last}
+
+en: {y} was higher in the {a} group than in the {b} group ({est}).
+tr: {y}, {a} grubunda {b} grubuna göre daha yüksekti ({est}).
+ar: {y}: كانت القيم أعلى في مجموعة {a} منها في مجموعة {b} ({est}).
+
+en: {y} was lower in the {a} group than in the {b} group ({est}).
+tr: {y}, {a} grubunda {b} grubuna göre daha düşüktü ({est}).
+ar: {y}: كانت القيم أقل في مجموعة {a} منها في مجموعة {b} ({est}).
+
+en: {y} did not differ clearly between the {a} and {b} groups ({est}).
+tr: {y} açısından {a} ve {b} grupları arasında belirgin bir fark bulunmadı ({est}).
+ar: {y}: لم يظهر فرق واضح بين مجموعتي {a} و{b} ({est}).
+
+en: {y} tended to be higher in the {a} group than in the {b} group ({est}).
+tr: {y}, {a} grubunda {b} grubuna göre daha yüksek olma eğilimindeydi ({est}).
+ar: {y}: مالت القيم إلى أن تكون أعلى في مجموعة {a} منها في مجموعة {b} ({est}).
+
+en: {y} tended to be lower in the {a} group than in the {b} group ({est}).
+tr: {y}, {a} grubunda {b} grubuna göre daha düşük olma eğilimindeydi ({est}).
+ar: {y}: مالت القيم إلى أن تكون أقل في مجموعة {a} منها في مجموعة {b} ({est}).
+
+en: The mean was {m1} (SD {s1}, n = {n1}) in the {a} group and {m2} (SD {s2}, n = {n2}) in the {b} group.
+tr: Ortalama, {a} grubunda {m1} (SS {s1}, n = {n1}), {b} grubunda {m2} (SS {s2}, n = {n2}) idi.
+ar: كان المتوسط {m1} (الانحراف المعياري {s1}، العدد {n1}) في مجموعة {a}، و{m2} (الانحراف المعياري {s2}، العدد {n2}) في مجموعة {b}.
+
+en: The median was {m1} (Q1 to Q3: {q1}, n = {n1}) in the {a} group and {m2} (Q1 to Q3: {q2}, n = {n2}) in the {b} group.
+tr: Medyan, {a} grubunda {m1} (Q1–Q3: {q1}, n = {n1}), {b} grubunda {m2} (Q1–Q3: {q2}, n = {n2}) idi.
+ar: كان الوسيط {m1} (Q1 إلى Q3: {q1}، العدد {n1}) في مجموعة {a}، و{m2} (Q1 إلى Q3: {q2}، العدد {n2}) في مجموعة {b}.
+
+en: This was a {size} difference by Cohen’s d ({d}), and the true difference could plausibly be as small as {lo} or as large as {hi}.
+tr: Cohen d değerine göre ({d}) bu fark {size} sayılır; gerçek fark {lo} kadar küçük ya da {hi} kadar büyük olabilir.
+ar: هذا الفرق {size} وفق معامل كوهين d ({d})، وقد يكون الفرق الحقيقي صغيرًا بمقدار {lo} أو كبيرًا بمقدار {hi}.
+
+en: This was a {size} change by Cohen’s d ({d}), and the true mean change could plausibly be as small as {lo} or as large as {hi}.
+tr: Cohen d değerine göre ({d}) bu değişim {size} sayılır; gerçek ortalama değişim {lo} kadar küçük ya da {hi} kadar büyük olabilir.
+ar: هذا التغيّر {size} وفق معامل كوهين d ({d})، وقد يكون متوسط التغيّر الحقيقي صغيرًا بمقدار {lo} أو كبيرًا بمقدار {hi}.
+
+en: The true difference could plausibly be as small as {lo} or as large as {hi}.
+tr: Gerçek fark {lo} kadar küçük ya da {hi} kadar büyük olabilir.
+ar: قد يكون الفرق الحقيقي صغيرًا بمقدار {lo} أو كبيرًا بمقدار {hi}.
+
+en: The true change could plausibly be as small as {lo} or as large as {hi}.
+tr: Gerçek değişim {lo} kadar küçük ya da {hi} kadar büyük olabilir.
+ar: قد يكون التغيّر الحقيقي صغيرًا بمقدار {lo} أو كبيرًا بمقدار {hi}.
+
+en: The interval runs from {lo} lower to {hi} higher in the {a} group, so a difference in either direction cannot be ruled out.
+tr: Güven aralığı, {a} grubunda {lo} daha düşük olmaktan {hi} daha yüksek olmaya uzanır; bu nedenle iki yönde de bir fark dışlanamaz.
+ar: تمتد فترة الثقة من انخفاض قدره {lo} إلى ارتفاع قدره {hi} في مجموعة {a}، لذا لا يمكن استبعاد وجود فرق في أي من الاتجاهين.
+
+en: The interval runs from a fall of {lo} to a rise of {hi}, so a change in either direction cannot be ruled out.
+tr: Güven aralığı, {lo} azalmadan {hi} artışa uzanır; bu nedenle iki yönde de bir değişim dışlanamaz.
+ar: تمتد فترة الثقة من انخفاض قدره {lo} إلى ارتفاع قدره {hi}، لذا لا يمكن استبعاد حدوث تغيّر في أي من الاتجاهين.
+
+en: The interval runs from {lo} below it to {hi} above it, so a difference in either direction cannot be ruled out.
+tr: Güven aralığı, bu değerin {lo} altından {hi} üstüne uzanır; bu nedenle iki yönde de bir fark dışlanamaz.
+ar: تمتد فترة الثقة من {lo} تحت هذه القيمة إلى {hi} فوقها، لذا لا يمكن استبعاد وجود فرق في أي من الاتجاهين.
+
+en: {y} differed between the {k} groups ({est}).
+tr: {y}, {k} grup arasında farklıydı ({est}).
+ar: {y}: اختلفت القيم بين المجموعات، وعددها {k} ({est}).
+
+en: {y} did not differ clearly between the {k} groups ({est}).
+tr: {y} açısından {k} grup arasında belirgin bir fark bulunmadı ({est}).
+ar: {y}: لم يظهر فرق واضح بين المجموعات، وعددها {k} ({est}).
+
+en: The mean was {list}.
+tr: Ortalama, {list} idi.
+ar: كان المتوسط {list}.
+
+en: The median was {list}.
+tr: Medyan, {list} idi.
+ar: كان الوسيط {list}.
+
+en: {m} in the {a} group (SD {s}, n = {n})
+tr: {a} grubunda {m} (SS {s}, n = {n})
+ar: {m} في مجموعة {a} (الانحراف المعياري {s}، العدد {n})
+
+en: {m} in the {a} group (Q1 to Q3: {q}, n = {n})
+tr: {a} grubunda {m} (Q1–Q3: {q}, n = {n})
+ar: {m} في مجموعة {a} (Q1 إلى Q3: {q}، العدد {n})
+
+en: the {a} group had higher values than the {b} group ({est})
+tr: {a} grubunun değerleri {b} grubununkilerden daha yüksekti ({est})
+ar: كانت قيم مجموعة {a} أعلى من قيم مجموعة {b} ({est})
+
+en: In pairwise comparisons ({post}), {list}.
+tr: İkili karşılaştırmalarda ({post}) {list}.
+ar: في المقارنات الثنائية ({post}) {list}.
+
+en: In pairwise comparisons ({post}), all {n} pairs of groups differed.
+tr: İkili karşılaştırmalarda ({post}) {n} grup çiftinin tümü birbirinden farklıydı.
+ar: في المقارنات الثنائية ({post}) اختلفت كل أزواج المجموعات، وعددها {n}.
+
+en: In pairwise comparisons ({post}), {k} of the {n} pairs of groups differed.
+tr: İkili karşılaştırmalarda ({post}) farklı bulunan grup çifti sayısı {k} / {n} idi.
+ar: في المقارنات الثنائية ({post}) اختلف {k} من أزواج المجموعات، وعددها {n}.
+
+en: No single pair of groups stood out in pairwise comparisons ({post}).
+tr: İkili karşılaştırmalarda ({post}) öne çıkan bir grup çifti olmadı.
+ar: لم يبرز في المقارنات الثنائية ({post}) أي زوج بعينه من المجموعات.
+
+en: The intervals of the pairwise comparisons still allow for a difference of up to {d} between two groups.
+tr: İkili karşılaştırmaların güven aralıkları, iki grup arasında {d} kadar bir farka hâlâ izin verir.
+ar: لا تزال فترات الثقة للمقارنات الثنائية تسمح بفرق يصل إلى {d} بين مجموعتين.
+
+en: The groups accounted for {e} of the variation (η² = {v}), so most of it lay between people within the same group.
+tr: Gruplar, değişkenliğin {e} kadarını açıkladı (η² = {v}); değişkenliğin çoğu aynı gruptaki kişiler arasındaydı.
+ar: فسّرت المجموعات {e} من التباين (η² = {v})، فمعظمه بين أفراد المجموعة الواحدة.
+
+en: The groups accounted for {e} of the variation (η² = {v}).
+tr: Gruplar, değişkenliğin {e} kadarını açıkladı (η² = {v}).
+ar: فسّرت المجموعات {e} من التباين (η² = {v}).
+
+en: The groups accounted for {e} of the variation in ranks (ε² = {v}).
+tr: Gruplar, sıralardaki değişkenliğin {e} kadarını açıkladı (ε² = {v}).
+ar: فسّرت المجموعات {e} من تباين الرتب (ε² = {v}).
+
+en: {e} was more common in the {a} group than in the {b} group ({est}).
+tr: {e}, {a} grubunda {b} grubuna göre daha sıktı ({est}).
+ar: {e}: كان التكرار أعلى في مجموعة {a} منه في مجموعة {b} ({est}).
+
+en: {e} was less common in the {a} group than in the {b} group ({est}).
+tr: {e}, {a} grubunda {b} grubuna göre daha seyrekti ({est}).
+ar: {e}: كان التكرار أقل في مجموعة {a} منه في مجموعة {b} ({est}).
+
+en: The frequency of {e} did not differ clearly between the {a} and {b} groups ({est}).
+tr: {e} sıklığı açısından {a} ve {b} grupları arasında belirgin bir fark bulunmadı ({est}).
+ar: {e}: لم يظهر فرق واضح في التكرار بين مجموعتي {a} و{b} ({est}).
+
+en: It was seen in {k1} of {n1} people ({p1}) in the {a} group and in {k2} of {n2} ({p2}) in the {b} group.
+tr: Görülme sayısı, {a} grubunda {k1} / {n1} kişi ({p1}), {b} grubunda {k2} / {n2} kişi ({p2}) idi.
+ar: سُجّل ذلك لدى {k1} من {n1} ({p1}) في مجموعة {a}، ولدى {k2} من {n2} ({p2}) في مجموعة {b}.
+
+en: The true odds in the {a} group could plausibly be as low as {lo} times or as high as {hi} times those in the {b} group.
+tr: {a} grubundaki gerçek odds, {b} grubundakinin en az {lo}, en çok {hi} katı olabilir.
+ar: قد تكون الأرجحية الحقيقية في مجموعة {a} بين {lo} و{hi} ضعف الأرجحية في مجموعة {b}.
+
+en: The interval allows for odds from {lo} to {hi} times those in the {b} group, so a difference in either direction cannot be ruled out.
+tr: Güven aralığı, {b} grubundakinin {lo} ile {hi} katı arasında bir odds değerine izin verir; bu nedenle iki yönde de bir fark dışlanamaz.
+ar: تسمح فترة الثقة بأرجحية بين {lo} و{hi} ضعف الأرجحية في مجموعة {b}، لذا لا يمكن استبعاد وجود فرق في أي من الاتجاهين.
+
+en: {y} was distributed differently across the {k} groups ({est}).
+tr: {y} dağılımı {k} grup arasında farklıydı ({est}).
+ar: {y}: اختلف التوزيع بين المجموعات، وعددها {k} ({est}).
+
+en: {y} showed no clear difference in distribution across the {k} groups ({est}).
+tr: {y} dağılımı açısından {k} grup arasında belirgin bir fark bulunmadı ({est}).
+ar: {y}: لم يظهر فرق واضح في التوزيع بين المجموعات، وعددها {k} ({est}).
+
+en: {y} was distributed differently in the {a} and {b} groups ({est}).
+tr: {y} dağılımı {a} ve {b} gruplarında farklıydı ({est}).
+ar: {y}: اختلف التوزيع بين مجموعتي {a} و{b} ({est}).
+
+en: {y} showed no clear difference in distribution between the {a} and {b} groups ({est}).
+tr: {y} dağılımı açısından {a} ve {b} grupları arasında belirgin bir fark bulunmadı ({est}).
+ar: {y}: لم يظهر فرق واضح في التوزيع بين مجموعتي {a} و{b} ({est}).
+
+en: The widest gap was for {e}: {p1} in the {a} group ({k1} of {n1}) and {p2} in the {b} group ({k2} of {n2}).
+tr: En büyük fark {e} için görüldü: {a} grubunda {p1} ({k1} / {n1}), {b} grubunda {p2} ({k2} / {n2}).
+ar: كان أكبر تباعد في {e}: {p1} في مجموعة {a} ({k1} من {n1})، و{p2} في مجموعة {b} ({k2} من {n2}).
+
+en: The association was {size} by Cohen’s benchmarks (Cramér’s V = {v}).
+tr: Cohen ölçütlerine göre ilişkinin gücü: {size} (Cramér V = {v}).
+ar: هذا الارتباط {size} وفق معايير كوهين (معامل كرامر V = {v}).
+
+en: The mean rose from “{a}” to “{b}” ({est}).
+tr: Ortalama, “{a}” ölçümünden “{b}” ölçümüne yükseldi ({est}).
+ar: ارتفع المتوسط من «{a}» إلى «{b}» ({est}).
+
+en: The mean fell from “{a}” to “{b}” ({est}).
+tr: Ortalama, “{a}” ölçümünden “{b}” ölçümüne düştü ({est}).
+ar: انخفض المتوسط من «{a}» إلى «{b}» ({est}).
+
+en: The mean did not change clearly from “{a}” to “{b}” ({est}).
+tr: Ortalamada “{a}” ölçümünden “{b}” ölçümüne belirgin bir değişim olmadı ({est}).
+ar: لم يتغيّر المتوسط تغيّرًا واضحًا من «{a}» إلى «{b}» ({est}).
+
+en: Values rose on average ({est}).
+tr: Değerler ortalama olarak yükseldi ({est}).
+ar: ارتفعت القيم في المتوسط ({est}).
+
+en: Values fell on average ({est}).
+tr: Değerler ortalama olarak düştü ({est}).
+ar: انخفضت القيم في المتوسط ({est}).
+
+en: There was no clear change on average ({est}).
+tr: Ortalama olarak belirgin bir değişim olmadı ({est}).
+ar: لم يحدث تغيّر واضح في المتوسط ({est}).
+
+en: It was {m1} (SD {s1}) for “{a}” and {m2} (SD {s2}) for “{b}”.
+tr: “{a}” için {m1} (SS {s1}), “{b}” için {m2} (SS {s2}) idi.
+ar: وكان {m1} (الانحراف المعياري {s1}) في «{a}»، و{m2} (الانحراف المعياري {s2}) في «{b}».
+
+en: Values tended to rise from “{a}” to “{b}” ({est}).
+tr: Değerler “{a}” ölçümünden “{b}” ölçümüne yükselme eğilimindeydi ({est}).
+ar: مالت القيم إلى الارتفاع من «{a}» إلى «{b}» ({est}).
+
+en: Values tended to fall from “{a}” to “{b}” ({est}).
+tr: Değerler “{a}” ölçümünden “{b}” ölçümüne düşme eğilimindeydi ({est}).
+ar: مالت القيم إلى الانخفاض من «{a}» إلى «{b}» ({est}).
+
+en: Values did not change clearly from “{a}” to “{b}” ({est}).
+tr: Değerlerde “{a}” ölçümünden “{b}” ölçümüne belirgin bir değişim olmadı ({est}).
+ar: لم تتغيّر القيم تغيّرًا واضحًا من «{a}» إلى «{b}» ({est}).
+
+en: The median was {m1} (Q1 to Q3: {q1}) for “{a}” and {m2} (Q1 to Q3: {q2}) for “{b}”.
+tr: Medyan “{a}” için {m1} (Q1–Q3: {q1}), “{b}” için {m2} (Q1–Q3: {q2}) idi.
+ar: كان الوسيط {m1} (Q1 إلى Q3: {q1}) في «{a}»، و{m2} (Q1 إلى Q3: {q2}) في «{b}».
+
+en: {e} became more common from “{a}” to “{b}” ({est}).
+tr: {e}, “{a}” ölçümünden “{b}” ölçümüne daha sık hâle geldi ({est}).
+ar: {e}: ارتفع التكرار من «{a}» إلى «{b}» ({est}).
+
+en: {e} became less common from “{a}” to “{b}” ({est}).
+tr: {e}, “{a}” ölçümünden “{b}” ölçümüne daha seyrek hâle geldi ({est}).
+ar: {e}: انخفض التكرار من «{a}» إلى «{b}» ({est}).
+
+en: The frequency of {e} did not change clearly from “{a}” to “{b}” ({est}).
+tr: {e} sıklığında “{a}” ölçümünden “{b}” ölçümüne belirgin bir değişim olmadı ({est}).
+ar: {e}: لم يتغيّر التكرار تغيّرًا واضحًا من «{a}» إلى «{b}» ({est}).
+
+en: It went from {p1} to {p2}: {w} people changed to it and {l} changed away from it.
+tr: Oran {p1} iken {p2} oldu: {w} kişi bu yanıta geçti, {l} kişi bu yanıttan ayrıldı.
+ar: كانت النسبة {p1} وأصبحت {p2}: عدد من انتقل إلى هذه الإجابة {w}، وعدد من تحوّل عنها {l}.
+
+en: {y} was higher than the reference value of {mu} ({est}).
+tr: {y}, referans değerden ({mu}) daha yüksekti ({est}).
+ar: {y}: كان المتوسط أعلى من القيمة المرجعية {mu} ({est}).
+
+en: {y} was lower than the reference value of {mu} ({est}).
+tr: {y}, referans değerden ({mu}) daha düşüktü ({est}).
+ar: {y}: كان المتوسط أقل من القيمة المرجعية {mu} ({est}).
+
+en: {y} did not differ clearly from the reference value of {mu} ({est}).
+tr: {y} ile referans değer ({mu}) arasında belirgin bir fark bulunmadı ({est}).
+ar: {y}: لم يظهر فرق واضح عن القيمة المرجعية {mu} ({est}).
+
+en: {x} and {y} were positively correlated ({est}).
+tr: {x} ile {y} arasında pozitif korelasyon vardı ({est}).
+ar: كان الارتباط بين {x} و{y} طرديًا ({est}).
+
+en: {x} and {y} were negatively correlated ({est}).
+tr: {x} ile {y} arasında negatif korelasyon vardı ({est}).
+ar: كان الارتباط بين {x} و{y} عكسيًا ({est}).
+
+en: {x} and {y} showed no clear correlation ({est}).
+tr: {x} ile {y} arasında belirgin bir korelasyon bulunmadı ({est}).
+ar: لم يظهر ارتباط واضح بين {x} و{y} ({est}).
+
+en: The correlation was {size} by Cohen’s benchmarks: a straight line explained {v} of the variation.
+tr: Cohen ölçütlerine göre korelasyonun gücü: {size}; doğrusal ilişki, değişkenliğin {v} kadarını açıkladı.
+ar: هذا الارتباط {size} وفق معايير كوهين: فسّر الخط المستقيم {v} من التباين.
+
+en: The correlation was {size} by Cohen’s benchmarks.
+tr: Cohen ölçütlerine göre korelasyonun gücü: {size}.
+ar: هذا الارتباط {size} وفق معايير كوهين.
+
+en: The true correlation could plausibly be as weak as {lo} or as strong as {hi}.
+tr: Gerçek korelasyon {lo} kadar zayıf ya da {hi} kadar güçlü olabilir.
+ar: قد يكون الارتباط الحقيقي ضعيفًا بمقدار {lo} أو قويًا بمقدار {hi}.
+
+en: The interval runs from {lo} to {hi}, so a relation in either direction cannot be ruled out.
+tr: Güven aralığı {lo} ile {hi} arasındadır; bu nedenle iki yönde de bir ilişki dışlanamaz.
+ar: تمتد فترة الثقة من {lo} إلى {hi}، لذا لا يمكن استبعاد وجود علاقة في أي من الاتجاهين.
+
+en: This association does not show that one causes the other.
+tr: Bu ilişki, birinin diğerine neden olduğunu göstermez.
+ar: لا يُثبت هذا الارتباط أن أحدهما يسبب الآخر.
+
+en: The values departed from a normal distribution (Shapiro-Wilk, {p}) with as few as {n} people, so this result needs caution.
+tr: Kişi sayısı {n} kadar azken değerler normal dağılımdan saptı (Shapiro-Wilk, {p}); bu nedenle bu sonuç dikkatle yorumlanmalıdır.
+ar: ابتعدت القيم عن التوزيع الطبيعي (شابيرو-ويلك، {p}) مع عدد أشخاص لا يتجاوز {n}، لذا ينبغي تفسير هذه النتيجة بحذر.
+
+en: The spread differed between the groups (Levene’s test, {p}), which this version of the test does not allow for.
+tr: Gruplardaki yayılım birbirinden farklıydı (Levene testi, {p}); testin bu biçimi bunu hesaba katmaz.
+ar: اختلف التشتت بين المجموعات (اختبار ليفين، {p})، وهذه الصيغة من الاختبار لا تراعي ذلك.
+
+en: Expected counts were below 5 in {k} of cells, so the p value of this test is only approximate.
+tr: Beklenen sayılar hücrelerin {k} kadarında 5'in altındaydı; bu nedenle bu testin p değeri yalnızca yaklaşıktır.
+ar: كانت التكرارات المتوقعة أقل من 5 في {k} من الخلايا، لذا فإن القيمة الاحتمالية لهذا الاختبار تقريبية فقط.
+
+en: Pearson’s r ({r}) and Spearman’s ρ ({s}) differed, which suggests extreme values or a curved relation.
+tr: Pearson r ({r}) ile Spearman ρ ({s}) birbirinden farklıydı; bu, uç değerlere ya da doğrusal olmayan bir ilişkiye işaret eder.
+ar: اختلف معامل بيرسون r ({r}) عن معامل سبيرمان ρ ({s})، وهذا يشير إلى قيم متطرفة أو علاقة غير خطية.
+
+en: “{e}”
+tr: “{e}”
+ar: «{e}»

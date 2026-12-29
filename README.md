@@ -256,6 +256,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 - **People's rows** stay in memory: never in `localStorage`, an account, the counting or the script. Signing in or out clears them (`switchOwner` in `app.js`).
 - **Choices that differ from jamovi:** Welch is the default for the t test and ANOVA; Levene is around the median; Dunn is adjusted by Holm; the Wilcoxon tests use the classic normal approximation when there are ties, which R changed in 4.6.
 - **Licences:** jamovi is AGPL and its package `jmv` GPL. Nothing is copied from them; `jmv` was only used to compare numbers.
+- **The text for the article** (`out.article` in `stats-text.js`): the finding with its size, interval and test; then the values; then what the interval still allows for, and any assumption that failed. It never says "significant", "no difference" or a judging word without the limit it uses, and it doesn't describe the plot. In Turkish and Arabic no ending may be glued to the user's own words.
 
 ## Exporting from the extraction table
 

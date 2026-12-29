@@ -966,11 +966,11 @@ ar: من هذا الجدول
 
 en: Positive likelihood ratio
 tr: Pozitif olabilirlik oranı
-ar: نسبة الأرجحية الإيجابية
+ar: نسبة الإمكان الإيجابية
 
 en: Negative likelihood ratio
 tr: Negatif olabilirlik oranı
-ar: نسبة الأرجحية السلبية
+ar: نسبة الإمكان السلبية
 
 en: Positive predictive value, %
 tr: Pozitif öngörü değeri, %

@@ -1,7 +1,8 @@
 // Pooled accounts: sign-in, sign-up and saved analyses, on Supabase.
 // The site works fully without this: if assets/config.js has no project, nothing here shows.
 // Saved analyses are the same document as a .pooled.json file, stored as one row per analysis.
-import { SUPABASE_URL, SUPABASE_KEY, GOOGLE_SIGN_IN } from './config.js';
+import { SUPABASE_URL, SUPABASE_KEY, GOOGLE_SIGN_IN, PLANS } from './config.js';
+import { planName, setPlan, recallPlan, tell } from './plan.js';
 import { t, getLang } from './i18n.js';
 import { colorOf } from './owner.js';
 
@@ -9,7 +10,8 @@ import { colorOf } from './owner.js';
 const SDK = new URL('./vendor/supabase-js-2.120.1.js', import.meta.url).href;
 const STORE = 'pooled.auth';
 const MIN_PW = 8;
-const CAP = { free: 200, pro: 5000 };   // saved analyses on each plan. The database decides: analyses_quota in supabase/schema.sql has the same numbers.
+const CAP = PLANS ? { free: 20, student: 200, researcher: 5000 } : { free: 200, pro: 5000 };   // saved analyses on each plan. The database decides: analyses_quota in supabase/schema.sql, or in plans.sql once there are paid plans, has the same numbers.
+const HELD = { free: 2, student: 20, researcher: 50 }, PROJECTS = () => (PLANS ? HELD[plan] : 50);   // saved projects: projects_quota in supabase/projects.sql and plans.sql
 export const accountsOn = () => Boolean(SUPABASE_URL && SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
@@ -20,6 +22,7 @@ let host;                  // functions from app.js
 let sb = null, sbLoading = null;
 let user = null;           // { id, email, provider, hasPassword }
 let plan = 'free';
+const PLAN_NAME = { free: 'Free plan', pro: 'Pro plan', student: 'Student plan', researcher: 'Researcher plan' };
 let list = null;           // last loaded analyses (without their documents)
 let pending = null;        // what to do once the person has signed in
 let mode = 'signin';       // auth dialog: signin | signup | forgot | newpass | sent
@@ -80,17 +83,22 @@ function onAuth(ev, session) {
     if (pending) { const p = pending; pending = null; p(); }
     refreshPages();
   }
-  if (!user && was) { list = null; plan = 'free'; refreshPages(); }
+  if (!user && was) { list = null; noPlan(); refreshPages(); }
   paint();
 }
 
+const noPlan = () => { plan = 'free'; if (PLANS) setPlan('', null); };
 async function loadPlan() {
+  const uid = user.id, was = plan; if (PLANS) { recallPlan(uid); plan = planName(); }
   try {
     const c = await client();
-    const { data } = await c.from('profiles').select('plan').eq('id', user.id).maybeSingle();
-    plan = data?.plan === 'pro' ? 'pro' : 'free';
-  } catch { plan = 'free'; }
+    const { data, error } = await c.from('profiles').select(PLANS ? 'plan,paid_plan,paid_until' : 'plan').eq('id', uid).maybeSingle();
+    if (user?.id !== uid) return;   // someone else signed in meanwhile
+    if (!PLANS) plan = data?.plan === 'pro' ? 'pro' : 'free';
+    else if (!error) { setPlan(uid, data || {}); plan = planName(); }   // no answer: the plan last read stays
+  } catch { if (!PLANS) plan = 'free'; }
   paint();
+  if (location.hash === '#library' && list && plan !== was) drawList();   // it says how many the plan holds
   if (location.hash === '#profile') drawAccountBox();
 }
 
@@ -127,8 +135,8 @@ function paint() {
     btn.setAttribute('aria-label', t('Account: {email}', { email: user.email }));
     btn.title = user.email;
     $('acct-email').textContent = user.email;
-    $('acct-plan').textContent = plan === 'pro' ? t('Pro plan') : t('Free plan');
-    $('acct-plan').classList.toggle('pro', plan === 'pro');
+    $('acct-plan').textContent = t(PLAN_NAME[plan]);
+    $('acct-plan').classList.toggle('pro', plan !== 'free');
   } else {
     btn.setAttribute('aria-label', t('Account'));
     btn.title = t('Account');
@@ -183,7 +191,7 @@ async function signOutEverywhere() {
 async function signOut() {
   try { const c = await client(); await c.auth.signOut({ scope: 'local' }); } catch { /* signed out on this device anyway */ }
   try { localStorage.removeItem(STORE); } catch { /* fine */ }
-  user = null; list = null; plan = 'free';
+  user = null; list = null; noPlan();
   paint();
   refreshPages();
   host.toast(t('Signed out'));
@@ -486,7 +494,7 @@ function drawList() {
     </li>`).join('');
   root.innerHTML = `
     <div class="lib-bar">
-      <p class="lib-count">${esc(t('{n} of {cap} saved', { n: list.length, cap }))} · <span class="lib-plan">${esc(plan === 'pro' ? t('Pro plan') : t('Free plan'))}</span></p>
+      <p class="lib-count">${esc(t('{n} of {cap} saved', { n: list.length, cap }))} · <span class="lib-plan">${esc(t(PLAN_NAME[plan]))}</span></p>
       ${list.length > 5 ? `<label class="lib-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" id="lib-q" value="${esc(query)}" placeholder="${esc(t('Search your analyses'))}" aria-label="${esc(t('Search your analyses'))}"></label>` : ''}
     </div>
     ${list.length ? (shown.length ? `<ol class="lib-list">${rows}</ol>` : `<p class="lib-empty">${esc(t('No saved analysis matches “{q}”.', { q: query }))}</p>`)
@@ -537,7 +545,7 @@ function drawAccountBox() {
   const cap = CAP[plan];
   $('lib-acc-used').innerHTML = list ? `${esc(t('{n} of {cap} saved', { n: list.length, cap }))} · <a href="#library">${esc(t('My analyses'))}</a>` : `<a href="#library">${esc(t('My analyses'))}</a>`;
   $('lib-acc-email').textContent = u.email;
-  $('lib-acc-plan').textContent = plan === 'pro' ? t('Pro plan') : t('Free plan');
+  $('lib-acc-plan').textContent = t(PLAN_NAME[plan]);
   $('lib-acc-via').textContent = u.provider === 'google' ? t('Signed in with Google') : t('Signed in with email and password');
   // No Pooled password to change for Google-only accounts.
   const pw = box.querySelector('[data-lib="password"]');
@@ -625,6 +633,8 @@ async function renameRow(id) {
 
 async function deleteRow(id) {
   const a = list.find(x => x.id === id); if (!a) return;
+  const over = list.length > CAP[plan];   // the database would refuse to put it back, so ask first and offer no Undo
+  if (over && !await tell(t('Delete “{title}”?', { title: a.title }), t('You have more saved than your plan holds, so this cannot be undone.'), t('Delete'))) return;
   try {
     const c = await client();
     // Keep the whole row in memory so Undo can put it back exactly.
@@ -635,7 +645,7 @@ async function deleteRow(id) {
     list = list.filter(x => x.id !== id);
     host.unlink?.(id);
     drawList();
-    host.toast(t('Deleted “{title}”', { title: a.title }), {
+    host.toast(t('Deleted “{title}”', { title: a.title }), over ? undefined : {
       label: t('Undo'), fn: async () => {
         try {
           const { created_at, ...back } = full;
@@ -694,7 +704,7 @@ async function deleteAccount() {
     if (error) throw error;
     await c.auth.signOut({ scope: 'local' }).catch(() => {});
     try { localStorage.removeItem(STORE); } catch { /* fine */ }
-    user = null; list = null; plan = 'free';
+    user = null; list = null; noPlan();
     paint(); host.deleted(gone); renderLibrary(); renderProfile();
     host.toast(t('Your account and everything saved in it are deleted.'));
   } catch (err) { if (wiped) host.toast(t('The pictures in your projects were removed, but deleting your account did not finish. Try again.'), again); else host.toast(explain(err)); }
@@ -726,6 +736,7 @@ export function initAccount(h) {
   if (!accountsOn()) return;
   document.documentElement.classList.add('accounts');
   user = storedUser();
+  if (PLANS && user) { recallPlan(user.id); plan = planName(); }
   paint();
   menuSetup();
   dialogSetup();
@@ -758,4 +769,4 @@ export function initAccount(h) {
 }
 export const currentUser = () => user;
 // What saved projects (project-page.js) need from here.
-export const accountKit = { user: () => user, client, needUser, askName, explain, when };
+export const accountKit = { user: () => user, client, needUser, askName, explain, when, projects: PROJECTS, tell };

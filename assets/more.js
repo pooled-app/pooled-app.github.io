@@ -2,6 +2,7 @@
 // on the model the page has just fitted (m, dat), and every number comes from meta,
 // metafor (meta-regression) or RTSA (trial sequential analysis).
 import { subgroupText, metaregText, trimfillText, cumulativeText, settledAt, tsaText, baujatTop, baujatText, galbraithText, labbeText } from './article.js';
+import { paidMark } from './plan.js';
 import { ONE_GROUP, metaregCode, bubbleCode, trimfillCode, trimfillFunnelCode, cumCode, cumForestCode, tsaCode, tsaPlotCode, tsaMC, tsaAvailable, cumSort, baujatCode, galbraithCode, labbeCode, pooledBy, TSA_DEFAULTS } from './scenarios.js';
 
 export function initMore(h) {
@@ -23,7 +24,7 @@ export function initMore(h) {
   let pick = null;
   try { const p = localStorage.getItem('pooled.more'); if (KINDS.some(([k]) => k === p)) pick = p; } catch { /* storage unavailable */ }
 
-  const dl = key => `<div class="tools dl" data-plot="${key}">${['PNG', 'SVG', 'PDF'].map(f => `<button class="btn sm" type="button" data-fmt="${f.toLowerCase()}">${f}</button>`).join('')}</div>`;
+  const dl = key => `<div class="tools dl" data-plot="${key}">${['PNG', 'SVG', 'PDF'].map(f => `<button class="btn sm" type="button" data-fmt="${f.toLowerCase()}"${key === 'tsa' ? paidMark('tsa') : f !== 'PNG' ? paidMark('files') : ''}>${f}</button>`).join('')}</div>`;
   const sec = (id, title, body) => `<section class="more-sec" id="more-${id}" aria-labelledby="more-${id}-h"><h3 id="more-${id}-h">${esc(t(title))}</h3>${body}<div id="more-text"></div>${NOTE[id] ? h.note(NOTE[id]) : ''}</section>`;
   // The plot, with its settings beside it. The panel belongs to app.js, which owns the plot settings.
   const plate = key => `<div class="plot-bench"><div class="plot-col"><div class="plot-bar"><span class="plot-meta"></span><button class="btn sm" type="button" id="b-more-custom" aria-controls="more-custom">${esc(t('Customise'))}</button></div>

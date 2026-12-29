@@ -141,9 +141,9 @@ en: There is no room left for pictures in your account. Delete a project you no 
 tr: Hesabınızda resimler için yer kalmadı. Artık gerekmeyen bir projeyi silin ve bir dakika sonra yeniden deneyin.
 ar: لم يبقَ في حسابك متسع للصور. احذف مشروعًا لم تعد تحتاج إليه، ثم حاول مجددًا بعد دقيقة.
 
-en: You have reached the limit of 50 saved projects. Delete some in My Data to save more.
-tr: 50 kayıtlı proje sınırına ulaştınız. Daha fazlasını kaydetmek için Verilerim’den bazılarını silin.
-ar: بلغت الحد الأقصى وهو 50 مشروعًا محفوظًا. احذف بعضها من بياناتي لتحفظ المزيد.
+en: You have reached the limit of saved projects: {n}. Delete some in My Data to save more.
+tr: Kayıtlı proje sınırına ulaştınız: {n}. Daha fazlasını kaydetmek için Verilerim’den bazılarını silin.
+ar: بلغت الحد الأقصى للمشاريع المحفوظة: {n}. احذف بعضها من بياناتي لتحفظ المزيد.
 
 en: Your account is full: 25 MB for all saved analyses and projects. Delete some to save more.
 tr: Hesabınız dolu: tüm kayıtlı analizler ve projeler için sınır 25 MB. Daha fazlasını kaydetmek için bazılarını silin.

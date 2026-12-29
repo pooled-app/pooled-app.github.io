@@ -10,11 +10,13 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/account.js` | Accounts: sign-in, sign-up, password reset, saving to the account, My analyses. Off unless `assets/config.js` names a Supabase project. |
 | `assets/vendor/` | Supabase's own sign-in library, unchanged (`dist/umd/supabase.js` of the npm package) and its licence. Kept here because it holds people's sessions. New version: replace the file, and its name in `account.js`. |
 | `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google sign-in is shown. Also the address and number of the counting service. |
+| `assets/plan.js` | What is free and what each paid plan opens, and the window that says so. |
 | `assets/count.js` | Counts pages opened, the steps of starting R, and downloads by file type, on the live site only. See *Counting visits*. |
 | `.github/workflows/test-site.yml` | Sends a copy of every branch but `main` to the test site. |
 | `_headers` | Tells Cloudflare Pages to keep the test copies out of search engines. GitHub Pages ignores it. |
 | `supabase/schema.sql` | The database: tables, access rules (row-level security), per-plan limits, account deletion. Run once in Supabase (not uploaded). |
 | `supabase/projects.sql` | The same for saved projects: their table, the private bucket for figure pictures, access rules and limits. Run after `schema.sql`. |
+| `supabase/plans.sql` | The paid plans: who has which, until when, and how much each may save. Only on `pooled-staging` until sales start. Run after the other two, and again after either is run again. |
 | `supabase/feedback.sql`, `supabase/functions/feedback/` | The Feedback page: how many messages an account can send in a day, and the function on Supabase that mails them. See *Feedback*. |
 | `assets/app.js` | The interface: data table, checks, results, plot settings, exports. |
 | `assets/ggforest.js` | The ggplot2 forest plot, as R code (made from `tools/ggforest/ggforest.R`; see below). |
@@ -80,6 +82,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `tests/article.html` | The interpretation texts, with made-up numbers for every case, in three languages. Needs no R. |
 | `tests/results.html` | Checks that an old result is faded and marked when the data get an error, that one-group data show no p value, and that the side list on Learn stops above the footer. Needs no R. |
 | `tests/account.html` | Checks what the sign-in window says when a mail was sent, may not come, or cannot be sent. It answers in place of the account service; the Supabase library is the site's own copy. |
+| `tests/plans.html` | What a visitor, a Student and a Researcher can and cannot do with the paid plans on, that nothing changes with them off, and that a plan that ended loses no work. |
 | `tests/tour.html` | Checks that your own table and its link to a saved analysis come back after a guided tour, also when a reload cuts the tour off, that every tour's words are translated, and that every tour runs to its end. Needs no R. |
 | `tests/convert.html` | Checks every conversion against R's answers and that bad input is refused. Add `?r&cdn=1` to check the methods that run in R too. |
 | `tests/convert-page.html` | Types R's cases into the page and checks the results, the messages, what is saved, and that every text has Turkish and Arabic. |
@@ -316,7 +319,22 @@ Setting up a project:
 6. Optional, Google: create an OAuth client (type Web application) in Google Cloud Console with the redirect URI `https://<project-ref>.supabase.co/auth/v1/callback`, enter its ID and secret under Authentication › Sign In / Providers › Google, then set `GOOGLE_SIGN_IN = true`.
 7. Before real users arrive: Supabase's built-in mailer sends only a few emails an hour. Connect a mail service (for example Resend) under Authentication › Emails › SMTP Settings.
 
-Charging later: give paying users `plan = 'pro'` from a server function that your payment provider calls (a webhook), and check `plan` in the page for paid features.
+## Paid plans
+
+Being built; the live site is free for everyone. `PLANS` in `assets/config.js` turns them on, only on the test site and on localhost with `?plans` in the address (`node tools/shot.mjs plans '#convert'`).
+
+| | Free | Student | Researcher |
+|---|---|---|---|
+| Every result on the screen, R script, tables, PNG up to 300 dpi | yes | yes | yes |
+| PDF, SVG, TIFF, 600 dpi; many conversions at once; following a curve by its colour, rebuilt patients | | yes | yes |
+| Files of network and trial sequential figures | | | yes |
+| Saved analyses / projects | 20 / 2 | 200 / 20 | 5,000 / 50 |
+
+- **Who has what:** `paid_plan` (`student` or `researcher`) counts until `paid_until`, both in `profiles`. `plan = 'pro'` is Researcher given by hand, without an end. The website can only read them.
+- **What is enforced:** the numbers of saved analyses and projects, by the database. The rest runs in the visitor's browser, so its locks can be got around by someone who changes the code.
+- **To lock something new:** add its reason to `WHY` in `plan.js` (and to `TOP` if only Researcher has it), call `allow('reason')` before the work, and put `paidMark('reason')` in the button's tag.
+- **When a plan ends** nothing is deleted: people keep what they saved and cannot add more. Over the limit, deleting asks first, because Undo would be refused.
+- **Before sales start:** the payment company's webhook, prices, and terms and refund pages; reword the forest plot guide page, which promises free PDF and TIFF; run `plans.sql` on the live database; then switch `PLANS` on.
 
 ## Feedback
 

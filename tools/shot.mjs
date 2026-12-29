@@ -2,7 +2,7 @@
 //   node tools/shot.mjs '#convert'                  five views: English on a computer (light, dark), Arabic (computer, phone), Turkish (phone)
 //   node tools/shot.mjs '#convert' '#graph' ar phone dark     only these: name languages (en tr ar), sizes (pc phone) and modes (light dark), or all
 //   node tools/shot.mjs live '#convert'             the live site instead of the files here
-// More words: signed-in (a made-up account; nothing reaches the real one), full (the whole page, not one screen), sharp (twice the pixels, for a picture someone will see)
+// More words: signed-in (a made-up account; nothing reaches the real one), plans (the paid plans on, as on the test site), full (the whole page, not one screen), sharp (twice the pixels, for a picture someone will see)
 //   do="$('#b-example').click(); $('#t-forest').click()"   JavaScript (or a file of it) to run first; what it returns is printed
 //   until="$('#forest-meta').textContent"   wait until this is true (here: R has drawn the forest plot, not the quick drawing)
 //   only="#results"                only this part of the page
@@ -12,7 +12,7 @@ import path from 'node:path';
 import { LIVE, loadPlaywright, serve } from './shared.mjs';
 
 const words = process.argv.slice(2), opts = {}, pages = [], named = new Set();
-const KNOWN = ['en', 'tr', 'ar', 'pc', 'phone', 'light', 'dark', 'all', 'live', 'signed-in', 'full', 'sharp'];
+const KNOWN = ['en', 'tr', 'ar', 'pc', 'phone', 'light', 'dark', 'all', 'live', 'signed-in', 'plans', 'full', 'sharp'];
 for (const w of words) {
   const m = w.match(/^(do|until|only|out)=([\s\S]*)$/);
   if (m) opts[m[1]] = m[2]; else if (w.startsWith('#')) pages.push(w); else if (KNOWN.includes(w)) named.add(w);
@@ -51,7 +51,7 @@ const look = async (hash, [lang, size, mode]) => {
   page.on('response', r => r.status() >= 400 && !/localhost:\d+\/(webr|repo)\//.test(r.url()) && wrong.push(`${r.status()}: ${r.url()}`));
   page.on('requestfailed', r => !/ERR_ABORTED/.test(r.failure()?.errorText) && wrong.push(`did not load: ${r.url()}`));
   try {
-    await page.goto(`${site.base}/?lang=${lang}${named.has('live') ? `&x=${Date.now()}` : ''}${hash}`);
+    await page.goto(`${site.base}/?lang=${lang}${named.has('live') ? `&x=${Date.now()}` : ''}${named.has('plans') ? '&plans' : ''}${hash}`);
     await page.evaluate(() => document.fonts.ready.then(() => 1)); await page.waitForTimeout(700);
     if (opts.do) said = await page.evaluate(wrap(opts.do));
     if (opts.until) for (const t0 = Date.now(), test = wrap(opts.until); !(await page.evaluate(test).catch(() => false)); await page.waitForTimeout(250)) if (Date.now() - t0 > 90e3) throw new Error('waited 90 seconds for until=');

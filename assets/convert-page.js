@@ -3,6 +3,7 @@
 // tests/convert-page.html drives it with R's test cases. “Many at once” swaps the boxes for a table (many-rows.js).
 import * as C from './convert.js';
 import { initMany, columnsOf, isSetting } from './many-rows.js';
+import { paidMark } from './plan.js';
 import { abbreviations, abbrTips } from './abbr.js';
 
 // ---- reading numbers as people type them: 4.2, 4,2, 1,234.5, −3, ٤٫٥
@@ -394,7 +395,8 @@ export const typed = st => CARDS.some(c => {
     || (Array.isArray(rows) && rows.some(r => [r?.s, ...Object.values(r?.c || {})].some(x => typeof x === 'string' && x.trim())));
 });
 // maxRows: how many rows the table for many studies holds.
-export function initConvert({ host, t, copy, runR, store, note = () => '', save: saveFile = () => {}, opened = () => {}, maxRows }) {
+export function initConvert({ host, t, copy, runR, store, note = () => '', save: saveFile = () => {}, opened = () => {}, maxRows, manyFree = () => true, allow = () => true }) {
+  const isMany = () => !!st.many && manyFree();   // a table opened while it was paid for stays kept, and comes back with the plan
   const T = (s, vars) => esc(t(s, vars && Object.fromEntries(Object.entries(vars).map(([k, x]) => [k, Array.isArray(x) ? t(x[0]) : x]))));
   const $ = s => host.querySelector(s), { mark, list } = abbreviations(t); abbrTips(host, list);
   let st = {}; try { st = store.read() || {}; } catch { /* nothing saved */ }
@@ -461,25 +463,25 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
 
   function drawCard() {
     const raw = rawOf(card), rows = card.id === 'combine' ? rowsOf(raw) : 0, how = card.methods?.(raw) || [];
-    const boxes = !st.many ? card.boxes(raw) : card.boxes(raw).map(b => ({ ...b, f: b.f.filter(isSetting) })).filter(b => b.f.length);
+    const boxes = !isMany() ? card.boxes(raw) : card.boxes(raw).map(b => ({ ...b, f: b.f.filter(isSetting) })).filter(b => b.f.length);
     const set = b => {
       const inner = `<div class="${b.ticks ? 'cv-ticks' : 'cv-row'}">${b.f.map(x => boxHTML(x, raw)).join('')}</div>`;
       if (!b.legend) return inner;
       return `<fieldset class="cv-set"${b.row === undefined ? '' : ` data-row="${b.row}"`}><legend>${T(b.legend, b.n ? { n: b.n } : undefined)}</legend>${inner}${rows > 2 ? `<button class="btn sm quiet" type="button" data-act="remove" data-j="${b.row}" aria-label="${T('Remove group {n}', { n: b.n })}">${T('Remove')}</button>` : ''}</fieldset>`;
     };
     $('.cv-main').innerHTML = mark(`<section class="card cv-card" data-id="${card.id}" aria-labelledby="cv-h">
-      <div class="card-h"><h2 id="cv-h">${T(card.title)} <span class="cv-to"><i aria-hidden="true"></i>${T(card.to)}</span></h2><div class="tools"><button class="btn sm" type="button" data-act="example">${T('Example')}</button>${st.many ? `<button class="btn sm quiet" type="button" data-mr="undo" data-act="undo">${T('Undo')}</button>` : ''}<button class="btn sm quiet" type="button" data-act="clear">${T('Clear')}</button></div></div>
+      <div class="card-h"><h2 id="cv-h">${T(card.title)} <span class="cv-to"><i aria-hidden="true"></i>${T(card.to)}</span></h2><div class="tools"><button class="btn sm" type="button" data-act="example">${T('Example')}</button>${isMany() ? `<button class="btn sm quiet" type="button" data-mr="undo" data-act="undo">${T('Undo')}</button>` : ''}<button class="btn sm quiet" type="button" data-act="clear">${T('Clear')}</button></div></div>
       <p class="hint">${T(card.lead)}</p>${NOTE[card.id] ? note(NOTE[card.id]) : ''}
-      <div class="seg cv-mode" role="group" aria-label="${T('How many to convert')}">${[['one', 'One at a time'], ['many', 'Many at once']].map(([m, label]) => `<button type="button" data-mode="${m}" aria-pressed="${(m === 'many') === !!st.many}">${T(label)}</button>`).join('')}</div>
+      <div class="seg cv-mode" role="group" aria-label="${T('How many to convert')}">${[['one', 'One at a time'], ['many', 'Many at once']].map(([m, label]) => `<button type="button" data-mode="${m}" aria-pressed="${(m === 'many') === isMany()}"${m === 'many' ? paidMark('many') : ''}>${T(label)}</button>`).join('')}</div>
       ${boxes.map(set).join('')}
-      ${rows ? `<div class="tools cv-groups"><button class="btn sm" type="button" data-act="add"${rows >= 20 ? ' disabled' : ''}>${T('Add a group')}</button>${st.many && rows > 2 ? `<button class="btn sm quiet" type="button" data-act="remove" data-j="${rows - 1}">${T('Remove group {n}', { n: rows })}</button>` : ''}</div>` : ''}
+      ${rows ? `<div class="tools cv-groups"><button class="btn sm" type="button" data-act="add"${rows >= 20 ? ' disabled' : ''}>${T('Add a group')}</button>${isMany() && rows > 2 ? `<button class="btn sm quiet" type="button" data-act="remove" data-j="${rows - 1}">${T('Remove group {n}', { n: rows })}</button>` : ''}</div>` : ''}
       ${how.length ? `<div class="cv-row cv-how">${how.map(x => boxHTML(x, raw)).join('')}</div>` : ''}
-      ${st.many ? `${boxes.length || how.length ? `<p class="cv-hint">${T('These choices count for every row.')}</p>` : ''}<div class="mr"></div>` : ''}
+      ${isMany() ? `${boxes.length || how.length ? `<p class="cv-hint">${T('These choices count for every row.')}</p>` : ''}<div class="mr"></div>` : ''}
       <details class="cv-why"${st.why ? ' open' : ''}><summary>${T(how.length ? 'Why this method?' : 'How it is worked out')}</summary><div class="cv-why-t"></div></details>
-      ${st.many ? '' : '<div class="cv-out" aria-live="polite"></div>'}</section>`);
+      ${isMany() ? '' : '<div class="cv-out" aria-live="polite"></div>'}</section>`);
     host.querySelectorAll('button[data-card]').forEach(b => { if (b.dataset.card === card.id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     $('[data-pick]').value = card.id;
-    if (st.many) { many.draw($('.mr')); many.tools(); whyText(raw); } else update();
+    if (isMany()) { many.draw($('.mr')); many.tools(); whyText(raw); } else update();
   }
   function draw() {
     host.innerHTML = mark(`<div class="cv">
@@ -501,14 +503,14 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
     if (failed.has(code) || offline) return { bad: 'R could not work this out. Check your connection and try again, or choose another method.', retry: true };
     if (!running) {                          // one at a time; the newest numbers go next
       running = code;
-      Promise.resolve().then(() => runR(code)).then(x => { if (x?.ok && isNum(x.value?.mean) && isNum(x.value?.sd)) { fromR.set(code, { mean: x.value.mean, sd: x.value.sd }); starting = false; } else failed.add(code); }, () => { failed.add(code); offline = !!st.many; })   // R did not start: do not ask again for every row
+      Promise.resolve().then(() => runR(code)).then(x => { if (x?.ok && isNum(x.value?.mean) && isNum(x.value?.sd)) { fromR.set(code, { mean: x.value.mean, sd: x.value.sd }); starting = false; } else failed.add(code); }, () => { failed.add(code); offline = isMany(); })   // R did not start: do not ask again for every row
         .then(() => { running = null; update(); });
     }
     return { wait: true };
   }
   const whyText = (raw, r) => { $('.cv-why-t').innerHTML = mark(card.why(raw, r).map(x => `<p>${T(x)}</p>`).join('')); };
   function update() {
-    if (st.many) return many.update();
+    if (isMany()) return many.update();
     const raw = rawOf(card), v = values(raw), wrong = problems(card, raw, v), a = answer(raw, v, wrong);
     for (const el of host.querySelectorAll('[data-err]')) {
       const k = el.dataset.err, msg = wrong[k] && done.has(k) ? mark(T(...wrong[k])) : '', box = $(`[data-k="${k}"]`);
@@ -552,9 +554,9 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
   host.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.card) return go(b.dataset.card);
-    if (b.dataset.mode) { if ((b.dataset.mode === 'many') === !!st.many) return; if (b.dataset.mode === 'many') toMany(); else st.many = false; many.quiet(); markAll(); return redraw(`[data-mode="${b.dataset.mode}"]`); }
+    if (b.dataset.mode) { if ((b.dataset.mode === 'many') === isMany()) return; if (b.dataset.mode === 'many') { if (!allow('many')) return; toMany(); } else st.many = false; many.quiet(); markAll(); return redraw(`[data-mode="${b.dataset.mode}"]`); }
     const raw = rawOf(card), n = rowsOf(raw), act = b.dataset.act;
-    if (st.many && ['example', 'clear', 'undo'].includes(act)) { if (act === 'undo') return many.back(); if (act === 'example') manyExample(); else many.clear(); return redraw(`[data-act="${act}"]`); }
+    if (isMany() && ['example', 'clear', 'undo'].includes(act)) { if (act === 'undo') return many.back(); if (act === 'example') manyExample(); else many.clear(); return redraw(`[data-act="${act}"]`); }
     if (act === 'example') { reset({ ...card.eg }); rawOf(card); markAll(); redraw('[data-act="example"]'); }
     if (act === 'clear') { reset({}); redraw('[data-act="clear"]'); }
     if (act === 'add') { raw.rows = String(Math.min(20, n + 1)); redraw(`[data-k="n_${n}"]`); }

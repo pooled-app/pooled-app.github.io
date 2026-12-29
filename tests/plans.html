@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid plans: checks</title>
+<style>body{font:15px/1.5 system-ui;margin:24px}td,th{padding:3px 8px;border-bottom:1px solid #ddd;text-align:start;font-size:13px;vertical-align:top}iframe{width:1200px;height:900px;border:1px solid #ddd}</style></head>
+<body><h1>Paid plans: checks</h1><p id="sum">Running…</p>
+<table><thead><tr><th>Failed check</th><th>Got</th><th>Expected</th></tr></thead><tbody id="t"></tbody></table><div id="host"></div>
+<script type="module">
+// What a person who has not paid can and cannot do, in the real page with ?plans (assets/plan.js). The limits on saving are
+// checked in the database by projects-sql.html. The account service is never reached. window.pageResult holds the outcome.
+let pass = 0; const fails = [];
+const check = (label, got, want) => { JSON.stringify(got) === JSON.stringify(want) ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
+const step = async (label, fn) => { try { await fn(); } catch (e) { check(label, `crashed: ${e.message}`, 'no crash'); } };
+const wait = ms => new Promise(r => setTimeout(r, ms)), until = async (fn, ms = 15000) => { for (const t0 = Date.now(); Date.now() - t0 < ms; await wait(50)) { const v = fn(); if (v) return v; } throw new Error(`waited too long for ${fn}`); };
+const ID = '11111111-1111-4111-8111-111111111111', b64 = o => btoa(JSON.stringify(o)).replace(/=/g, ''), at = Math.floor(Date.now() / 1000) + 36e3;
+const session = { access_token: `${b64({ alg: 'HS256' })}.${b64({ sub: ID, exp: at })}.eA`, refresh_token: 'r', token_type: 'bearer', expires_in: 36e3, expires_at: at, user: { id: ID, aud: 'authenticated', role: 'authenticated', email: 'ada@example.com', app_metadata: { provider: 'email', providers: ['email'] }, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' } };
+const kept = { ...localStorage }, DAY = 864e5, soon = n => new Date(Date.now() + n * DAY).toISOString(); let open = null, D, W, asked = [];
+// row: what the profiles table says about the person, null for a visitor, 'offline' when it does not answer. rows: saved analyses.
+async function load(hash, { row = null, was = null, query = '?plans&lang=en', rows = [], on = {} } = {}) {
+  open?.remove(); localStorage.clear(); asked = []; if (row) localStorage.setItem('pooled.auth', JSON.stringify(session)); if (was) localStorage.setItem('pooled.plan', JSON.stringify({ uid: ID, ...was })); for (const [k, v] of Object.entries(on)) localStorage.setItem(k, v);
+  const f = document.createElement('iframe'); open = f; f.src = `../index.html${query}&t=${Math.random()}${hash}`; document.getElementById('host').append(f); await until(() => f.contentWindow.location.href !== 'about:blank' && f.contentDocument.head); W = f.contentWindow; const own = W.fetch;
+  W.fetch = async (url, o = {}) => {
+    const u = new URL(url?.url ?? url, W.location.href); if (!u.hostname.endsWith('.supabase.co')) return own.call(W, url, o);
+    asked.push(`${o.method || 'GET'} ${u.pathname}${decodeURIComponent(u.search)}`); if (row === 'offline') throw new TypeError('Failed to fetch');
+    const say = x => new W.Response(JSON.stringify(x), { status: 200, headers: { 'content-type': 'application/json' } });
+    if (u.pathname.endsWith('/profiles')) return say([row]); if (u.pathname.endsWith('/user')) return say(session.user);
+    if (u.pathname.endsWith('/analyses')) { if (o.method === 'DELETE') return say([]); return say(/id=eq/.test(u.search) ? rows[0] : rows); } return say([]);
+  };
+  await until(() => f.contentDocument.querySelector('#dlg-pro') && f.contentDocument.readyState === 'complete'); D = f.contentDocument;
+}
+const $ = s => D.querySelector(s), box = () => $('#dlg-pro'), text = s => $(s).textContent.replace(/\s+/g, ' ').trim(), closed = () => { const was = box().open; $('#pro-no').click(); return was; }, locked = () => D.documentElement.classList.contains('plan-free');
+
+await step('which file needs what', async () => {
+  const { plotNeeds } = await import('../assets/plan.js'), n = (fmt, dpi = 300, x = {}) => plotNeeds({ fmt, dpi, ...x });
+  check('PNG up to 300 dpi is free, the rest is not', [n('png', 150), n('png'), n('png', 600), n('svg'), n('pdf'), n('tiff'), n('tiff', 600)], ['', '', 'dpi', 'files', 'files', 'files', 'files']);
+  check('networks and trial sequential figures are paid in every form', [n('png', 150, { net: true }), n('pdf', 300, { net: true }), n('png', 150, { tsa: true })], ['network', 'network', 'tsa']);
+});
+await step('what a Student may still not save', async () => {
+  const row = { plan: 'free', paid_plan: 'student', paid_until: soon(5) }; await load('#convert', { row, was: row }); const m = await W.eval("import(new URL('assets/plan.js', location.href).href)"), ask = w => { const ok = m.allow(w); if (box().open) closed(); return ok; };
+  check('Student', ['', 'files', 'dpi', 'many', 'trace', 'patients', 'network', 'tsa'].map(ask), [true, true, true, true, true, true, false, false]); m.allow('network'); check('and is sent to the Researcher plan', [closed(), /come with the Researcher plan/.test(text('#pro-p'))], [true, true]);
+  check('only those buttons are marked for them', [m.paidMark('files'), m.paidMark('tsa')], [' data-paid="Paid"', ' data-paid="Paid" data-top']);
+});
+await step('Convert', async () => {
+  await load('#convert/calc/hr'); const many = () => $('[data-mode="many"]'), pressed = () => [...D.querySelectorAll('.cv-mode button')].map(b => b.getAttribute('aria-pressed')).join(); await until(many);
+  many().click(); check('a visitor: a window says what is paid and what is free', [box().open, text('#pro-h'), text('#pro-p')], [true, 'This is part of a paid plan', 'Converting many studies at once comes with the Student and Researcher plans. One at a time is free.']);
+  check('only a button to close it, with the focus', [$('#pro-ok').hidden, text('#pro-no'), D.activeElement.id], [true, 'Close', 'pro-no']); closed(); check('it stays with one at a time', [pressed(), !!$('.mr')], ['true,false', false]);
+  check('the button is marked', W.getComputedStyle(many(), '::after').content, '"Paid"');
+  const row = { plan: 'free', paid_plan: 'student', paid_until: soon(5) }; await load('#convert/calc/hr', { row, was: row }); await until(many); many().click(); check('with the Student plan it opens', [box().open, pressed(), !!$('.mr')], [false, 'false,true', true]); check('and nothing is marked', W.getComputedStyle(many(), '::after').content, 'none');
+  const store = Object.fromEntries(Object.entries(localStorage).filter(([k]) => !/auth|plan/.test(k))); await until(() => Object.entries(localStorage).some(([k, v]) => /convert/.test(k) && /"many":true/.test(v))); Object.assign(store, Object.fromEntries(Object.entries(localStorage).filter(([k]) => /convert/.test(k))));
+  const done = { plan: 'free', paid_plan: 'student', paid_until: soon(-1) }; await load('#convert/calc/hr', { row: done, was: done, on: store }); await until(many); check('when the plan is over: one at a time again', [pressed(), !!$('.mr')], ['true,false', false]); await wait(400); check('and the table is still kept', Object.entries(localStorage).some(([k, v]) => /convert/.test(k) && /"many":true/.test(v)), true);
+});
+await step('Graph Reader', async () => {
+  const km = async () => { await until(() => $('[data-eg="km"]')); $('[data-eg="km"]').click(); await until(() => $('[data-act="step"][data-step="points"]')); await wait(300); $('[data-act="step"][data-step="points"]').click(); await wait(300); if ($('[data-act="curve-again"]')) $('[data-act="curve-again"]').click(); await until(() => $('[data-pick]:not(#cv-pick)')); return $('.gr-side [data-pick]'); };
+  await load('#graph'); let pick = await km(); check('a visitor clicks each drop', pick.value, 'hand'); check('and is told so', /click the bottom of each drop/.test(text('.gr-ask')), true); check('the other way is marked', pick.options[0].textContent, 'Follow it by its colour (paid)');
+  pick.value = 'auto'; pick.dispatchEvent(new W.Event('change', { bubbles: true })); check('choosing it says what is free', [closed(), text('#pro-p')], [true, 'Following a line by its colour comes with the Student and Researcher plans. Clicking each drop or drawing the line yourself is free.']); check('and it goes back', $('.gr-side [data-pick]').value, 'hand');
+  pick = $('.gr-side [data-pick]'); pick.value = 'pen'; pick.dispatchEvent(new W.Event('change', { bubbles: true })); check('drawing it is free', [box().open, $('.gr-side [data-pick]').value], [false, 'pen']);
+  const row = { plan: 'pro', paid_until: null }; await load('#graph', { row, was: row }); pick = await km(); check('a paid plan follows the colour', [pick.value, pick.options[0].textContent], ['auto', 'Follow it by its colour']);
+});
+await step('the account', async () => {
+  const list = n => Array.from({ length: n }, (_, i) => ({ id: `${i}`, title: `Mine ${i}`, type: 'binary', k: 3, summary: '', doc: {}, created_at: soon(-1), updated_at: soon(-1) })), count = () => until(() => $('.lib-count')).then(() => text('.lib-count'));
+  await load('#library', { row: { plan: 'free', paid_until: null }, rows: list(3) }); check('free holds 20', await count(), '3 of 20 saved · Free plan');
+  $('[data-lib="delete"]').click(); await until(() => $('#toast').classList.contains('on')); check('under the limit deleting has an Undo and no question', [box().open, $('#toast-a').hidden], [false, false]);
+  await load('#library', { row: { plan: 'free', paid_plan: 'student', paid_until: soon(30) }, rows: list(3) }); await count(); await until(() => /Student/.test(text('.lib-count'))); check('Student holds 200', await count(), '3 of 200 saved · Student plan'); check('the plan and its end are asked for', asked.some(x => /profiles\?select=plan,paid_plan,paid_until/.test(x)), true); check('Student opens the locks but those of Researcher', [locked(), D.documentElement.classList.contains('plan-student')], [false, true]);
+  await load('#library', { row: { plan: 'free', paid_plan: 'researcher', paid_until: soon(30) }, rows: list(3) }); await until(() => /Researcher/.test(text('.lib-count'))); check('Researcher holds 5,000 and opens all', [await count(), locked(), D.documentElement.classList.contains('plan-student')], ['3 of 5000 saved · Researcher plan', false, false]);
+  await load('#library', { row: { plan: 'free', paid_until: null }, rows: list(22) }); check('over the limit', await count(), '22 of 20 saved · Free plan'); const n = asked.length;
+  $('[data-lib="delete"]').click(); check('over the limit it asks first', [box().open, text('#pro-h'), text('#pro-ok'), text('#pro-no')], [true, 'Delete “Mine 0”?', 'Delete', 'Cancel']); closed(); await wait(200); check('Cancel deletes nothing', asked.slice(n).some(x => /^DELETE/.test(x)), false);
+  $('[data-lib="delete"]').click(); $('#pro-ok').click(); await until(() => asked.some(x => /^DELETE/.test(x)) && $('#toast').classList.contains('on')); check('and offers no Undo that would fail', $('#toast-a').hidden, true);
+  await load('#library', { row: 'offline', was: { plan: 'free', paid_plan: 'student', paid_until: soon(3) } }); await wait(800); check('without a connection a paid plan still counts', locked(), false);
+  await load('#library', { was: { plan: 'pro' } }); await wait(300); check('but not for a visitor', locked(), true);
+});
+await step('with the plans off, as on the live site', async () => {
+  await load('#convert/calc/hr', { query: '?lang=en' }); await until(() => $('[data-mode="many"]')); $('[data-mode="many"]').click(); check('everything is open', [locked(), box().open, !!$('.mr')], [false, false, true]);
+  await load('#library', { query: '?lang=en', row: { plan: 'free' }, rows: [] }); await until(() => $('.lib-count')); await until(() => asked.some(x => /profiles/.test(x))); check('the old number, and no question the live database cannot answer', [text('.lib-count'), asked.some(x => /paid_/.test(x))], ['0 of 200 saved · Free plan', false]);
+});
+open?.remove(); localStorage.clear(); for (const [k, v] of Object.entries(kept)) localStorage.setItem(k, v);
+document.getElementById('sum').textContent = `${pass} passed, ${fails.length} failed`;
+document.getElementById('t').innerHTML = fails.map(f => `<tr>${f.map(x => `<td>${x.slice(0, 900).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</td>`).join('')}</tr>`).join('');
+window.pageResult = { pass, fails };
+</script></body></html>

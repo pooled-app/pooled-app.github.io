@@ -12,6 +12,7 @@ import { initPractice } from './practice.js';
 import { initViewer } from './viewer.js';
 import { initLearn, TRY } from './learn.js';
 import { svgToCanvas, canvasToTIFF, pageColour } from './raster.js';
+import { paid, allow, paidMark, plotNeeds } from './plan.js';
 import { parseTable, isHeader, namedGroups, plainNumber, unclearComma, sameNames, linkedGroups } from './table.js';
 import { initAccount, saveToAccount, renderLibrary, renderProfile, renderFeedback, dataGate, accountsOn, accountKit, storedUser } from './account.js';
 import * as Own from './owner.js';
@@ -323,7 +324,7 @@ function showGraph(key) {
   const signIn = () => accountKit.needUser(t('Sign in or create a free account to add this to My Data. The figure stays open here.'), () => {});   // then Add is pressed again, and says first which numbers it would replace
   const table = async fn => { const x = await extraction(); if (!x) throw new Error('no table'); return fn(x); };
   grapher ??= Promise.all([import('./graph-page.js'), import('./graph-store.js'), import('./own-page.js')]).then(([m, s, o]) => m.initGraph({
-    host: $('gr-host'), t, note: noteLink, toast, copy: copyText, openTable: () => { location.hash = TABLE_AT; }, save: saveFile, store: s.figureStore(undefined, () => owner), own: () => o.ownStore(owner), table: { read: () => table(x => x.read()), take: async r => (signedOut() ? signIn() : table(x => x.take(r))) }, words: (...a) => import('./at-risk.js').then(x => x.readWords(...a)),
+    host: $('gr-host'), t, paid, allow, note: noteLink, toast, copy: copyText, openTable: () => { location.hash = TABLE_AT; }, save: saveFile, store: s.figureStore(undefined, () => owner), own: () => o.ownStore(owner), table: { read: () => table(x => x.read()), take: async r => (signedOut() ? signIn() : table(x => x.take(r))) }, words: (...a) => import('./at-risk.js').then(x => x.readWords(...a)),
   })).catch(() => { grapher = null; $('gr-host').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   grapher.then(x => x?.show(key));
 }
@@ -360,7 +361,7 @@ function showCompare() {
     host, store, t, toast, at: TABLE_AT, go: to => { location.hash = to; }, save: saveFile, table: async () => { const x = await extraction(); if (!x && !signedOut()) throw new Error('no table'); return x; }, projects: async () => (await saved(x => x.mine())) || null, analyses: savedAnalyses,
     // Graph Reader in a window of this page. The one on its own page puts its figure away first, so that the same figure is never open twice.
     graph: async (el, watch, say) => {
-      const [g, s, o] = await Promise.all([import('./graph-page.js'), import('./graph-store.js'), import('./own-page.js')]), rest = async () => { await (await grapher)?.close(); $('gr-host').innerHTML = ''; }, x = g.initGraph({ host: el, t, note: noteLink, toast: say, copy: copyText, save: saveFile, openTable: () => {}, store: watch(s.figureStore(undefined, () => owner)), own: () => o.ownStore(owner), table: { read: async () => null, take: async () => false } });
+      const [g, s, o] = await Promise.all([import('./graph-page.js'), import('./graph-store.js'), import('./own-page.js')]), rest = async () => { await (await grapher)?.close(); $('gr-host').innerHTML = ''; }, x = g.initGraph({ host: el, t, paid, allow, note: noteLink, toast: say, copy: copyText, save: saveFile, openTable: () => {}, store: watch(s.figureStore(undefined, () => owner)), own: () => o.ownStore(owner), table: { read: async () => null, take: async () => false } });
       return { ...x, add: async f => { await rest(); return x.add(f); }, show: async () => { await rest(); return x.show(); } };
     },
     account: accountsOn() ? { when: accountKit.when, signIn: i => accountKit.needUser(t(i === undefined ? 'Sign in or create a free account to open this table in My Data.' : 'Sign in to choose from the tables saved to your account.'), () => { if (i !== undefined) comparer?.then(x => x?.choose(i)); }) } : null,
@@ -371,7 +372,7 @@ let typed = null;   // convert-page.js: are there numbers in what was kept?
 function showConvert(key) {
   const host = $('convert'), store = Own.convertStore(owner);
   converter ??= import('./convert-page.js').then(m => { typed = m.typed; return m.initConvert({
-    host, store, t, copy: copyText, save: saveFile, note: noteLink, opened: id => { if (location.hash.startsWith('#convert')) countPage(`convert/${id}`); }, runR: code => ensurePackages(['estmeansd']).then(() => runR(code)),
+    host, store, t, copy: copyText, save: saveFile, note: noteLink, manyFree: paid, allow, opened: id => { if (location.hash.startsWith('#convert')) countPage(`convert/${id}`); }, runR: code => ensurePackages(['estmeansd']).then(() => runR(code)),
   }); }).catch(() => { converter = null; $('convert').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   if (key) { const eg = tryCard === key; tryCard = null; converter.then(c => c?.open(key, eg)); }   // #convert/calc/hr opens that calculator
   offerNumbers(); if (!typed) converter.then(offerNumbers);
@@ -2239,8 +2240,8 @@ $('b-dl-r').addEventListener('click', () => saveFile('pooled-analysis.R', curren
 // ---------------------------------------------------------------- export
 function renderExport() {
   const row = (title, sub, btns) => `<div class="ex-row"><div><b>${t(title)}</b><span>${t(sub)}</span></div><div class="tools">${btns}</div></div>`;
-  const b = (act, l) => `<button class="btn sm" type="button" data-ex="${act}">${t(l)}</button>`;
-  const plotBtns = k => b(`${k}:png`, 'PNG') + b(`${k}:svg`, 'SVG') + b(`${k}:pdf`, 'PDF') + b(`${k}:tiff`, 'TIFF');
+  const b = (act, l, need) => `<button class="btn sm" type="button" data-ex="${act}"${need ? paidMark(need) : ''}>${t(l)}</button>`;
+  const plotBtns = k => b(`${k}:png`, 'PNG', isNet() && 'network') + ['SVG', 'PDF', 'TIFF'].map(x => b(`${k}:${x.toLowerCase()}`, x, isNet() ? 'network' : 'files')).join('');
   const dpiSel = `<div class="ex-opts">${sel('export_dpi', 'PNG and TIFF resolution', [[150, '150 dpi (screen)'], [300, '300 dpi (most journals)'], [600, '600 dpi (line art)']])}</div>`;
   if (isNet()) {
     $('export').innerHTML = `
@@ -2284,6 +2285,7 @@ $('export').addEventListener('click', async e => {
     if (what === 'league') return saveFile('pooled-league-table.csv', leagueCSV(), 'text/csv');
     if (what === 'r') return saveFile('pooled-analysis.R', currentScript(), 'text/plain', 'pooled-analysis.R.txt');
     if (what === 'theme') return saveFile('pooled-theme.json', JSON.stringify({ pooled_theme: 1, plot: plotDiff(st.plot) }, null, 2), 'application/json');
+    if (!mayDownload(what, fmtx)) return;
     if (dirty[what] || !plots[what]) {
       toast(t('Drawing the plot first…'));
       const draw = { forest: () => drawForest(true), funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit }[what];
@@ -2294,8 +2296,11 @@ $('export').addEventListener('click', async e => {
     await downloadPlot(P, name, fmtx, what === 'loo' ? `${looCode(cfg())}\n${looForestCode(cfg())}` : P.call);
   } finally { btn.disabled = false; }
 });
+// Asks before the plot is drawn. A figure of several outcomes is never a network, whatever is on the screen.
+const mayDownload = (name, fmt) => allow(plotNeeds({ fmt, dpi: st.plot.export_dpi || 300, net: isNet() && name !== 'pooled-figure', tsa: name === 'pooled-trial-sequential-analysis' }));
 // Save a drawn plot as SVG, PDF (drawn again by R), PNG or TIFF.
 async function downloadPlot(P, name, fmtx, call = P.call) {
+    if (!mayDownload(name, fmtx)) return;
     if (fmtx === 'svg') return saveFile(`${name}.svg`, P.svg, 'image/svg+xml');
     if (fmtx === 'pdf') {
       const r = await plotPDF(call, P.size.w, P.size.h);

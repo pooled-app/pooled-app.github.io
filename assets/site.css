@@ -695,6 +695,7 @@ dialog::backdrop{background:rgba(20,18,15,.45)}
 [lang=ar] .kicker{letter-spacing:0;font-size:13px}
 .btn.danger{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,var(--rule))}
 .btn.danger:hover{border-color:var(--acc);background:var(--acc-soft)}
+.plan-free [data-paid]::after,.plan-student [data-top]::after{content:attr(data-paid);margin-inline-start:6px;padding:1px 5px;border:1px solid currentColor;border-radius:4px;font:600 10px/1.3 system-ui,sans-serif;opacity:.75}
 .btn.danger-fill{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .dlg-row.center{justify-content:center}
 

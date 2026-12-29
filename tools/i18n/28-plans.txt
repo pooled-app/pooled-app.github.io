@@ -1,0 +1,58 @@
+# Pooled translations: the paid plans (assets/plan.js). They show only where PLANS in assets/config.js is on.
+# Each entry: en (exact English key), tr, ar. Keep {placeholders} and HTML tags.
+
+en: This is part of a paid plan
+tr: Bu özellik ücretli planlara dahil
+ar: هذه الميزة ضمن خطة مدفوعة
+
+en: Paid
+tr: Ücretli
+ar: مدفوع
+
+en: paid
+tr: ücretli
+ar: مدفوع
+
+en: Student plan
+tr: Öğrenci planı
+ar: خطة الطالب
+
+en: Researcher plan
+tr: Araştırmacı planı
+ar: خطة الباحث
+
+en: PDF, SVG and TIFF files come with the Student and Researcher plans. PNG files are free up to 300 dpi.
+tr: PDF, SVG ve TIFF dosyaları Öğrenci ve Araştırmacı planlarıyla gelir. PNG dosyaları 300 dpi’ye kadar ücretsizdir.
+ar: ملفات PDF وSVG وTIFF متاحة مع خطتي الطالب والباحث. ملفات PNG مجانية حتى 300 نقطة في البوصة.
+
+en: 600 dpi comes with the Student and Researcher plans. PNG files are free up to 300 dpi: choose it above the buttons.
+tr: 600 dpi, Öğrenci ve Araştırmacı planlarıyla gelir. PNG dosyaları 300 dpi’ye kadar ücretsizdir: düğmelerin üstünden seçin.
+ar: دقة 600 نقطة في البوصة متاحة مع خطتي الطالب والباحث. ملفات PNG مجانية حتى 300 نقطة في البوصة: اخترها من فوق الأزرار.
+
+en: Files of network figures come with the Researcher plan. The figures on the screen, the tables and the R script are free.
+tr: Ağ şekillerinin dosyaları Araştırmacı planıyla gelir. Ekrandaki şekiller, tablolar ve R betiği ücretsizdir.
+ar: ملفات أشكال الشبكة متاحة مع خطة الباحث. الأشكال على الشاشة والجداول ونص R البرمجي مجانية.
+
+en: Files of this figure come with the Researcher plan. The figure on the screen and the R script are free.
+tr: Bu şeklin dosyaları Araştırmacı planıyla gelir. Ekrandaki şekil ve R betiği ücretsizdir.
+ar: ملفات هذا الشكل متاحة مع خطة الباحث. الشكل على الشاشة ونص R البرمجي مجانيان.
+
+en: Converting many studies at once comes with the Student and Researcher plans. One at a time is free.
+tr: Birçok çalışmayı toplu dönüştürme Öğrenci ve Araştırmacı planlarıyla gelir. Tek tek dönüştürmek ücretsizdir.
+ar: تحويل عدة دراسات معًا متاح مع خطتي الطالب والباحث. التحويل واحدة تلو الأخرى مجاني.
+
+en: Following a line by its colour comes with the Student and Researcher plans. Clicking each drop or drawing the line yourself is free.
+tr: Bir çizgiyi rengine göre izleme Öğrenci ve Araştırmacı planlarıyla gelir. Her düşüşe tıklamak ya da çizgiyi kendiniz çizmek ücretsizdir.
+ar: تتبّع الخط حسب لونه متاح مع خطتي الطالب والباحث. النقر على كل هبوط أو رسم الخط بنفسك مجاني.
+
+en: The list of rebuilt patients comes with the Student and Researcher plans. The hazard ratio and its CSV file are free.
+tr: Yeniden oluşturulan hasta listesi Öğrenci ve Araştırmacı planlarıyla gelir. Hazard oranı ve CSV dosyası ücretsizdir.
+ar: قائمة المرضى المُعاد بناؤها متاحة مع خطتي الطالب والباحث. نسبة المخاطر وملف CSV الخاص بها مجانيان.
+
+en: Delete “{title}”?
+tr: “{title}” silinsin mi?
+ar: هل تريد حذف “{title}”؟
+
+en: You have more saved than your plan holds, so this cannot be undone.
+tr: Planınızın sınırından fazla kaydınız var, bu yüzden bu işlem geri alınamaz.
+ar: لديك محفوظات أكثر مما تتيحه خطتك، لذلك لا يمكن التراجع عن هذا.

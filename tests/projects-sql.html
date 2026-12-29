@@ -4,7 +4,7 @@
 <body><p><b>Saved projects: database checks</b></p><p id="sum">Running…</p>
 <table><thead><tr><th>Failed check</th><th>Got</th><th>Expected</th></tr></thead><tbody id="t"></tbody></table>
 <script type="module">
-// Runs supabase/schema.sql, projects.sql and feedback.sql in a throwaway Postgres inside this page (PGlite, from jsDelivr), with
+// Runs supabase/schema.sql, projects.sql, feedback.sql and, last, plans.sql in a throwaway Postgres inside this page (PGlite, from jsDelivr), with
 // made-up people, and checks who can do what. It never touches the real database. The parts of Supabase the SQL leans on
 // (auth.users, auth.uid(), the storage tables and the default grants) are stand-ins written below.
 let pass = 0; const fails = [];
@@ -95,7 +95,7 @@ await step('who sees a saved analysis, and how many fit', async () => {
   await save(A); check('another person cannot read it', await as(B, 'select * from public.analyses'), []); check('nor change it', await as(B, "update public.analyses set title = 'x'"), 0); check('nor delete it', await as(B, 'delete from public.analyses'), 0);
   check('nor save under another name', (await as(B, "insert into public.analyses (user_id, title, type, doc) values ($1, 'x', 'binary', '{}')", [A])).error, '42501'); check('a visitor cannot read it', (await as(null, 'select * from public.analyses')).error, '42501');
   check('nobody can give themselves Pro', (await as(B, "update public.profiles set plan = 'pro'")).error, '42501');
-  const page = (await file('../assets/account.js')).match(/const CAP = \{ free: (\d+), pro: (\d+) \}/).slice(1).map(Number), many = n => db.query("insert into public.analyses (user_id, title, type, doc) select $1, 'n', 'binary', '{}' from generate_series(1, $2::int)", [B, n]);
+  const page = (await file('../assets/account.js')).match(/const CAP = PLANS \? \{[^}]*\} : \{ free: (\d+), pro: (\d+) \}/).slice(1).map(Number), many = n => db.query("insert into public.analyses (user_id, title, type, doc) select $1, 'n', 'binary', '{}' from generate_series(1, $2::int)", [B, n]);
   await many(page[0]); check('the free plan holds as many as the page says', (await save(B)).error, 'P0001'); check('a full account can still save changes', await as(B, "update public.analyses set title = 'new'"), page[0]);
   await db.query("update public.profiles set plan = 'pro' where id = $1", [B]); check('Pro holds more', await save(B), 1); await many(page[1] - page[0] - 1); check('as many as the page says', (await save(B)).error, 'P0001');
   check('saves of one person wait for each other', /pg_advisory_xact_lock/.test((await db.query("select prosrc from pg_proc where proname = 'analyses_quota'")).rows[0].prosrc), true);
@@ -131,6 +131,23 @@ await step('deleting an account', async () => {
   await token(S); check('a visitor may not ask', [await lately(null), await del(null)], ['42501', '42501']);
   await began(S, 12); check('the page stops asking before the database refuses', await lately(A), false); await began(S, 1); check('just signed in', await lately(A), true);
   await as(A, 'select public.delete_my_account()'); check('takes the times of their messages with it', (await db.query('select count(*)::int n from public.feedback_sent where user_id = $1', [A])).rows[0].n, 0); check('takes the projects with it', (await db.query('select count(*)::int n from public.projects where user_id = $1', [A])).rows[0].n, 0); check('and only those', (await db.query('select count(*)::int n from public.projects')).rows[0].n, 50);
+});
+// Last, because it changes the limits the steps above are about.
+await step('the paid plans', async () => {
+  const sql = await file('../supabase/plans.sql'); await db.exec(sql); await db.exec(sql);
+  const C = '33333333-3333-4333-8333-333333333333', D = '44444444-4444-4444-8444-444444444444'; await db.query("insert into auth.users values ($1, 'c@example.com'), ($2, 'd@example.com')", [C, D]);
+  const page = await file('../assets/account.js'), read = re => page.match(re).slice(1).map(Number), saves = read(/const CAP = PLANS \? \{ free: (\d+), student: (\d+), researcher: (\d+) \}/), held = read(/const HELD = \{ free: (\d+), student: (\d+), researcher: (\d+) \}/);
+  const save = who => as(who, "insert into public.analyses (title, type, doc) values ('Mine', 'binary', '{}')"), many = (who, n) => db.query("insert into public.analyses (user_id, title, type, doc) select $1, 'n', 'binary', '{}' from generate_series(1, $2::int)", [who, n]), buy = (who, plan, when = "now() + interval '30 days'") => db.query(`update public.profiles set paid_plan = '${plan}', paid_until = ${when} where id = $1`, [who]);
+  let had = 0, kept = 0;
+  for (const [i, plan] of ['free', 'student', 'researcher'].entries()) {
+    if (i) await buy(C, plan); await many(C, saves[i] - had - 1); check(`${plan}: the last analysis fits`, await save(C), 1); had = saves[i]; const over = await save(C); check(`${plan}: no more than the page says`, [over.error, /quota/.test(over.message)], ['P0001', true]);
+    for (; kept < held[i]; kept++) { const r = await add(C, `P${kept}`); if (!r[0]?.id) check(`${plan}: project ${kept + 1} fits`, r, 'an id'); } const third = await add(C, 'Over'); check(`${plan}: no more projects than the page says`, [third.error, /project quota/.test(third.message)], ['P0001', true]);
+  }
+  await buy(C, 'researcher', "now() - interval '1 second'"); check('after the end nothing is lost', [(await as(C, 'select id from public.analyses')).length, (await as(C, 'select id from public.projects')).length], [saves[2], held[2]]);
+  check('what is there can still be changed', await as(C, "update public.projects set title = 'New' where title = 'P0'"), 1); await as(C, "delete from public.projects where title = 'New'"); check('but nothing added', [(await save(C)).error, (await add(C, 'Again')).error], ['P0001', 'P0001']);
+  await db.query("update public.profiles set plan = 'pro' where id = $1", [D]); await many(D, saves[1]); check('given by hand: Researcher, without an end', await save(D), 1);
+  check('a person reads their own plan and end', (await as(C, 'select paid_plan, paid_until < now() as over from public.profiles')), [{ paid_plan: 'researcher', over: true }]);
+  for (const who of [C, null]) { check('nobody can give themselves time', (await as(who, "update public.profiles set paid_until = 'infinity'")).error, '42501'); check('nor a plan', (await as(who, "update public.profiles set paid_plan = 'researcher'")).error, '42501'); check('nor ask what somebody has', (await as(who, 'select public.plan_of($1)', [D])).error, '42501'); }
 });
 document.getElementById('sum').textContent = `${pass} passed, ${fails.length} failed. DONE`;
 document.getElementById('t').innerHTML = fails.map(f => `<tr>${f.map(x => `<td>${x.slice(0, 900).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</td>`).join('')}</tr>`).join('');

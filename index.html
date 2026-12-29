@@ -1044,6 +1044,18 @@ translateHome();
   </form>
 </dialog>
 
+<!-- a paid part, or a question before something that cannot be undone (assets/plan.js) -->
+<dialog id="dlg-pro" aria-labelledby="pro-h" aria-describedby="pro-p">
+  <form method="dialog" class="dlg">
+    <h2 id="pro-h" data-no-i18n></h2>
+    <p id="pro-p" data-no-i18n></p>
+    <div class="dlg-row">
+      <button class="btn" id="pro-no" value="" type="submit" data-no-i18n>Close</button>
+      <button class="btn danger-fill" id="pro-ok" value="ok" type="submit" data-no-i18n hidden></button>
+    </div>
+  </form>
+</dialog>
+
 <!-- name an analysis -->
 <dialog id="dlg-name" aria-labelledby="dlg-name-h">
   <form method="dialog" class="dlg">

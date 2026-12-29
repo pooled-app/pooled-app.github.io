@@ -1,5 +1,6 @@
 // Pooled: the "Several outcomes in one figure" section under the forest plot.
 // The figure itself (what is in it, the R that draws it) is in figure.js; this file is the page around it.
+import { paidMark } from './plan.js';
 import { add, move, canShare, figureCode, figureScript, MAX } from './figure.js';
 
 export function initFigure(h) {
@@ -35,7 +36,7 @@ export function initFigure(h) {
   }
   function out() {
     if (!$('fig-host')) $('fig-out').innerHTML = `<figure class="plate result-plate"><div class="plot-host" id="fig-host"><p class="ph">${esc(t('Drawing…'))}</p></div></figure>
-      <div class="tools dl">${['PNG', 'SVG', 'PDF', 'TIFF'].map(x => `<button class="btn sm" type="button" data-fig="save" data-fmt="${x.toLowerCase()}">${x}</button>`).join('')}<button class="btn sm" type="button" data-fig="script">${esc(t('R script'))}</button></div>`;
+      <div class="tools dl">${['PNG', 'SVG', 'PDF', 'TIFF'].map(x => `<button class="btn sm" type="button" data-fig="save" data-fmt="${x.toLowerCase()}"${x === 'PNG' ? '' : paidMark('files')}>${x}</button>`).join('')}<button class="btn sm" type="button" data-fig="script">${esc(t('R script'))}</button></div>`;
     if (plot?.raw) plot.svg = h.mountSVG($('fig-host'), plot.raw, plot.size, t('Several outcomes in one figure'));
   }
   // Draws the figure as it is now; a newer request replaces an older one.

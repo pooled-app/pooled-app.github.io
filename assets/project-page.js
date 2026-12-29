@@ -6,7 +6,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const WHY = {
   size: 'This project is too large to save. The limit is 4 MB, without its pictures.', figures: 'A project can hold up to 100 figures. Remove some in Graph Reader, then save again.',
   picture: 'A picture is too large to save. Use a smaller screenshot of the figure.', room: 'There is no room left for pictures in your account. Delete a project you no longer need, then try again in a minute.',
-  quota: 'You have reached the limit of 50 saved projects. Delete some in My Data to save more.', full: 'Your account is full: 25 MB for all saved analyses and projects. Delete some to save more.', missing: 'Saved projects are not available yet.',
+  quota: 'You have reached the limit of saved projects: {n}. Delete some in My Data to save more.', full: 'Your account is full: 25 MB for all saved analyses and projects. Delete some to save more.', missing: 'Saved projects are not available yet.',
   damaged: 'This project is damaged and cannot be opened.', newer: 'This project was saved by a newer Pooled. Reload the page, then open it again.', gone: 'This project is no longer in your account.', store: 'This browser had no room for the figures, so the project was not opened.',
 };
 const GRACE = 10000;   // how long the pictures of a deleted project wait: longer than Undo is offered (toast in app.js)
@@ -20,7 +20,7 @@ export function initProjects({ bar, list, t, toast, go, table, figures, graph, l
   const keep = () => { try { links.write(all); } catch { /* it asks again next time */ } }, me = () => account.user()?.id || null;
   const linkOf = p => { const l = p?.key && all[p.key]; return l && l.user === me() ? l : null; };
   let busy = '', dirty = false, newer = null, looked = 0, shown = null, swept = '', timer = 0, queue = Promise.resolve(), drawn = '';
-  const words = e => WHY[e?.why] ? t(WHY[e.why]) : account.explain(e?.cause || e), say = e => toast(words(e));
+  const most = () => account.projects?.() ?? P.LIMITS.projects, words = e => WHY[e?.why] ? t(WHY[e.why], { n: most() }) : account.explain(e?.cause || e), say = e => toast(words(e));
   // One thing at a time, so that a save and an opening never mix.
   const run = fn => { const job = queue.then(fn); queue = job.catch(() => {}); return job; };
   const cloud = async () => { const c = await account.client(), u = me(); if (!u) throw new Error('signed out'); return P.cloud(c, u); };
@@ -126,7 +126,7 @@ export function initProjects({ bar, list, t, toast, go, table, figures, graph, l
       if (mine === drawing) list.innerHTML = `<h2>${T('Saved projects')}</h2><div class="lib-empty"><p>${esc(WHY[e.why] ? t(WHY[e.why]) : account.explain(e.cause || e))}</p>${e.why === 'missing' ? '' : `<button class="btn" type="button" data-pj="retry">${T('Try again')}</button>`}</div>`; return;
     }
     const icon = (act, label, title, d) => `<button class="ico" type="button" data-pj="${act}" aria-label="${T(label, { title })}" title="${T(act === 'rename' ? 'Rename' : 'Delete')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg></button>`, n = (label, k) => `<span>${T(label)}: <bdi>${k}</bdi></span>`;
-    list.innerHTML = !shown.length ? '' : `<h2>${T('Saved projects')}</h2><p class="lib-count">${T('Extraction tables with their figures.')} ${T('{n} of {cap} saved', { n: shown.length, cap: P.LIMITS.projects })}</p><ol class="lib-list">${shown.map(r => `<li class="lib-row" data-id="${esc(r.id)}"><button class="lib-open" type="button" data-pj="open"><span class="lib-title"><bdi>${esc(r.title)}</bdi></span><span class="lib-meta">${n('Studies', r.studies)}${n('Outcomes', r.outcomes)}${n('Figures', r.figures)}</span></button><span class="lib-date">${esc(account.when(r.updated_at))}</span><span class="lib-acts">${
+    list.innerHTML = !shown.length ? '' : `<h2>${T('Saved projects')}</h2><p class="lib-count">${T('Extraction tables with their figures.')} ${T('{n} of {cap} saved', { n: shown.length, cap: most() })}</p><ol class="lib-list">${shown.map(r => `<li class="lib-row" data-id="${esc(r.id)}"><button class="lib-open" type="button" data-pj="open"><span class="lib-title"><bdi>${esc(r.title)}</bdi></span><span class="lib-meta">${n('Studies', r.studies)}${n('Outcomes', r.outcomes)}${n('Figures', r.figures)}</span></button><span class="lib-date">${esc(account.when(r.updated_at))}</span><span class="lib-acts">${
       icon('rename', 'Rename {title}', r.title, 'M4 16l1-4 8-8 3 3-8 8zM11.5 5.5l3 3')}${icon('delete', 'Delete {title}', r.title, 'M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10')}</span></li>`).join('')}</ol>`;
   }
   async function rename(id) {
@@ -134,6 +134,8 @@ export function initProjects({ bar, list, t, toast, go, table, figures, graph, l
     try { await (await cloud()).rename(id, v); r.title = v; if (all[id]) { all[id].title = v; keep(); } await renderList(); refresh(); } catch (e) { say(e); }
   }
   async function remove(id) {
+    const over = shown.length > most();   // the database would refuse to put it back, so ask first and offer no Undo
+    if (over && !await account.tell(t('Delete “{title}”?', { title: shown.find(r => r.id === id)?.title || '' }), t('You have more saved than your plan holds, so this cannot be undone.'), t('Delete'))) return;
     try {
       const api = await cloud(), row = await api.row(id), was = all[id]; if (row) await api.remove(id); delete all[id]; keep(); await renderList(true); refresh(); if (!row) return;
       // If the page is closed before this runs, or it fails, sweep() removes them another day.
@@ -142,7 +144,7 @@ export function initProjects({ bar, list, t, toast, go, table, figures, graph, l
         clearTimeout(later);
         try { const r = await api.restore(row); if (was) { all[id] = { ...was, version: was.version === row.version ? r.version : was.version }; keep(); } await renderList(true); refresh(); toast(t('Restored “{title}”', { title: row.title })); } catch (e) { toast(words(e), { label: t('Undo'), fn: undo }); }
       };
-      toast(t('Deleted “{title}”', { title: row.title }), { label: t('Undo'), fn: undo });
+      toast(t('Deleted “{title}”', { title: row.title }), over ? undefined : { label: t('Undo'), fn: undo });
     } catch (e) { say(e); }
   }
 

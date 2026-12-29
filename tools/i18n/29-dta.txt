@@ -254,18 +254,6 @@ en: In every study all people on one side had the same result, so there is nothi
 tr: Bütün çalışmalarda bir taraftaki herkesin sonucu aynı; orada modelin tahmin edeceği bir şey yok. O taraf için bütün çalışmalardan birlikte kesin (exact) bir aralık verildi; olabilirlik oranları hesaplanamaz.
 ar: في كل الدراسات كانت نتيجة جميع الأشخاص في أحد الجانبين واحدة، فلا شيء يقدّره النموذج هناك. لذلك الجانب فترة ثقة دقيقة من كل الدراسات معًا، ولا يمكن حساب نسب الإمكان.
 
-en: {test} for {condition}: 
-tr: {condition} için {test}: 
-ar: ‏{test} للكشف عن {condition}: 
-
-en: {k} studies with {a} people who had the condition and {b} who did not were pooled.
-tr: Hastalığı olan {a} ve olmayan {b} kişiyi içeren {k} çalışma birleştirildi.
-ar: دُمجت الدراسات وعددها {k}، وتضم {a} من المصابين بالحالة و{b} من غير المصابين.
-
-en: The summary sensitivity was {a} and the summary specificity was {b}.
-tr: Özet duyarlılık {a}, özet özgüllük {b} idi.
-ar: بلغت الحساسية المجمّعة {a} والنوعية المجمّعة {b}.
-
 en: The positive likelihood ratio was {a}, the negative likelihood ratio {b} and the diagnostic odds ratio {c}.
 tr: Pozitif olabilirlik oranı {a}, negatif olabilirlik oranı {b}, tanısal odds oranı {c} idi.
 ar: وبلغت نسبة الإمكان الإيجابية {a}، ونسبة الإمكان السلبية {b}، ونسبة الأرجحية التشخيصية {c}.
@@ -498,84 +486,133 @@ en: Lymphangiography for lymph node metastases in cervical cancer, 17 studies (S
 tr: Rahim ağzı kanserinde lenf nodu metastazları için lenfanjiyografi, 17 çalışma (Scheidler ve ark., JAMA 1997).
 ar: تصوير الأوعية اللمفية للكشف عن نقائل العقد اللمفية في سرطان عنق الرحم، 17 دراسة (Scheidler وزملاؤه، JAMA 1997).
 
-# "Interpretation for your article": the summary, the forest plot and the ROC plot.
+# Texts to copy into a paper: the results paragraph, and the "Interpretation for your article" of the summary, the forest plot
+# and the ROC plot. {test} and {condition} are the user's own words, so no ending may be glued to them.
 
-en: With only {k} studies, the differences between them are hard to estimate.
-tr: Yalnızca {k} çalışmayla aralarındaki farkları tahmin etmek güçtür.
-ar: مع {k} دراسات فقط يصعب تقدير الفروق بينها.
+en: The index test
+tr: İncelenen test
+ar: الاختبار المدروس
 
-en: Of 100 people with the condition, the test would find about {a} and miss {b}. Of 100 people without it, about {c} would get a false alarm.
-tr: Hastalığı olan 100 kişiden yaklaşık {a} kişiyi test bulur, {b} kişiyi kaçırır. Hastalığı olmayan 100 kişiden yaklaşık {c} kişide yanlış alarm verir.
-ar: من كل 100 مصاب بالحالة يكشف الاختبار نحو {a} ويفوته {b}. ومن كل 100 غير مصاب يتلقى نحو {c} إنذارًا خاطئًا.
+en: the target condition
+tr: hedef hastalık
+ar: الحالة المستهدفة
 
-en: If {p}% of the people tested have the condition, about {ppv}% of the positive results and {npv}% of the negative results would be right.
-tr: Test edilenlerin %{p} kadarında hastalık varsa, pozitif sonuçların yaklaşık %{ppv} kadarı, negatif sonuçların yaklaşık %{npv} kadarı doğru olur.
-ar: إذا كانت الحالة موجودة لدى {p}% ممن أُجري لهم الاختبار، فإن نحو {ppv}% من النتائج الإيجابية و{npv}% من النتائج السلبية تكون صحيحة.
+en: The meta-analysis included {k} studies with {a} participants who had {condition} and {b} who did not.
+tr: Meta-analize, hedef hastalığı ({condition}) olan {a} ve olmayan {b} katılımcıyı içeren {k} çalışma alındı.
+ar: شمل التحليل التلوي {k} دراسة، فيها {a} مشاركًا لديهم الحالة ({condition}) و{b} ليست لديهم.
 
-en: If {p}% of the people tested have the condition, as in the median study, about {ppv}% of the positive results and {npv}% of the negative results would be right.
-tr: Test edilenlerin, çalışmaların ortancasında olduğu gibi, %{p} kadarında hastalık varsa, pozitif sonuçların yaklaşık %{ppv} kadarı, negatif sonuçların yaklaşık %{npv} kadarı doğru olur.
-ar: إذا كانت الحالة موجودة لدى {p}% ممن أُجري لهم الاختبار، وهو وسيط الدراسات، فإن نحو {ppv}% من النتائج الإيجابية و{npv}% من النتائج السلبية تكون صحيحة.
+en: {test} had a summary sensitivity of {a} and a summary specificity of {b}.
+tr: {test} için özet duyarlılık {a}, özet özgüllük {b} bulundu.
+ar: عند استخدام {test} بلغت الحساسية المجمّعة {a} والنوعية المجمّعة {b}.
 
-en: By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), a positive result is strong evidence for the condition and a negative result is strong evidence against it.
-tr: Yaygın sınırlara göre (pozitif olabilirlik oranı 10'un üstünde, negatif olabilirlik oranı 0.1'in altında), pozitif sonuç hastalığın varlığı, negatif sonuç yokluğu için güçlü kanıttır.
-ar: وفق الحدود المعتادة (نسبة إمكان إيجابية فوق 10 وسلبية دون 0.1)، تُعد النتيجة الإيجابية دليلًا قويًا على وجود الحالة، والنتيجة السلبية دليلًا قويًا على غيابها.
+en: {test} had a summary sensitivity of {a} and a summary specificity of {b} for {condition}.
+tr: {test} için özet duyarlılık {a}, özet özgüllük {b} bulundu (hedef hastalık: {condition}).
+ar: عند استخدام {test} للكشف عن {condition} بلغت الحساسية المجمّعة {a} والنوعية المجمّعة {b}.
 
-en: By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), a positive result is strong evidence for the condition, but a negative result is not strong evidence against it.
-tr: Yaygın sınırlara göre (pozitif olabilirlik oranı 10'un üstünde, negatif olabilirlik oranı 0.1'in altında), pozitif sonuç hastalığın varlığı için güçlü kanıttır, ancak negatif sonuç yokluğu için güçlü kanıt değildir.
-ar: وفق الحدود المعتادة (نسبة إمكان إيجابية فوق 10 وسلبية دون 0.1)، تُعد النتيجة الإيجابية دليلًا قويًا على وجود الحالة، لكن النتيجة السلبية ليست دليلًا قويًا على غيابها.
+en: This rests on only {k} studies, so the size of the differences between studies is uncertain.
+tr: Bu sonuç yalnızca {k} çalışmaya dayandığından, çalışmalar arasındaki farkların büyüklüğü belirsizdir.
+ar: يستند ذلك إلى عدد قليل من الدراسات ({k})، لذا فإن حجم الفروق بينها غير مؤكد.
 
-en: By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), a negative result is strong evidence against the condition, but a positive result is not strong evidence for it.
-tr: Yaygın sınırlara göre (pozitif olabilirlik oranı 10'un üstünde, negatif olabilirlik oranı 0.1'in altında), negatif sonuç hastalığın yokluğu için güçlü kanıttır, ancak pozitif sonuç varlığı için güçlü kanıt değildir.
-ar: وفق الحدود المعتادة (نسبة إمكان إيجابية فوق 10 وسلبية دون 0.1)، تُعد النتيجة السلبية دليلًا قويًا على غياب الحالة، لكن النتيجة الإيجابية ليست دليلًا قويًا على وجودها.
+en: Among 1,000 people tested, of whom {ill} have the condition, testing would miss {fn} and give {fp} a false positive result.
+tr: Test edilen ve {ill} kadarında hastalık bulunan 1.000 kişide, test hastalardan {fn} kişiyi kaçırır ve {fp} kişide yanlış pozitif sonuç verir.
+ar: من بين 1000 شخص يُجرى لهم الاختبار، منهم {ill} لديهم الحالة، يفوت الاختبار {fn} ويعطي نتيجة إيجابية كاذبة لدى {fp}.
 
-en: By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), neither a positive nor a negative result is strong evidence on its own.
-tr: Yaygın sınırlara göre (pozitif olabilirlik oranı 10'un üstünde, negatif olabilirlik oranı 0.1'in altında), ne pozitif ne de negatif sonuç tek başına güçlü kanıttır.
-ar: وفق الحدود المعتادة (نسبة إمكان إيجابية فوق 10 وسلبية دون 0.1)، لا تُعد النتيجة الإيجابية ولا السلبية دليلًا قويًا بمفردها.
+en: Among 1,000 people tested, of whom {ill} have the condition (the median proportion across the studies), testing would miss {fn} and give {fp} a false positive result.
+tr: Test edilen ve {ill} kadarında hastalık bulunan (çalışmaların ortanca oranı) 1.000 kişide, test hastalardan {fn} kişiyi kaçırır ve {fp} kişide yanlış pozitif sonuç verir.
+ar: من بين 1000 شخص يُجرى لهم الاختبار، منهم {ill} لديهم الحالة (وسيط النسبة في الدراسات)، يفوت الاختبار {fn} ويعطي نتيجة إيجابية كاذبة لدى {fp}.
 
-en: These figures assume that the studies used similar cut-offs and tested similar people.
-tr: Bu sayılar, çalışmaların benzer kesim noktaları kullandığını ve benzer kişileri test ettiğini varsayar.
-ar: تفترض هذه الأرقام أن الدراسات استخدمت حدودًا فاصلة متقاربة واختبرت أشخاصًا متشابهين.
+en: The interval of the diagnostic odds ratio, {c}, includes 1, so these data do not show that the test can tell people with the condition from people without it.
+tr: Tanısal odds oranının ({c}) aralığı 1 değerini içerir; bu nedenle bu veriler, testin hastalığı olanları olmayanlardan ayırabildiğini göstermez.
+ar: تشمل فترة نسبة الأرجحية التشخيصية، {c}، القيمة 1، لذا لا تُظهر هذه البيانات أن الاختبار يميّز المصابين بالحالة من غير المصابين.
 
-en: Across the {k} studies, sensitivity ranged from {a} to {b} and specificity from {c} to {d}.
-tr: {k} çalışmada duyarlılık en az {a}, en çok {b}; özgüllük en az {c}, en çok {d} idi.
-ar: في الدراسات وعددها {k} تراوحت الحساسية بين {a} و{b} والنوعية بين {c} و{d}.
+en: At this proportion, a positive result would raise the probability of the condition from {p}% to {ppv}%, and a negative result would lower it to {rest}%.
+tr: Bu oranda, pozitif sonuç hastalık olasılığını %{p} düzeyinden %{ppv} düzeyine çıkarır, negatif sonuç ise %{rest} düzeyine indirir.
+ar: عند هذه النسبة ترفع النتيجة الإيجابية احتمال وجود الحالة من {p}% إلى {ppv}%، وتخفضه النتيجة السلبية إلى {rest}%.
 
-en: The studies differed about equally in sensitivity and in specificity (variance between studies on the logit scale: {a} and {b}).
-tr: Çalışmalar duyarlılıkta ve özgüllükte yaklaşık aynı ölçüde farklıydı (logit ölçeğinde çalışmalar arası varyans: {a} ve {b}).
-ar: اختلفت الدراسات بالقدر نفسه تقريبًا في الحساسية والنوعية (التباين بين الدراسات على مقياس اللوجيت: {a} و{b}).
+en: Neither the positive likelihood ratio of {p} nor the negative likelihood ratio of {n} reached the values usually taken as strong evidence (above 10 and below 0.1), so neither result is sufficient by itself to confirm or exclude the condition.
+tr: Pozitif olabilirlik oranı {p} ve negatif olabilirlik oranı {n}, genellikle güçlü kanıt sayılan değerlere (10'un üstü ve 0.1'in altı) ulaşmadı; bu nedenle iki sonuç da hastalığı tek başına doğrulamaya ya da dışlamaya yetmez.
+ar: لم تبلغ نسبة الإمكان الإيجابية {p} ولا نسبة الإمكان السلبية {n} القيم التي تُعد عادةً دليلًا قويًا (فوق 10 ودون 0.1)، لذا لا تكفي أي من النتيجتين بمفردها لإثبات الحالة أو استبعادها.
 
-en: The studies differed more in sensitivity than in specificity (variance between studies on the logit scale: {a} and {b}).
-tr: Çalışmalar duyarlılıkta özgüllükten daha çok farklıydı (logit ölçeğinde çalışmalar arası varyans: {a} ve {b}).
-ar: اختلفت الدراسات في الحساسية أكثر من النوعية (التباين بين الدراسات على مقياس اللوجيت: {a} و{b}).
+en: The positive likelihood ratio of {p} is not above 10, the value usually taken as strong evidence, so a positive result is not sufficient by itself to confirm the condition.
+tr: Pozitif olabilirlik oranı {p}, genellikle güçlü kanıt sayılan 10 değerinin üstünde değildir; bu nedenle pozitif sonuç hastalığı tek başına doğrulamaya yetmez.
+ar: لا تتجاوز نسبة الإمكان الإيجابية {p} القيمة 10 التي تُعد عادةً دليلًا قويًا، لذا لا تكفي النتيجة الإيجابية بمفردها لإثبات الحالة.
 
-en: The studies differed less in sensitivity than in specificity (variance between studies on the logit scale: {a} and {b}).
-tr: Çalışmalar duyarlılıkta özgüllükten daha az farklıydı (logit ölçeğinde çalışmalar arası varyans: {a} ve {b}).
-ar: اختلفت الدراسات في الحساسية أقل من النوعية (التباين بين الدراسات على مقياس اللوجيت: {a} و{b}).
+en: The positive likelihood ratio of {p} is above 10, the value usually taken as strong evidence, which supports using a positive result to confirm the condition.
+tr: Pozitif olabilirlik oranı {p}, genellikle güçlü kanıt sayılan 10 değerinin üstündedir; bu, pozitif sonucun hastalığı doğrulamak için kullanılmasını destekler.
+ar: تتجاوز نسبة الإمكان الإيجابية {p} القيمة 10 التي تُعد عادةً دليلًا قويًا، وهذا يدعم استخدام النتيجة الإيجابية لإثبات الحالة.
 
-en: Part of the range is chance, above all in small studies. I² is not given, because it does not take into account that sensitivity and specificity move together.
-tr: Bu aralığın bir kısmı, özellikle küçük çalışmalarda, şanstan kaynaklanır. I² verilmemiştir, çünkü duyarlılık ile özgüllüğün birlikte değiştiğini hesaba katmaz.
-ar: يعود جزء من هذا المدى إلى الصدفة، ولا سيما في الدراسات الصغيرة. ولم يُذكر I² لأنه لا يراعي أن الحساسية والنوعية تتغيران معًا.
+en: The positive likelihood ratio of {p} is above 10, the value usually taken as strong evidence for the condition, but its interval also includes weaker evidence.
+tr: Pozitif olabilirlik oranı {p}, genellikle hastalık lehine güçlü kanıt sayılan 10 değerinin üstündedir, ancak aralığı daha zayıf kanıtı da içerir.
+ar: تتجاوز نسبة الإمكان الإيجابية {p} القيمة 10 التي تُعد عادةً دليلًا قويًا على وجود الحالة، لكن فترتها تشمل أيضًا دليلًا أضعف.
 
-en: In the ROC plot, the summary point lies at a sensitivity of {a} and a false positive rate (1 − specificity) of {b}.
-tr: ROC grafiğinde özet nokta, {a} duyarlılık ve {b} yanlış pozitif oranındadır (1 − özgüllük).
-ar: في مخطط ROC تقع نقطة الملخص عند حساسية قدرها {a} ومعدل إيجابية كاذبة (1 − النوعية) قدره {b}.
+en: The negative likelihood ratio of {n} is not below 0.1, the value usually taken as strong evidence, so a negative result is not sufficient by itself to exclude the condition.
+tr: Negatif olabilirlik oranı {n}, genellikle güçlü kanıt sayılan 0.1 değerinin altında değildir; bu nedenle negatif sonuç hastalığı tek başına dışlamaya yetmez.
+ar: لا تقل نسبة الإمكان السلبية {n} عن القيمة 0.1 التي تُعد عادةً دليلًا قويًا، لذا لا تكفي النتيجة السلبية بمفردها لاستبعاد الحالة.
 
-en: The {level}% prediction region reaches from {a} to {b} in sensitivity and from {c} to {d} in specificity, so a new study could give results that far apart.
-tr: %{level} tahmin bölgesi duyarlılıkta {a} ile {b}, özgüllükte {c} ile {d} arasına uzanır; yani yeni bir çalışmanın sonuçları bu kadar farklı olabilir.
-ar: تمتد منطقة التنبؤ {level}% من {a} إلى {b} في الحساسية ومن {c} إلى {d} في النوعية، أي أن نتائج دراسة جديدة قد تتباين بهذا القدر.
+en: The negative likelihood ratio of {n} is below 0.1, the value usually taken as strong evidence, which supports using a negative result to exclude the condition.
+tr: Negatif olabilirlik oranı {n}, genellikle güçlü kanıt sayılan 0.1 değerinin altındadır; bu, negatif sonucun hastalığı dışlamak için kullanılmasını destekler.
+ar: تقل نسبة الإمكان السلبية {n} عن القيمة 0.1 التي تُعد عادةً دليلًا قويًا، وهذا يدعم استخدام النتيجة السلبية لاستبعاد الحالة.
 
-en: Studies with a higher sensitivity tended to have a lower specificity (correlation {r}), as happens when studies use different cut-offs.
-tr: Duyarlılığı yüksek çalışmaların özgüllüğü daha düşük olma eğilimindeydi (korelasyon {r}); çalışmalar farklı kesim noktaları kullandığında böyle olur.
-ar: مالت الدراسات ذات الحساسية الأعلى إلى نوعية أدنى (الارتباط {r})، كما يحدث حين تستخدم الدراسات حدودًا فاصلة مختلفة.
+en: The negative likelihood ratio of {n} is below 0.1, the value usually taken as strong evidence against the condition, but its interval also includes weaker evidence.
+tr: Negatif olabilirlik oranı {n}, genellikle hastalık aleyhine güçlü kanıt sayılan 0.1 değerinin altındadır, ancak aralığı daha zayıf kanıtı da içerir.
+ar: تقل نسبة الإمكان السلبية {n} عن القيمة 0.1 التي تُعد عادةً دليلًا قويًا على غياب الحالة، لكن فترتها تشمل أيضًا دليلًا أضعف.
 
-en: The studies showed no clear trade-off between sensitivity and specificity (correlation {r}), so different cut-offs alone may not explain why they differ.
-tr: Çalışmalarda duyarlılık ile özgüllük arasında belirgin bir ödünleşim görülmedi (korelasyon {r}); bu yüzden aralarındaki farkı yalnızca farklı kesim noktaları açıklamıyor olabilir.
-ar: لم تُظهر الدراسات مقايضة واضحة بين الحساسية والنوعية (الارتباط {r})، لذا قد لا تفسّر الحدود الفاصلة المختلفة وحدها سبب اختلافها.
+en: In {k} studies with {a} participants who had {condition} and {b} who did not, the summary sensitivity was {sens} and the summary specificity was {spec}.
+tr: Hedef hastalığı ({condition}) olan {a} ve olmayan {b} katılımcıyı içeren {k} çalışmada özet duyarlılık {sens}, özet özgüllük {spec} bulundu.
+ar: في {k} دراسة، فيها {a} مشاركًا لديهم الحالة ({condition}) و{b} ليست لديهم، بلغت الحساسية المجمّعة {sens} والنوعية المجمّعة {spec}.
 
-en: If the studies used different cut-offs, the summary curve describes the test better than the summary point.
-tr: Çalışmalar farklı kesim noktaları kullandıysa, testi özet noktadan çok özet eğri anlatır.
-ar: إذا استخدمت الدراسات حدودًا فاصلة مختلفة، فمنحنى الملخص يصف الاختبار أفضل من نقطة الملخص.
+en: Study estimates ranged from {a} to {b} for sensitivity and from {c} to {d} for specificity.
+tr: Çalışmaların tahminleri duyarlılık için {a} ile {b}, özgüllük için {c} ile {d} arasında değişti.
+ar: تراوحت تقديرات الدراسات بين {a} و{b} للحساسية وبين {c} و{d} للنوعية.
 
-en: No summary curve or regions are given, because the correlation between sensitivity and specificity was not estimated or could not be relied on.
-tr: Özet eğri ve bölgeler verilmemiştir, çünkü duyarlılık ile özgüllük arasındaki korelasyon tahmin edilmemiştir ya da güvenilir değildir.
-ar: لم يُعطَ منحنى ملخص ولا مناطق، لأن الارتباط بين الحساسية والنوعية لم يُقدَّر أو لا يمكن الاعتماد عليه.
+en: The confidence intervals of {i} of {n} studies excluded the summary sensitivity and those of {j} of {m} excluded the summary specificity; chance alone would explain about {c}% of studies.
+tr: Güven aralığı özet duyarlılığı dışlayan çalışma sayısı {i}/{n}, özet özgüllüğü dışlayan çalışma sayısı {j}/{m} idi; yalnızca şans, çalışmaların yaklaşık %{c} kadarını açıklar.
+ar: استبعدت فترات الثقة الحساسية المجمّعة في {i} من {n} دراسة، والنوعية المجمّعة في {j} من {m}؛ والصدفة وحدها تفسّر نحو {c}% من الدراسات.
+
+en: Both therefore varied between studies by more than chance, and the summary values are averages across different settings rather than values to expect in each of them.
+tr: Dolayısıyla ikisi de çalışmalar arasında şansla açıklanabilecekten fazla değişti; özet değerler her ortamda beklenecek değerler değil, farklı ortamların ortalamasıdır.
+ar: لذا تباينت الاثنتان بين الدراسات بأكثر مما تفسّره الصدفة، والقيمتان المجمّعتان متوسطان لبيئات مختلفة لا قيمتان متوقعتان في كل منها.
+
+en: Specificity therefore varied between studies by more than chance, and its summary value is an average across different settings rather than a value to expect in each of them. Sensitivity was more consistent.
+tr: Dolayısıyla özgüllük çalışmalar arasında şansla açıklanabilecekten fazla değişti; özet değeri her ortamda beklenecek bir değer değil, farklı ortamların ortalamasıdır. Duyarlılık daha tutarlıydı.
+ar: لذا تباينت النوعية بين الدراسات بأكثر مما تفسّره الصدفة، وقيمتها المجمّعة متوسط لبيئات مختلفة لا قيمة متوقعة في كل منها. وكانت الحساسية أكثر اتساقًا.
+
+en: Sensitivity therefore varied between studies by more than chance, and its summary value is an average across different settings rather than a value to expect in each of them. Specificity was more consistent.
+tr: Dolayısıyla duyarlılık çalışmalar arasında şansla açıklanabilecekten fazla değişti; özet değeri her ortamda beklenecek bir değer değil, farklı ortamların ortalamasıdır. Özgüllük daha tutarlıydı.
+ar: لذا تباينت الحساسية بين الدراسات بأكثر مما تفسّره الصدفة، وقيمتها المجمّعة متوسط لبيئات مختلفة لا قيمة متوقعة في كل منها. وكانت النوعية أكثر اتساقًا.
+
+en: The study results were therefore compatible with the summary values, although small studies can hide real differences.
+tr: Dolayısıyla çalışmaların sonuçları özet değerlerle uyumluydu, ancak küçük çalışmalar gerçek farkları gizleyebilir.
+ar: لذا كانت نتائج الدراسات متوافقة مع القيمتين المجمّعتين، وإن كانت الدراسات الصغيرة قد تخفي فروقًا حقيقية.
+
+en: At the summary operating point, sensitivity was {a} and specificity was {b}.
+tr: Özet çalışma noktasında duyarlılık {a}, özgüllük {b} idi.
+ar: عند نقطة التشغيل المجمّعة بلغت الحساسية {a} والنوعية {b}.
+
+en: The {level}% prediction region covered sensitivities from {a} to {b} and specificities from {c} to {d}, which are the limits within which the true accuracy in a new, similar study would be expected to lie.
+tr: %{level} tahmin bölgesi {a} ile {b} arasındaki duyarlılıkları ve {c} ile {d} arasındaki özgüllükleri kapsadı; yeni ve benzer bir çalışmadaki gerçek doğruluğun bu sınırlar içinde olması beklenir.
+ar: شملت منطقة التنبؤ {level}% حساسية من {a} إلى {b} ونوعية من {c} إلى {d}، وهي الحدود التي يُتوقع أن تقع ضمنها الدقة الحقيقية في دراسة جديدة مشابهة.
+
+en: Sensitivity and specificity were inversely related across studies (correlation {r}), the pattern expected when studies use different thresholds for a positive result. The summary ROC curve therefore describes the accuracy of the test better than a single point.
+tr: Çalışmalar arasında duyarlılık ile özgüllük ters yönde ilişkiliydi (korelasyon {r}); çalışmalar pozitif sonuç için farklı eşikler kullandığında beklenen örüntü budur. Bu nedenle özet ROC eğrisi, testin doğruluğunu tek bir noktadan daha iyi anlatır.
+ar: ارتبطت الحساسية والنوعية عكسيًا بين الدراسات (الارتباط {r})، وهو النمط المتوقع حين تستخدم الدراسات عتبات مختلفة للنتيجة الإيجابية. لذا يصف منحنى ROC الملخَّص دقة الاختبار أفضل من نقطة واحدة.
+
+en: There was no clear inverse relation between sensitivity and specificity across studies (correlation {r}), so different thresholds for a positive result do not by themselves explain the variation. Differences in patients, test technique and reference standard should also be considered.
+tr: Çalışmalar arasında duyarlılık ile özgüllük arasında belirgin bir ters ilişki yoktu (korelasyon {r}); bu nedenle pozitif sonuç için farklı eşikler değişkenliği tek başına açıklamaz. Hastalar, test tekniği ve referans standart arasındaki farklar da düşünülmelidir.
+ar: لم تظهر علاقة عكسية واضحة بين الحساسية والنوعية عبر الدراسات (الارتباط {r})، لذا لا تفسّر العتبات المختلفة للنتيجة الإيجابية التباين بمفردها. وينبغي النظر أيضًا في اختلاف المرضى وتقنية الاختبار والمعيار المرجعي.
+
+en: The correlation between sensitivity and specificity could not be estimated reliably, so no summary ROC curve or prediction region is reported.
+tr: Duyarlılık ile özgüllük arasındaki korelasyon güvenilir biçimde tahmin edilemedi; bu nedenle özet ROC eğrisi ya da tahmin bölgesi verilmemiştir.
+ar: تعذّر تقدير الارتباط بين الحساسية والنوعية على نحو موثوق، لذا لم يُذكر منحنى ROC ملخَّص ولا منطقة تنبؤ.
+
+en: The correlation between sensitivity and specificity could not be estimated reliably, so the two were pooled separately and no summary ROC curve or prediction region is reported.
+tr: Duyarlılık ile özgüllük arasındaki korelasyon güvenilir biçimde tahmin edilemedi; bu nedenle ikisi ayrı ayrı birleştirildi ve özet ROC eğrisi ya da tahmin bölgesi verilmedi.
+ar: تعذّر تقدير الارتباط بين الحساسية والنوعية على نحو موثوق، لذا دُمجت كل منهما على حدة ولم يُذكر منحنى ROC ملخَّص ولا منطقة تنبؤ.
+
+en: Sensitivity and specificity were pooled in separate models, so no summary ROC curve or prediction region is reported.
+tr: Duyarlılık ve özgüllük ayrı modellerle birleştirildi; bu nedenle özet ROC eğrisi ya da tahmin bölgesi verilmemiştir.
+ar: دُمجت الحساسية والنوعية في نموذجين منفصلين، لذا لم يُذكر منحنى ROC ملخَّص ولا منطقة تنبؤ.
+
+en: <b>For your Discussion.</b> Pooled sees only TP, FP, FN and TN. Add what they cannot show: the cut-offs, the risk of bias and applicability of the studies (QUADAS-2), and how certain the evidence is (GRADE).
+tr: <b>Tartışma bölümünüz için.</b> Pooled yalnızca TP, FP, FN ve TN sayılarını görür. Bunların gösteremediklerini ekleyin: kesim noktaları, çalışmaların yanlılık riski ve uygulanabilirliği (QUADAS-2) ve kanıtın ne kadar kesin olduğu (GRADE).
+ar: <b>لقسم المناقشة.</b> لا يرى Pooled إلا أعداد TP وFP وFN وTN. أضف ما لا تُظهره: الحدود الفاصلة، وخطر التحيز في الدراسات وقابليتها للتطبيق (QUADAS-2)، ومدى يقين الأدلة (GRADE).

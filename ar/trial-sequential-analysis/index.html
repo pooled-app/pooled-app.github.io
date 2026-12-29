@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build.py from tools/guides/text.py: do not edit by hand. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل التجارب المتتابعة (TSA) مجانًا عبر الإنترنت | Pooled</title>
+<meta name="description" content="هل في تحليلك التلوي عدد كافٍ من المشاركين؟ احصل على حجم المعلومات المطلوب وحدود المراقبة ومنحنى Z في متصفحك. مجانًا ومن دون كود.">
+<meta property="og:title" content="تحليل التجارب المتتابعة (TSA) مجانًا عبر الإنترنت">
+<meta property="og:description" content="هل في تحليلك التلوي عدد كافٍ من المشاركين؟ احصل على حجم المعلومات المطلوب وحدود المراقبة ومنحنى Z في متصفحك. مجانًا ومن دون كود.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/ar/trial-sequential-analysis/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/ar/trial-sequential-analysis/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/trial-sequential-analysis/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/trial-sequential-analysis/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/trial-sequential-analysis/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/trial-sequential-analysis/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=ar"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="اللغة"><a href="/trial-sequential-analysis/" lang="en" hreflang="en">English</a><a href="/tr/trial-sequential-analysis/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/trial-sequential-analysis/" lang="ar" hreflang="ar" aria-current="page">العربية</a></nav>
+</header>
+<main>
+<h1>أجرِ تحليل التجارب المتتابعة عبر الإنترنت</h1>
+<p class="lede">كل تجربة جديدة تمنح التحليل التلوي فرصة أخرى لنتيجة إيجابية كاذبة. يراعي تحليل التجارب المتتابعة (trial sequential analysis, TSA) ذلك، ويبيّن عدد المشاركين اللازم لإجابة حاسمة. يجريه Pooled في متصفحك بحزمة RTSA من R.</p>
+<a class="btn" href="/?lang=ar#analyze/binary">افتح صفحة التحليل</a>
+<p class="fine">مجاني ومن دون حساب. تبقى بياناتك في متصفحك.</p>
+<figure><img src="/assets/guides/tsa.svg" width="648" height="396" alt="مخطط تحليل التجارب المتتابعة. يتجاوز منحنى Z لست تجارب الحد المعتاد ثم يتراجع، ولا يبلغ حد المراقبة أبدًا"><figcaption>الأسبرين بعد النوبة القلبية وخطر الوفاة: التجارب الست المنشورة حتى عام 1980، وضُبط التحليل لاكتشاف انخفاض الخطر بنسبة 10%. البيانات: <a href="https://doi.org/10.1177/096228029300200202">Fleiss، Stat Methods Med Res 1993</a>. رسمه Pooled.</figcaption></figure>
+<p class="out"><b><bdi>RR 0.91</bdi></b> <span>فترة الثقة 95% المعدّلة بتحليل TSA: من 0.74 إلى 1.13، التأثير المشترك. ضمّت التجارب 10,816 مشاركًا من نحو 33,000 مطلوبين (33%).</span></p>
+<h2>كيف تفعل ذلك؟</h2>
+<ol>
+<li>في صفحة التحليل، اختر أحداثًا أو متوسطات في مجموعتين والصق دراساتك، الأقدم أولًا.</li>
+<li>اختر مقياس التأثير: نسبة الخطر أو نسبة الأرجحية أو فرق الخطر أو فرق المتوسطات.</li>
+<li>افتح تبويب «تحليلات إضافية» واختر «تحليل التجارب المتتابعة».</li>
+<li>أدخل أصغر تأثير يستحق الكشف، واضبط خطأ النوع الأول والقوة الإحصائية وتصحيح عدم التجانس، ثم شغّل التحليل.</li>
+<li>اقرأ حجم المعلومات المطلوب، وهل تجاوز منحنى Z أحد الحدود. ونزّل المخطط بصيغة PNG أو SVG أو PDF.</li>
+</ol>
+<h2>كيف تقرأ المخطط؟</h2>
+<p>يكتسب الخط الأسود نقطة مع كل تجربة. بعد خمس تجارب للأسبرين كان قد تجاوز الخط الأخضر، وهو الحد المعتاد p = 0.05، فبدت الفائدة مؤكدة. ثم أعادته التجربة السادسة، وهي الأكبر. أما الحد الأحمر فيطلب دليلًا أقوى ما دامت الأدلة قليلة، ولم يبلغه الخط قط. كانت الإجابة ما زالت مفتوحة عام 1980، ثم وجدت تجربة أكبر بكثير، هي ISIS-2 عام 1988، وفيات أقل مع الأسبرين.</p>
+<h2>اختر أصغر تأثير قبل النظر في البيانات</h2>
+<p>تعتمد الإجابة كثيرًا على أصغر تأثير يستحق الكشف. حدّده بناءً على ما يهم المرضى، لا على نتيجتك، واكتبه في البروتوكول. وكلما صغر التأثير زاد كثيرًا عدد المشاركين المطلوب.</p>
+<h2>ماذا تقول كوكرين؟</h2>
+<p>لا يشجّع دليل كوكرين على هذا التحليل في معظم المراجعات، ويوصي بألا تُبنى عليه الاستنتاجات الرئيسية. خطّط له مسبقًا واذكره كتحليل ثانوي. وهو لا يقول شيئًا عن خطر التحيّز. <a href="/?lang=ar#learn/tsa">المزيد عن تحليل التجارب المتتابعة</a>.</p>
+<h2>أدلة أخرى</h2>
+<ul class="next"><li><a href="/ar/hazard-ratio-from-kaplan-meier-curve/">نسبة المخاطر من منحنى البقاء</a></li><li><a href="/ar/median-iqr-to-mean-sd/">من الوسيط إلى المتوسط والانحراف المعياري</a></li><li><a href="/ar/forest-plot-maker/">رسم مخطط الغابة</a></li><li><a href="/ar/network-meta-analysis/">التحليل التلوي الشبكي عبر الإنترنت</a></li><li><a href="/ar/graph-digitizer/">استخراج الأرقام من الرسوم البيانية</a></li></ul>
+</main>
+<footer><a href="/?lang=ar">Pooled: تحليل تلوي مجاني في متصفحك</a><a href="/?lang=ar#about">كيف نتحقق من Pooled؟</a></footer>
+</body>
+</html>

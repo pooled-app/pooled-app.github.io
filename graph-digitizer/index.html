@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build.py from tools/guides/text.py: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph digitizer for meta-analysis, free online | Pooled</title>
+<meta name="description" content="Read means, SDs and medians off a graph in a paper: points, bars, box plots and survival curves. SE and 95% CI become an SD. Free, in your browser.">
+<meta property="og:title" content="Graph digitizer for meta-analysis, free online">
+<meta property="og:description" content="Read means, SDs and medians off a graph in a paper: points, bars, box plots and survival curves. SE and 95% CI become an SD. Free, in your browser.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/graph-digitizer/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/graph-digitizer/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/graph-digitizer/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/graph-digitizer/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/graph-digitizer/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/graph-digitizer/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/graph-digitizer/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/graph-digitizer/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/graph-digitizer/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main>
+<h1>Read the numbers off a graph</h1>
+<p class="lede">The paper shows its results only in a graph. Open a picture of it in this free graph digitizer, click the points, and get the means and SDs your meta-analysis needs.</p>
+<a class="btn" href="/?lang=en#graph">Open Graph Reader</a>
+<p class="fine">Free, with no account. Your data stays in your browser.</p>
+<figure><img src="/assets/graph-example.png" width="760" height="520" alt="Line graph of the mean depression score in two groups at five visits, with error bars"><figcaption>Depression score over eight months, with a computer programme for depression and with usual care. The bars show the SE. Drawn from the data of <a href="https://doi.org/10.1017/S0033291702007225">Proudfoot et al., Psychol Med 2003</a>.</figcaption></figure>
+<p class="out"><b><bdi>22.0 ± 11.0</bdi></b> <span>Mean and SD of the first black point, read from this picture. The patients’ own data give 22.0 ± 10.9.</span></p>
+<h2>How to do it</h2>
+<ol>
+<li>Take a screenshot of the graph and paste it into Graph Reader, or open the picture.</li>
+<li>Say what kind of plot it is, and what the error bars show: SD, SE, a 95% confidence interval or quartiles.</li>
+<li>Mark two numbers on the axis. This sets the scale, also for a log axis or a tilted scan.</li>
+<li>Click each point and the end of its error bar. A magnifier helps you to hit the exact place.</li>
+<li>Type the number of patients in each group. Then download the numbers as CSV or copy them into your table.</li>
+</ol>
+<h2>Check what the error bars show</h2>
+<p>This is the mistake to avoid. Bars can show the SD, the SE or a confidence interval, and they look the same. Only the text under the figure or the methods section can tell you which. With 27 patients, taking an SE for an SD makes the SD about five times too small, and the study gets far too much weight.</p>
+<h2>Is it a survival curve?</h2>
+<p>Click each curve once and Pooled follows the line by its colour. It then works out the <a href="/hazard-ratio-from-kaplan-meier-curve/">hazard ratio from the Kaplan-Meier curve</a>. A box plot gives a median and quartiles, which Pooled turns into a <a href="/median-iqr-to-mean-sd/">mean and SD</a>.</p>
+<h2>How exact is it?</h2>
+<p>A reading is only as fine as the picture, and Pooled says how much one pixel is worth. Use the largest copy you can find. Error bars are short, so an SD read from them is less exact than a mean. If the paper or its supplement prints the number, use that, and say in your methods which values were read from graphs. <a href="/?lang=en#learn/from-graph">More on reading graphs</a>.</p>
+<h2>More guides</h2>
+<ul class="next"><li><a href="/hazard-ratio-from-kaplan-meier-curve/">Hazard ratio from a survival curve</a></li><li><a href="/median-iqr-to-mean-sd/">Median to mean and SD</a></li><li><a href="/forest-plot-maker/">Forest plot maker</a></li><li><a href="/network-meta-analysis/">Network meta-analysis online</a></li><li><a href="/trial-sequential-analysis/">Trial sequential analysis</a></li></ul>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

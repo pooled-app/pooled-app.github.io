@@ -36,7 +36,7 @@ def page(g, i):
     here = lambda n: ' aria-current="page"' if n == i else ''
     langs = ''.join(f'<a href="/{d}{slug}/" lang="{c}" hreflang="{c}"{here(n)}>{name}</a>' for n, (c, name, d) in enumerate(LANGS))
     steps = '\n'.join(f'<li>{s}</li>' for s in g['steps'][i])
-    more = '\n'.join(f'<h2>{h[i]}</h2>\n<p>{p[i].replace("{L}", code)}</p>' for h, p in g['more'])
+    more = '\n'.join(f'<h2>{h[i]}</h2>\n<p>{p[i].replace("{L}", code).replace("{G}", "/" + folder)}</p>' for h, p in g['more'])
     others = ''.join(f'<li><a href="/{folder}{o["slug"]}/">{o["link"][i]}</a></li>' for o in GUIDES if o is not g)
     return f'''<!DOCTYPE html>
 <!-- Written by tools/guides/build.py from tools/guides/text.py: do not edit by hand. -->

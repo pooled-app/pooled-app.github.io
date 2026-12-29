@@ -126,7 +126,7 @@ await step('the example opens on its plot', async () => {
 await step('guide pages', async () => {
   const read = async u => { const r = await fetch(u); check(`${u} is there`, r.ok, true); return new DOMParser().parseFromString(await r.text(), u.endsWith('.xml') ? 'text/xml' : 'text/html'); };
   for (const l of ['en', 'tr', 'ar']) {
-    await open('', l); const links = $$('#foot-guides a'); check(`${l}: four guides in the footer`, links.length, 4);
+    await open('', l); const links = $$('#foot-guides a'); check(`${l}: six guides in the footer`, links.length, 6);
     for (const a of links) {
       const p = await read(a.href), at = a.getAttribute('href');
       check(`${at} speaks ${l}`, [p.documentElement.lang, p.documentElement.dir, p.querySelectorAll('h1').length], [l, l === 'ar' ? 'rtl' : 'ltr', 1]);
@@ -135,7 +135,7 @@ await step('guide pages', async () => {
     }
   }
   const locs = [...(await read(new URL('../sitemap.xml', location.href).href)).querySelectorAll('loc')].map(x => new URL(x.textContent).pathname);
-  check('the sitemap has the home page and every guide', locs.length, 13); check('each address in it opens', (await Promise.all(locs.map(p => fetch(p).then(r => r.ok)))).every(Boolean), true);
+  check('the sitemap has the home page and every guide', locs.length, 19); check('each address in it opens', (await Promise.all(locs.map(p => fetch(p).then(r => r.ok)))).every(Boolean), true);
 });
 await step('old addresses', async () => {
   await open('#convert/graph'); await until(() => $('.gr-start')); check('from outside', [W.location.hash, shown(), $$('#tours-graph [data-tour]').length], ['#graph', ['graph'], 2]);

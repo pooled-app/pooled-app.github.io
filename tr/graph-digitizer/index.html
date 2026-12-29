@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build.py from tools/guides/text.py: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafikten veri okuma aracı, ücretsiz | Pooled</title>
+<meta name="description" content="Makaledeki grafikten ortalama, SS ve medyan okuyun: noktalar, çubuklar, kutu grafikleri, sağkalım eğrileri. SH ve %95 GA, SS’ye çevrilir. Ücretsiz.">
+<meta property="og:title" content="Grafikten veri okuma aracı, ücretsiz">
+<meta property="og:description" content="Makaledeki grafikten ortalama, SS ve medyan okuyun: noktalar, çubuklar, kutu grafikleri, sağkalım eğrileri. SH ve %95 GA, SS’ye çevrilir. Ücretsiz.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/graph-digitizer/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/graph-digitizer/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/graph-digitizer/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/graph-digitizer/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/graph-digitizer/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/graph-digitizer/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=tr"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/graph-digitizer/" lang="en" hreflang="en">English</a><a href="/tr/graph-digitizer/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/graph-digitizer/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main>
+<h1>Grafikteki sayıları okuyun</h1>
+<p class="lede">Makale sonuçlarını yalnızca bir grafikte gösteriyor. Grafiğin resmini bu ücretsiz araçta açın, noktalara tıklayın ve meta-analizinizin gerektirdiği ortalamaları ve SS’leri alın.</p>
+<a class="btn" href="/?lang=tr#graph">Grafik Okuyucu’yu aç</a>
+<p class="fine">Ücretsiz, hesap gerekmez. Verileriniz tarayıcınızda kalır.</p>
+<figure><img src="/assets/graph-example.png" width="760" height="520" alt="İki grubun beş ziyaretteki ortalama depresyon puanını hata çubuklarıyla gösteren çizgi grafiği"><figcaption>Sekiz ay boyunca depresyon puanı: depresyon için bir bilgisayar programıyla ve olağan bakımla. Çubuklar SH’yi gösterir. <a href="https://doi.org/10.1017/S0033291702007225">Proudfoot ve ark., Psychol Med 2003</a> verilerinden çizildi.</figcaption></figure>
+<p class="out"><b><bdi>22.0 ± 11.0</bdi></b> <span>İlk siyah noktanın ortalaması ve SS’si, bu resimden okundu. Hastaların kendi verileri 22,0 ± 10,9 verir.</span></p>
+<h2>Nasıl yapılır?</h2>
+<ol>
+<li>Grafiğin ekran görüntüsünü alıp Grafik Okuyucu’ya yapıştırın ya da resmi açın.</li>
+<li>Grafiğin türünü ve hata çubuklarının neyi gösterdiğini seçin: SS, SH, %95 güven aralığı veya çeyrekler.</li>
+<li>Eksende iki sayıyı işaretleyin. Bu, ölçeği belirler; log ölçekli eksenlerde ve eğik taramalarda da çalışır.</li>
+<li>Her noktaya ve hata çubuğunun ucuna tıklayın. Büyüteç, tam yeri bulmanıza yardım eder.</li>
+<li>Her gruptaki hasta sayısını yazın. Sonra sayıları CSV olarak indirin ya da tablonuza kopyalayın.</li>
+</ol>
+<h2>Hata çubuklarının neyi gösterdiğine bakın</h2>
+<p>Kaçınılması gereken hata budur. Çubuklar SS’yi, SH’yi ya da güven aralığını gösterebilir ve hepsi aynı görünür. Hangisi olduğunu yalnızca şeklin altındaki yazı ya da yöntem bölümü söyler. 27 hastada SH’yi SS sanmak, SS’yi yaklaşık beş kat küçültür ve çalışmaya hak ettiğinden çok daha fazla ağırlık verir.</p>
+<h2>Şekil bir sağkalım eğrisi mi?</h2>
+<p>Her eğriye bir kez tıklayın; Pooled çizgiyi renginden izler ve <a href="/tr/hazard-ratio-from-kaplan-meier-curve/">Kaplan-Meier eğrisinden hazard oranını</a> hesaplar. Kutu grafiği medyanı ve çeyrekleri verir; Pooled bunları <a href="/tr/median-iqr-to-mean-sd/">ortalama ve SS’ye</a> çevirir.</p>
+<h2>Ne kadar kesin?</h2>
+<p>Okuma ancak resim kadar ayrıntılı olabilir; Pooled bir pikselin ne kadara karşılık geldiğini söyler. Bulabildiğiniz en büyük kopyayı kullanın. Hata çubukları kısadır; bu yüzden onlardan okunan SS, ortalamadan daha az kesindir. Sayı makalede ya da ekinde yazılıysa onu kullanın ve yöntem bölümünde hangi değerlerin grafikten okunduğunu belirtin. <a href="/?lang=tr#learn/from-graph">Grafik okuma hakkında daha fazlası</a>.</p>
+<h2>Diğer kılavuzlar</h2>
+<ul class="next"><li><a href="/tr/hazard-ratio-from-kaplan-meier-curve/">Sağkalım eğrisinden hazard oranı</a></li><li><a href="/tr/median-iqr-to-mean-sd/">Medyandan ortalama ve SS’ye</a></li><li><a href="/tr/forest-plot-maker/">Orman grafiği oluşturma</a></li><li><a href="/tr/network-meta-analysis/">Çevrimiçi ağ meta-analizi</a></li><li><a href="/tr/trial-sequential-analysis/">Ardışık deneme analizi</a></li></ul>
+</main>
+<footer><a href="/?lang=tr">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/?lang=tr#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

@@ -371,7 +371,7 @@ let typed = null;   // convert-page.js: are there numbers in what was kept?
 function showConvert(key) {
   const host = $('convert'), store = Own.convertStore(owner);
   converter ??= import('./convert-page.js').then(m => { typed = m.typed; return m.initConvert({
-    host, store, t, copy: copyText, save: saveFile, note: noteLink, opened: id => countPage(`convert/${id}`), runR: code => ensurePackages(['estmeansd']).then(() => runR(code)),
+    host, store, t, copy: copyText, save: saveFile, note: noteLink, opened: id => { if (location.hash.startsWith('#convert')) countPage(`convert/${id}`); }, runR: code => ensurePackages(['estmeansd']).then(() => runR(code)),
   }); }).catch(() => { converter = null; $('convert').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   if (key) { const eg = tryCard === key; tryCard = null; converter.then(c => c?.open(key, eg)); }   // #convert/calc/hr opens that calculator
   offerNumbers(); if (!typed) converter.then(offerNumbers);

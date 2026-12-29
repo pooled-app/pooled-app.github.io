@@ -10,6 +10,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/account.js` | Accounts: sign-in, sign-up, password reset, saving to the account, My analyses. Off unless `assets/config.js` names a Supabase project. |
 | `assets/vendor/` | Supabase's own sign-in library, unchanged (`dist/umd/supabase.js` of the npm package) and its licence. Kept here because it holds people's sessions. New version: replace the file, and its name in `account.js`. |
 | `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google sign-in is shown. |
+| `.github/workflows/test-site.yml` | Sends a copy of every branch but `main` to the test site. |
 | `_headers` | Tells Cloudflare Pages to keep the test copies out of search engines. GitHub Pages ignores it. |
 | `supabase/schema.sql` | The database: tables, access rules (row-level security), per-plan limits, account deletion. Run once in Supabase (not uploaded). |
 | `supabase/projects.sql` | The same for saved projects: their table, the private bucket for figure pictures, access rules and limits. Run after `schema.sql`. |
@@ -309,7 +310,8 @@ Setting it up: run `supabase/feedback.sql`; deploy the function with **Verify JW
 
 Risky changes are tried on a copy, never on the live site.
 
-- **Where:** the branch `staging` is at https://staging.pooled-app.pages.dev (Cloudflare Pages, free plan). Every other branch gets a preview address of its own, shown on its pull request. The live site stays on GitHub Pages, from `main`.
+- **Where:** the branch `staging` is at https://staging.pooled-app.pages.dev (Cloudflare Pages, free plan). Every other branch but `main` gets an address of its own, the branch name with `-` for each `/`: `feat/pay` is at https://feat-pay.pooled-app.pages.dev (long names are cut; the address is at the end of the job's log under Actions). The live site stays on GitHub Pages, from `main`.
+- **How a copy gets there:** `.github/workflows/test-site.yml` uploads it at every push. Cloudflare has no access to GitHub. The job's key is the repository secret `CLOUDFLARE_API_TOKEN`: it can only change Pages sites, and it runs out on 29 December 2027. New one: Cloudflare › Manage account › Account API tokens, permission *Pages: Edit*. A branch older than this file has to take in `main` first.
 - **How a change goes live:** branch from `main`, merge it into `staging`, try it there, then merge the same branch into `main`. Not `staging` into `main`: that would publish everything on trial at once.
 - **What is different on a copy** (`LIVE` in `assets/config.js`): an amber STAGING label, and a database of its own, the Supabase project `pooled-staging`. Your live account does not exist there. localhost counts as a copy too. Sign in with an email address and a password; Google is not set up for it, and the Feedback page cannot send mail.
 - **A change to the database** goes to `pooled-staging` first, then to the live project, with the same SQL.

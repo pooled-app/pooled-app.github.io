@@ -13,49 +13,68 @@ const numberIn = (cell, comma) => {
   return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(x) ? Number(x) : null;
 };
 const natural = new Intl.Collator('en', { numeric: true, sensitivity: 'base' }).compare;
-// Names of columns, and shapes of values, that can tell who a participant is.
-const WHO = /(?<!\p{L})(names?|surname|phone|mobile|e-?mail|address|national id|passport|mrn|ssn|(patient|hospital|record|file) (no|number|id)|ad[ıi]?|ad soyad|isim|soyad[ıi]?|telefon|tc( kimlik)?( no)?|adres|e-posta|protokol no|(ال)?اسم|اسم المريض|(ال)?هاتف|(ال)?جوال|رقم قومي|الرقم القومي|رقم الهوية|(ال)?عنوان|رقم الملف)(?!\p{L})/iu;
-const PERSONAL = /^(\S+@\S+\.\S+|\+?\d[\d ()-]{8,}\d)$/;
+// Names of columns, and shapes of values, that can tell who a participant is. HOLDS: names that are only a number for each person.
+const WHO = /(?<!\p{L})((first|last|full|middle|family|patient|subject|participant) ?names?|names?|surname|phone|mobile|e-?mail|address|national id|passport|mrn|ssn|dob|birth ?(date|day)|date of birth|((visit|admission|discharge|surgery|operation|enrol?ment|follow ?up) ?)?date|(patient|hospital|record|file) ?(no|number|id)|ad[ıi]?|ad soyad|isim|soyad[ıi]?|telefon|tc( kimlik)?( no)?|adres|e-posta|protokol no|doğum tarihi|tarihi?|(ال)?اسم|اسم المريض|(ال)?هاتف|(ال)?جوال|رقم قومي|الرقم القومي|رقم الهوية|(ال)?عنوان|رقم الملف|(ال)?تاريخ( الميلاد)?)(?!\p{L})/iu;
+const HOLDS = /^(no|nr|number|#|serial( no| number)?|code|sıra( no)?|رقم|الرقم|م)$|(?<!\p{L})(id|(subject|participant|case) ?(no|number|code))(?!\p{L})/iu;
+const PERSONAL = /^(\S+@\S+\.\S+|\+?\d[\d ()-]{8,}\d)$/, DATE = /^(\d{4}[-/.]\d{1,2}[-/.]\d{1,2}([T ].*)?|\d{1,2}[-/.]\d{1,2}[-/.](\d{4}|\d{2}))$/;
+// Words that have an order, from the least to the most. A column whose every answer is in one of these lines is ordinal.
+const SCALES = ['none|minimal|mild|moderate|severe|very severe|critical', 'very low|low|medium/med/moderate/middle|high|very high', 'never|rarely|sometimes|often|always', 'very poor|poor|fair|good|very good|excellent', 'strongly disagree|disagree|neutral|agree|strongly agree', 'small|medium|large',
+  'yok|hafif|orta|ağır/şiddetli|çok ağır/çok şiddetli', 'çok düşük|düşük|orta|yüksek|çok yüksek', 'hiç|nadiren|bazen|sık sık|her zaman', 'لا يوجد|خفيف/خفيفة|متوسط/متوسطة|شديد/شديدة|شديد جدا/شديدة جدا', 'منخفض جدا|منخفض/منخفضة|متوسط/متوسطة|مرتفع/مرتفعة|مرتفع جدا', 'أبدا|نادرا|أحيانا|غالبا|دائما'].map(l => new Map(l.split('|').flatMap((w, i) => w.split('/').map(x => [x, i]))));
+const STAGE = /^(stage|grade|class|evre|derece|sınıf|(ال)?مرحلة|(ال)?درجة) *([0-5]|iv|v|i{1,3})[abc]?$|^(iv|v|i{1,3})[abc]?$/i;
+function inOrder(kinds) {
+  if (kinds.length < 2) return null; const low = kinds.map(k => k.toLowerCase().replace(/ً/g, '')), scale = SCALES.find(m => low.every(k => m.has(k)));
+  return scale ? kinds.map((k, i) => [k, scale.get(low[i])]).sort((a, b) => a[1] - b[1]).map(x => x[0]) : kinds.every(k => STAGE.test(k)) ? [...kinds].sort(natural) : null;
+}
 
-// rows: texts, as parseTable or readFile give them. head: the first row holds the names; left out, it is worked out.
+const clean = c => String(c ?? '').replace(/\0/g, '').trim();
+// Rows of texts, as parseTable or readFile give them. Does the first one hold the names of the columns?
+export const hasNames = rows => { const said = (rows[0] || []).filter(Boolean); return rows.length > 1 && said.length > 0 && said.every(c => numberIn(c, true) === null && !BLANK.test(c)) && new Set(said).size === said.length; };
+export const onlyOnce = (name, used) => { let x = name; for (let k = 2; used.has(x); k++) x = `${name} (${k})`; used.add(x); return x; };
+// head: the first row holds the names; left out, it is worked out.
 export function readData(rows, head) {
-  const full = rows.filter(r => r.some(c => String(c ?? '').trim())).map(r => r.map(c => String(c ?? '').replace(/\0/g, '').trim()));
-  const width = Math.max(0, ...full.map(r => r.length)), first = full[0] || [], said = first.filter(Boolean);
-  const named = head ?? (full.length > 1 && said.length > 0 && said.every(c => numberIn(c, true) === null && !BLANK.test(c)) && new Set(said).size === said.length);
+  const full = rows.map(r => r.map(clean)).filter(r => r.some(Boolean)), width = full.reduce((n, r) => Math.max(n, r.length), 0), first = full[0] || [], named = head ?? hasNames(full);
   const body = named ? full.slice(1) : full, used = new Set(), cols = [];
-  for (let i = 0; i < width; i++) {
-    const cells = body.map(r => r[i] ?? ''); if (cells.every(c => !c) && !(named && first[i])) continue;
-    let name = (named && first[i]) || `Column ${i + 1}`; for (let k = 2, was = name; used.has(name); k++) name = `${was} (${k})`; used.add(name);
-    cols.push(column(name, cells));
-  }
+  for (let i = 0; i < width; i++) { const cells = body.map(r => r[i] ?? ''); if (cells.some(Boolean) || (named && first[i])) cols.push(column(onlyOnce((named && first[i]) || `Column ${i + 1}`, used), cells)); }
   return { cols, n: body.length, named };
 }
-function column(name, cells, type) {
-  const seen = cells.filter(c => !BLANK.test(c)), comma = seen.some(c => COMMA.test(latin(c))), nums = cells.map(c => (BLANK.test(c) ? null : numberIn(c, comma)));
-  const got = nums.filter(x => x !== null).length, kinds = new Set(seen);
-  const guess = kinds.size > 2 && got >= 0.8 * seen.length ? 'number' : !kinds.size || (kinds.size > 20 && kinds.size > seen.length / 2) ? 'text' : 'group';
-  const col = { name, cells, nums, type: type || guess, levels: [...kinds].sort(natural), personal: WHO.test(name.replace(/_/g, ' ')) || (seen.length > 0 && seen.filter(c => PERSONAL.test(c)).length > seen.length / 2) };
-  col.bad = col.type === 'number' ? [...new Set(cells.filter((c, i) => nums[i] === null && !BLANK.test(c)))] : [];
+// What a column holds: number (continuous), ordinal, group (nominal) or id (one value for each person: no test uses it).
+// Without a type it is worked out. labels: { code: name }, order: the codes in the person's own order, missing: codes that mean "no value".
+// extra: codes that nobody has, to be shown all the same in the tables that count (all).
+export function column(name, raw, { type, labels = {}, order, missing = [], extra = [] } = {}) {
+  const none = new Set(missing), noneN = new Set(missing.map(m => numberIn(m, true)).filter(x => x !== null)), gone = c => none.has(c) || (noneN.size > 0 && noneN.has(numberIn(c, true)));
+  const cells = missing.length ? raw.map(c => (gone(c) ? '' : c)) : raw, seen = cells.filter(c => !BLANK.test(c)), n = seen.length, comma = seen.some(c => COMMA.test(latin(c))), nums = cells.map(c => (BLANK.test(c) ? null : numberIn(c, comma)));
+  const got = nums.filter(x => x !== null), kinds = [...new Set(seen)], k = kinds.length, words = name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' '), most = re => n > 0 && seen.filter(c => re.test(c)).length > n / 2;
+  const personal = most(PERSONAL) || most(DATE) || (WHO.test(words) && (n === 0 || k > 12 || k > n / 3));
+  // Few whole numbers that come back again and again are codes of groups (0 and 1, 1 to 4), not measurements.
+  const numeric = n > 0 && got.length >= 0.8 * n, big = got.reduce((m, x) => Math.max(m, Math.abs(x)), 0), number = numeric && (got.some(x => !Number.isInteger(x)) || k > 5 || (k > 2 && k === n) || (big > 9 && n < 4 * k)), each = n > 2 && k > 0.9 * n;
+  const scale = numeric ? null : inOrder(kinds), guess = !n || personal || (each && HOLDS.test(words)) || (!numeric && ((n > 4 && each) || (k > 20 && k > n / 2))) ? 'id' : number ? 'number' : scale ? 'ordinal' : 'group';
+  const col = { name, raw, cells, nums, type: type || guess, auto: !type, personal, levels: kinds, all: kinds, codes: kinds, bad: [] };
+  if (col.type === 'number') col.bad = [...new Set(cells.filter((c, i) => nums[i] === null && !BLANK.test(c)))];
+  if (col.type === 'group' || col.type === 'ordinal') {
+    const every = extra.length ? [...new Set([...kinds, ...extra])] : kinds; col.codes = (col.type === 'ordinal' && inOrder(every)) || [...every].sort(natural); if (order) { const at = c => { const i = order.indexOf(c); return i < 0 ? order.length : i; }; col.codes = [...col.codes].sort((a, b) => at(a) - at(b)); col.ordered = true; }
+    const called = c => (labels[c] && !BLANK.test(labels[c]) ? labels[c] : c), renamed = kinds.some(c => called(c) !== c);
+    if (renamed) col.cells = cells.map(c => (BLANK.test(c) ? c : called(c))); col.all = [...new Set(col.codes.map(called))]; const there = new Set(kinds.map(called)); col.levels = col.all.filter(l => there.has(l)); col.ranks = col.type === 'ordinal' && !renamed && n > 0 && got.length === n;   // a score, such as 0 to 10: the tests on ranks take it
+  }
   return col;
 }
-export const retype = (col, type) => column(col.name, col.cells, type);
+export const retype = (col, type) => column(col.name, col.raw, { type });
 export const isBlank = c => BLANK.test(c);
-export const canGroup = c => c.type !== 'text' && c.levels.length > 1 && c.levels.length <= (c.type === 'group' ? 20 : 10);
+export const canGroup = c => ['group', 'ordinal'].includes(c.type) && c.levels.length > 1 && c.levels.length <= 20;
 // Which group is compared with which: a control group stands second, so that the difference reads "treatment minus control".
 const CONTROL = /(?<!\p{L})(control|controls|non|normal|içmeyen|غير|طبيعي|طبيعية|placebo|no|none|usual|standard|sham|never|absent|negative|0|hayır|yok|kontrol|plasebo|standart|olağan|negatif|لا|ضابطة|الضابطة|المعتادة|وهمي|وهمية|سلبي)(?!\p{L})/iu;
 export function pair(levels) { const c = levels.find(l => CONTROL.test(l)) ?? levels[0]; return [levels.find(l => l !== c) ?? '', c]; }
 
 // ---- the list of tests
-// needs: what is chosen for a test. num: a column of numbers, grp: of groups, any: several columns. paper: the numbers a paper gives.
+// needs: what is chosen for a test. num: a column of numbers, rank: of numbers or ordered scores, grp: of groups, any: several columns. paper: the numbers a paper gives.
 export const TESTS = [
   { id: 't2', set: 'Compare groups', name: 't test', sub: 'two groups, means', needs: { y: 'num', g: 'grp' }, two: true, paper: 'means' },
-  { id: 'mw', set: 'Compare groups', name: 'Mann-Whitney U test', sub: 'two groups, ranks', needs: { y: 'num', g: 'grp' }, two: true },
+  { id: 'mw', set: 'Compare groups', name: 'Mann-Whitney U test', sub: 'two groups, ranks', needs: { y: 'rank', g: 'grp' }, two: true },
   { id: 'anova', set: 'Compare groups', name: 'One-way ANOVA', sub: 'three or more groups, means', needs: { y: 'num', g: 'grp' }, paper: 'means' },
-  { id: 'kw', set: 'Compare groups', name: 'Kruskal-Wallis test', sub: 'three or more groups, ranks', needs: { y: 'num', g: 'grp' } },
+  { id: 'kw', set: 'Compare groups', name: 'Kruskal-Wallis test', sub: 'three or more groups, ranks', needs: { y: 'rank', g: 'grp' } },
   { id: 'chi', set: 'Compare groups', name: 'Chi-square test', sub: 'counts and percentages', needs: { g: 'grp', y: 'grp' }, paper: 'counts' },
   { id: 'fisher', set: 'Compare groups', name: 'Fisher’s exact test', sub: 'small counts', needs: { g: 'grp', y: 'grp' }, paper: 'counts' },
   { id: 'tpair', set: 'Before and after', name: 'Paired t test', sub: 'the same people twice, means', needs: { before: 'num', after: 'num' }, paper: 'change' },
-  { id: 'wilcox', set: 'Before and after', name: 'Wilcoxon signed-rank test', sub: 'the same people twice, ranks', needs: { before: 'num', after: 'num' } },
+  { id: 'wilcox', set: 'Before and after', name: 'Wilcoxon signed-rank test', sub: 'the same people twice, ranks', needs: { before: 'rank', after: 'rank' } },
   { id: 'mcnemar', set: 'Before and after', name: 'McNemar’s test', sub: 'the same people twice, yes or no', needs: { before: 'grp', after: 'grp' }, paper: 'twice' },
   { id: 'corr', set: 'Look for a relation', name: 'Correlation', sub: 'Pearson, Spearman, Kendall', needs: { x: 'num', y: 'num' } },
   { id: 't1', set: 'One group', name: 'One-sample t test', sub: 'a mean against a known value', needs: { y: 'num' }, paper: 'one' },
@@ -278,14 +297,14 @@ function plot(p) {
 // ---- one test, ready to run
 // input: { cols, pick, nums, opts }: the table and the chosen columns, or the numbers from a paper.
 // → { stop: [why, values] } when it cannot run, else { code, script(name, plot), draw(plot), facts }.
-const stop = (why, v) => ({ stop: [why, v] });
+const stop = (why, v) => ({ stop: [why, v] }), NUMERIC = new Set(['num', 'rank']);
 export function build(id, { cols = null, pick = {}, nums = null, opts = {} }) {
   const T = testOf(id), raw = !nums, o = { ...opts }; let run = '', file = '', facts = { raw }, set = '';
   if (raw) {
     if (!cols) return stop('Open your data first.');
     const C = Object.fromEntries(Object.entries(T.needs).filter(([, k]) => k !== 'any').map(([k]) => [k, cols[pick[k]]])), n = cols[0]?.cells.length || 0;
     const missing = Object.entries(T.needs).find(([k, kind]) => !kind.endsWith('?') && kind !== 'any' && !C[k]); if (missing) return stop('Choose the columns first.');
-    const usable = (...keys) => Array.from({ length: n }, (_, i) => i).filter(i => keys.every(k => (T.needs[k] === 'num' ? C[k].nums[i] !== null : !BLANK.test(C[k].cells[i]))));
+    const usable = (...keys) => Array.from({ length: n }, (_, i) => i).filter(i => keys.every(k => (NUMERIC.has(T.needs[k]) ? C[k].nums[i] !== null : !BLANK.test(C[k].cells[i]))));
     const twin = (a, b) => C[a] === C[b];
     let parts, keep = false;
     if (['t2', 'mw', 'anova', 'kw', 'chi', 'fisher'].includes(id)) {
@@ -294,7 +313,7 @@ export function build(id, { cols = null, pick = {}, nums = null, opts = {} }) {
       levels = levels.filter(l => rows.some(i => C.g.cells[i] === l)); rows = rows.filter(i => levels.includes(C.g.cells[i])); facts.used = rows.length; facts.levels = levels;
       const of = l => rows.filter(i => C.g.cells[i] === l);
       if (levels.length < 2) return stop('There is only one group with values.');
-      if (T.needs.y === 'num') {
+      if (NUMERIC.has(T.needs.y)) {
         const small = levels.find(l => of(l).length < 2); if (small !== undefined && ['t2', 'anova'].includes(id)) return stop('The group “{g}” has fewer than 2 values.', { g: small });
         if (new Set(rows.map(i => C.y.nums[i])).size < 2) return stop('Every value is the same, so there is nothing to compare.');
         if (['t2', 'anova'].includes(id) && levels[id === 't2' ? 'every' : 'some'](l => new Set(of(l).map(i => C.y.nums[i])).size < 2)) return stop('All values within a group are the same, so this test cannot measure the spread.');
@@ -324,8 +343,8 @@ export function build(id, { cols = null, pick = {}, nums = null, opts = {} }) {
     } else {
       const chosen = (pick.vars || []).map(i => cols[i]).filter(c => c && c !== C.by); if (!chosen.length) return stop('Tick at least one column.');
       const by = C.by, levels = by ? by.levels : ['all'], how = c => (c.type !== 'number' ? 'count' : (o.median || []).includes(c.name) ? 'median' : 'mean'); keep = true;
-      facts.vars = chosen.map(c => ({ name: c.name, kind: how(c), levels: c.levels, missing: c.cells.filter((x, i) => (c.type === 'number' ? c.nums[i] === null : BLANK.test(x)) && (!by || !BLANK.test(by.cells[i]))).length })); facts.levels = by ? levels : null; facts.by = by?.name; facts.used = by ? by.cells.filter(c => !BLANK.test(c)).length : n;
-      parts = Object.fromEntries(chosen.map((c, i) => [`v${i + 1}`, c.type === 'number' ? { col: c } : { col: c, levels: c.levels }]));
+      facts.vars = chosen.map(c => ({ name: c.name, kind: how(c), levels: c.all, missing: c.cells.filter((x, i) => (c.type === 'number' ? c.nums[i] === null : BLANK.test(x)) && (!by || !BLANK.test(by.cells[i]))).length })); facts.levels = by ? levels : null; facts.by = by?.name; facts.used = by ? by.cells.filter(c => !BLANK.test(c)).length : n;
+      parts = Object.fromEntries(chosen.map((c, i) => [`v${i + 1}`, c.type === 'number' ? { col: c } : { col: c, levels: c.all }]));
       const everyone = { cells: Array(n).fill('all'), name: '' }; parts.g = by ? { col: by, levels } : { col: everyone, levels: ['all'] };
       Object.assign(o, { kinds: facts.vars.map(v => v.kind), by: !!by, tests: id === 'table1' && !!by && o.tests, n: facts.used });
     }

@@ -14,10 +14,6 @@ tr: Kendi çalışmanız için en sık kullanılan testler: bir test seçin; Poo
 ar: الاختبارات الشائعة لدراستك أنت: اختر اختبارًا، فيعطيك Pooled النتيجة ومخططًا وجملة جاهزة لبحثك ونص R.
 
 # ---- the list of tests
-en: Tests
-tr: Testler
-ar: الاختبارات
-
 en: Choose a test
 tr: Test seçin
 ar: اختر اختبارًا
@@ -216,49 +212,9 @@ en: Your data
 tr: Verileriniz
 ar: بياناتك
 
-en: Paste a table
-tr: Tablo yapıştır
-ar: لصق جدول
-
-en: Pasted table
-tr: Yapıştırılan tablo
-ar: جدول ملصوق
-
-en: One row for each person, one column for each thing you measured. An Excel or CSV file works. Until you open yours, each test shows a published example.
-tr: Her kişi için bir satır, ölçtüğünüz her şey için bir sütun. Excel veya CSV dosyası olur. Siz kendi dosyanızı açana kadar her test yayımlanmış bir örnek gösterir.
-ar: صف لكل شخص، وعمود لكل شيء قسته. يصلح ملف Excel أو CSV. وإلى أن تفتح ملفك، يعرض كل اختبار مثالًا منشورًا.
-
-en: Your data stays in this browser. It is not sent or saved anywhere, and it is gone when you close or reload the page.
-tr: Verileriniz bu tarayıcıda kalır. Hiçbir yere gönderilmez veya kaydedilmez; sayfayı kapattığınızda ya da yenilediğinizde silinir.
-ar: تبقى بياناتك في هذا المتصفح. لا تُرسل ولا تُحفظ في أي مكان، وتزول عند إغلاق الصفحة أو إعادة تحميلها.
-
-en: Copy your table in Excel or Google Sheets, with the names of the columns, and paste it here.
-tr: Tablonuzu sütun adlarıyla birlikte Excel veya Google E-Tablolar’da kopyalayıp buraya yapıştırın.
-ar: انسخ جدولك من Excel أو جداول Google مع أسماء الأعمدة، والصقه هنا.
-
-en: Paste a table with at least two rows.
-tr: En az iki satırlı bir tablo yapıştırın.
-ar: الصق جدولًا من صفين على الأقل.
-
-en: Remove my data
-tr: Verilerimi kaldır
-ar: إزالة بياناتي
-
 en: {n} rows, {k} columns
 tr: {n} satır, {k} sütun
 ar: عدد الصفوف: {n}، عدد الأعمدة: {k}
-
-en: The first row holds the names of the columns
-tr: İlk satırda sütun adları var
-ar: يحتوي الصف الأول على أسماء الأعمدة
-
-en: The first rows of your table
-tr: Tablonuzun ilk satırları
-ar: الصفوف الأولى من جدولك
-
-en: What “{name}” holds
-tr: “{name}” sütununun içeriği
-ar: محتوى «{name}»
 
 en: Groups
 tr: Gruplar
@@ -267,14 +223,6 @@ ar: المجموعات
 en: Not used
 tr: Kullanılmıyor
 ar: غير مستخدم
-
-en: There are no values in this sheet.
-tr: Bu sayfada değer yok.
-ar: لا توجد قيم في هذه الورقة.
-
-en: Here are the first {k} of {n} columns. Every column can be used below.
-tr: Burada {n} sütunun ilk {k} tanesi var. Aşağıda her sütun kullanılabilir.
-ar: تظهر هنا أول {k} من {n} من الأعمدة. ويمكن استخدام كل الأعمدة في الأسفل.
 
 en: “{name}” has values that are not numbers. They count as missing: {list}
 tr: “{name}” sütununda sayı olmayan değerler var. Bunlar eksik sayılır: {list}
@@ -555,10 +503,6 @@ tr: R bu testi tamamlayamadı.
 ar: لم يستطع R إكمال هذا الاختبار.
 
 # ---- the result
-en: You changed something above. Run it again to update this result.
-tr: Yukarıda bir şeyi değiştirdiniz. Bu sonucu güncellemek için yeniden çalıştırın.
-ar: غيّرت شيئًا في الأعلى. نفّذ مرة أخرى لتحديث هذه النتيجة.
-
 en: The table is ready.
 tr: Tablo hazır.
 ar: الجدول جاهز.
@@ -1691,3 +1635,290 @@ ar: اختلف معامل بيرسون r ({r}) عن معامل سبيرمان ρ
 en: “{e}”
 tr: “{e}”
 ar: «{e}»
+
+# ---- the workspace: two sides, and the sheet
+en: Data sheet
+tr: Veri tablosu
+ar: جدول البيانات
+
+en: Test and choices
+tr: Test ve seçimler
+ar: الاختبار والخيارات
+
+en: Left side
+tr: Sol taraf
+ar: جانب البيانات والاختبار
+
+en: Show both sides
+tr: İki tarafı da göster
+ar: أظهر الجانبين
+
+en: Make the results wide
+tr: Sonuçları genişlet
+ar: وسّع النتائج
+
+en: Make this side wide
+tr: Bu tarafı genişlet
+ar: وسّع هذا الجانب
+
+en: Width of the two sides
+tr: İki tarafın genişliği
+ar: عرض الجانبين
+
+en: Drag to make a side wider. Press twice for the usual width.
+tr: Bir tarafı genişletmek için sürükleyin. Normal genişlik için çift tıklayın.
+ar: اسحب لتوسيع أحد الجانبين، وانقر مرتين للعودة إلى العرض المعتاد.
+
+en: You are looking at a published example. Running tests on your own data comes with the Researcher plan.
+tr: Yayımlanmış bir örneğe bakıyorsunuz. Kendi verilerinizle test yapmak Araştırmacı planıyla gelir.
+ar: ما تراه مثال منشور. تشغيل الاختبارات على بياناتك متاح مع خطة الباحث.
+
+en: One row for each person, one column for each thing you measured. Type here, paste from Excel, or drop a file.
+tr: Her kişi için bir satır, ölçtüğünüz her şey için bir sütun. Buraya yazın, Excel’den yapıştırın ya da bir dosya bırakın.
+ar: صف لكل شخص، وعمود لكل شيء قسته. اكتب هنا، أو الصق من Excel، أو أفلت ملفًا.
+
+en: Paste from Excel
+tr: Excel’den yapıştır
+ar: الصق من Excel
+
+en: Paste
+tr: Yapıştır
+ar: لصق
+
+en: Open an Excel or CSV file
+tr: Excel ya da CSV dosyası aç
+ar: افتح ملف Excel أو CSV
+
+en: Try an example (189 births)
+tr: Bir örnek deneyin (189 doğum)
+ar: جرّب مثالًا (189 ولادة)
+
+en: Use numbers from a paper
+tr: Bir makaledeki sayıları kullan
+ar: استخدم أرقامًا من بحث منشور
+
+en: Empty table
+tr: Boş tablo
+ar: جدول فارغ
+
+en: Copy your table, then press Ctrl+V here (⌘V on a Mac).
+tr: Tablonuzu kopyalayın, sonra burada Ctrl+V tuşlarına basın (Mac’te ⌘V).
+ar: انسخ جدولك، ثم اضغط Ctrl+V هنا (‏⌘V على أجهزة Mac).
+
+en: The new table is in place. The columns kept their choices.
+tr: Yeni tablo yerinde. Sütunlar seçimlerini korudu.
+ar: حلّ الجدول الجديد محل القديم، واحتفظت الأعمدة بخياراتها.
+
+en: First row is column names
+tr: İlk satır sütun adlarıdır
+ar: الصف الأول هو أسماء الأعمدة
+
+en: Redo
+tr: Yinele
+ar: إعادة
+
+en: Leave the chosen rows out, or use them again
+tr: Seçili satırları dışarıda bırak ya da yeniden kullan
+ar: استبعد الصفوف المحددة أو أعد استخدامها
+
+en: Leave this row out
+tr: Bu satırı dışarıda bırak
+ar: استبعد هذا الصف
+
+en: Use this row again
+tr: Bu satırı yeniden kullan
+ar: أعد استخدام هذا الصف
+
+en: Rows you left out: {n}
+tr: Dışarıda bıraktığınız satırlar: {n}
+ar: الصفوف التي استبعدتها: {n}
+
+en: {n} columns may show who a person is, and no test needs them: {list}
+tr: {n} sütun bir kişinin kim olduğunu gösterebilir ve hiçbir test bunlara gerek duymaz: {list}
+ar: عدد الأعمدة التي قد تكشف هوية الأشخاص ولا يحتاجها أي اختبار: {n}‏ ({list})
+
+en: Remove these columns
+tr: Bu sütunları kaldır
+ar: احذف هذه الأعمدة
+
+en: Your data stays in this browser, and is gone when you close or reload the page.
+tr: Verileriniz bu tarayıcıda kalır; sayfayı kapattığınızda ya da yenilediğinizde silinir.
+ar: تبقى بياناتك في هذا المتصفح، وتزول عند إغلاق الصفحة أو إعادة تحميلها.
+
+en: Remove it now
+tr: Şimdi kaldır
+ar: احذفها الآن
+
+en: Col {n}
+tr: Sütun {n}
+ar: عمود {n}
+
+en: {name}, row {n}
+tr: {name}, satır {n}
+ar: {name}، الصف {n}
+
+en: Continuous
+tr: Sürekli
+ar: مستمر
+
+en: Ordinal
+tr: Sıralı
+ar: ترتيبي
+
+en: Nominal
+tr: Kategorik
+ar: اسمي
+
+en: ID
+tr: Kimlik
+ar: معرّف
+
+en: may show who a person is
+tr: bir kişinin kim olduğunu gösterebilir
+ar: قد يكشف هوية الشخص
+
+# ---- one column's window
+en: Previous column
+tr: Önceki sütun
+ar: العمود السابق
+
+en: Next column
+tr: Sonraki sütun
+ar: العمود التالي
+
+en: This may show who a person is, and no test needs it.
+tr: Bu, bir kişinin kim olduğunu gösterebilir ve hiçbir test buna gerek duymaz.
+ar: قد يكشف هذا هوية الشخص، ولا يحتاجه أي اختبار.
+
+en: Imported as: {name}
+tr: Dosyadaki adı: {name}
+ar: الاسم في الملف: {name}
+
+en: Description (optional)
+tr: Açıklama (isteğe bağlı)
+ar: الوصف (اختياري)
+
+en: What it holds
+tr: Ne içeriyor
+ar: ما يحتويه
+
+en: Something measured or counted, such as age or blood pressure.
+tr: Yaş ya da kan basıncı gibi ölçülen veya sayılan bir şey.
+ar: شيء يُقاس أو يُعد، مثل العمر أو ضغط الدم.
+
+en: Answers with an order, such as mild, moderate, severe.
+tr: Hafif, orta, şiddetli gibi sırası olan yanıtlar.
+ar: إجابات لها ترتيب، مثل خفيف ومتوسط وشديد.
+
+en: Groups or answers without an order, such as drug and placebo.
+tr: İlaç ve plasebo gibi sırası olmayan gruplar ya da yanıtlar.
+ar: مجموعات أو إجابات بلا ترتيب، مثل الدواء والدواء الوهمي.
+
+en: A name, number or date of one person. No test uses it.
+tr: Bir kişinin adı, numarası ya da tarihi. Hiçbir test bunu kullanmaz.
+ar: اسم شخص أو رقمه أو تاريخ يخصه. لا يستخدمه أي اختبار.
+
+en: {n} values, {k} empty
+tr: {n} değer, {k} boş
+ar: القيم: {n}، الفارغة: {k}
+
+en: Not numbers, so they count as missing: {list}
+tr: Sayı olmadıkları için eksik sayılanlar: {list}
+ar: ليست أرقامًا، لذا تُعد مفقودة: {list}
+
+en: This column is empty.
+tr: Bu sütun boş.
+ar: هذا العمود فارغ.
+
+en: Answers: what each one means, and their order
+tr: Yanıtlar: her birinin anlamı ve sırası
+ar: الإجابات: معنى كل منها وترتيبها
+
+en: What “{code}” means
+tr: “{code}” ne demek
+ar: معنى «{code}»
+
+en: Move “{code}” up
+tr: “{code}” yanıtını yukarı taşı
+ar: انقل «{code}» إلى أعلى
+
+en: Move “{code}” down
+tr: “{code}” yanıtını aşağı taşı
+ar: انقل «{code}» إلى أسفل
+
+en: Here are the first {k} of {n} answers.
+tr: {n} yanıtın ilk {k} tanesi burada.
+ar: هذه أول {k} من أصل {n} من الإجابات.
+
+en: Once you change the order, the first answer is the control group.
+tr: Sırayı değiştirdiğinizde ilk yanıt kontrol grubu olur.
+ar: بعد تغيير الترتيب، تكون الإجابة الأولى هي المجموعة الضابطة.
+
+en: Keep answers that nobody gave
+tr: Kimsenin vermediği yanıtları da göster
+ar: أظهر أيضًا الإجابات التي لم يخترها أحد
+
+en: Add an answer that nobody gave, such as Grade 4
+tr: Kimsenin vermediği bir yanıt ekleyin (örneğin Derece 4)
+ar: أضف إجابة لم يخترها أحد، مثل الدرجة 4
+
+en: Codes that mean “no value”, such as -99 or 999
+tr: “Değer yok” anlamına gelen kodlar (örneğin -99 ya da 999)
+ar: رموز تعني «لا قيمة»، مثل 99- أو 999
+
+# ---- choosing a test, and the empty result
+en: Choose another test
+tr: Başka bir test seç
+ar: اختر اختبارًا آخر
+
+en: Search for a test
+tr: Test ara
+ar: ابحث عن اختبار
+
+en: Search, such as paired or chi
+tr: Arayın (örneğin eşleştirilmiş ya da ki-kare)
+ar: ابحث، مثل: مزدوج أو كاي
+
+en: No test has that word.
+tr: Bu sözcüğü içeren bir test yok.
+ar: لا يوجد اختبار بهذه الكلمة.
+
+en: No column of your table holds groups. If one does, press its name on the data sheet and choose Nominal or Ordinal.
+tr: Tablonuzda grup içeren sütun bulunamadı. Varsa veri tablosunda adına basın ve Kategorik ya da Sıralı seçin.
+ar: لم نجد في جدولك عمودًا يحتوي على مجموعات. إن وُجد، فاضغط على اسمه في جدول البيانات واختر «اسمي» أو «ترتيبي».
+
+en: No column of your table holds numbers. If one does, press its name on the data sheet and choose Continuous.
+tr: Tablonuzda sayı içeren sütun bulunamadı. Varsa veri tablosunda adına basın ve Sürekli seçin.
+ar: لم نجد في جدولك عمودًا يحتوي على أرقام. إن وُجد، فاضغط على اسمه في جدول البيانات واختر «مستمر».
+
+en: Your table
+tr: Tablonuz
+ar: جدولك
+
+en: Type it, paste it from Excel, or open a file.
+tr: Yazın, Excel’den yapıştırın ya da bir dosya açın.
+ar: اكتبه، أو الصقه من Excel، أو افتح ملفًا.
+
+en: Your question
+tr: Sorunuz
+ar: سؤالك
+
+en: Choose a test, and the columns it should use.
+tr: Bir test ve kullanacağı sütunları seçin.
+ar: اختر اختبارًا والأعمدة التي يستخدمها.
+
+en: Your answer
+tr: Yanıtınız
+ar: إجابتك
+
+en: The result, a plot and a text for your article appear here.
+tr: Sonuç, grafik ve makaleniz için bir metin burada görünür.
+ar: تظهر هنا النتيجة ومخطط ونص لبحثك.
+
+en: The data or the choices changed, so this result is out of date.
+tr: Veriler ya da seçimler değişti, bu sonuç artık güncel değil.
+ar: تغيرت البيانات أو الخيارات، فلم تعد هذه النتيجة محدثة.
+
+en: Run it again
+tr: Yeniden çalıştır
+ar: شغّله من جديد

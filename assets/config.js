@@ -1,11 +1,23 @@
-// Pooled accounts: your Supabase project. Leave the URL empty to turn accounts off.
+// The live site, or a test copy? Everything that is not the live address is a copy: staging.pooled-app.pages.dev, the preview
+// of a branch, localhost. A copy has a database of its own (the Supabase project pooled-staging), so nothing tried there
+// touches real accounts, and it wears an amber STAGING label. When Pooled gets a web address of its own, add it here first.
+export const LIVE = location.hostname === 'pooled-app.github.io';
+if (!LIVE) {
+  const s = document.createElement('style');   // not in the page's text, so nothing has to be translated
+  s.textContent = 'body::after{content:"STAGING";position:fixed;inset-block-end:12px;inset-inline-start:12px;z-index:99;padding:5px 10px;border-radius:999px;background:#ffb020;color:#241600;font:600 11px/1 system-ui,sans-serif;letter-spacing:.08em;pointer-events:none}@media print{body::after{display:none}}';
+  document.head.append(s);
+}
+
+// Pooled accounts: your Supabase projects. Leave the URL empty to turn accounts off.
 //
 // Both values are meant to be public: they are in every visitor's browser. What protects each user's
 // analyses is the row-level security in supabase/schema.sql, not secrecy of this key.
 // Use the "Publishable" key (sb_publishable_…) or the legacy "anon" key, from
 // Supabase › Project Settings › API Keys. NEVER put the "Secret" or "service_role" key here.
-export const SUPABASE_URL = 'https://oymkrqhxyznjfiyuolie.supabase.co';
-export const SUPABASE_KEY = 'sb_publishable_2FttLdWjQfxNe2DguoeyWQ_90jlC00L';
+export const [SUPABASE_URL, SUPABASE_KEY] = LIVE
+  ? ['https://oymkrqhxyznjfiyuolie.supabase.co', 'sb_publishable_2FttLdWjQfxNe2DguoeyWQ_90jlC00L']
+  : ['https://shcejmiyvbmicbkrnukf.supabase.co', 'sb_publishable_2JYT6czPAVkDgmAyGn-_Ow_O11SCWxU'];
 
 // Show "Continue with Google" only after Google is set up under Supabase › Authentication › Sign In / Providers.
-export const GOOGLE_SIGN_IN = true;
+// It is not set up for pooled-staging: on a copy, use an email address and a password.
+export const GOOGLE_SIGN_IN = LIVE;

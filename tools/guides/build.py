@@ -66,6 +66,7 @@ def page(g, i):
 /* Light or dark: apply the saved choice before the page draws, so it never flashes. */
 (function () {{ try {{ var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; }} catch (e) {{}} }})();
 </script>
+<script type="module" src="/assets/config.js"></script>
 </head>
 <body>
 <header>

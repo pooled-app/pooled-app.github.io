@@ -951,34 +951,6 @@ en: Copy paragraph
 tr: Paragrafı kopyala
 ar: نسخ الفقرة
 
-en: A common-effect meta-analysis of {k} studies gave a pooled {measure} of {est} ({ci}).
-tr: {k} çalışmanın ortak etki meta-analizinde birleştirilmiş {measure} {est} bulundu ({ci}).
-ar: أعطى تحليل تلوي بنموذج الأثر المشترك لـ{k} دراسات قيمة مجمَّعة لـ{measure} قدرها {est} ({ci}).
-
-en: A random-effects meta-analysis of {k} studies gave a pooled {measure} of {est} ({ci}).
-tr: {k} çalışmanın rastgele etkiler meta-analizinde birleştirilmiş {measure} {est} bulundu ({ci}).
-ar: أعطى تحليل تلوي بنموذج الآثار العشوائية لـ{k} دراسات قيمة مجمَّعة لـ{measure} قدرها {est} ({ci}).
-
-en: A random-effects meta-analysis of {k} studies ({m} estimator of τ²) gave a pooled {measure} of {est} ({ci}).
-tr: {k} çalışmanın rastgele etkiler meta-analizinde (τ² için {m} tahmin edicisi) birleştirilmiş {measure} {est} bulundu ({ci}).
-ar: أعطى تحليل تلوي بنموذج الآثار العشوائية لـ{k} دراسات (مقدِّر {m} لـτ²) قيمة مجمَّعة لـ{measure} قدرها {est} ({ci}).
-
-en: A random-effects meta-analysis of {k} studies ({m} estimator of τ², Hartung-Knapp confidence interval) gave a pooled {measure} of {est} ({ci}).
-tr: {k} çalışmanın rastgele etkiler meta-analizinde (τ² için {m} tahmin edicisi, Hartung-Knapp güven aralığı) birleştirilmiş {measure} {est} bulundu ({ci}).
-ar: أعطى تحليل تلوي بنموذج الآثار العشوائية لـ{k} دراسات (مقدِّر {m} لـτ²، وفترة ثقة Hartung-Knapp) قيمة مجمَّعة لـ{measure} قدرها {est} ({ci}).
-
-en: Heterogeneity: I² = {i2}% (95% CI {lo}% to {hi}%), τ² = {tau2}, Q = {q} (df = {df}, {p}).
-tr: Heterojenlik: I² = %{i2} (%95 GA %{lo} – %{hi}), τ² = {tau2}, Q = {q} (sd = {df}, {p}).
-ar: عدم التجانس: ⁦I² = {i2}%⁩ (فترة الثقة 95% من {lo}% إلى {hi}%)، ⁦τ² = {tau2}⁩، ⁦Q = {q}⁩ (درجات الحرية = {df}، {p}).
-
-en: Heterogeneity: I² = {i2}%, τ² = {tau2}, Q = {q} (df = {df}, {p}).
-tr: Heterojenlik: I² = %{i2}, τ² = {tau2}, Q = {q} (sd = {df}, {p}).
-ar: عدم التجانس: ⁦I² = {i2}%⁩، ⁦τ² = {tau2}⁩، ⁦Q = {q}⁩ (درجات الحرية = {df}، {p}).
-
-en: The 95% prediction interval was {lo} to {hi}.
-tr: %95 tahmin aralığı {lo} – {hi} idi.
-ar: كانت فترة التنبؤ 95% من {lo} إلى {hi}.
-
 en: The test for subgroup differences gave Q = {q} (df = {df}, {p}).
 tr: Alt gruplar arası fark testi: Q = {q} (sd = {df}, {p}).
 ar: أعطى اختبار الفروق بين المجموعات الفرعية ⁦Q = {q}⁩ (درجات الحرية = {df}، {p}).

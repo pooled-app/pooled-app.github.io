@@ -6,7 +6,7 @@ import { startEngine, onEngine, engineState, engineVersions, fitModel, results a
 import { initFigure } from './figure-page.js';
 import { valid as validFigure, empty as emptyFigure, AXIS as FIG_AXIS } from './figure.js';
 import { initMore } from './more.js';
-import { biasText, netText, netgraphText, leagueText, splitText, looText } from './article.js';
+import { biasText, netText, netgraphText, leagueText, splitText, looText, resultText } from './article.js';
 import { initTour } from './tour.js';
 import { TOURS, TABLES, tourFor, toolTours, toursByPage } from './tours.js';
 import { initPractice } from './practice.js';
@@ -1554,52 +1554,68 @@ function renderError(msg, notes = []) {
 }
 // One group: a proportion, a mean or a rate, with no "no effect" to compare it with.
 const single = f => ONE_GROUP.includes(f.scn);
+// "The risk of {out}" with an outcome named "Risk of aspiration" would read "risk of risk of",
+// so drop a leading measure word that the sentence already supplies.
+const MEASURE = { RR: /^(the\s+)?risks?\s+of\s+/i, OR: /^(the\s+)?odds\s+of\s+/i, HR: /^(the\s+)?hazards?\s+of\s+/i, IRR: /^(the\s+)?(incidence\s+)?(rates?|incidence)\s+of\s+/i, IRD: /^(the\s+)?(incidence\s+)?(rates?|incidence)\s+of\s+/i };
+MEASURE.IR = MEASURE.IRLN = MEASURE.IRS = MEASURE.IRR;
+const within = s => (/^\p{Lu}(?!\p{Lu}|\d)/u.test(s) ? lower(s[0]) + s.slice(1) : s);   // a name inside a sentence: "Major bleeding" gets a small m, "HIV infection" stays
+// The names in the result: the two groups and the outcome. Each sentence is one whole string per direction, so translations can order the words freely.
+function namesOf(f) {
+  const sm = f.sm, L = lastFit.m.labels || {};
+  const outName = L.xlab ? within(L.xlab.replace(MEASURE[sm] || /^$/, '').trim() || L.xlab) : '';
+  return { e: L.e || t('the experimental group'), c: L.c || t('the control group'), out: outName || t('the outcome') };
+}
+// 1.00, or a difference of 0.00, is neither higher nor lower.
+function noChange(f) {
+  const { est } = f.random ? f.pooled_random : f.pooled_common;
+  return f.log_scale ? Math.round(Math.abs(1 - est) * 100) === 0 : +(f.sm === 'RD' ? (est * 100).toFixed(1) : est.toFixed(st.plot.digits ?? 2)) === 0;
+}
+// "The risk of death was <b>20% lower</b> with A than with B.", or '' where the measure has no such sentence.
+function findingOf(f) {
+  const P = f.random ? f.pooled_random : f.pooled_common, sm = f.sm, L = lastFit.m.labels || {}, N = namesOf(f), e = esc(N.e), c = esc(N.c), out = esc(N.out);
+  if (noChange(f) || (f.scn === 'generic' && f.log_scale)) return '';
+  const down = P.est < 1, pct = (Math.abs(1 - P.est) * 100).toFixed(0);
+  if (['OR', 'RR', 'HR'].includes(sm)) {
+    const k = { OR: ['The odds of {out} were <b>{pct}% lower</b> with {e} than with {c}.', 'The odds of {out} were <b>{pct}% higher</b> with {e} than with {c}.'],
+      RR: ['The risk of {out} was <b>{pct}% lower</b> with {e} than with {c}.', 'The risk of {out} was <b>{pct}% higher</b> with {e} than with {c}.'],
+      HR: ['The hazard of {out} was <b>{pct}% lower</b> with {e} than with {c}.', 'The hazard of {out} was <b>{pct}% higher</b> with {e} than with {c}.'] }[sm];
+    return t(k[down ? 0 : 1], { out, pct, e, c });
+  } else if (sm === 'IRR') {
+    return t(down ? 'The rate of {out} was <b>{pct}% lower</b> with {e} than with {c}.' : 'The rate of {out} was <b>{pct}% higher</b> with {e} than with {c}.', { out, pct, e, c });
+  } else if (sm === 'IRD') {
+    const u = perVars(lastFit.m, sm); return t(P.est < 0 ? 'The rate of {out} was <b>{d} lower per {n} {unit}</b> with {e} than with {c}.' : 'The rate of {out} was <b>{d} higher per {n} {unit}</b> with {e} than with {c}.', { out, d: fmt(Math.abs(P.est)), n: u.n, unit: esc(u.unit), e, c });
+  } else if (sm === 'RD') {
+    return t(P.est < 0 ? 'About <b>{n} fewer</b> patients per 100 had {out} with {e} than with {c}.' : 'About <b>{n} more</b> patients per 100 had {out} with {e} than with {c}.', { n: Math.abs(P.est * 100).toFixed(1), out, e, c });
+  } else if (sm === 'MD') {
+    return t(P.est < 0 ? '{outcome} was <b>{d} lower</b> on average with {e} than with {c}.' : '{outcome} was <b>{d} higher</b> on average with {e} than with {c}.', { outcome: esc(L.xlab || t('The outcome')), d: fmt(Math.abs(P.est)), e, c });
+  }
+  return '';
+}
 function interpret(f) {
   const P = f.random ? f.pooled_random : f.pooled_common;
   const sm = f.sm, L = lastFit.m.labels || {};
-  // Each sentence is one whole string per direction, so translations can order the words freely.
-  const e = esc(L.e || t('the experimental group')), c = esc(L.c || t('the control group'));
-  // "The risk of {out}" with an outcome named "Risk of aspiration" would read "risk of risk of",
-  // so drop a leading measure word that the sentence already supplies.
-  const MEASURE = { RR: /^(the\s+)?risks?\s+of\s+/i, OR: /^(the\s+)?odds\s+of\s+/i, HR: /^(the\s+)?hazards?\s+of\s+/i, IRR: /^(the\s+)?(incidence\s+)?(rates?|incidence)\s+of\s+/i, IRD: /^(the\s+)?(incidence\s+)?(rates?|incidence)\s+of\s+/i };
-  const outName = L.xlab ? lower(L.xlab).replace(MEASURE[sm] || /^$/, '').trim() || lower(L.xlab) : '';
-  const out = esc(outName || t('the outcome'));
   const sig = f.log_scale ? (P.lower > 1 || P.upper < 1) : (P.lower > 0 || P.upper < 0);
-  const down = P.est < 1, pct = (Math.abs(1 - P.est) * 100).toFixed(0);
   const p = pText(P.p);
   if (CORS.has(sm)) {
     const r = +P.est.toFixed(st.plot.digits ?? 2), size = Math.abs(r);
     const how = t(size < 0.1 ? 'A pooled correlation of {r} is <b>smaller than small</b> by Cohen’s rough guide (0.1 small, 0.3 medium, 0.5 large).' : size < 0.3 ? 'A pooled correlation of {r} is <b>small</b> by Cohen’s rough guide (0.1 small, 0.3 medium, 0.5 large).' : size < 0.5 ? 'A pooled correlation of {r} is <b>medium</b> by Cohen’s rough guide (0.1 small, 0.3 medium, 0.5 large).' : 'A pooled correlation of {r} is <b>large</b> by Cohen’s rough guide (0.1 small, 0.3 medium, 0.5 large).', { r: ltr(fmt(P.est)) });
     return [how, r === 0 ? '' : t(r > 0 ? 'Where one of the two is higher, the other tends to be higher too.' : 'Where one of the two is higher, the other tends to be lower.'), t(sig ? 'The confidence interval excludes 0 ({p}).' : 'The confidence interval includes 0, so the data are also compatible with no correlation ({p}).', { p })].filter(Boolean).join(' ');
   }
-  if (RATES.has(sm)) return t(L.xlab ? 'The pooled rate of {out} is <b>{est} per {n} {unit}</b> (95% CI {lo} to {hi}).' : 'The pooled rate is <b>{est} per {n} {unit}</b> (95% CI {lo} to {hi}).', { est: fmt(P.est), lo: fmt(P.lower), hi: fmt(P.upper), out: esc(L.xlab ? lower(L.xlab).replace(MEASURE.IRR, '') : ''), n: perVars(lastFit.m, sm).n, unit: esc(perVars(lastFit.m, sm).unit) });
-  // 1.00, or a difference of 0.00, is neither higher nor lower.
-  if (!single(f) && sm !== 'SMD' && (f.log_scale ? pct === '0' : +(sm === 'RD' ? (P.est * 100).toFixed(1) : P.est.toFixed(st.plot.digits ?? 2)) === 0))
+  if (RATES.has(sm)) return t(L.xlab ? 'The pooled rate of {out} is <b>{est} per {n} {unit}</b> (95% CI {lo} to {hi}).' : 'The pooled rate is <b>{est} per {n} {unit}</b> (95% CI {lo} to {hi}).', { est: fmt(P.est), lo: fmt(P.lower), hi: fmt(P.upper), out: esc(namesOf(f).out), n: perVars(lastFit.m, sm).n, unit: esc(perVars(lastFit.m, sm).unit) });
+  if (!single(f) && sm !== 'SMD' && noChange(f))
     return t('The pooled {measure} is {est}, which means almost no difference between the groups. The 95% CI runs from {lo} to {hi} ({p}).', { measure: esc(lower(smName(sm))), est: fmt(P.est), lo: fmt(P.lower), hi: fmt(P.upper), p });
-  let main = '';
-  if (['OR', 'RR', 'HR'].includes(sm) && f.scn === 'generic') {
+  let main = findingOf(f);
+  const down = P.est < 1, pct = (Math.abs(1 - P.est) * 100).toFixed(0), out = esc(namesOf(f).out);
+  if (main) { /* nothing to add */ } else if (['OR', 'RR', 'HR'].includes(sm) && f.scn === 'generic') {
     const k = { OR: ['A pooled odds ratio of {est} means <b>{pct}% lower odds</b> of {out} in the exposed or treated group.', 'A pooled odds ratio of {est} means <b>{pct}% higher odds</b> of {out} in the exposed or treated group.'],
       RR: ['A pooled risk ratio of {est} means a <b>{pct}% lower risk</b> of {out} in the exposed or treated group.', 'A pooled risk ratio of {est} means a <b>{pct}% higher risk</b> of {out} in the exposed or treated group.'],
       HR: ['A pooled hazard ratio of {est} means a <b>{pct}% lower hazard</b> of {out} in the exposed or treated group.', 'A pooled hazard ratio of {est} means a <b>{pct}% higher hazard</b> of {out} in the exposed or treated group.'] }[sm];
     main = t(k[down ? 0 : 1], { est: fmt(P.est), pct, out });
-  } else if (['OR', 'RR', 'HR'].includes(sm)) {
-    const k = { OR: ['The odds of {out} were <b>{pct}% lower</b> with {e} than with {c}.', 'The odds of {out} were <b>{pct}% higher</b> with {e} than with {c}.'],
-      RR: ['The risk of {out} was <b>{pct}% lower</b> with {e} than with {c}.', 'The risk of {out} was <b>{pct}% higher</b> with {e} than with {c}.'],
-      HR: ['The hazard of {out} was <b>{pct}% lower</b> with {e} than with {c}.', 'The hazard of {out} was <b>{pct}% higher</b> with {e} than with {c}.'] }[sm];
-    main = t(k[down ? 0 : 1], { out, pct, e, c });
-  } else if (sm === 'IRR') {
-    main = t(down ? 'The rate of {out} was <b>{pct}% lower</b> with {e} than with {c}.' : 'The rate of {out} was <b>{pct}% higher</b> with {e} than with {c}.', { out, pct, e, c });
-  } else if (sm === 'IRD') {
-    const u = perVars(lastFit.m, sm); main = t(P.est < 0 ? 'The rate of {out} was <b>{d} lower per {n} {unit}</b> with {e} than with {c}.' : 'The rate of {out} was <b>{d} higher per {n} {unit}</b> with {e} than with {c}.', { out, d: fmt(Math.abs(P.est)), n: u.n, unit: esc(u.unit), e, c });
-  } else if (sm === 'RD') {
-    main = t(P.est < 0 ? 'About <b>{n} fewer</b> patients per 100 had {out} with {e} than with {c}.' : 'About <b>{n} more</b> patients per 100 had {out} with {e} than with {c}.', { n: Math.abs(P.est * 100).toFixed(1), out, e, c });
-  } else if (sm === 'MD') {
-    main = t(P.est < 0 ? '{outcome} was <b>{d} lower</b> on average with {e} than with {c}.' : '{outcome} was <b>{d} higher</b> on average with {e} than with {c}.', { outcome: esc(L.xlab || t('The outcome')), d: fmt(Math.abs(P.est)), e, c });
   } else if (sm === 'SMD') {
     const a = Math.abs(P.est);
     main = t(a < 0.2 ? 'A standardised difference of {d} is <b>smaller than small</b> by Cohen’s rough guide (0.2 small, 0.5 medium, 0.8 large).' : a < 0.5 ? 'A standardised difference of {d} is <b>small</b> by Cohen’s rough guide (0.2 small, 0.5 medium, 0.8 large).' : a < 0.8 ? 'A standardised difference of {d} is <b>medium</b> by Cohen’s rough guide (0.2 small, 0.5 medium, 0.8 large).' : 'A standardised difference of {d} is <b>large</b> by Cohen’s rough guide (0.2 small, 0.5 medium, 0.8 large).', { d: fmt(P.est) });
   } else if (SM_NAME[sm] === 'Proportion') {
-    const v = { est: (P.est * 100).toFixed(1), lo: (P.lower * 100).toFixed(1), hi: (P.upper * 100).toFixed(1), out: esc(L.xlab ? lower(L.xlab) : '') };
+    const v = { est: (P.est * 100).toFixed(1), lo: (P.lower * 100).toFixed(1), hi: (P.upper * 100).toFixed(1), out: esc(namesOf(f).out) };
     return t(L.xlab ? 'The pooled proportion is <b>{est}%</b> (95% CI {lo}% to {hi}%) for {out}.' : 'The pooled proportion is <b>{est}%</b> (95% CI {lo}% to {hi}%).', v);
   } else {
     return t('The pooled mean is <b>{est}</b> (95% CI {lo} to {hi}).', { est: fmt(P.est), lo: fmt(P.lower), hi: fmt(P.upper) });
@@ -1676,11 +1692,18 @@ function renderSummary() {
 // What article.js needs to write about the result on screen as the page does.
 // A p value that would round onto 0.05 or 0.10 keeps more decimals, so that the text never seems to contradict itself.
 const pExact = p => { const d = [0.05, 0.1].some(c => p !== c && Math.abs(p - c) < 0.005) ? (Math.abs(p - 0.05) < 0.0005 || Math.abs(p - 0.1) < 0.0005 ? 4 : 3) : 0; return d ? `p = ${fmt(p, d)}` : pText(p); };
-const wordsFor = f => ({ t, fmt, pText: pExact, lang: getLang(), single: single(f), measure: lower(smName(f.sm)) + perWords(f.m, f.sm), show: x => fmt(x, SM_NAME[f.sm] === 'Proportion' ? Math.max(st.plot.digits ?? 2, 2) : st.plot.digits ?? 2) });
+const plain = html => Object.assign(document.createElement('template'), { innerHTML: html }).content.textContent.replace(/\.\s*$/, '');
+const wordsFor = f => {
+  const show = x => fmt(x, SM_NAME[f.sm] === 'Proportion' ? Math.max(st.plot.digits ?? 2, 2) : st.plot.digits ?? 2), w = { t, fmt, pText: pExact, lang: getLang(), single: single(f), measure: lower(smName(f.sm)) + perWords(f.m, f.sm), show, nullEffect: f.null_effect, sm: f.sm };
+  if (f.net) return w;
+  const P = f.random ? f.pooled_random : f.pooled_common, L = lastFit.m.labels || {}, N = namesOf(f);
+  const finding = f.sm === 'SMD' && !noChange(f) ? t(P.est < 0 ? '{outcome} was {d} standard deviations lower on average with {e} than with {c}' : '{outcome} was {d} standard deviations higher on average with {e} than with {c}', { outcome: L.xlab || t('The outcome'), d: fmt(Math.abs(P.est)), e: N.e, c: N.c }) : plain(findingOf(f));
+  return { ...w, P, I2: f.het.I2, e: N.e, c: N.c, out: L.xlab ? N.out : '', finding };
+};
 // Text to copy into a paper, with its button. Nothing at all when there is no text.
 const copyBox = (title, text) => (text ? `<div class="rtext"><div class="rtext-h"><b>${esc(t(title))}</b><button class="btn sm" type="button" data-copy-results>${t('Copy paragraph')}</button></div><p>${esc(text)}</p></div>` : '');
 const articleBox = text => copyBox('Interpretation for your article', text);
-// Interpretation: what the whole result means in plain words, and a results paragraph to copy into a paper.
+// Interpretation: what the whole result means in plain words, and a paragraph to copy into a paper.
 function interpretHTML(f, show, piOk, piCross) {
   const i2 = (f.het.I2 ?? 0) * 100, i2s = fmt(i2, 0);
   // A low I² shows agreement only if its interval stays low too; from few studies it often reaches far up.
@@ -1698,25 +1721,7 @@ function interpretHTML(f, show, piOk, piCross) {
   pts.push(t('<b>Check the result.</b> The Leave-one-out tab shows whether one study drives it, and the Funnel plot tab looks for small-study effects.'));
   return `<h3 class="h3">${t('Interpretation')}</h3>
     <ul class="interp">${pts.map(p => `<li>${p}</li>`).join('')}</ul>
-    ${copyBox('Results paragraph', resultsText(f, show))}`;
-}
-// Plain text, so it pastes cleanly into a manuscript. In Arabic, numbers are isolated so a minus sign stays in front.
-function resultsText(f, show) {
-  const P = f.random ? f.pooled_random : f.pooled_common, het = f.het;
-  const n = s => isRTL() ? `\u2066${s}\u2069` : s;
-  const pOk = P.p != null && Number.isFinite(P.p);
-  const ci = t('95% CI {lo} to {hi}', { lo: n(show(P.lower)), hi: n(show(P.upper)) }) + (pOk ? '; ' + n(pText(P.p)) : '');
-  const v = { k: f.k, m: f.method_tau, measure: lower(smName(f.sm)), est: n(show(P.est)) + perWords(f.m, f.sm), ci };
-  const glmm = f.scn === 'proportion' && f.method === 'GLMM';
-  const out = [t(!f.random ? 'A common-effect meta-analysis of {k} studies gave a pooled {measure} of {est} ({ci}).'
-    : glmm ? 'A random-effects meta-analysis of {k} studies gave a pooled {measure} of {est} ({ci}).'
-    : f.method_random_ci === 'HK' ? 'A random-effects meta-analysis of {k} studies ({m} estimator of τ², Hartung-Knapp confidence interval) gave a pooled {measure} of {est} ({ci}).'
-    : 'A random-effects meta-analysis of {k} studies ({m} estimator of τ²) gave a pooled {measure} of {est} ({ci}).', v)];
-  const h = { i2: n(fmt((het.I2 ?? 0) * 100, 1)), lo: n(fmt((het.I2_lower ?? 0) * 100, 0)), hi: n(fmt((het.I2_upper ?? 0) * 100, 0)), tau2: n(fmt(het.tau2, 4)), q: n(fmt(het.Q, 2)), df: het.df_Q, p: n(pText(het.p_Q)) };
-  out.push(t(het.I2_lower != null ? 'Heterogeneity: I² = {i2}% (95% CI {lo}% to {hi}%), τ² = {tau2}, Q = {q} (df = {df}, {p}).' : 'Heterogeneity: I² = {i2}%, τ² = {tau2}, Q = {q} (df = {df}, {p}).', h));
-  if (f.random && f.prediction && Number.isFinite(f.predict?.lower)) out.push(t('The 95% prediction interval was {lo} to {hi}.', { lo: n(show(f.predict.lower)), hi: n(show(f.predict.upper)) }));
-  if (f.subgroup) out.push(t('The test for subgroup differences gave Q = {q} (df = {df}, {p}).', { q: n(fmt(f.subgroup.Q_b, 2)), df: f.subgroup.df_b, p: n(pText(f.subgroup.p_b)) }));
-  return out.join(' ');
+    ${articleBox(resultText(f, wordsFor(f)))}`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-copy-results]'); if (b) copyText(b.closest('.rtext').querySelector('p').textContent); });
 

@@ -72,6 +72,7 @@ pooled_results <- function(m) {
     ))
   )
   if (!is.null(m$subgroup)) out$subgroup <- .pooled_subgroup(m)
+  if (inherits(m, "metabin")) out$risk_c <- .pooled_num(stats::median(m$event.c / m$n.c, na.rm = TRUE))
   out
 }
 
@@ -205,7 +206,9 @@ pooled_pdf <- function(call_text, w, h, path) {
 pooled_metareg <- function(mr, m) {
   per <- if (m$sm %in% c("IR", "IRD")) .pooled_per(m) else 1   # rates as they are pooled go with the time they are shown for
   b <- as.numeric(mr$beta) * per
+  x <- if (length(b) == 2 && !identical(m$sm, "IRLN")) mr$X[, 2]   # one covariate; its lowest and highest value, for the text
   list(
+    ends = if (length(unique(x)) > 2) range(x),
     k = mr$k, test = mr$test,
     term = rownames(mr$beta), est = b, se = as.numeric(mr$se) * per,
     lower = as.numeric(mr$ci.lb) * per, upper = as.numeric(mr$ci.ub) * per, p = as.numeric(mr$pval),
@@ -245,7 +248,7 @@ pooled_baujat <- function(m, pooled) {
   n <- seq_along(m$TE)
   x <- (m$TE - all)^2 / m$seTE^2
   y <- (inf$TE[n] - all)^2 / inf$seTE[n]^2
-  list(studlab = as.character(m$studlab), x = as.numeric(x), y = as.numeric(y))
+  list(studlab = as.character(m$studlab), x = as.numeric(x), y = as.numeric(y), without = pooled_loo(inf, m))
 }
 
 # The Galbraith (radial) plot: which studies lie outside its 95% lines around the common effect.
@@ -258,7 +261,7 @@ pooled_galbraith <- function(m) {
 # The L'Abbe plot: in how many studies the first group had the lower event rate, the higher one, or the same.
 pooled_labbe <- function(m) {
   d <- m$event.e / m$n.e - m$event.c / m$n.c; d <- d[!is.na(d)]
-  list(k = length(d), lower = sum(d < 0), higher = sum(d > 0))
+  list(k = length(d), lower = sum(d < 0), higher = sum(d > 0), base = range(m$event.c / m$n.c, na.rm = TRUE))
 }
 
 # Trial sequential analysis (RTSA). Reads the numbers the page explains.

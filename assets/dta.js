@@ -74,6 +74,7 @@ export function dtaSummary(f, h) {
     t(f.curve ? '<b>One cut-off or several?</b> If the studies called a result positive at the same cut-off, report the summary point. If their cut-offs differed, the point mixes them, and the curve in the ROC plot describes the test better.' : '<b>One cut-off or several?</b> The summary point has a clear meaning only if the studies called a result positive at the same cut-off.'),
     t('<b>How much do the studies differ?</b> Look at how far the circles lie apart in the ROC plot. There is no I² here, because it does not take into account that sensitivity and specificity move together.'),
     ...(f.k < 10 ? [t('<b>Few studies.</b> With {k} studies the differences between them are hard to estimate, so read the intervals with caution.', { k: f.k })] : []),
+    t('<b>For your Discussion.</b> Pooled sees only TP, FP, FN and TN. Add what they cannot show: the cut-offs, the risk of bias and applicability of the studies (QUADAS-2), and how certain the evidence is (GRADE).'),
   ];
   return `
     <div class="key dta-key"><div class="dta-two">${big('Sensitivity', f.sens)}${big('Specificity', f.spec)}</div>
@@ -99,52 +100,73 @@ export function dtaSummary(f, h) {
 }
 const sum = list => list.reduce((a, b) => a + b, 0);
 
-// A results paragraph to copy into a paper.
-export function dtaText(f, h) {
-  const { t, fmt } = h, show = shows(h), L = f.m.labels, d = h.plot.digits, level = 100 * f.level;
-  const one = (x, s = show) => (x.lower == null ? s(x.est) : t('{est} ({level}% CI {lo} to {hi})', { est: s(x.est), level, lo: s(x.lower), hi: s(x.upper) })), num = v => fmt(v, d);
-  const about = L.xlab && L.cond ? t('{test} for {condition}: ', { test: L.xlab, condition: L.cond }) : L.xlab ? `${L.xlab}: ` : '';
-  return about + [
-    t('{k} studies with {a} people who had the condition and {b} who did not were pooled.', { k: f.k, a: sum(f.studies.sens.n), b: sum(f.studies.spec.n) }),
-    t('The summary sensitivity was {a} and the summary specificity was {b}.', { a: one(f.sens), b: one(f.spec) }),
-    ...(f.lr_pos.est == null ? [] : [t('The positive likelihood ratio was {a}, the negative likelihood ratio {b} and the diagnostic odds ratio {c}.', { a: one(f.lr_pos, num), b: one(f.lr_neg, num), c: one(f.dor, num) })]),
-    t(f.kind === 'bivariate' ? 'We used a bivariate random-effects model with an exact binomial likelihood (R package lme4, version {v}).' : 'We used separate logistic models with a random effect for each study where it could be estimated (R package lme4, version {v}).', { v: f.version }),
-  ].join(' ');
-}
-// The "Interpretation for your article" of the summary, the forest plot and the ROC plot. As in article.js: made only from the
-// numbers on the page, and never "significant".
+// ---- texts to copy into a paper
+// Written the way published reviews report accuracy (PRISMA-DTA; Cochrane DTA Handbook 11.5, 11.8 and 12.3): the finding with
+// its interval, what it means for the people tested, then how far the studies agree. Only from the numbers on the page, never
+// "significant", and no words such as "high": that is for the authors to judge.
 const join = list => list.filter(Boolean).join(' ');
-const few = (f, t) => f.k < 10 && t('With only {k} studies, the differences between them are hard to estimate.', { k: f.k });
+const wordsOf = (f, h) => {
+  const { t, fmt } = h, show = shows(h), L = f.m.labels, level = 100 * f.level, num = v => fmt(v, h.plot.digits);
+  const one = (x, s = show) => (x.lower == null ? s(x.est) : t('{est} ({level}% CI {lo} to {hi})', { est: s(x.est), level, lo: s(x.lower), hi: s(x.upper) }));
+  return { t, fmt, show, num, one, level, test: L.xlab || t('The index test'), condition: L.cond || t('the target condition'), a: sum(f.studies.sens.n), b: sum(f.studies.spec.n), few: f.k < 10 && t('This rests on only {k} studies, so the size of the differences between studies is uncertain.', { k: f.k }) };
+};
+export function dtaText(f, h) {
+  const { t, num, one, test, condition, a, b } = wordsOf(f, h);
+  return join([
+    t('The meta-analysis included {k} studies with {a} participants who had {condition} and {b} who did not.', { k: f.k, a, b, condition }),
+    t('{test} had a summary sensitivity of {a} and a summary specificity of {b}.', { test, a: one(f.sens), b: one(f.spec) }),
+    f.lr_pos.est != null && t('The positive likelihood ratio was {a}, the negative likelihood ratio {b} and the diagnostic odds ratio {c}.', { a: one(f.lr_pos, num), b: one(f.lr_neg, num), c: one(f.dor, num) }),
+    t(f.kind === 'bivariate' ? 'We used a bivariate random-effects model with an exact binomial likelihood (R package lme4, version {v}).' : 'We used separate logistic models with a random effect for each study where it could be estimated (R package lme4, version {v}).', { v: f.version }),
+  ]);
+}
+// Under the Summary: for the Discussion.
 export function dtaMeaning(f, h) {
-  const { t, fmt } = h, P = f.people, typed = prevalences(f.m.prev)?.length, i = typed ? 0 : P.prevalence.length >> 1, a = Math.round(100 * f.sens.est), b = Math.round(100 * f.spec.est);
-  const rule = f.lr_pos.est > 10, out = f.lr_neg.est < 0.1;
+  const { t, fmt, num, one, test, condition, few } = wordsOf(f, h), P = f.people, typed = prevalences(f.m.prev)?.length, i = typed ? 0 : P.prevalence.length >> 1, p = P.prevalence[i];
+  const count = k => t('{est} ({level}% CI {lo} to {hi})', { est: fmt(P[k][i], 0), level: 100 * f.level, lo: fmt(P[`${k}_lower`][i], 0), hi: fmt(P[`${k}_upper`][i], 0) }), pc = v => fmt(100 * v, v < 0.095 ? 1 : 0);
+  const pos = f.lr_pos, neg = f.lr_neg, tells = f.dor.lower > 1, up = pos.est > 10, down = neg.est < 0.1, v = { p: one(pos, num), n: one(neg, num) };
   return join([
-    t('Of 100 people with the condition, the test would find about {a} and miss {b}. Of 100 people without it, about {c} would get a false alarm.', { a, b: 100 - a, c: 100 - b }),
-    P.ppv[i] != null && P.npv[i] != null && t(typed ? 'If {p}% of the people tested have the condition, about {ppv}% of the positive results and {npv}% of the negative results would be right.' : 'If {p}% of the people tested have the condition, as in the median study, about {ppv}% of the positive results and {npv}% of the negative results would be right.', { p: fmt(100 * P.prevalence[i], 1), ppv: fmt(100 * P.ppv[i], 0), npv: fmt(100 * P.npv[i], 0) }),
-    f.lr_pos.est != null && t(rule && out ? 'By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), a positive result is strong evidence for the condition and a negative result is strong evidence against it.'
-      : rule ? 'By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), a positive result is strong evidence for the condition, but a negative result is not strong evidence against it.'
-      : out ? 'By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), a negative result is strong evidence against the condition, but a positive result is not strong evidence for it.'
-      : 'By the usual limits (a positive likelihood ratio above 10, a negative one below 0.1), neither a positive nor a negative result is strong evidence on its own.'),
-    t('These figures assume that the studies used similar cut-offs and tested similar people.'), few(f, t),
+    t('{test} had a summary sensitivity of {a} and a summary specificity of {b} for {condition}.', { test, condition, a: one(f.sens), b: one(f.spec) }),
+    P.fn_lower[i] != null && t(typed ? 'Among 1,000 people tested, of whom {ill} have the condition, testing would miss {fn} and give {fp} a false positive result.' : 'Among 1,000 people tested, of whom {ill} have the condition (the median proportion across the studies), testing would miss {fn} and give {fp} a false positive result.', { ill: fmt(1000 * p, 0), fn: count('fn'), fp: count('fp') }),
+    pos.est != null && !tells && t('The interval of the diagnostic odds ratio, {c}, includes 1, so these data do not show that the test can tell people with the condition from people without it.', { c: one(f.dor, num) }),
+    tells && t('At this proportion, a positive result would raise the probability of the condition from {p}% to {ppv}%, and a negative result would lower it to {rest}%.', { p: pc(p), ppv: pc(P.ppv[i]), rest: pc(1 - P.npv[i]) }),
+    tells && !up && !down && t('Neither the positive likelihood ratio of {p} nor the negative likelihood ratio of {n} reached the values usually taken as strong evidence (above 10 and below 0.1), so neither result is sufficient by itself to confirm or exclude the condition.', v),
+    tells && (up || down) && t(!up ? 'The positive likelihood ratio of {p} is not above 10, the value usually taken as strong evidence, so a positive result is not sufficient by itself to confirm the condition.'
+      : pos.lower > 10 ? 'The positive likelihood ratio of {p} is above 10, the value usually taken as strong evidence, which supports using a positive result to confirm the condition.' : 'The positive likelihood ratio of {p} is above 10, the value usually taken as strong evidence for the condition, but its interval also includes weaker evidence.', v),
+    tells && (up || down) && t(!down ? 'The negative likelihood ratio of {n} is not below 0.1, the value usually taken as strong evidence, so a negative result is not sufficient by itself to exclude the condition.'
+      : neg.upper < 0.1 ? 'The negative likelihood ratio of {n} is below 0.1, the value usually taken as strong evidence, which supports using a negative result to exclude the condition.' : 'The negative likelihood ratio of {n} is below 0.1, the value usually taken as strong evidence against the condition, but its interval also includes weaker evidence.', v),
+    few,
   ]);
 }
+// How many studies have an interval that leaves out the summary value, and whether chance alone would rarely give so many.
+export function dtaApart(x, est, level) {
+  const has = x.est.map((e, i) => i).filter(i => x.est[i] != null), n = has.length, out = has.filter(i => x.lower[i] > est || x.upper[i] < est).length;
+  let term = level ** n, below = 0; for (let j = 0; j < out; j++) { below += term; term *= ((n - j) / (j + 1)) * ((1 - level) / level); }   // binomial: fewer than out
+  return { n, out, more: 1 - below < 0.05 };
+}
+// Under the forest plot: for the Results.
 export function dtaForestText(f, h) {
-  const { t, fmt } = h, show = shows(h), S = f.studies, ends = x => { const v = x.est.filter(e => e != null); return { lo: show(Math.min(...v)), hi: show(Math.max(...v)) }; };
-  const a = ends(S.sens), b = ends(S.spec), va = f.var_sens == null ? null : fmt(f.var_sens, 2), vb = f.var_spec == null ? null : fmt(f.var_spec, 2);
+  const { t, show, one, a, b, condition, few } = wordsOf(f, h), S = f.studies, ends = x => { const v = x.est.filter(e => e != null); return [show(Math.min(...v)), show(Math.max(...v))]; };
+  const [lo, hi] = ends(S.sens), [lo2, hi2] = ends(S.spec), A = dtaApart(S.sens, f.sens.est, f.level), B = dtaApart(S.spec, f.spec.est, f.level);
   return join([
-    t('Across the {k} studies, sensitivity ranged from {a} to {b} and specificity from {c} to {d}.', { k: f.k, a: a.lo, b: a.hi, c: b.lo, d: b.hi }),
-    va != null && vb != null && t(va === vb ? 'The studies differed about equally in sensitivity and in specificity (variance between studies on the logit scale: {a} and {b}).' : f.var_sens > f.var_spec ? 'The studies differed more in sensitivity than in specificity (variance between studies on the logit scale: {a} and {b}).' : 'The studies differed less in sensitivity than in specificity (variance between studies on the logit scale: {a} and {b}).', { a: va, b: vb }),
-    t('Part of the range is chance, above all in small studies. I² is not given, because it does not take into account that sensitivity and specificity move together.'), few(f, t),
+    t('In {k} studies with {a} participants who had {condition} and {b} who did not, the summary sensitivity was {sens} and the summary specificity was {spec}.', { k: f.k, a, b, condition, sens: one(f.sens), spec: one(f.spec) }),
+    t('Study estimates ranged from {a} to {b} for sensitivity and from {c} to {d} for specificity.', { a: lo, b: hi, c: lo2, d: hi2 }),
+    t('The confidence intervals of {i} of {n} studies excluded the summary sensitivity and those of {j} of {m} excluded the summary specificity; chance alone would explain about {c}% of studies.', { i: A.out, n: A.n, j: B.out, m: B.n, c: Math.round(100 * (1 - f.level)) }),
+    t(A.more && B.more ? 'Both therefore varied between studies by more than chance, and the summary values are averages across different settings rather than values to expect in each of them.'
+      : B.more ? 'Specificity therefore varied between studies by more than chance, and its summary value is an average across different settings rather than a value to expect in each of them. Sensitivity was more consistent.'
+      : A.more ? 'Sensitivity therefore varied between studies by more than chance, and its summary value is an average across different settings rather than a value to expect in each of them. Specificity was more consistent.'
+      : 'The study results were therefore compatible with the summary values, although small studies can hide real differences.'), few,
   ]);
 }
+// Under the ROC plot: for the Results.
 export function dtaRocArticle(f, h) {
-  const { t, fmt, plot } = h, show = shows(h), v = { level: 100 * f.level }, pred = f.pred && (plot.dta_pred === 'yes' || (plot.dta_pred === 'auto' && f.k >= 10));
+  const { t, fmt, show, one, level, few } = wordsOf(f, h), { plot } = h, P = f.pred, pred = P && (plot.dta_pred === 'yes' || (plot.dta_pred === 'auto' && f.k >= 10));
   return join([
-    t('In the ROC plot, the summary point lies at a sensitivity of {a} and a false positive rate (1 − specificity) of {b}.', { a: show(f.sens.est), b: show(1 - f.spec.est) }),
-    pred && t('The {level}% prediction region reaches from {a} to {b} in sensitivity and from {c} to {d} in specificity, so a new study could give results that far apart.', { ...v, a: show(f.pred.sens[0]), b: show(f.pred.sens[1]), c: show(f.pred.spec[0]), d: show(f.pred.spec[1]) }),
-    // shortcut: -0.3 is only where the text starts to call the correlation a trade-off, change it if a guideline names a limit
-    f.curve && f.cor != null && t(f.cor <= -0.3 ? 'Studies with a higher sensitivity tended to have a lower specificity (correlation {r}), as happens when studies use different cut-offs.' : 'The studies showed no clear trade-off between sensitivity and specificity (correlation {r}), so different cut-offs alone may not explain why they differ.', { r: fmt(f.cor, 2) }),
-    t(f.curve ? 'If the studies used different cut-offs, the summary curve describes the test better than the summary point.' : 'No summary curve or regions are given, because the correlation between sensitivity and specificity was not estimated or could not be relied on.'), few(f, t),
+    t('At the summary operating point, sensitivity was {a} and specificity was {b}.', { a: one(f.sens), b: one(f.spec) }),
+    pred && t('The {level}% prediction region covered sensitivities from {a} to {b} and specificities from {c} to {d}, which are the limits within which the true accuracy in a new, similar study would be expected to lie.', { level, a: show(P.sens[0]), b: show(P.sens[1]), c: show(P.spec[0]), d: show(P.spec[1]) }),
+    // shortcut: -0.3 is only where the text starts to call the correlation inverse, change it if a guideline names a limit
+    f.curve ? f.cor != null && t(f.cor <= -0.3 ? 'Sensitivity and specificity were inversely related across studies (correlation {r}), the pattern expected when studies use different thresholds for a positive result. The summary ROC curve therefore describes the accuracy of the test better than a single point.'
+      : 'There was no clear inverse relation between sensitivity and specificity across studies (correlation {r}), so different thresholds for a positive result do not by themselves explain the variation. Differences in patients, test technique and reference standard should also be considered.', { r: fmt(f.cor, 2) })
+      : t(f.kind !== 'separate' ? 'The correlation between sensitivity and specificity could not be estimated reliably, so no summary ROC curve or prediction region is reported.' : f.why ? 'The correlation between sensitivity and specificity could not be estimated reliably, so the two were pooled separately and no summary ROC curve or prediction region is reported.' : 'Sensitivity and specificity were pooled in separate models, so no summary ROC curve or prediction region is reported.'), few,
   ]);
 }
 // What stands above the ROC plot.

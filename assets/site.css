@@ -1922,9 +1922,35 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .ws-test>.hint{max-width:64ch}
 .ws-test .run-row{position:sticky;bottom:0;margin:0;padding:12px 0;background:var(--paper);border-top:1px solid var(--rule);z-index:2}
 .ws-out{flex:1;min-height:0;overflow:auto;padding:18px 20px 32px;container-type:inline-size;transition:opacity .15s}
-.ws-out.busy{opacity:.6}
-.ws-title{font-size:27px;margin:0 0 14px}
-.ws-title small{margin-inline-start:8px;padding:3px 9px;border:1px solid var(--rule);border-radius:99px;font:500 12.5px/1 var(--sans);color:var(--mute);vertical-align:middle}
+.ws-list-up{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 20px;border-bottom:1px solid var(--rule)}
+.ws-list-up .chk{margin:0;font-size:14px}
+.ws-pill{min-height:34px;padding:0 13px;border:1px solid var(--rule);border-radius:99px;background:transparent;color:var(--ink);font:500 14px/1.2 var(--sans);cursor:pointer}
+.ws-pill:hover{background:var(--sheet)}
+.ws-pill[aria-current]{border-color:var(--acc);background:var(--acc-soft)}
+/* one result */
+.ws-card+.ws-card{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+.ws-ch{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 14px}
+.ws-ct{font:inherit;display:grid;gap:2px;flex:1 1 200px;min-width:0;padding:2px 0;border:0;background:none;color:inherit;text-align:start;cursor:pointer}
+.ws-ct b{font:500 27px/1.2 var(--serif)}.ws-ct span{overflow:hidden;color:var(--mute);font-size:14.5px;text-overflow:ellipsis}
+.ws-ct:hover b{color:var(--acc)}
+.ws-card.now .ws-ct b{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:6px}
+.ws-card:only-child .ws-ct b{text-decoration:none}
+.ws-eg{padding:4px 10px;border:1px solid var(--rule);border-radius:99px;font:500 12.5px/1 var(--sans);color:var(--mute)}
+.ws-state{display:inline-flex;align-items:center;gap:7px;color:var(--mute);font-size:13.5px}
+.ws-state i{width:12px;height:12px;border:2px solid var(--rule);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite}
+.ws-acts{display:flex}
+.ws-cb{display:flex;flex-direction:column}
+.ws-cb.tab>[data-part=tables]{order:-1}.ws-cb.tab>[data-part=note]{order:-2}
+.ws-card.shut .ws-cb{display:none}
+.ws-cb>[data-part]:not([data-part=note]){transition:opacity .15s .08s}
+.ws-card.late .ws-cb>[data-part]:not([data-part=note]),.ws-cb>.busy .sta-fig{opacity:.6}
+.ws-cb .cv-note{margin:0 0 16px}.ws-cb .rtext{margin:0 0 20px}
+@media (prefers-reduced-motion:no-preference){.ws-cb .hit{animation:hit .6s ease-out}}
+@keyframes hit{from{background:color-mix(in srgb,#e0a030 45%,transparent)}}
+.ws-ask{width:min(520px,calc(100vw - 32px));padding:20px}
+.ws-ask h2{margin:0 0 6px;font-size:24px}.ws-ask p{margin:0 0 16px}
+@media(min-width:900px){.ws-see{display:none}.ws-test .run-row:has(.ws-see){border-color:transparent;background:none}}
+.ws-tab small{margin-inline-start:6px;font:inherit;color:var(--mute)}
 @container (max-width:660px){.ws-out .key{grid-template-columns:minmax(0,1fr);gap:14px}}
 .ws-start{list-style:none;counter-reset:s;margin:6px 0 20px;padding:0;display:grid;gap:10px;max-width:520px}
 .ws-start li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px;padding:14px;border:1px solid var(--rule);border-radius:8px;color:var(--mute);font-size:15px}
@@ -1997,7 +2023,8 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
   .ws-data{height:calc(100dvh - var(--mast) - 53px);min-height:430px}
   .ws-data .btn.sm,.ws-foot .btn{min-height:44px}.ws .ic,.sh-col .ic,.ws-tests .ic{width:44px;height:44px}.sh-codes .ic{width:38px}
   .ws-top{max-height:38dvh;overflow:auto}
-  .ws-test,.ws-out{overflow:visible;padding-inline:16px}
+  .ws-test,.ws-out{overflow:visible;padding-inline:16px}.ws-card{scroll-margin-top:calc(var(--mast) + 62px)}
+  .ws-list-up{padding-inline:16px}.ws-pill,.ws-list-up .btn{min-height:44px}.ws-acts{width:100%;justify-content:space-between}
   .ws .sh-in,.sh-col input[type=text]{font-size:16px}
   .sh-col{inset:auto 0 0;top:auto!important;left:0!important;width:100%;max-width:none;max-height:82dvh;border-radius:14px 14px 0 0}
   .sh-col::backdrop{background:rgba(20,18,15,.45)}

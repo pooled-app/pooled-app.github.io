@@ -70,8 +70,8 @@ export const SIGN = { number: '#', ordinal: '≡', group: '●', id: 'ID' }, KIN
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const NUM = 54;   // width of the row numbers
 
-// box: an empty element. fresh(): the sheet shows an example, which a pasted table replaces. changed(table, before): after every edit. head(i, button): a column's name was pressed. leave(): the way out for the keyboard.
-export function initSheet({ box, t, rtl, changed, fresh, head, leave }) {
+// box: an empty element. fresh(): the sheet shows an example, which a pasted table replaces. changed(table, before): after every edit. head(i, button): a column's name was pressed. leave(): the way out for the keyboard. whole(rows): a table with all the names of this one was pasted.
+export function initSheet({ box, t, rtl, changed, fresh, whole, head, leave }) {
   const nameOf = i => t('Col {n}', { n: i + 1 }), T = (s, v) => esc(t(s, v));
   let now = empty(nameOf), past = [], next = [], at = { r: 0, c: 0 }, to = { r: 0, c: 0 }, typing = false, dirty = false, wide = [], start = [], view = columnsOf(now), drag = false;
   box.innerHTML = `<div class="sh-all" role="grid" aria-multiselectable="true"><div class="sh-head" role="row"></div><div class="sh-rows" role="rowgroup"></div><input class="sh-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></div>`;
@@ -127,6 +127,7 @@ export function initSheet({ box, t, rtl, changed, fresh, head, leave }) {
   function paste(text) {
     const block = cellsOf(text); if (!block.some(r => r.some(Boolean))) return false; const g = range();
     if (!height(now) || (fresh() && block.flat().length > 1)) { at = to = { r: 0, c: 0 }; commit(fromRows(block, nameOf)); box.scrollTop = 0; }
+    else if (block.length > 1 && now.named && now.cols.every(c => !last(c.cells) || block[0].includes(c.from ?? c.name) || block[0].includes(c.name))) whole(block);   // the same table again, corrected in Excel
     else if (block.length === 1 && block[0].length === 1) commit(put(now, g.r1, g.c1, Array.from({ length: g.r2 - g.r1 + 1 }, () => Array(g.c2 - g.c1 + 1).fill(block[0][0])), nameOf));
     else {
       // A corrected table with its names, pasted over the first row: the names go to the names.

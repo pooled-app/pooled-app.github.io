@@ -343,11 +343,11 @@ function showGraph(key) {
 let stats = null;
 function showStats(id) {
   startEngine().catch(() => {});
-  stats ??= import('./stats-page.js').then(m => m.initStats({ host: $('st-host'), t, lang: getLang, icon: ICON, save: saveFile, copy: copyText, toast, run: runR, packages: ensurePackages, svg: plotSVG, mount: mountSVG, download: downloadPlot, engine: engineState, highlight: highlightR, allow, paidMark }))
+  stats ??= import('./stats-page.js').then(m => m.initStats({ host: $('st-host'), t, lang: getLang, icon: ICON, save: saveFile, copy: copyText, toast, run: runR, packages: ensurePackages, svg: plotSVG, mount: mountSVG, download: downloadPlot, engine: engineState, highlight: highlightR, allow, has, paidMark }))
     .catch(() => { stats = null; $('st-host').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   stats.then(x => x?.show(id));
 }
-onLang.push(() => stats?.then(x => x?.redraw()));
+onLang.push(() => stats?.then(x => x?.redraw())); onPlan.push(() => stats?.then(x => x?.plan()));
 // The My Data page: the extraction table.
 function showData() {
   const out = signedOut(), gate = $('data-gate'); gate.hidden = !out; $('data-in').hidden = out; gate.innerHTML = out ? dataGate(Own.hasUnowned()) : ''; if (out) return;

@@ -507,10 +507,6 @@ en: The table is ready.
 tr: Tablo hazır.
 ar: الجدول جاهز.
 
-en: Open {name}
-tr: Şunu aç: {name}
-ar: افتح {name}
-
 en: For your article
 tr: Makaleniz için
 ar: لبحثك
@@ -1867,10 +1863,6 @@ tr: “Değer yok” anlamına gelen kodlar (örneğin -99 ya da 999)
 ar: رموز تعني «لا قيمة»، مثل 99- أو 999
 
 # ---- choosing a test, and the empty result
-en: Choose another test
-tr: Başka bir test seç
-ar: اختر اختبارًا آخر
-
 en: Search for a test
 tr: Test ara
 ar: ابحث عن اختبار
@@ -1915,10 +1907,107 @@ en: The result, a plot and a text for your article appear here.
 tr: Sonuç, grafik ve makaleniz için bir metin burada görünür.
 ar: تظهر هنا النتيجة ومخطط ونص لبحثك.
 
-en: The data or the choices changed, so this result is out of date.
-tr: Veriler ya da seçimler değişti, bu sonuç artık güncel değil.
-ar: تغيرت البيانات أو الخيارات، فلم تعد هذه النتيجة محدثة.
+# ---- results that stay together
+en: Add a test
+tr: Test ekle
+ar: أضف اختبارًا
 
-en: Run it again
-tr: Yeniden çalıştır
-ar: شغّله من جديد
+en: Add another test
+tr: Başka bir test ekle
+ar: أضف اختبارًا آخر
+
+en: Also run: {name}
+tr: Bunu da çalıştır: {name}
+ar: شغّل أيضًا: {name}
+
+en: Change the choices
+tr: Seçimleri değiştir
+ar: غيّر الخيارات
+
+en: Make a copy
+tr: Kopyasını oluştur
+ar: أنشئ نسخة
+
+en: Move up
+tr: Yukarı taşı
+ar: انقل إلى أعلى
+
+en: Move down
+tr: Aşağı taşı
+ar: انقل إلى أسفل
+
+en: Show the result
+tr: Sonucu göster
+ar: أظهر النتيجة
+
+en: Hide the result
+tr: Sonucu gizle
+ar: أخفِ النتيجة
+
+en: See the result
+tr: Sonucu gör
+ar: اعرض النتيجة
+
+en: Remove this result
+tr: Bu sonucu kaldır
+ar: احذف هذه النتيجة
+
+en: Removed: {name}
+tr: Kaldırıldı: {name}
+ar: حُذف: {name}
+
+en: Updating…
+tr: Güncelleniyor…
+ar: يجري التحديث…
+
+en: Out of date
+tr: Güncel değil
+ar: غير محدّث
+
+en: Update automatically
+tr: Otomatik güncelle
+ar: تحديث تلقائي
+
+en: Update ({n})
+tr: Güncelle ({n})
+ar: حدّث ({n})
+
+en: Keep your tests?
+tr: Testleriniz kalsın mı?
+ar: هل تريد الاحتفاظ باختباراتك؟
+
+en: They can run again on the new table. Columns are found by their names.
+tr: Yeni tabloda yeniden çalışabilirler. Sütunlar adlarıyla bulunur.
+ar: يمكن تشغيلها من جديد على الجدول الجديد. يُتعرف على الأعمدة بأسمائها.
+
+en: Replace the data and run them again
+tr: Verileri değiştir ve testleri yeniden çalıştır
+ar: استبدل البيانات وشغّلها من جديد
+
+en: Start fresh
+tr: Baştan başla
+ar: ابدأ من جديد
+
+en: The new table is in place.
+tr: Yeni tablo yerinde.
+ar: حلّ الجدول الجديد محل القديم.
+
+en: The column “{name}” is not in the table any more.
+tr: “{name}” sütunu artık tabloda yok.
+ar: لم يعد العمود «{name}» موجودًا في الجدول.
+
+en: The column “{name}” does not hold groups any more.
+tr: “{name}” sütunu artık grup içermiyor.
+ar: لم يعد العمود «{name}» يحتوي على مجموعات.
+
+en: The column “{name}” does not hold numbers any more.
+tr: “{name}” sütunu artık sayı içermiyor.
+ar: لم يعد العمود «{name}» يحتوي على أرقام.
+
+en: Not in the table any more: {list}
+tr: Artık tabloda olmayanlar: {list}
+ar: لم تعد في الجدول: {list}
+
+en: Running tests on your own data comes with the Researcher plan.
+tr: Kendi verilerinizle test yapmak Araştırmacı planıyla gelir.
+ar: تشغيل الاختبارات على بياناتك متاح مع خطة الباحث.

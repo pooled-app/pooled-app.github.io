@@ -332,7 +332,7 @@ const CARDS = [
     notes: (r, v) => r.fits ? [['info', '{k} of {n} is {p}%, which matches.', { k: r.events, n: v.n, p: show(100 * r.events / v.n) }]] : [['warn', 'No whole number of people gives this percentage: {k} of {n} is {p}%. The paper may have used a different total.', { k: r.events, n: v.n, p: show(100 * r.events / v.n) }]],
   },
   {
-    id: 'diagnostic', group: 'Other', title: 'Sensitivity and specificity', to: '2×2 table', lead: 'For a diagnostic study that gives sensitivity, specificity and how many people had the condition, but not the 2×2 table.', eg: { sens: '85', spec: '90', n_dis: '100', n_nondis: '200' },
+    id: 'diagnostic', send: 'dta', group: 'Other', title: 'Sensitivity and specificity', to: '2×2 table', lead: 'For a diagnostic study that gives sensitivity, specificity and how many people had the condition, but not the 2×2 table.', eg: { sens: '85', spec: '90', n_dis: '100', n_nondis: '200' },
     boxes: () => [{ f: [['sens', 'Sensitivity, %', 'pct'], ['spec', 'Specificity, %', 'pct']] }, { f: [['n_dis', 'People with the condition', 'n1'], ['n_nondis', 'People without it', 'n1']] }],
     run: v => C.diagnosticTable(v), out: () => [['tp', 'TP'], ['fp', 'FP'], ['fn', 'FN'], ['tn', 'TN']],
     why: () => ['TP = sensitivity × people with the condition, and TN = specificity × people without it, rounded to whole people. FN and FP are the rest.'],
@@ -386,7 +386,7 @@ const clash = s => ({ a: String(s).trim().replace(',', '.'), b: String(s).trim()
 // host: the element to fill. t: translate. copy: put text on the clipboard. runR: run R code, as engine.js results().
 // store: { read, write } keeps what was typed for the next visit.
 // The Learn note behind each calculator.
-const NOTE = { iqr: 'medians', range: 'medians', five: 'medians', se: 'medians', ci: 'medians', change: 'baseline', corr: 'baseline', smd: 'measures', ratio: 'hazard', absolute: 'measures', hr: 'hazard', combine: 'several' };
+const NOTE = { diagnostic: 'accuracy', iqr: 'medians', range: 'medians', five: 'medians', se: 'medians', ci: 'medians', change: 'baseline', corr: 'baseline', smd: 'measures', ratio: 'hazard', absolute: 'measures', hr: 'hazard', combine: 'several' };
 
 // Whether there are numbers in what a store kept, other than a calculator's example.
 export const typed = st => CARDS.some(c => {
@@ -395,7 +395,7 @@ export const typed = st => CARDS.some(c => {
     || (Array.isArray(rows) && rows.some(r => [r?.s, ...Object.values(r?.c || {})].some(x => typeof x === 'string' && x.trim())));
 });
 // maxRows: how many rows the table for many studies holds.
-export function initConvert({ host, t, copy, runR, store, note = () => '', save: saveFile = () => {}, opened = () => {}, maxRows, manyFree = () => true, allow = () => true }) {
+export function initConvert({ host, t, copy, runR, store, note = () => '', save: saveFile = () => {}, opened = () => {}, maxRows, manyFree = () => true, allow = () => true, send = null }) {
   const isMany = () => !!st.many && manyFree();   // a table opened while it was paid for stays kept, and comes back with the plan
   const T = (s, vars) => esc(t(s, vars && Object.fromEntries(Object.entries(vars).map(([k, x]) => [k, Array.isArray(x) ? t(x[0]) : x]))));
   const $ = s => host.querySelector(s), { mark, list } = abbreviations(t); abbrTips(host, list);
@@ -448,7 +448,7 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
   }
   const many = initMany({ t, esc, mark, copy, save: saveFile, store: () => save(), max: maxRows, now: () => {
     const raw = rawOf(card), outs = card.many?.out?.(raw) || card.out(raw);
-    return { card, raw, rows: listOfRows(), outs, copy: card.many?.out && !card.copy ? outs.map(o => o[0]) : card.copy || outs.map(o => o[0]), settings: allBoxes(card, raw).filter(b => b[2] === 'select' && isSetting(b)), need: card.need?.(raw), about: card.many?.about?.(raw) || [], work: workRow, starting };
+    return { card, raw, rows: listOfRows(), outs, copy: card.many?.out && !card.copy ? outs.map(o => o[0]) : card.copy || outs.map(o => o[0]), send: card.send && send && (rows => send(card.send, rows)), settings: allBoxes(card, raw).filter(b => b[2] === 'select' && isSetting(b)), need: card.need?.(raw), about: card.many?.about?.(raw) || [], work: workRow, starting };
   } });
   // The first time a table is opened, the numbers in the boxes become its first row.
   function toMany() {
@@ -521,7 +521,7 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
     const cells = card.out(raw, a.r).map(([k, label, plain]) => `<div><dt>${plain ? `<bdi dir="ltr">${esc(label)}</bdi>` : T(label)}</dt><dd data-out="${k}" dir="ltr">${a.r ? show(a.r[k]) : ''}</dd></div>`).join('');
     const say = a.wait ? `<p class="cv-wait">${T(starting ? 'Working in R… The first time takes up to a minute.' : 'Working in R…')}</p>` : a.bad ? `<p class="cv-note warn">${T(a.bad)}</p>${a.retry ? `<button class="btn sm" type="button" data-act="retry">${T('Try again')}</button>` : ''}` : a.r ? '' : `<p class="cv-wait">${T(card.need?.(raw) || 'The result appears here once the boxes are filled in.')}</p>`;
     const notes = () => (card.notes?.(a.r, v, raw) || []).map(([kind, text, vars]) => `<p class="cv-note ${kind}">${T(text, vars)}</p>`).join(''), more = () => card.extra?.(a.r, v, T, raw) || '';   // a card whose answer is a table shows it first
-    const html = mark(`<div class="cv-res${a.r ? '' : ' cv-none'}">${cells ? `<dl>${cells}</dl>` : ''}${a.r ? `<button class="btn sm" type="button" data-act="copy">${T('Copy')}</button>` : ''}</div>${say}${a.r ? (card.text ? more() + notes() : notes() + more()) : ''}`);
+    const html = mark(`<div class="cv-res${a.r ? '' : ' cv-none'}">${cells ? `<dl>${cells}</dl>` : ''}${a.r ? `<button class="btn sm" type="button" data-act="copy">${T('Copy')}</button>${card.send && send ? ` <button class="btn sm" type="button" data-act="send">${T('Add to Analyze')}</button>` : ''}` : ''}</div>${say}${a.r ? (card.text ? more() + notes() : notes() + more()) : ''}`);
     if ($('.cv-out').innerHTML !== html) $('.cv-out').innerHTML = html;
     latest = a.r && card.text ? card.text(a.r, raw) : a.r ? (card.copy || card.out(raw, a.r).map(o => o[0])).map(k => a.r[k] ?? v[k]).filter(isNum).map(show).join('\t') : '';
   }
@@ -565,6 +565,7 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
       raw.rows = String(n - 1); redraw('[data-act="add"]');
     }
     if (act === 'copy' && latest) copy(latest);
+    if (act === 'send') { const a = answer(raw, values(raw), {}); if (a.r) send(card.send, [Object.fromEntries(card.out(raw).map(([k]) => [k, a.r[k]]))]); }
     if (b.dataset.use) { raw.use = b.dataset.use; save(); update(); $('.cv-ways [aria-current] b')?.focus(); }
     if (act === 'retry') { failed.clear(); offline = false; update(); }
   };

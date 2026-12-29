@@ -1,4 +1,5 @@
-import { defaultsFor, SCENARIOS, netColour, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef } from './scenarios.js';
+import { defaultsFor, SCENARIOS, netColour, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
+import { DTA_GROUPS, ROC_GROUPS, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
 import { startEngine, onEngine, engineState, engineVersions, fitModel, results as runR, forestSVG, plotSVG, panelSVG, plotPDF, ensurePackages } from './engine.js';
@@ -150,7 +151,7 @@ function cleanStart(k, m) {
 }
 // The columns of the current table, including any extra ones switched on.
 const COLS = () => colsOf(st.scn, cur());
-const isNet = (scn = st.scn) => Boolean(SCENARIOS[scn]?.network);
+const isNet = (scn = st.scn) => Boolean(SCENARIOS[scn]?.network), isDta = (scn = st.scn) => Boolean(SCENARIOS[scn]?.dta);
 function freshState() {
   const st = { v: 1, scn: 'binary', tab: 'summary', plot: { ...PLOT_DEFAULTS }, data: {}, model: {}, customOpen: true, looCustomOpen: true, moreCustomOpen: true, layout: 'stack', inW: 440, pv: 3, figure: emptyFigure() };
   for (const k of SKEYS) {
@@ -382,7 +383,7 @@ let typed = null;   // convert-page.js: are there numbers in what was kept?
 function showConvert(key) {
   const host = $('convert'), store = Own.convertStore(owner);
   converter ??= import('./convert-page.js').then(m => { typed = m.typed; return m.initConvert({
-    host, store, t, copy: copyText, save: saveFile, note: noteLink, manyFree: paid, allow, opened: id => { if (location.hash.startsWith('#convert')) countPage(`convert/${id}`); }, runR: code => ensurePackages(['estmeansd']).then(() => runR(code)),
+    host, store, t, copy: copyText, save: saveFile, note: noteLink, manyFree: paid, allow, opened: id => { if (location.hash.startsWith('#convert')) countPage(`convert/${id}`); }, runR: code => ensurePackages(['estmeansd']).then(() => runR(code)), send: fromConvert,
   }); }).catch(() => { converter = null; $('convert').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   if (key) { const eg = tryCard === key; tryCard = null; converter.then(c => c?.open(key, eg)); }   // #convert/calc/hr opens that calculator
   offerNumbers(); if (!typed) converter.then(offerNumbers);
@@ -532,6 +533,7 @@ matchMedia('(max-width: 600px)').addEventListener('change', () => drawHero());co
     cor: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M8 32L56 5" fill="none" stroke-width="1.6"/><circle cx="14" cy="24" r="2.6" stroke="none"/><circle cx="23" cy="28" r="2.6" stroke="none"/><circle cx="29" cy="15" r="2.6" stroke="none"/><circle cx="39" cy="20" r="2.6" stroke="none"/><circle cx="44" cy="7" r="2.6" stroke="none"/><circle cx="53" cy="12" r="2.6" stroke="none"/></svg>',
     rate: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M6 24h52M6 19v10M58 19v10" fill="none" stroke-width="1.6"/><path d="M18 24V10M31 24V10M49 24V10" stroke-width="1.6"/><circle cx="18" cy="9" r="3.4" stroke="none"/><circle cx="31" cy="9" r="3.4" stroke="none"/><circle cx="49" cy="9" r="3.4" stroke="none"/></svg>',
     inc: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M6 14h52M6 32h52" fill="none" stroke-width="1.6"/><path d="M20 14V7M44 14V7M14 32v-7M27 32v-7M37 32v-7M52 32v-7" stroke-width="1.4"/><circle cx="20" cy="6" r="3" stroke="none"/><circle cx="44" cy="6" r="3" stroke="none"/><circle cx="14" cy="24" r="3" stroke="none"/><circle cx="27" cy="24" r="3" stroke="none"/><circle cx="37" cy="24" r="3" stroke="none"/><circle cx="52" cy="24" r="3" stroke="none"/></svg>',
+    dta: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M14 3v30h38" fill="none" stroke-width="1.6"/><path d="M14 33C16 14 26 8 50 6" fill="none" stroke-width="1.6"/><circle cx="19" cy="15" r="2.4" stroke="none"/><circle cx="27" cy="14" r="2.4" stroke="none"/><circle cx="32" cy="6" r="2.4" stroke="none"/></svg>',
     netbin: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M14 8L50 8L32 30Z" fill="none" stroke-width="1.6"/><circle cx="14" cy="8" r="4.5" stroke="none"/><circle cx="50" cy="8" r="4.5" stroke="none"/><circle cx="32" cy="30" r="4.5" stroke="none"/></svg>',
     netcont: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M10 18L28 6L54 12L44 31L28 6M10 18L44 31" fill="none" stroke-width="1.6"/><circle cx="10" cy="18" r="4" stroke="none"/><circle cx="28" cy="6" r="4" stroke="none"/><circle cx="54" cy="12" r="4" stroke="none"/><circle cx="44" cy="31" r="4" stroke="none"/></svg>',
 };
@@ -572,7 +574,7 @@ function highlightR(code) {
 
 // ---------------------------------------------------------------- analyze: scenario + grid
 function renderScnTabs() {
-  $('scn-tabs').innerHTML = SKEYS.map(k => `<button role="tab" type="button" data-scn="${k}" aria-selected="${k === st.scn}" tabindex="${k === st.scn ? 0 : -1}"${SCENARIOS[k].network ? paidMark('network') : ''}>${esc(t(SCENARIOS[k].name))}</button>`).join('');
+  $('scn-tabs').innerHTML = SKEYS.map(k => `<button role="tab" type="button" data-scn="${k}" aria-selected="${k === st.scn}" tabindex="${k === st.scn ? 0 : -1}"${SCENARIOS[k].network ? paidMark('network') : isDta(k) ? paidMark('dta') : ''}>${esc(t(SCENARIOS[k].name))}</button>`).join('');
   showActiveTab();
 }
 // On narrow screens the tab row scrolls: bring the active data type into view.
@@ -591,13 +593,13 @@ function setScenario(k, example = false) {
   if (!SCENARIOS[k]) return;
   st.scn = k;
   if (example) { st.model[k] = defaultsFor(k); applyExample(k); }
-  if (isNet(k)) renderNetWaiting();
+  if (isNet(k) || isDta(k)) renderWaiting();
   undoStack.length = 0; updateUndo();
   renderScnTabs(); renderGrid(); renderModel(); renderCustom(); persist(); paintCloud();
   lastFit = noPool = null; plots = {}; markDirty();
-  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host'].forEach(h => plotPlaceholder($(h), t('Drawing…')));
+  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host', 'roc-host'].forEach(h => plotPlaceholder($(h), t('Drawing…')));
   $('loo-read').textContent = ''; $('loo-table').innerHTML = ''; $('egger').textContent = ''; $('funnel-text').innerHTML = $('loo-text').innerHTML = ''; $('forest-meta').textContent = '';
-  ['netgraph-read', 'league-read', 'split-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
+  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
   syncTabs(); selectTab(st.tab); renderExport();
   runId++; ranWith = running = null; begin();
 }
@@ -664,7 +666,7 @@ function renderGrid() {
     <td class="x"><button type="button" data-del="${i}" aria-label="${esc(t('Remove row {n}', { n: i + 1 }))}">${ICON.x}</button></td></tr>`).join('');
   $('grid').innerHTML = head + `<tbody>${body}</tbody>`;
   // Extra columns exist for the two-group and one-group data types only.
-  $('col-tools').hidden = isNet();
+  $('col-tools').hidden = isNet(); $('b-col-cov').hidden = isDta(); $('dta-key').hidden = !isDta();
   drawSource();
   for (const id of ['b-col-sub', 'b-col-cov']) $(id).dataset.paid = t('Paid');
   $('b-col-sub').setAttribute('aria-pressed', String(Boolean(m.use_sub)));
@@ -686,7 +688,7 @@ function toggleExtra(which) {
     if (which === 'cov' && !m.labels.cov) m.labels.cov = ex.covName;
   }
   renderGrid(); renderModel(); changed();
-  if (m[key]) toast(t(which === 'sub' ? 'Subgroup column added. Press Run analysis to see each subgroup and the test for subgroup differences.' : 'Covariate column added. Press Run analysis, then see More analyses for the meta-regression.'));
+  if (m[key]) toast(t(isDta() ? 'Subgroup column added. Press Run analysis, and the ROC plot gives each subgroup its own colour.' : which === 'sub' ? 'Subgroup column added. Press Run analysis to see each subgroup and the test for subgroup differences.' : 'Covariate column added. Press Run analysis, then see More analyses for the meta-regression.'));
 }
 $('b-col-sub').addEventListener('click', () => toggleExtra('sub'));
 $('b-col-cov').addEventListener('click', () => toggleExtra('cov'));
@@ -748,13 +750,22 @@ function fromExtraction({ scn, sm, labels, sub, rows: list }, replace) {
   renderGrid(); renderModel(); changed(); location.hash = 'analyze';
   toast(t(list.length === 1 ? '1 study added from your extraction table' : '{n} studies added from your extraction table', { n: list.length })); return 0;
 }
+// Rows sent here by a calculator on Convert. They go under your own studies, or in place of the example.
+function fromConvert(scn, list) {
+  setScenario(scn); pushHistory(); unlinkType(scn);
+  const m = cur(), cols = colsOf(scn, m), own = isExample(scn) ? [] : st.data[scn].filter(r => !isBlank([r], cols));
+  if (isExample(scn)) cleanStart(scn, m);
+  st.data[scn] = [...own, ...list.map((r, i) => Object.fromEntries(colsOf(scn, m).map(c => [c.key, String(c.key === 'studlab' ? r.studlab || t('Study {n}', { n: own.length + i + 1 }) : r[c.key] ?? '')])))];
+  renderGrid(); renderModel(); changed(); location.hash = 'analyze';
+  toast(t(list.length === 1 ? '1 study added from Convert' : '{n} studies added from Convert', { n: list.length }));
+}
 function loadExample() {
   pushHistory(); unlinkType(st.scn); applyExample(st.scn);
   renderGrid(); renderModel(); changed(); schedule(0); toast(t('Example loaded: {title}', { title: t(SCENARIOS[st.scn].example.title) }));
 }
 // The example from the home page or from a link (#analyze/binary/example) opens on its plot, the reward for trying it.
 const toResults = () => setTimeout(() => $('results').scrollIntoView(), 60);   // after route() has shown the page
-function showPlot() { selectTab(isNet() ? 'netgraph' : 'forest'); toResults(); }
+function showPlot() { selectTab(isNet() ? 'netgraph' : isDta() ? 'roc' : 'forest'); toResults(); }
 function openType(k, example) {
   if (st.scn !== k) setScenario(k);
   if (!example) return;
@@ -792,6 +803,7 @@ const ALIASES = {
   treat: ['treat', 'treatment', 'intervention', 'arm', 'drug', 'group'],
   subgroup: ['subgroup', 'group', 'subgroups', 'category'],
   cov: ['cov', 'covariate', 'moderator', 'year', 'age'],
+  tp: ['tp', 'truepositive', 'truepositives'], fp: ['fp', 'falsepositive', 'falsepositives'], fn: ['fn', 'falsenegative', 'falsenegatives'], tn: ['tn', 'truenegative', 'truenegatives'],
   cor: ['cor', 'corr', 'r', 'ri', 'correlation', 'pearson', 'pearsonr', 'pearsonsr'],
   time: ['time', 't', 'exposure', 'followup', 'timeatrisk', 'persontime', 'personyears', 'patientyears', 'persondays', 'patientdays', 'personmonths', 'patientmonths', 'pyears', 'py'],
   'time.e': ['timee', 'timeexp', 'te', 't1', 't1i', 'personyearse', 'patientyearse'], 'time.c': ['timec', 'timectrl', 'tc', 't2', 't2i', 'personyearsc', 'patientyearsc'],
@@ -921,6 +933,7 @@ function readAnalysis(j) {
     if (typeof M.ref === 'string') model.ref = M.ref.slice(0, 300);
     pick('small', [['desirable'], ['undesirable']]);
   }
+  if (S.dta) { if (LEVELS.includes(M.level)) model.level = M.level; if (typeof M.prev === 'string') model.prev = M.prev.slice(0, 100); }
   if (M.tsa && typeof M.tsa === 'object') for (const k of Object.keys(TSA_DEFAULTS)) {
     const v = M.tsa[k];
     if (k === 'adj') { if (['D2', 'tau2', 'I2'].includes(v)) model.tsa.adj = v; }
@@ -980,6 +993,7 @@ function unlinkType(k) { if (st.cloud?.[k]) { delete st.cloud[k]; persist(); pai
 function cloudSummary() {
   const f = lastFit;
   if (!f || f.preview || f.scn !== st.scn || ranWith !== input()) return '';   // not run since the last change
+  if (f.dta) return dtaShort(f, dtaKit());
   if (f.net) return `${f.n} ${t('treatments')} · ${t('best')}: ${netBest(f)}`;
   const P = f.random ? f.pooled_random : f.pooled_common, d = st.plot.digits ?? 2;
   const isProp = SM_NAME[f.sm] === 'Proportion', show = x => isProp ? fmt(x, Math.max(d, 2)) : fmt(x, d);
@@ -1053,7 +1067,7 @@ addEventListener('keydown', e => {
 // ---- input checks
 let clean = { ok: false, rows: [] };
 function validate() {
-  const S = SCENARIOS[st.scn], m = cur(), cols = COLS(), net = isNet();
+  const S = SCENARIOS[st.scn], m = cur(), cols = COLS(), net = isNet(), dta = isDta();
   const msgs = []; const bad = new Set(); const out = [];
   const seen = new Map();
   const blank = isBlank(rows(), cols);
@@ -1135,6 +1149,7 @@ function validate() {
         if (a > 0.05 && b > 0.05 && Math.max(a, b) / Math.min(a, b) > 1.35) msgs.push(['warn', t('{name}: the interval is not symmetric on the log scale. Check that the numbers are a ratio and its 95% CI.', { name })]);
       }
     }
+    if (dta) dtaRowChecks(v, name, t, flag, (k, x) => msgs.push([k, x]));
     if (st.scn === 'netbin') {
       if (v.n === 0) flag('n', t('the total is 0.'));
       if (v.event > v.n) flag('event', t('{events} events but only {n} patients.', { events: v.event, n: v.n }));
@@ -1173,7 +1188,8 @@ function validate() {
     return paintChecks(msgs, bad, out, nErr);
   }
   if (blank) return paintChecks([], bad, out, 1);
-  if (m.use_sub && out.length && new Set(out.map(v => v.subgroup)).size < 2) msgs.push(['err', t('Subgroup analysis needs at least 2 different subgroups. Fill in the subgroup column, or remove it.')]);
+  if (dta && out.length > 1 && !msgs.some(x => x[0] === 'err')) dtaTableChecks(out, m, t).forEach(x => msgs.push(['err', x]));
+  if (m.use_sub && !dta && out.length && new Set(out.map(v => v.subgroup)).size < 2) msgs.push(['err', t('Subgroup analysis needs at least 2 different subgroups. Fill in the subgroup column, or remove it.')]);
   if (m.use_cov && out.length >= 2 && new Set(out.map(v => v.cov)).size < 2) msgs.push(['err', t('The covariate has the same value in every study, so meta-regression cannot use it.')]);
   if (out.length < 2 && !msgs.some(x => x[0] === 'err')) msgs.unshift(['err', t('A meta-analysis needs at least 2 studies; the table has {n}.', { n: out.length })]);
   if (st.scn === 'binary' && m.method === 'Peto' && m.sm !== 'OR') msgs.push(['err', t('The Peto method works only with the odds ratio. Choose odds ratio or another method.')]);
@@ -1193,13 +1209,17 @@ function paintChecks(msgs, bad, out, nErr) {
 // ---- model settings
 const opt = (pairs, v) => pairs.map(([k, l]) => `<option value="${k}"${k === v ? ' selected' : ''}>${esc(t(String(l)))}</option>`).join('');
 function renderModel() {
-  const S = SCENARIOS[st.scn], m = cur(), net = isNet();
+  const S = SCENARIOS[st.scn], m = cur(), net = isNet(), dta = isDta();
+  $('w-sm').hidden = $('w-models').hidden = dta;
   $('s-sm').innerHTML = opt(S.sm, m.sm);
   $('w-method').hidden = !S.methods;
   if (S.methods) $('s-method').innerHTML = opt(S.methods, m.method);
   if (net && !NET_TAU.some(([k]) => k === m.method_tau)) m.method_tau = 'REML';
   $('s-tau').innerHTML = opt(net ? NET_TAU : TAU, m.method_tau);
   document.querySelectorAll('.net-only').forEach(el => { el.hidden = !net; });
+  document.querySelectorAll('.dta-only').forEach(el => { el.hidden = !dta; }); document.querySelectorAll('.not-dta').forEach(el => { el.hidden = dta; });
+  if (dta) { $('s-level').innerHTML = opt(LEVELS.map(n => [n, `${n}%`]), +m.level); $('l-prev').value = m.prev || ''; $('l-cond').value = m.labels.cond || ''; }
+  $('l-xlab-t').textContent = t(dta ? 'Name of the test' : 'Outcome (axis title)'); $('l-xlab').placeholder = t(dta ? 'e.g. Lymphangiography' : 'e.g. All-cause mortality');
   document.querySelectorAll('.rate-only').forEach(el => { el.hidden = !scaled(m.sm); });
   if ('per' in m) { $('s-per').innerHTML = PER.map(n => `<option value="${n}"${n === perOf(m) ? ' selected' : ''}>${getLang() === 'en' ? n.toLocaleString('en') : n}</option>`).join(''); $('l-unit').value = m.labels.unit || ''; }
   if (net) {
@@ -1214,14 +1234,14 @@ function renderModel() {
   $('c-random').checked = m.random; $('c-common').checked = m.common;
   $('c-hk').checked = m.hk; $('c-pred').checked = m.prediction;
   const glmm = st.scn === 'proportion' && m.method === 'GLMM';
-  $('w-tau').hidden = !m.random || glmm;
-  $('w-hk').hidden = !m.random || net; $('w-pred').hidden = !m.random || net;
+  $('w-tau').hidden = !m.random || glmm || dta;
+  $('w-hk').hidden = $('w-pred').hidden = !m.random || net || dta;
   document.querySelectorAll('.f.arm').forEach(el => { el.hidden = !S.arms; });
   const L = m.labels;
   $('l-e').value = L.e || ''; $('l-c').value = L.c || ''; $('l-xlab').value = L.xlab || '';
   $('l-left').value = L.left || ''; $('l-right').value = L.right || '';
   updateSums();
-  $('an-sub').textContent = t(S.network ? '{short}. {fn}() from the netmeta package.' : '{short}. {fn}() from the meta package.', { short: t(S.short), fn: S.fn });
+  $('an-sub').textContent = t(S.network ? '{short}. {fn}() from the netmeta package.' : dta ? '{short}. {fn}() from the lme4 package.' : '{short}. {fn}() from the meta package.', { short: t(S.short), fn: S.fn });
   $('s-plotlang').value = st.plot.plot_lang || 'en';
   // The leave-one-out panel depends on the model (prediction row, no-effect value).
   if ($('loo-custom').childElementCount) reopen(renderLooCustom);
@@ -1229,6 +1249,8 @@ function renderModel() {
 }
 const bindSel = (id, key) => $(id).addEventListener('change', e => { cur()[key] = e.target.value; renderModel(); changed(); });
 bindSel('s-sm', 'sm'); bindSel('s-method', 'method'); bindSel('s-tau', 'method_tau'); bindSel('s-ref', 'ref'); bindSel('s-small', 'small');
+$('s-level').addEventListener('change', e => { cur().level = +e.target.value; updateSums(); changed(); });
+$('l-prev').addEventListener('input', e => { cur().prev = e.target.value; changed(); });
 $('s-per').addEventListener('change', e => { cur().per = +e.target.value; updateSums(); changed(); });
 // The names of the extra columns: shown in the table heading, the plots and the R script.
 [['l-sub', 'sub', 'subgroup'], ['l-cov', 'cov', 'cov']].forEach(([id, k, col]) => $(id).addEventListener('input', e => {
@@ -1242,7 +1264,7 @@ $('s-per').addEventListener('change', e => { cur().per = +e.target.value; update
     if (!cur().random && !cur().common) { cur()[k === 'random' ? 'common' : 'random'] = true; toast(t('At least one model must be shown.')); }
     renderModel(); changed();
   }));
-[['l-e', 'e'], ['l-c', 'c'], ['l-xlab', 'xlab'], ['l-left', 'left'], ['l-right', 'right'], ['l-unit', 'unit']].forEach(([id, k]) =>
+[['l-e', 'e'], ['l-c', 'c'], ['l-cond', 'cond'], ['l-xlab', 'xlab'], ['l-left', 'left'], ['l-right', 'right'], ['l-unit', 'unit']].forEach(([id, k]) =>
   $(id).addEventListener('input', e => { cur().labels[k] = e.target.value; updateSums(); changed(); }));
 // One-line summaries shown when the Labels and Model cards are folded.
 function updateSums() {
@@ -1255,6 +1277,7 @@ function updateSums() {
     $('model-sum').textContent = [SM_ABBR[m.sm] || m.sm, m.random ? m.method_tau : t('Common effect'), ref ? t('vs {ref}', { ref }) : ''].filter(Boolean).join(' · ');
     return;
   }
+  if (isDta()) { $('model-sum').textContent = `${t(S.methods.find(([k]) => k === m.method)?.[1] || '')} · ${m.level}%`; return; }
   const parts = [SM_NAME[m.sm] === 'Proportion' ? t('Proportion') : RATES.has(m.sm) || CORS.has(m.sm) ? smName(m.sm) + perWords(m) : (SM_ABBR[m.sm] || m.sm) + perWords(m)];
   if (m.random) parts.push(glmm ? 'GLMM' : m.method_tau + (m.hk ? ' + HK' : ''));
   if (m.common) parts.push(m.random ? t('+ common') : t('Common effect'));
@@ -1357,7 +1380,7 @@ $('b-run').addEventListener('click', () => schedule(0));
 
 // ---------------------------------------------------------------- running
 let lastFit = null, noPool = null, ranWith = null, running = null, runId = 0, dirty = {}, plots = {};
-const markDirty = () => { dirty = { forest: true, funnel: true, loo: true, more: true, netgraph: true, split: true }; };
+const markDirty = () => { dirty = { forest: true, funnel: true, loo: true, more: true, netgraph: true, split: true, roc: true }; };
 markDirty();
 // The reference treatment list follows the treatments typed into a network table.
 function refreshRef() {
@@ -1382,7 +1405,7 @@ function compare() {
   setStatus(!old ? doneFn : !clean.ok ? () => t('Fix the items marked in red to run the analysis.') : shown ? () => t('Press Run analysis to update the results.') : () => t('Press Run analysis to see the results.'));
 }
 function done(key, status) { ranWith = key; running = null; doneFn = status; compare(); }
-function blank() { clearTimeout(schedT); clearResults(); if (isNet()) warmNet(); }
+function blank() { clearTimeout(schedT); clearResults(); if (isNet()) warmNet(); else if (isDta()) ensurePackages(['lme4']).catch(() => {}); }
 // A table that has just been opened. An example shows its results at once; your own table waits for the button.
 function begin() {
   validate();
@@ -1412,9 +1435,9 @@ function clearResults() {
 // Takes away the last result's plots and tables.
 function clearPlots(plotText, moreText) {
   lastFit = noPool = null; plots = {};
-  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host'].forEach(h => plotPlaceholder($(h), plotText));
+  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host', 'roc-host'].forEach(h => plotPlaceholder($(h), plotText));
   $('loo-read').textContent = ''; $('loo-table').innerHTML = ''; $('egger').textContent = ''; $('funnel-text').innerHTML = $('loo-text').innerHTML = ''; $('forest-meta').textContent = '';
-  ['netgraph-read', 'league-read', 'split-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table'].forEach(id => { $(id).innerHTML = ''; });
+  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table'].forEach(id => { $(id).innerHTML = ''; });
   $('more').innerHTML = `<p class="ph">${esc(moreText)}</p>`;
 }
 async function run() {
@@ -1423,14 +1446,14 @@ async function run() {
   if (!v.ok && isBlank(rows(), COLS())) { blank(); return; }
   if (!v.ok) { setStatus(() => t('Fix the items marked in red to run the analysis.')); runId++; running = null; stale(!!lastFit, !!lastFit); if (!lastFit) renderEmpty(); return; }
   const own = !sample();
-  if (own && isNet() && !allow('network')) return;
+  if (own && ((isNet() && !allow('network')) || (isDta() && !allow('dta')))) return;
   if (own && !runs.may(v.rows)) { noneLeft(); return; }
   const id = ++runId, key = running = input();
   const scn = st.scn, m = clone(mine(cur()));
   stale(true);
   setStatus(() => t('Running in R…'), true);
   const t0 = performance.now();
-  if (isNet(scn)) return runNet(id, scn, m, v, t0, key);
+  if (isNet(scn) || isDta(scn)) return runNet(id, scn, m, v, t0, key);
   // While R is still loading, show an approximate answer computed in JavaScript at once.
   if (engineState().phase !== 'ready') {
     let pf = null;
@@ -1469,24 +1492,25 @@ async function run() {
 
 // An empty network table: load what the first analysis needs while the person fills it in. Matrix alone takes two seconds.
 const warmNet = () => ensurePackages(['netmeta']).then(() => runR('loadNamespace("Matrix"); TRUE')).catch(() => {});   // runNet says what went wrong
-// A network: netmeta loads the first time, then the model runs like any other.
+// A network or diagnostic accuracy: its package loads the first time, then the model runs like any other.
 async function runNet(id, scn, m, v, t0, key) {
+  const dta = isDta(scn);
   try {
-    if (!lastFit || lastFit.scn !== scn) renderNetWaiting();
+    if (!lastFit || lastFit.scn !== scn) renderWaiting();
     await startEngine();
-    setStatus(() => t('Loading the netmeta package (first time only)…'), true);
-    await ensurePackages(['netmeta']);
+    setStatus(() => t(dta ? 'Loading the lme4 package (first time only)…' : 'Loading the netmeta package (first time only)…'), true);
+    await ensurePackages([dta ? 'lme4' : 'netmeta']);
     if (id !== runId) return;
     setStatus(() => t('Running in R…'), true);
-    const code = `${dataFrameCode(scn, v.rows, m)}\npooled_once({\n${netCode(scn, m, v.rows)}\nnm <<- nm\ndat <<- dat\npooled_net(nm)\n})`;
+    const code = dta ? `${dataFrameCode(scn, v.rows, m)}\n${dtaCode(m)}\nfit <<- fit\ndat <<- dat\npooled_dta(fit, ${dtaPeopleCode(m)})` : `${dataFrameCode(scn, v.rows, m)}\npooled_once({\n${netCode(scn, m, v.rows)}\nnm <<- nm\ndat <<- dat\npooled_net(nm)\n})`;
     const fit = await runR(code);
     if (id !== runId) return;
     stale(false);
-    if (!fit.ok) { lastFit = null; renderError(fit.error, fit.notes); done(key, () => t('R stopped with an error.')); return; }
-    lastFit = { ...fit.value, notes: fit.notes, scn, model: m, rows: v.rows };
+    if (!fit.ok) { lastFit = null; renderError(dta ? t(fit.error) : fit.error, fit.notes); done(key, () => t('R stopped with an error.')); return; }
+    lastFit = { ...fit.value, notes: fit.notes, scn, ...(dta ? { dta, m } : { model: m }), rows: v.rows };
     renderSummary(); renderCode(); renderExport(); markDirty();
     const secs = ((performance.now() - t0) / 1000).toFixed(1), F = lastFit;
-    done(key, () => t('Computed by netmeta {v} in {s} s · {k} studies, {n} treatments', { v: F.version ?? '', s: secs, k: F.k, n: F.n }));
+    done(key, () => t(dta ? 'Computed by lme4 {v} in {s} s · {k} studies' : 'Computed by netmeta {v} in {s} s · {k} studies, {n} treatments', { v: F.version ?? '', s: secs, k: F.k, n: F.n }));
     await renderVisiblePlot();
   } catch (err) {
     if (id !== runId) return;
@@ -1495,8 +1519,8 @@ async function runNet(id, scn, m, v, t0, key) {
     console.error(err);
   }
 }
-function renderNetWaiting() {
-  $('p-summary').innerHTML = `<div class="empty"><h2>${t('Network meta-analysis')}</h2><p>${t('The first network analysis loads the netmeta package into R, which takes a few seconds.')}</p></div>`;
+function renderWaiting() {
+  $('p-summary').innerHTML = `<div class="empty"><h2>${t(isDta() ? 'Diagnostic accuracy' : 'Network meta-analysis')}</h2><p>${t(isDta() ? 'The first analysis loads the lme4 package into R, which takes a few seconds.' : 'The first network analysis loads the netmeta package into R, which takes a few seconds.')}</p></div>`;
 }
 
 // ---------------------------------------------------------------- summary
@@ -1575,8 +1599,15 @@ function i2band(i2) {
   const p = i2 * 100;
   return t(p < 30 ? 'Might not be important' : p < 50 ? 'May be moderate' : p < 75 ? 'May be substantial' : 'Considerable');
 }
+// What dta.js needs from this page.
+const dtaKit = () => ({ t, fmt, esc, ltr, plot: st.plot, copyBox, noteLink });
+function renderDtaSummary() {
+  $('p-summary').innerHTML = dtaSummary(lastFit, dtaKit());
+  $('res-chip-v').textContent = dtaShort(lastFit, dtaKit()); $('res-chip').querySelector('.go').textContent = t('See results'); updateChip();
+}
 function renderSummary() {
   if (lastFit?.net) return renderNetSummary();
+  if (lastFit?.dta) return renderDtaSummary();
   const f = lastFit; const P = f.random ? f.pooled_random : f.pooled_common;
   const d = st.plot.digits ?? 2;
   const abbr = SM_ABBR[f.sm];
@@ -1843,8 +1874,9 @@ document.addEventListener('click', e => {
 // ---------------------------------------------------------------- tabs
 const PAIR_TABS = ['summary', 'forest', 'funnel', 'loo', 'more', 'code', 'export'];
 const NET_TABS = ['summary', 'netgraph', 'forest', 'league', 'split', 'code', 'export'];
-const ALL_TABS = [...new Set([...PAIR_TABS, ...NET_TABS])];
-const tabList = () => (isNet() ? NET_TABS : PAIR_TABS);
+const DTA_TABS = ['summary', 'forest', 'roc', 'code', 'export'];
+const ALL_TABS = [...new Set([...PAIR_TABS, ...NET_TABS, ...DTA_TABS])];
+const tabList = () => (isNet() ? NET_TABS : isDta() ? DTA_TABS : PAIR_TABS);
 // Show the tabs this kind of analysis has, in its order.
 function syncTabs() {
   const list = tabList(), bar = $('res-tabs');
@@ -1911,7 +1943,7 @@ initViewer({ t });
 function plotPlaceholder(host, t) { host.innerHTML = `<p class="ph">${esc(t)}</p>`; }
 
 async function renderVisiblePlot() {
-  $('fig').hidden = isNet();
+  $('fig').hidden = isNet() || isDta();
   if (!lastFit || lastFit.preview) return;
   if (Boolean(lastFit.net) !== isNet()) return;
   const t = st.tab;
@@ -1920,6 +1952,7 @@ async function renderVisiblePlot() {
   else if (t === 'loo' && dirty.loo) await drawLoo();
   else if (t === 'more' && dirty.more) { dirty.more = false; await more.render(); }
   else if (t === 'netgraph' && dirty.netgraph) await drawNetgraph();
+  else if (t === 'roc' && dirty.roc) await drawRoc();
   else if (t === 'league') drawLeague();
   else if (t === 'split' && dirty.split) await drawSplit();
   else if (t === 'summary' && dirty.forest) { /* warm the most-used plot quietly */ drawForest(true); }
@@ -1928,14 +1961,24 @@ async function drawForest(quiet = false) {
   dirty.forest = false;
   const host = $('forest-host');
   if (!quiet) host.closest('.plate').classList.add('stale');
-  const call = isNet() ? netForestCode(drawn()) : forestCode(drawn());
-  const gg = !isNet() && st.plot.layout === 'ggplot';   // drawn by ggplot2, which gives its own size
+  const call = isNet() ? netForestCode(drawn()) : isDta() ? dtaForestCode(drawn()) : forestCode(drawn());
+  const gg = !isNet() && !isDta() && st.plot.layout === 'ggplot';   // drawn by ggplot2, which gives its own size
   const r = await (gg ? panelSVG(call) : forestSVG(call));
   host.closest('.plate').classList.remove('stale');
   if (!lastFit) return;   // the result went away while R was drawing
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the forest plot: {error}', { error: r.error })); $('forest-meta').textContent = ''; plots.forest = null; return; }
   plots.forest = { svg: mountSVG(host, r.value, r.size, t('Forest plot')), size: r.size, call: r.call || call };
-  $('forest-meta').textContent = t(gg ? '{w} × {h} in, drawn with ggplot2' : isNet() && netColour(st.plot) ? '{w} × {h} in' : '{w} × {h} in, sized by meta', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) });
+  $('forest-meta').textContent = t(gg ? '{w} × {h} in, drawn with ggplot2' : isDta() || (isNet() && netColour(st.plot)) ? '{w} × {h} in' : '{w} × {h} in, sized by meta', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) });
+}
+async function drawRoc() {
+  dirty.roc = false;
+  const host = $('roc-host'), call = dtaRocCode(drawn()); host.closest('.plate').classList.add('stale');
+  const r = await forestSVG(call);
+  host.closest('.plate').classList.remove('stale');
+  if (!lastFit?.dta) return;
+  if (!r.ok) { plotPlaceholder(host, t('R could not draw the plot: {error}', { error: r.error })); $('roc-meta').textContent = ''; plots.roc = null; return; }
+  plots.roc = { svg: mountSVG(host, r.value, r.size, t('ROC plot')), size: r.size, call };
+  $('roc-meta').textContent = t('{w} × {h} in', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) }); $('roc-read').textContent = rocText(lastFit, dtaKit());
 }
 // ---- network plots and tables
 async function drawNetgraph() {
@@ -2167,7 +2210,9 @@ function renderCustom() {
     numbers: `<div class="two">${sel('digits', 'Decimals', [0, 1, 2, 3, 4].map(n => [n, String(n)]))}${sel('digits_pval', 'p value decimals', [1, 2, 3, 4, 5].map(n => [n, String(n)]))}</div>`,
     advanced: `<label class="f"><span>${t('Extra forest() arguments')}</span><textarea id="p-extra" data-k="extra" rows="3" dir="ltr" placeholder='e.g. leftcols = c("studlab", "effect", "ci")'>${esc(p.extra)}</textarea></label>${hint('Added to the forest() call as written; see the meta documentation for all 283 arguments.')}`,
   };
-  $('custom').innerHTML = GROUPS.filter(g => !(gg && g.id === 'advanced')).map((g, i) => groupHTML(g, i, body[g.id], g.keys.length > 0)).join('');
+  const kit = { chk, sel, rng, col, hint }, panel = list => list.map((g, i) => groupHTML(g, i, dtaBody[g.id], g.keys.length > 0)).join(''), dtaBody = isDta() ? dtaCustom(kit, body.theme) : {};
+  $('roc-custom').innerHTML = isDta() ? panel(ROC_GROUPS) : '';
+  $('custom').innerHTML = isDta() ? panel(DTA_GROUPS) : GROUPS.filter(g => !(gg && g.id === 'advanced')).map((g, i) => groupHTML(g, i, body[g.id], g.keys.length > 0)).join('');
   $('funnel-custom').innerHTML = `<details open><summary>${t('Funnel plot')}</summary><div class="grp">${chk('funnel_contour', 'Contour-enhanced (90, 95, 99%)')}${chk('funnel_studlab', 'Label studies')}<label class="col"><span>${t('Point colour')}</span><input type="color" id="p-funnel_col" data-k="funnel_col" value="${esc(p.funnel_col)}"></label>${sel('funnel_pch', 'Point shape', SHAPES)}${rng('funnel_cex', 'Point size', 0.5, 3, 0.1)}<button type="button" class="reset" data-reset="funnel">${t('Reset funnel plot')}</button></div></details>`;
   renderLooCustom(); renderNetLook(); more.panel();
 }
@@ -2177,15 +2222,15 @@ function renderNetLook() {
   const looks = `<div class="themes" role="group" aria-label="${esc(t('Theme'))}"><span>${esc(t('Theme'))}</span>${NET_LOOKS.map(([k, l, c]) => `<button type="button" data-net-look="${k}" aria-pressed="${netColour(st.plot) === (k === 'colour')}"><i style="background:${c}"></i>${esc(t(l))}</button>`).join('')}</div>`;
   for (const k of ['netgraph', 'forest', 'split']) $(`${k}-look`).innerHTML = looks + (k === 'netgraph' ? chk('net_n', 'People in each treatment (n)') + (netColour(st.plot) ? chk('net_dashes', 'Dashed lines for indirect comparisons') : '') : '');
 }
-const replot = debounce(() => { refreshAxisNotes(); markDirty(); renderCode(); persist(); if (st.tab === 'more' && $('more-custom')) { dirty.more = false; more.restyle(); } else renderVisiblePlot(); figure.restyle(); }, 350);
+const replot = debounce(() => { refreshAxisNotes(); markDirty(); renderCode(); persist(); if (st.tab === 'more' && $('more-custom')) { dirty.more = false; more.restyle(); } else renderVisiblePlot(); figure.restyle(); if (lastFit?.dta) renderDtaSummary(); }, 350);
 // Several outcomes in one figure: a copy of the analysis on screen becomes a panel.
 const figure = initFigure({
   $, t, esc, toast, persist, smName, mountSVG, ensurePackages, panelSVG, saveFile, figure: () => st.figure, plot: () => st.plot,
-  current: () => (isNet() || !lastFit || lastFit.preview ? null : { title: (ran().labels.xlab || '').trim(), scn: st.scn, rows: lastFit.rows, model: ran(), axis: Object.fromEntries(FIG_AXIS.map(k => [k, st.plot[k]])) }),
+  current: () => (isNet() || isDta() || !lastFit || lastFit.preview ? null : { title: (ran().labels.xlab || '').trim(), scn: st.scn, rows: lastFit.rows, model: ran(), axis: Object.fromEntries(FIG_AXIS.map(k => [k, st.plot[k]])) }),
   may: () => Boolean(tourSaved) || allow('figure'), downloadPlot: (...a) => downloadPlot(...a),
 });
 onLang.push(() => figure.relabel());
-const unitOf = k => (/(plotwidth|colgap)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize)$/.test(k) ? '×' : '');
+const unitOf = k => (/(plotwidth|colgap|dta_width)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize)$/.test(k) ? '×' : '');
 function onPlotInput(e) {
   const t = e.target;
   if (t.id === 'p-smlab') { cur().labels.smlab = t.value; replot(); return; }
@@ -2209,20 +2254,20 @@ function onPlotInput(e) {
   }
   replot();
 }
-['custom', 'funnel-custom', 'loo-custom', 'more', 'netgraph-look', 'forest-look', 'split-look'].forEach(id => {
+['custom', 'funnel-custom', 'loo-custom', 'roc-custom', 'more', 'netgraph-look', 'forest-look', 'split-look'].forEach(id => {
   $(id).addEventListener('input', onPlotInput);
   $(id).addEventListener('change', e => { if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') onPlotInput(e); });
   $(id).addEventListener('click', e => {
     const r = e.target.closest('[data-reset]');
     if (r) {
       const g = r.dataset.reset;
-      const keys = g === 'funnel' ? Object.keys(PLOT_DEFAULTS).filter(k => k.startsWith('funnel_')) : [...GROUPS, ...LOO_GROUPS, ...Object.values(MORE_GROUPS).flat()].find(x => x.id === g).keys;
+      const keys = g === 'funnel' ? Object.keys(PLOT_DEFAULTS).filter(k => k.startsWith('funnel_')) : [...GROUPS, ...LOO_GROUPS, ...DTA_GROUPS, ...ROC_GROUPS, ...Object.values(MORE_GROUPS).flat()].find(x => x.id === g).keys;
       if (g === 'layout') st.plot = relayout(st.plot, PLOT_DEFAULTS.layout);
       // On a page of another colour these plots go back to the theme, not to black on white; without it, they follow.
       const page = pageOf(st.plot), look = () => ({ ...Object.fromEntries(Object.entries(LOO_FROM_FOREST).map(([l, f]) => [l, st.plot[f]])), ...moreLook(st.plot) });
-      const start = { ...startOf(st.plot.layout), ...(page && g !== 'funnel' && !GROUPS.some(x => x.id === g) ? look() : {}) };
+      const start = { ...startOf(st.plot.layout), ...(page && g !== 'funnel' && g !== 'dta-colours' && !GROUPS.some(x => x.id === g) ? look() : {}) };
       keys.forEach(k => { st.plot[k] = start[k]; });
-      if (page && g === 'colours') Object.assign(st.plot, look());
+      if ((page && g === 'colours') || g === 'dta-colours') Object.assign(st.plot, look());
       [...keys, ...(g === 'layout' ? ['plotwidth'] : [])].forEach(k => { if (AUTO[k]) st.plot[k] = AUTO[k](st.plot); });
       if (r.dataset.reset === 'text') cur().labels.smlab = '';
       reopen(() => renderCustom()); replot(); return;
@@ -2278,7 +2323,7 @@ $('b-loo-custom').addEventListener('click', () => { st.looCustomOpen = !st.looCu
 function currentScript() {
   const v = clean.ok ? clean.rows : [];
   const vv = engineVersions();
-  return fullScript(st.scn, v, cfg(), vv && isNet() ? { ...vv, netmeta: lastFit?.net ? lastFit.version : '' } : vv);
+  return fullScript(st.scn, v, cfg(), vv && isDta() ? { ...vv, lme4: lastFit?.dta ? lastFit.version : '' } : vv && isNet() ? { ...vv, netmeta: lastFit?.net ? lastFit.version : '' } : vv);
 }
 function renderCode() { $('code').innerHTML = highlightR(currentScript()); }
 $('b-copy').addEventListener('click', () => copyText(currentScript()));
@@ -2309,11 +2354,11 @@ function renderExport() {
     <div class="ex-sec"><h3>${t('Plots')}</h3>
       ${dpiSel}
       ${row('Forest plot', 'At the size R gives it; PDF is drawn by R itself.', plotBtns('forest'))}
-      ${row('Funnel plot', '7 × 5.6 inches.', plotBtns('funnel'))}
-      ${row('Leave-one-out plot', 'Forest plot of the leave-one-out results.', plotBtns('loo'))}
+      ${isDta() ? row('ROC plot', 'The studies, the summary point, the curve and the regions.', plotBtns('roc')) : `${row('Funnel plot', '7 × 5.6 inches.', plotBtns('funnel'))}
+      ${row('Leave-one-out plot', 'Forest plot of the leave-one-out results.', plotBtns('loo'))}`}
     </div>
     <div class="ex-sec"><h3>${t('Numbers and code')}</h3>
-      ${row('Results table', 'Study estimates, weights, pooled results and heterogeneity as CSV.', b('csv', 'CSV'))}
+      ${row('Results table', isDta() ? 'Each study, the pooled results and the numbers per 1,000 people as CSV.' : 'Study estimates, weights, pooled results and heterogeneity as CSV.', b('csv', 'CSV'))}
       ${row('R script', 'The exact script that produced these results.', b('r', 'R script'))}
       ${row('Plot theme', 'Your plot settings, to load again for the next figure.', b('theme', 'JSON'))}
       ${row('Whole analysis', 'Data, model, labels and plot settings in one file. Import it again here, or send it to a co-author.', b('analysis', 'Download analysis'))}
@@ -2328,14 +2373,14 @@ $('export').addEventListener('click', async e => {
   const [what, fmtx] = btn.dataset.ex.split(':');
   btn.disabled = true;
   try {
-    if (what === 'csv') return saveFile('pooled-results.csv', lastFit.net ? netCSV() : resultsCSV(), 'text/csv');
+    if (what === 'csv') return saveFile('pooled-results.csv', lastFit.net ? netCSV() : lastFit.dta ? dtaCSV(lastFit) : resultsCSV(), 'text/csv');
     if (what === 'league') return saveFile('pooled-league-table.csv', leagueCSV(), 'text/csv');
     if (what === 'r') return saveFile('pooled-analysis.R', currentScript(), 'text/plain', 'pooled-analysis.R.txt');
     if (what === 'theme') return saveFile('pooled-theme.json', JSON.stringify({ pooled_theme: 1, plot: plotDiff(st.plot) }, null, 2), 'application/json');
     if (!mayDownload(fmtx)) return;
     if (dirty[what] || !plots[what]) {
       toast(t('Drawing the plot first…'));
-      const draw = { forest: () => drawForest(true), funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit }[what];
+      const draw = { forest: () => drawForest(true), funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit, roc: drawRoc }[what];
       if (draw) await draw();
     }
     const P = plots[what]; if (!P) { toast(t('That plot is not available.')); return; }

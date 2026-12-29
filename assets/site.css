@@ -341,6 +341,10 @@ table.grid{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 .key .read{font:400 clamp(18px,1.6vw,21px)/1.45 var(--serif);margin:0}
 .key .read b{font-weight:600}
 @media(max-width:760px){.key{grid-template-columns:minmax(0,1fr)}}
+/* diagnostic accuracy: two pooled numbers side by side */
+.dta-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(12px,2vw,28px)}
+.dta-key .big{font-size:clamp(48px,5.2vw,68px)}.dta-key .ci{font-size:clamp(14px,1.3vw,17px)}
+.dta-people small{color:var(--mute);white-space:nowrap}.scroll:has(>.dta-people){margin-bottom:8px}.scroll:has(>.dta-people)~.h3{margin-top:28px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:var(--r);margin-bottom:28px}
 .stat{padding:16px 18px;border-inline-start:1px solid var(--rule)}
 .stat:first-child{border-inline-start:0}

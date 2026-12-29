@@ -226,6 +226,16 @@ function nma() {
     lines: ['Two trials compared pramipexole with placebo, so this line is thick.', 'One trial compared ropinirole with placebo, so this line is thin.', 'No trial compared cabergoline with placebo. The network estimates that difference indirectly, through bromocriptine.'],
     foot: 'Drugs for Parkinson’s disease, seven trials (Franchini et al., Research Synthesis Methods 2012).' };
 }
+function accuracy(T) {
+  // The summary point and the variances are lme4's for these studies (tests/dta.html checks them).
+  const SE = 0.7264, SP = 1.638, RATIO = Math.sqrt(0.1215 / 0.8099), logit = p => Math.log(p / (1 - p)), back = x => 1 / (1 + Math.exp(-x));
+  const X = v => 40 + v * 200, Y = v => 210 - v * 200, S = SCENARIOS.dta.example.rows.map(([, tp, fp, fn, tn]) => [fp / (fp + tn), tp / (tp + fn), tp + fp + fn + tn]);
+  const s = line('ax', 40, 210, 240, 210) + line('ax', 40, 10, 40, 210) + line('null', X(0), Y(0), X(1), Y(1)) + S.map(([x, y, n]) => dot(X(x), Y(y), 2 + Math.sqrt(n) / 3, 'ring')).join('')
+    + path('cv', Array.from({ length: 60 }, (_, i) => { const x = 0.0123 + 0.52 * i / 59; return [X(x), Y(back(SE + RATIO * (SP + logit(x))))]; })) + dot(X(1 - back(SP)), Y(back(SE)), 5, 'pa') + word(140, 232, T('1 − specificity'), 'bk') + `<text class="bk" transform="translate(22 110) rotate(-90)">${T('Sensitivity')}</text>`;
+  return { svg: svg(260, 240, s + badge(1, X(0.075) + 20, Y(0.89) - 6) + badge(2, X(0.164) - 16, Y(0.6)) + badge(3, X(0.6), Y(0.82)) + badge(4, X(0.7), Y(0.6))),
+    lines: ['Each circle is a study, larger when it has more people. A perfect test would lie in the top left corner.', 'The filled circle is the summary point: a sensitivity of 0.67 and a specificity of 0.84.', 'The curve shows how sensitivity rises when more false alarms are accepted.', 'On the dashed line a test is no better than guessing.'],
+    foot: 'Lymphangiography for lymph node metastases in cervical cancer, 17 studies (Scheidler et al., JAMA 1997).' };
+}
 function medians() {
   const X = v => 80 + v * 24, a = curve(bell(0, 1), -3, 3, X, 140, 96) + curve(bell(0, 0.2), -0.8, 0.8, X, 140, 118) + line('ax', 6, 140, 154, 140) + span(X(0), X(1), 150) + span(X(-0.2), X(0), 150);
   const sg = 0.7, f = v => (v <= 0 ? 0 : Math.exp(-(Math.log(v) ** 2) / (2 * sg * sg)) / v), top = f(Math.exp(-sg * sg)), L = v => 10 + v * 36, mean = Math.exp(sg * sg / 2);
@@ -368,7 +378,7 @@ export function drawPictures(hero, T) {
     funnel: { title: 'Two funnel plots: one symmetrical, one with an empty corner', two: [['Symmetrical', funnelPicture(COACHING, 0.119, 0.55)], ['An empty corner', funnelPicture(MAGNESIUM, -0.013, 1.67, true)]],
       foot: 'Left: coaching for the SAT exam, 38 results (Kalaian and Raudenbush, Psychological Methods 1996). Right: magnesium after a heart attack, 22 trials (Li et al., Cochrane review, 2007).',
       lines: ['Each dot is a study. The largest, most precise studies are at the top.', 'The middle line is the pooled estimate.', 'Small studies are at the bottom, where chance spreads them more widely.', 'A gap here may mean that small studies are missing. It can also have other causes.'] },
-    loo: loo(), correlations: correlations(), rates: rates(), baujat: baujat(), galbraith: galbraith(), labbe: labbe(), subgroups: subgroups(), metareg: metareg(), trimfill: trimfill(), cumulative: cumulative(), tsa: tsa(), nma: nma(),
+    loo: loo(), correlations: correlations(), rates: rates(), baujat: baujat(), galbraith: galbraith(), labbe: labbe(), subgroups: subgroups(), metareg: metareg(), trimfill: trimfill(), cumulative: cumulative(), tsa: tsa(), nma: nma(), accuracy: accuracy(T),
     medians: medians(), baseline: baseline(), hazard: hazard(), several: several(),
     'from-paper': paper(), 'from-graph': graph(), 'many-studies': many(T), 'survival-at': survival(), 'two-people': compare(T), 'figure-data': figure(T),
     'risk-numbers': riskNumbers(), 'in-articles': inArticles(T), wording: wording(T),

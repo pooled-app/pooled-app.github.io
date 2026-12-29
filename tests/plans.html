@@ -34,7 +34,7 @@ await step('which file needs what', async () => {
 });
 await step('what a Student may still not save', async () => {
   const row = { plan: 'free', paid_plan: 'student', paid_until: soon(5) }; await load('#convert', { row, was: row }); const m = await W.eval("import(new URL('assets/plan.js', location.href).href)"), ask = w => { const ok = m.allow(w); if (box().open) closed(); return ok; };
-  check('Student', ['', 'files', 'dpi', 'many', 'trace', 'patients', 'advanced', 'compare', 'figure', 'network', 'tsa'].map(ask), [true, true, true, true, true, true, true, true, true, false, false]); m.allow('network'); check('and is sent to the Researcher plan', [closed(), /comes with the Researcher plan/.test(text('#pro-p'))], [true, true]);
+  check('Student', ['', 'files', 'dpi', 'many', 'trace', 'patients', 'advanced', 'compare', 'figure', 'network', 'dta', 'tsa'].map(ask), [true, true, true, true, true, true, true, true, true, false, false, false]); m.allow('network'); check('and is sent to the Researcher plan', [closed(), /comes with the Researcher plan/.test(text('#pro-p'))], [true, true]);
   check('only those buttons are marked for them', [m.paidMark('files'), m.paidMark('tsa')], [' data-paid="Paid"', ' data-paid="Paid" data-top']);
 });
 await step('what uses a free analysis', async () => {

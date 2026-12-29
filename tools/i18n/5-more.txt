@@ -639,9 +639,9 @@ ar: مخطط تحليل التجارب المتتابعة
 
 # ---- home page and tours
 
-en: Ten kinds of data, from two-arm trials to whole networks
-tr: On tür veri, iki kollu denemelerden tüm ağlara kadar
-ar: عشرة أنواع من البيانات، من التجارب ذات الذراعين إلى الشبكات الكاملة
+en: Eleven kinds of data, from two-arm trials to whole networks
+tr: On bir tür veri, iki kollu denemelerden tüm ağlara kadar
+ar: أحد عشر نوعًا من البيانات، من التجارب ذات الذراعين إلى الشبكات الكاملة
 
 en: Subgroups, meta-regression, trim-and-fill, cumulative and trial sequential analysis
 tr: Alt gruplar, meta-regresyon, kırp-ve-doldur, kümülatif ve ardışık deneme analizi

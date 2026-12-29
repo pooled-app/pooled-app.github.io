@@ -171,7 +171,7 @@ export function initMany({ t, esc, mark: abbr, copy, save, store, now, max = MAX
     const over = two ? `<tr><td colspan="2"></td>${top.map(g => (g.l ? `<th scope="colgroup" colspan="${g.n}">${esc(g.l)}</th>` : `<td colspan="${g.n}"></td>`)).join('')}<th scope="colgroup" class="mr-r" colspan="${outs.length}">${T('Result')}</th><td colspan="2"></td></tr>` : '';
     el.innerHTML = abbr(`<p class="hint">${T('One row per study. Type the numbers, or copy the cells in Excel, click the first cell here and paste.')}${eg ? ` ${T('A cell can also hold a result as printed, such as {x}.', { x: '\u0001' }).replace('\u0001', `<bdi dir="ltr">${eg}</bdi>`)}` : ''}</p>
       <div class="table-wrap mr-wrap"><table class="grid mr-t"><thead>${over}<tr><th scope="col" class="mr-n"><span class="sr">${T('Row')}</span></th><th scope="col">${T('Study')}</th>${cols.map(c => `<th scope="col">${T(c.label)}</th>`).join('')}${outs.map(([, label, sign]) => `<th scope="col" class="mr-r">${sign ? `<bdi dir="ltr">${esc(label)}</bdi>` : T(label)}</th>`).join('')}<th><span class="sr">${T('Check')}</span></th><th><span class="sr">${T('Remove')}</span></th></tr></thead><tbody>${x.rows.map(rowHTML).join('')}</tbody></table></div>
-      <div class="mr-foot"><p class="mr-count" role="status"></p><div class="tools"><button class="btn sm primary" type="button" data-mr="copy">${T('Copy results')}</button><button class="btn sm" type="button" data-mr="csv"><span>${T('Download CSV')}</span></button><label class="btn sm file"><span>${T('Upload CSV')}</span><input type="file" accept=".csv,.tsv,.txt,text/csv" data-mr-file></label></div></div>
+      <div class="mr-foot"><p class="mr-count" role="status"></p><div class="tools"><button class="btn sm primary" type="button" data-mr="copy">${T('Copy results')}</button>${x.send ? `<button class="btn sm" type="button" data-mr="send">${T('Add to Analyze')}</button>` : ''}<button class="btn sm" type="button" data-mr="csv"><span>${T('Download CSV')}</span></button><label class="btn sm file"><span>${T('Upload CSV')}</span><input type="file" accept=".csv,.tsv,.txt,text/csv" data-mr-file></label></div></div>
       <p class="hint mr-src" hidden></p><div class="mr-said" role="status">${said}</div><div class="mr-notes"></div>`);
     el.oninput = onInput; el.onchange = onChange; el.onkeydown = onKey; el.onclick = onClick; el.onpaste = onPaste;
     el.removeEventListener('focusin', onFocus); el.addEventListener('focusin', onFocus);
@@ -208,7 +208,7 @@ export function initMany({ t, esc, mark: abbr, copy, save, store, now, max = MAX
     const html = need + (retry ? `<button class="btn sm" type="button" data-act="retry">${T('Try again')}</button>` : '') + some.sort((a, b) => rank[a.kind] - rank[b.kind]).map(line).join('') + [...(under ? [{ kind: 'info', text: T('A p value typed as “< 0.001” is used as 0.001, which errs on the cautious side.') }] : []), ...all.map(({ kind, text }) => ({ kind, text })).sort((a, b) => rank[a.kind] - rank[b.kind]), ...x.about.map(text => ({ kind: 'info', text: T(text) }))].map(n => (ok.length ? line(n) : '')).join('');
     const named = abbr(html); if ($('.mr-notes').innerHTML !== named) $('.mr-notes').innerHTML = named;
     const count = busy ? `${t(x.starting ? 'Working in R… The first time takes up to a minute.' : 'Working in R…')} ` : ''; $('.mr-count').textContent = filled ? count + t('{n} of {m} converted', { n: ok.length, m: filled }) : '';
-    for (const b of ['copy', 'csv']) $(`[data-mr="${b}"]`).disabled = !ok.length || busy;
+    for (const b of ['copy', 'csv', ...(x.send ? ['send'] : [])]) $(`[data-mr="${b}"]`).disabled = !ok.length || busy;
     const eg = isEg(), src = $('.mr-src'); src.hidden = !eg; if (eg) src.innerHTML = eg.source ? T('Example numbers from {source}', { source: '\u0001' }).replace('\u0001', `<a href="${esc(eg.source[1])}" target="_blank" rel="noopener"><bdi>${esc(eg.source[0])}</bdi></a>`) : T('The numbers here are samples, not from a study.');
   }
   const strip = html => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent; };
@@ -263,6 +263,7 @@ export function initMany({ t, esc, mark: abbr, copy, save, store, now, max = MAX
     if (what === 'go') { const bad = cols.find(c => state[i].bad?.[c.k]) || (state[i].state === 'need' && cols.find(c => !(x.rows[i].c[c.k] || c.def))); at(i, bad ? bad.k : '').focus(); }
     if (what === 'why') $('.mr-notes').scrollIntoView({ block: 'nearest' });
     if (what === 'copy') copy(lines(false).map(l => l.join('\t')).join('\n'));
+    if (what === 'send') x.send(x.rows.flatMap((r, i) => (state[i]?.state === 'ok' ? [{ studlab: r.s.trim(), ...Object.fromEntries(x.copy.map(k => [k, state[i].out[k]])) }] : [])));
     if (what === 'csv') save(`pooled-convert-${x.card.id}.csv`, `\ufeff${lines(true).map(l => l.map(csvCell).join(',')).join('\n')}\n`, 'text/csv');
   }
   // The results as rows, in the order of the table: an unfinished row stays empty, so they line up with the sheet they came from.

@@ -1,6 +1,6 @@
 // Pooled: the kinds of data, their example sets (published studies, each with its source), and the R script each one becomes.
 // The page runs exactly the script built here, so what you export is what ran.
-import GGFOREST, { ON_PAGE, NAMES_APART, NETWORK } from './ggforest.js';
+import GGFOREST, { ON_PAGE, NAMES_APART, NETWORK, DTA } from './ggforest.js';
 
 export const SCENARIOS = {
   binary: {
@@ -213,6 +213,35 @@ export const SCENARIOS = {
       ],
     },
   },
+  // One test against the reference standard. Two numbers are pooled together, so it has its own model, tabs and plots.
+  dta: {
+    name: 'Diagnostic accuracy',
+    short: 'True and false positives and negatives of a test',
+    fn: 'glmer',
+    dta: true,
+    cols: [
+      { key: 'studlab', label: 'Study', type: 'text' },
+      { key: 'tp', label: 'TP', type: 'int' },
+      { key: 'fp', label: 'FP', type: 'int' },
+      { key: 'fn', label: 'FN', type: 'int' },
+      { key: 'tn', label: 'TN', type: 'int' },
+    ],
+    sm: [['DTA', 'Sensitivity and specificity']],
+    smDefault: 'DTA',
+    methods: [['auto', 'Bivariate, or simpler if it cannot be estimated'], ['full', 'Bivariate only'], ['separate', 'Sensitivity and specificity separately']],
+    methodDefault: 'auto',
+    example: {
+      title: 'Lymph node metastases in cervical cancer: lymphangiography',
+      labels: { xlab: 'Lymphangiography', cond: 'lymph node metastases' },
+      source: ['Scheidler et al., JAMA 1997;278:1096-1101', 'https://doi.org/10.1001/jama.1997.03550130070040'],
+      rows: [
+        ['Kindermann 1970', 19, 1, 10, 81], ['Lecart 1971', 8, 9, 2, 13], ['Piver 1971', 41, 1, 12, 49], ['Piver 1973', 5, 1, 2, 18],
+        ['Kolbenstvedt 1975', 45, 58, 32, 165], ['Leman 1975', 8, 6, 2, 32], ['Brown 1979', 5, 8, 1, 7], ['Lagasse 1979', 15, 17, 11, 52],
+        ['Kjorstad 1980', 16, 11, 8, 24], ['Ashraf 1982', 4, 8, 2, 25], ['de Muylder 1984', 8, 12, 10, 70], ['Smales 1986', 10, 4, 4, 55],
+        ['Feigen 1987', 2, 5, 6, 23], ['Swart 1989', 7, 10, 7, 30], ['Heller 1990', 44, 50, 12, 135], ['Lafianza 1990', 8, 3, 1, 37], ['Stellato 1992', 4, 3, 0, 14],
+      ],
+    },
+  },
   netbin: {
     name: 'Network, events',
     short: 'Events / total in each arm, three or more treatments',
@@ -302,6 +331,7 @@ export const EXTRA_EXAMPLE = {
   cor: { subgroup: ['Cross-sectional', 'Cross-sectional', 'Prospective', 'Cross-sectional', 'Prospective', 'Prospective', 'Cross-sectional', 'Prospective', 'Prospective', 'Prospective', 'Prospective', 'Prospective', 'Cross-sectional', 'Prospective', 'Prospective', 'Prospective'], cov: [22, 53.59, 43.36, 41.7, 46.39, 41.2, 52.3, 41, 77, 78.6, 57.2, 37.9, 39.2, 69, 46.2, 56], sub: 'Study design', covName: 'Mean age (years)' },
   rate: { subgroup: ['2000 onward', 'Before 2000', '2000 onward', '2000 onward', '2000 onward', '2000 onward', 'Before 2000', '2000 onward', 'Before 2000'], cov: [2003, 1996, 2004, 2002, 2001, 2005, 1997, 2005, 1996], sub: 'Publication period', covName: 'Publication year' },
   inc: { subgroup: ['2000 onward', 'Before 2000', '2000 onward', '2000 onward', '2000 onward', '2000 onward', 'Before 2000', '2000 onward', 'Before 2000'], cov: [2003, 1996, 2004, 2002, 2001, 2005, 1997, 2005, 1996], sub: 'Publication period', covName: 'Publication year' },
+  dta: { subgroup: ['1970s', '1970s', '1970s', '1970s', '1970s', '1970s', '1970s', '1970s', '1980s', '1980s', '1980s', '1980s', '1980s', '1980s', '1990s', '1990s', '1990s'], sub: 'Publication period' },
 };
 // Rates are shown for a round amount of time, such as 4.3 per 1,000 catheter days, instead of 0.0043 per day.
 export const PER = [1, 100, 1000, 10000, 100000];
@@ -314,7 +344,7 @@ const unitOf = (st, usual = 'person-years') => (st.labels?.unit || '').trim() ||
 export function colsOf(scn, m) {
   const S = SCENARIOS[scn];
   if (S.network) return S.cols;
-  return [...S.cols, ...(m?.use_sub ? [EXTRA_COLS.subgroup] : []), ...(m?.use_cov ? [EXTRA_COLS.cov] : [])];
+  return [...S.cols, ...(m?.use_sub ? [EXTRA_COLS.subgroup] : []), ...(m?.use_cov && !S.dta ? [EXTRA_COLS.cov] : [])];
 }
 
 export const RATIO = new Set(['OR', 'RR', 'HR', 'IRR', 'PLN', 'MLN', 'ROM']);
@@ -393,6 +423,10 @@ export const PLOT_DEFAULTS = {
   tsa_col_z: '#000000', tsa_col_bound: '#ff0000', tsa_col_naive: '#006400', tsa_lwd: 0.25, tsa_text: 1, tsa_head: true, tsa_note: true,
   // Network meta-analysis: the plots of netmeta, or those of network.R ("colour"). net_n: people under each treatment, in both.
   net_look: 'meta', net_n: true, net_dashes: true,
+  // Diagnostic accuracy: its forest plot, then its ROC plot. Fonts, sizes and the page colour are those of the forest plot above.
+  dta_stacked: false, dta_counts: true, dta_estimates: true, dta_sort: 'entered', dta_percent: false,
+  dta_col_square: '#1e293b', dta_col_study: '#1e293b', dta_col_pooled: '#8c1c24', dta_col_curve: '#1e293b',
+  dta_curve: true, dta_conf: true, dta_pred: 'auto', dta_names: false, dta_by_size: true, dta_chance: true, dta_reversed: false, dta_width: 13,
 };
 
 // Settings whose meta default depends on another setting. The sliders show these values, and a value
@@ -420,8 +454,8 @@ export function relayout(p, layout) {
   return out;
 }
 // What a theme never touches: the data in the plots, your axis and your own R code. It changes only how they look.
-const DATA_KEYS = /^(funnel_|export_|loo_|cum_|tf_|bub_|bau_|gal_|lab_|tsa_|net_|plot_lang$|xlim|at$|ref$|sort$|extra$|digits|show_|test_overall$)/;
-export const dataOf = p => Object.fromEntries(Object.entries(p).filter(([k]) => /^(plot_lang$|xlim|at$|ref$|sort$|extra$|digits|show_|test_overall$|net_n$)/.test(k)));
+const DATA_KEYS = /^(funnel_|export_|loo_|cum_|tf_|bub_|bau_|gal_|lab_|tsa_|net_|dta_|plot_lang$|xlim|at$|ref$|sort$|extra$|digits|show_|test_overall$)/;
+export const dataOf = p => Object.fromEntries(Object.entries(p).filter(([k]) => /^(plot_lang$|xlim|at$|ref$|sort$|extra$|digits|show_|test_overall$|net_n$|dta_(?!col_|width))/.test(k)));
 export function applyTheme(p, key) {
   const keep = Object.fromEntries(Object.entries(p).filter(([k]) => DATA_KEYS.test(k))), look = THEMES[key].plot || {};
   // Points take the colour of a theme that has one, and lose it again with the next theme: light points vanish on white.
@@ -467,8 +501,9 @@ export const LOO_FROM_FOREST = {
 // The same for the plots under More analyses: what a theme gives them.
 export const CUM_FROM_FOREST = Object.fromEntries(Object.entries(LOO_FROM_FOREST).map(([l, f]) => [l.replace('loo_', 'cum_'), f]));
 export function moreLook(p) {
-  const pg = pageOf(p), d = PLOT_DEFAULTS;
+  const pg = pageOf(p), d = PLOT_DEFAULTS, coloured = pg || p.col_diamond !== d.col_diamond;   // any theme but the plain one
   return {
+    ...Object.fromEntries([['dta_col_square', 'col_square'], ['dta_col_study', 'col_study'], ['dta_col_pooled', 'col_diamond'], ['dta_col_curve', 'col_study']].map(([k, f]) => [k, coloured ? p[f] : d[k]])),
     ...Object.fromEntries(Object.entries(CUM_FROM_FOREST).map(([c, f]) => [c, p[f]])), tf_col: p.funnel_col, tf_col_fill: p.funnel_col,
     bub_col: pg ? p.col_diamond : d.bub_col, bub_col_line: pg ? pg.ink : d.bub_col_line,
     ...Object.fromEntries(['bau_col', 'gal_col', 'lab_col'].map(k => [k, pg ? p.col_diamond : d[k]])), lab_col_line: pg ? pg.ink : d.lab_col_line,
@@ -477,7 +512,7 @@ export function moreLook(p) {
 }
 
 // A colour still at its start, chosen for a white page, takes the theme's on another one.
-const onTheme = (p, pg) => (pg ? { ...p, ...Object.fromEntries(Object.entries(moreLook(p)).filter(([k]) => /^(bub|bau|gal|lab|tsa)_/.test(k) && p[k] === PLOT_DEFAULTS[k])) } : p);
+const onTheme = (p, pg) => (pg ? { ...p, ...Object.fromEntries(Object.entries(moreLook(p)).filter(([k]) => /^(bub|bau|gal|lab|tsa|dta)_/.test(k) && p[k] === PLOT_DEFAULTS[k])) } : p);
 
 // --- Plot language ----------------------------------------------------------
 // The words meta draws in the plots, for the plot language the user picks.
@@ -910,6 +945,7 @@ export const panelScript = (code, name, paper = 'white') => [`figure <- ${code}`
 const SCRIPT_EN = ['Meta-analysis script written by Pooled on {date}', '{name}: {fn}() from the meta package{ver}', 'Run it in R or RStudio to get the same results and plots.', 'once', 'Forest plot (add filename = "forest.pdf" to save it to a file)', 'Funnel plot', 'Test for funnel plot asymmetry ({test})', 'The test for funnel plot asymmetry needs at least 10 studies (you have {k}), so it is not run.', 'Leave-one-out sensitivity analysis', 'Forest plot in ggplot2: the function first, then the plot', 'No test for funnel plot asymmetry: the ones made for odds ratios need the number of events in each group.', 'Forest plot (to save it, open pdf("forest.pdf", width = 11, height = 7) first and run dev.off() after it)', 'No test for funnel plot asymmetry: the standard error of an untransformed correlation depends on the correlation itself.'];
 export function fullScript(scn, rows, st, versions) {
   if (SCENARIOS[scn].network) return netScript(scn, rows, st, versions);
+  if (SCENARIOS[scn].dta) return dtaScript(rows, st, versions);
   st = { ...st, scn };
   const S = SCENARIOS[scn], L = plotText(st.plot);
   const today = new Date();
@@ -1180,15 +1216,82 @@ function netScript(scn, rows, st, versions) {
   ].join('\n');
 }
 
+// --- Diagnostic accuracy (tools/ggforest/dta.R, on lme4) ---------------------------
+export const LEVELS = [90, 95, 99];
+const levelOf = st => (LEVELS.includes(+st.level) ? +st.level : 95);
+// How common the condition is, in %, as typed: "5, 20". null: a number that is not one. Empty: the studies' own.
+export function prevalences(text) {
+  const list = String(text ?? '').split(/[;\s]+|,(?!\d)|,(?=\d+\s*(?:,|$))/).map(x => x.replace(/[%٪]/g, '').replace(',', '.')).filter(Boolean).map(Number);
+  return list.every(x => x > 0 && x < 100) ? list.slice(0, 6) : null;
+}
+export const dtaCode = st => `fit <- dta_fit(dat${['full', 'separate'].includes(st.method) ? `, model = "${st.method}"` : ''}${levelOf(st) === 95 ? '' : `, level = ${levelOf(st) / 100}`})`;
+export const dtaPeopleCode = st => { const p = prevalences(st.prev); return `dta_people(fit${p?.length ? `, prevalence = c(${p.map(x => +(x / 100).toFixed(6)).join(', ')})` : ''})`; };
+const DTA_WORDS = {
+  tr: { study: 'Çalışma', sens: 'Duyarlılık', spec: 'Özgüllük', ci: '%{n} GA', summary: 'Özet', fpr: '1 − özgüllük', each: 'Her daire bir çalışmadır', point: 'Özet nokta', curve: 'Özet ROC eğrisi', conf: '%{n} güven bölgesi', pred: '%{n} tahmin bölgesi' },
+  ar: { study: 'الدراسة', sens: 'الحساسية', spec: 'النوعية', ci: '\u202bفترة الثقة \u200e{n}%', summary: 'الملخص', fpr: '\u202b1 − النوعية', each: 'كل دائرة تمثل دراسة', point: 'نقطة الملخص', curve: '\u202bمنحنى ROC الملخِّص', conf: '\u202bمنطقة الثقة \u200e{n}%', pred: '\u202bمنطقة التنبؤ \u200e{n}%' },
+};
+// What both plots take from the settings: only what differs from the functions' own start is written.
+function dtaLook(fn, st, args) {
+  const pg = pageOf(st.plot), p = onTheme(st.plot, pg), W = DTA_WORDS[p.plot_lang], a = ['fit', ...args, `size = ${+p.fontsize}`];
+  if (p.font !== 'sans') a.push(`font = ${rStr(p.font)}`);
+  if (+p.squaresize !== 0.8) a.push(`square = ${+p.squaresize}`);
+  if (+p.lwd !== 1) a.push(`line = ${+p.lwd}`);
+  if (p.dta_percent) a.push('percent = TRUE');
+  for (const k of ['study', 'pooled', ...(fn === 'dta_roc' ? ['curve'] : ['square'])]) if (p[`dta_col_${k}`] !== PLOT_DEFAULTS[`dta_col_${k}`]) a.push(`col_${k} = ${rStr(p[`dta_col_${k}`])}`);
+  if (pg) a.push(`paper = ${rStr(pg.paper)}, ink = ${rStr(pg.ink)}, mute = ${rStr(pg.mute)}`);
+  if (W) a.push(`words = list(${Object.entries(W).map(([k, v]) => `${k} = ${rStr(v.replace('{n}', levelOf(st)))}`).join(', ')})`.replace(/[\u202b\u200e]/g, m => `\\u${m.charCodeAt(0).toString(16)}`));
+  return `${fn}(${a.join(', ')})`;
+}
+const DTA_ORDER = { name: 'order(dat$studlab)', sens: 'order(-fit$sens[, 1])', spec: 'order(-fit$spec[, 1])' };
+export function dtaForestCode(st) {
+  const p = st.plot, a = [];
+  if (DTA_ORDER[p.dta_sort]) a.push(`order = ${DTA_ORDER[p.dta_sort]}`);
+  if (p.dta_stacked) a.push('stacked = TRUE');
+  if (!p.dta_counts) a.push('counts = FALSE');
+  if (!p.dta_estimates) a.push('estimates = FALSE');
+  if (+p.digits !== 2) a.push(`digits = ${+p.digits}`);
+  if (+p.spacing !== 1) a.push(`spacing = ${+p.spacing}`);
+  if (+p.plotwidth !== 6) a.push(`width = ${+p.plotwidth}`);
+  return dtaLook('dta_forest', st, a);
+}
+export function dtaRocCode(st) {
+  const p = st.plot, a = [];
+  for (const [k, on] of [['curve', true], ['conf', true], ['by_size', true], ['chance', true], ['names', false], ['reversed', false]]) if (Boolean(p[`dta_${k}`]) !== on) a.push(`${k} = ${on ? 'FALSE' : 'TRUE'}`);
+  if (p.dta_pred !== 'auto') a.push(`pred = ${p.dta_pred === 'yes' ? 'TRUE' : 'FALSE'}`);
+  if (+p.dta_width !== 13) a.push(`width = ${+p.dta_width}`);
+  return dtaLook('dta_roc', st, a);
+}
+const DTA_TXT = {
+  en: ['Diagnostic accuracy meta-analysis script written by Pooled on {date}', 'Sensitivity and specificity of a test: glmer() from the lme4 package{ver}', 'Run it in R or RStudio to get the same results and plots.', 'once', 'The functions first: the model, what it means for people, and the two plots', 'TP: has the condition and tests positive. FP: does not have it but tests positive. FN: has it but tests negative. TN: does not have it and tests negative', 'Sensitivity and specificity pooled together', 'Of 1,000 people tested, by how common the condition is', 'Forest plot (to save it, open pdf("forest.pdf", width = 14, height = 8) first and run dev.off() after it)', 'ROC plot'],
+  tr: ['Pooled tarafından {date} tarihinde yazılan tanı doğruluğu meta-analizi betiği', 'Bir testin duyarlılığı ve özgüllüğü: lme4 paketinden glmer(){ver}', 'Aynı sonuçları ve grafikleri almak için R veya RStudio’da çalıştırın.', 'bir kez', 'Önce fonksiyonlar: model, insanlar için anlamı ve iki grafik', 'TP: hastalığı var, test pozitif. FP: hastalığı yok, test pozitif. FN: hastalığı var, test negatif. TN: hastalığı yok, test negatif', 'Duyarlılık ve özgüllük birlikte birleştirilir', 'Test edilen 1.000 kişide, hastalığın görülme sıklığına göre', 'Orman grafiği (kaydetmek için önce pdf("forest.pdf", width = 14, height = 8) açın, ardından dev.off() çalıştırın)', 'ROC grafiği'],
+  ar: ['نص تحليل تلوي لدقة التشخيص كتبه Pooled بتاريخ {date}', 'حساسية اختبار ونوعيته: الدالة glmer() من حزمة lme4{ver}', 'شغّله في R أو RStudio للحصول على النتائج والرسوم نفسها.', 'مرة واحدة', 'الدوال أولًا: النموذج، وما يعنيه للناس، والرسمان', 'TP: لديه الحالة والاختبار إيجابي. FP: ليست لديه والاختبار إيجابي. FN: لديه الحالة والاختبار سلبي. TN: ليست لديه والاختبار سلبي', 'جمع الحساسية والنوعية معًا', 'من كل 1000 شخص يُختبرون، حسب شيوع الحالة', 'مخطط الغابة (لحفظه افتح pdf("forest.pdf", width = 14, height = 8) أولًا ثم شغّل dev.off() بعده)', 'مخطط ROC'],
+};
+function dtaScript(rows, st, versions) {
+  const L = DTA_TXT[st.plot?.plot_lang] || DTA_TXT.en, today = new Date();
+  const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const c = (i, v = {}) => '# ' + L[i].replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m);
+  return [
+    c(0, { date }), c(1, { ver: versions ? ` (${versions.lme4 ? `lme4 ${versions.lme4}, ` : ''}${versions.R})` : '' }), c(2), '',
+    `# install.packages("lme4")   ${c(3)}`, '',
+    c(4), DTA, '',
+    c(5), dataFrameCode('dta', rows, st), '',
+    c(6), dtaCode(st), 'fit', '',
+    c(7), dtaPeopleCode(st), '',
+    c(8), dtaForestCode(st), '',
+    c(9), dtaRocCode(st), '',
+  ].join('\n');
+}
+
 // The settings a data type starts with, on the Analyze page and in the script the extraction table exports.
 export function defaultsFor(scn) {
   const S = SCENARIOS[scn];
   return {
     sm: S.smDefault, method: S.methodDefault || '', common: false, random: true,
     method_tau: 'REML', hk: false, prediction: true,
-    labels: { e: '', c: '', xlab: '', left: '', right: '', smlab: '', sub: '', cov: '', ...(S.sm.some(([k]) => scaled(k)) ? { unit: '' } : {}) },
+    labels: { e: '', c: '', xlab: '', left: '', right: '', smlab: '', sub: '', cov: '', ...(S.sm.some(([k]) => scaled(k)) ? { unit: '' } : {}), ...(S.dta ? { cond: '' } : {}) },
     use_sub: false, use_cov: false, tsa: { ...TSA_DEFAULTS },
     ...(S.sm.some(([k]) => scaled(k)) ? { per: 1000 } : {}),
     ...(S.network ? { ref: '', small: 'desirable', prediction: false } : {}),
+    ...(S.dta ? { level: 95, prev: '', prediction: false } : {}),
   };
 }

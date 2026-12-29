@@ -44,7 +44,7 @@ export function valid(raw, read = p => p) {
   if (raw.columns === 2) f.columns = 2;
   for (const k of ['same_axis', 'letters']) if (typeof raw[k] === 'boolean') f[k] = raw[k];
   for (const p of (Array.isArray(raw.panels) ? raw.panels : []).slice(0, MAX)) {
-    try { if (p && typeof p.title === 'string' && SCENARIOS[p.scn] && !SCENARIOS[p.scn].network && Array.isArray(p.rows) && p.rows.length && p.model) f.panels.push(read(p)); } catch { /* not a panel this version knows */ }
+    try { if (p && typeof p.title === 'string' && SCENARIOS[p.scn] && !SCENARIOS[p.scn].network && !SCENARIOS[p.scn].dta && Array.isArray(p.rows) && p.rows.length && p.model) f.panels.push(read(p)); } catch { /* not a panel this version knows */ }
   }
   return f;
 }

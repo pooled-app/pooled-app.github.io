@@ -1,0 +1,499 @@
+# Diagnostic accuracy: the kind of data on Analyze (assets/dta.js), its two plots, the Learn note and the tour.
+
+en: Diagnostic accuracy
+tr: Tanı doğruluğu
+ar: دقة التشخيص
+
+en: True and false positives and negatives of a test
+tr: Bir testin doğru ve yanlış, pozitif ve negatif sonuçları
+ar: نتائج الاختبار الإيجابية والسلبية، الصحيحة والخاطئة
+
+en: {short}. {fn}() from the lme4 package.
+tr: {short}. lme4 paketinden {fn}().
+ar: {short}. الدالة {fn}() من حزمة lme4.
+
+en: Lymph node metastases in cervical cancer: lymphangiography
+tr: Rahim ağzı kanserinde lenf nodu metastazları: lenfanjiyografi
+ar: نقائل العقد اللمفية في سرطان عنق الرحم: تصوير الأوعية اللمفية
+
+en: Bivariate, or simpler if it cannot be estimated
+tr: İki değişkenli; tahmin edilemezse daha basiti
+ar: ثنائي المتغير، أو الأبسط إن تعذّر تقديره
+
+en: Bivariate only
+tr: Yalnızca iki değişkenli
+ar: ثنائي المتغير فقط
+
+en: Sensitivity and specificity separately
+tr: Duyarlılık ve özgüllük ayrı ayrı
+ar: الحساسية والنوعية كلٌّ على حدة
+
+en: Sensitivity and specificity pooled together
+tr: Duyarlılık ve özgüllük birlikte birleştirilir
+ar: دمج الحساسية والنوعية معًا
+
+en: Name of the test
+tr: Testin adı
+ar: اسم الاختبار
+
+en: Condition it looks for
+tr: Aradığı hastalık
+ar: الحالة التي يبحث عنها
+
+en: e.g. Lymphangiography
+tr: örn. Lenfanjiyografi
+ar: مثلًا: تصوير الأوعية اللمفية
+
+en: e.g. lymph node metastases
+tr: örn. lenf nodu metastazları
+ar: مثلًا: نقائل العقد اللمفية
+
+en: Confidence level
+tr: Güven düzeyi
+ar: مستوى الثقة
+
+en: How common the condition is, in %
+tr: Hastalığın görülme sıklığı, %
+ar: مدى شيوع الحالة، %
+
+en: e.g. 5, 20 (empty: as in the studies)
+tr: örn. 5, 20 (boşsa: çalışmalardaki gibi)
+ar: مثلًا: 5, 20 (إن تُرك فارغًا: كما في الدراسات)
+
+en: How common the condition is: type percentages between 0 and 100, such as 5, 20.
+tr: Hastalığın görülme sıklığı: 0 ile 100 arasında yüzdeler yazın, örneğin 5, 20.
+ar: مدى شيوع الحالة: اكتب نسبًا مئوية بين 0 و100، مثل 5, 20.
+
+en: TP: has the condition, and the test is positive. FP: does not have it, but the test is positive. FN: has it, but the test is negative. TN: does not have it, and the test is negative.
+tr: TP: hastalığı var ve test pozitif. FP: hastalığı yok ama test pozitif. FN: hastalığı var ama test negatif. TN: hastalığı yok ve test negatif.
+ar: ‏TP: مصاب بالحالة والاختبار إيجابي. FP: غير مصاب لكن الاختبار إيجابي. FN: مصاب لكن الاختبار سلبي. TN: غير مصاب والاختبار سلبي.
+
+en: nobody was tested.
+tr: kimse test edilmemiş.
+ar: لم يُختبر أحد.
+
+en: {name} has nobody with the condition, so it counts for specificity only.
+tr: {name} çalışmasında hastalığı olan kimse yok; bu yüzden yalnızca özgüllüğe katılır.
+ar: لا يوجد في {name} أي مصاب بالحالة، لذا تُحتسب للنوعية فقط.
+
+en: {name} has nobody without the condition, so it counts for sensitivity only.
+tr: {name} çalışmasında hastalığı olmayan kimse yok; bu yüzden yalnızca duyarlılığa katılır.
+ar: لا يوجد في {name} أي شخص غير مصاب، لذا تُحتسب للحساسية فقط.
+
+en: {name}: here the test does worse than guessing. Check that TP, FP, FN and TN are in the right columns.
+tr: {name}: burada test, tahmin etmekten daha kötü sonuç veriyor. TP, FP, FN ve TN’nin doğru sütunlarda olduğunu kontrol edin.
+ar: ‏{name}: أداء الاختبار هنا أسوأ من التخمين. تأكد من أن TP وFP وFN وTN في أعمدتها الصحيحة.
+
+en: At least 2 studies need people with the condition, and at least 2 need people without it.
+tr: En az 2 çalışmada hastalığı olan, en az 2 çalışmada da hastalığı olmayan kişiler bulunmalı.
+ar: يلزم أن تضم دراستان على الأقل مصابين بالحالة، ودراستان على الأقل غير مصابين.
+
+en: Subgroup column added. Press Run analysis, and the ROC plot gives each subgroup its own colour.
+tr: Alt grup sütunu eklendi. Analizi çalıştır düğmesine basın; ROC grafiği her alt gruba ayrı bir renk verir.
+ar: أُضيف عمود المجموعة الفرعية. اضغط «شغّل التحليل» فيعطي مخطط ROC كل مجموعة فرعية لونًا خاصًا بها.
+
+en: The first analysis loads the lme4 package into R, which takes a few seconds.
+tr: İlk analiz lme4 paketini R’a yükler; bu birkaç saniye sürer.
+ar: يحمّل التحليل الأول حزمة lme4 في R، ويستغرق ذلك بضع ثوانٍ.
+
+en: Loading the lme4 package (first time only)…
+tr: lme4 paketi yükleniyor (yalnızca ilk kez)…
+ar: جارٍ تحميل حزمة lme4 (في المرة الأولى فقط)…
+
+en: Computed by lme4 {v} in {s} s · {k} studies
+tr: lme4 {v} ile {s} saniyede hesaplandı · {k} çalışma
+ar: حُسب بحزمة lme4 {v} في {s} ث · عدد الدراسات: {k}
+
+en: The bivariate model could not be estimated from these studies.
+tr: Bu çalışmalardan iki değişkenli model tahmin edilemedi.
+ar: تعذّر تقدير النموذج ثنائي المتغير من هذه الدراسات.
+
+# ---- the summary
+
+en: Sensitivity
+tr: Duyarlılık
+ar: الحساسية
+
+en: Specificity
+tr: Özgüllük
+ar: النوعية
+
+en: {level}% CI {lo} to {hi}
+tr: %{level} GA {lo} – {hi}
+ar: فترة الثقة {level}% من {lo} إلى {hi}
+
+en: {est} ({level}% CI {lo} to {hi})
+tr: {est} (%{level} GA {lo} – {hi})
+ar: {est} (فترة الثقة {level}% من {lo} إلى {hi})
+
+en: Of 100 people who have the condition, the test finds about <b>{a}</b> and misses {b}.
+tr: Hastalığı olan 100 kişiden yaklaşık <b>{a}</b> kişiyi test bulur, {b} kişiyi kaçırır.
+ar: من كل 100 مصاب بالحالة يكشف الاختبار نحو <b>{a}</b> ويفوته {b}.
+
+en: Of 100 people who do not have it, the test clears about <b>{a}</b> and gives {b} a false alarm.
+tr: Hastalığı olmayan 100 kişiden yaklaşık <b>{a}</b> kişide test negatif çıkar, {b} kişide yanlış alarm verir.
+ar: ومن كل 100 غير مصاب يبرّئ الاختبار نحو <b>{a}</b> ويعطي {b} إنذارًا خاطئًا.
+
+en: Diagnostic odds ratio
+tr: Tanısal odds oranı
+ar: نسبة الأرجحية التشخيصية
+
+en: Variance between studies
+tr: Çalışmalar arası varyans
+ar: التباين بين الدراسات
+
+en: A positive result multiplies the odds of having the condition by this. Above 10 is usually seen as strong evidence.
+tr: Pozitif sonuç, hastalığın bulunma olasılığını (odds) bununla çarpar. 10’un üstü genellikle güçlü kanıt sayılır.
+ar: النتيجة الإيجابية تضرب أرجحية الإصابة بالحالة في هذا الرقم. وما زاد على 10 يُعد عادةً دليلًا قويًا.
+
+en: A negative result multiplies the odds by this. Below 0.1 is usually seen as strong evidence.
+tr: Negatif sonuç bu odds değerini bununla çarpar. 0,1’in altı genellikle güçlü kanıt sayılır.
+ar: النتيجة السلبية تضرب الأرجحية في هذا الرقم. وما قلّ عن 0.1 يُعد عادةً دليلًا قويًا.
+
+en: One number for the whole test. It cannot tell missed people from false alarms.
+tr: Testin tamamı için tek sayı. Kaçırılan kişileri yanlış alarmlardan ayıramaz.
+ar: رقم واحد للاختبار كله، لا يميّز بين من فات كشفهم والإنذارات الخاطئة.
+
+en: For sensitivity and for specificity, on the logit scale.
+tr: Duyarlılık ve özgüllük için, logit ölçeğinde.
+ar: للحساسية وللنوعية، على مقياس اللوجيت.
+
+en: Their correlation is {r}.
+tr: Aralarındaki korelasyon {r}.
+ar: الارتباط بينهما {r}.
+
+en: What this means for 1,000 people
+tr: Bunun 1.000 kişi için anlamı
+ar: ما يعنيه هذا لكل 1000 شخص
+
+en: How common the condition is
+tr: Hastalığın görülme sıklığı
+ar: مدى شيوع الحالة
+
+en: Found (TP)
+tr: Bulunan (TP)
+ar: كُشفوا (TP)
+
+en: Missed (FN)
+tr: Kaçırılan (FN)
+ar: فات كشفهم (FN)
+
+en: Cleared (TN)
+tr: Doğru negatif (TN)
+ar: بُرّئوا (TN)
+
+en: False alarms (FP)
+tr: Yanlış alarm (FP)
+ar: إنذارات خاطئة (FP)
+
+en: Positive results that are right (PPV)
+tr: Doğru olan pozitif sonuçlar (PPV)
+ar: النتائج الإيجابية الصحيحة (PPV)
+
+en: Negative results that are right (NPV)
+tr: Doğru olan negatif sonuçlar (NPV)
+ar: النتائج السلبية الصحيحة (NPV)
+
+en: For how common the condition is, as you typed it under Model.
+tr: “Model” altında yazdığınız görülme sıklıkları için.
+ar: لمدى شيوع الحالة كما كتبته ضمن «النموذج».
+
+en: For how common the condition was in the studies: the lower quartile, the median and the upper quartile. You can type your own under Model.
+tr: Hastalığın çalışmalardaki görülme sıklığı için: alt çeyrek, medyan ve üst çeyrek. Kendi değerlerinizi “Model” altında yazabilirsiniz.
+ar: لمدى شيوع الحالة في الدراسات: الربيع الأدنى والوسيط والربيع الأعلى. يمكنك كتابة قيمك ضمن «النموذج».
+
+en: Sensitivity and specificity are taken to be the same in each row.
+tr: Duyarlılık ve özgüllük her satırda aynı kabul edilir.
+ar: يُفترض أن الحساسية والنوعية ثابتتان في كل صف.
+
+en: With the condition
+tr: Hastalığı olan
+ar: المصابون
+
+en: Without it
+tr: Hastalığı olmayan
+ar: غير المصابين
+
+en: <b>One cut-off or several?</b> If the studies called a result positive at the same cut-off, report the summary point. If their cut-offs differed, the point mixes them, and the curve in the ROC plot describes the test better.
+tr: <b>Tek kesim noktası mı, birkaç mı?</b> Çalışmalar sonucu aynı kesim noktasında pozitif saydıysa özet noktayı bildirin. Kesim noktaları farklıysa bu nokta onları karıştırır; testi ROC grafiğindeki eğri daha iyi anlatır.
+ar: <b>حد فاصل واحد أم عدة حدود؟</b> إن عدّت الدراسات النتيجة إيجابية عند الحد الفاصل نفسه فاذكر نقطة الملخص. وإن اختلفت الحدود فالنقطة تخلط بينها، والمنحنى في مخطط ROC أصدق وصفًا للاختبار.
+
+en: <b>One cut-off or several?</b> The summary point has a clear meaning only if the studies called a result positive at the same cut-off.
+tr: <b>Tek kesim noktası mı, birkaç mı?</b> Özet noktanın anlamı, ancak çalışmalar sonucu aynı kesim noktasında pozitif saydıysa açıktır.
+ar: <b>حد فاصل واحد أم عدة حدود؟</b> لا يكون لنقطة الملخص معنى واضح إلا إذا عدّت الدراسات النتيجة إيجابية عند الحد الفاصل نفسه.
+
+en: <b>How much do the studies differ?</b> Look at how far the circles lie apart in the ROC plot. There is no I² here, because it does not take into account that sensitivity and specificity move together.
+tr: <b>Çalışmalar ne kadar farklı?</b> ROC grafiğinde dairelerin birbirinden ne kadar uzak olduğuna bakın. Burada I² yok, çünkü I² duyarlılık ile özgüllüğün birlikte değiştiğini hesaba katmaz.
+ar: <b>ما مدى اختلاف الدراسات؟</b> انظر إلى تباعد الدوائر في مخطط ROC. لا يوجد I² هنا لأنه لا يراعي أن الحساسية والنوعية تتغيران معًا.
+
+en: <b>Few studies.</b> With {k} studies the differences between them are hard to estimate, so read the intervals with caution.
+tr: <b>Az çalışma.</b> {k} çalışmayla aralarındaki farkları tahmin etmek zordur; aralıkları dikkatle yorumlayın.
+ar: <b>دراسات قليلة.</b> عدد الدراسات {k}، ويصعب معه تقدير الاختلاف بينها، فاقرأ الفترات بحذر.
+
+en: The studies hardly differ in sensitivity or in specificity, so the correlation between the two cannot be estimated.
+tr: Çalışmalar duyarlılıkta ya da özgüllükte neredeyse hiç farklı değil; bu yüzden ikisi arasındaki korelasyon tahmin edilemez.
+ar: لا تكاد الدراسات تختلف في الحساسية أو في النوعية، لذا يتعذر تقدير الارتباط بينهما.
+
+en: The correlation between sensitivity and specificity came out at its limit, a sign that there are too few studies to estimate it.
+tr: Duyarlılık ile özgüllük arasındaki korelasyon sınır değerinde çıktı; bu, onu tahmin etmek için çalışma sayısının az olduğunu gösterir.
+ar: جاء الارتباط بين الحساسية والنوعية عند حدّه الأقصى، وهذا علامة على أن الدراسات أقل من أن تكفي لتقديره.
+
+en: So Pooled used the simpler model, which pools sensitivity and specificity separately. It has no curve or regions.
+tr: Bu yüzden Pooled, duyarlılık ile özgüllüğü ayrı ayrı birleştiren daha basit modeli kullandı. Bu modelde eğri ve bölgeler yoktur.
+ar: لذا استخدم Pooled النموذج الأبسط الذي يدمج الحساسية والنوعية كلًّا على حدة، وليس فيه منحنى ولا مناطق.
+
+en: Sensitivity and specificity were pooled separately, as chosen under Model, so there is no curve and there are no regions.
+tr: “Model” altında seçildiği gibi duyarlılık ve özgüllük ayrı ayrı birleştirildi; bu yüzden eğri ve bölgeler yok.
+ar: دُمجت الحساسية والنوعية كلٌّ على حدة كما اختير ضمن «النموذج»، لذا لا يوجد منحنى ولا مناطق.
+
+en: Read these intervals with caution. The curve and the regions are not drawn.
+tr: Bu aralıkları dikkatle yorumlayın. Eğri ve bölgeler çizilmedi.
+ar: اقرأ هذه الفترات بحذر. لم يُرسم المنحنى ولا المناطق.
+
+en: In every study all people on one side had the same result, so there is nothing for a model to estimate there. That side has an exact interval from all studies together, and the likelihood ratios cannot be worked out.
+tr: Bütün çalışmalarda bir taraftaki herkesin sonucu aynı; orada modelin tahmin edeceği bir şey yok. O taraf için bütün çalışmalardan birlikte kesin (exact) bir aralık verildi; olabilirlik oranları hesaplanamaz.
+ar: في كل الدراسات كانت نتيجة جميع الأشخاص في أحد الجانبين واحدة، فلا شيء يقدّره النموذج هناك. لذلك الجانب فترة ثقة دقيقة من كل الدراسات معًا، ولا يمكن حساب نسب الإمكان.
+
+en: {test} for {condition}: 
+tr: {condition} için {test}: 
+ar: ‏{test} للكشف عن {condition}: 
+
+en: {k} studies with {a} people who had the condition and {b} who did not were pooled.
+tr: Hastalığı olan {a} ve olmayan {b} kişiyi içeren {k} çalışma birleştirildi.
+ar: دُمجت الدراسات وعددها {k}، وتضم {a} من المصابين بالحالة و{b} من غير المصابين.
+
+en: The summary sensitivity was {a} and the summary specificity was {b}.
+tr: Özet duyarlılık {a}, özet özgüllük {b} idi.
+ar: بلغت الحساسية المجمّعة {a} والنوعية المجمّعة {b}.
+
+en: The positive likelihood ratio was {a}, the negative likelihood ratio {b} and the diagnostic odds ratio {c}.
+tr: Pozitif olabilirlik oranı {a}, negatif olabilirlik oranı {b}, tanısal odds oranı {c} idi.
+ar: وبلغت نسبة الإمكان الإيجابية {a}، ونسبة الإمكان السلبية {b}، ونسبة الأرجحية التشخيصية {c}.
+
+en: We used a bivariate random-effects model with an exact binomial likelihood (R package lme4, version {v}).
+tr: Kesin binom olabilirliğine dayanan iki değişkenli rastgele etkiler modeli kullanıldı (R paketi lme4, sürüm {v}).
+ar: استخدمنا نموذجًا ثنائي المتغير للتأثيرات العشوائية باحتمال ذي حدين دقيق (حزمة lme4 في R، الإصدار {v}).
+
+en: We used separate logistic models with a random effect for each study where it could be estimated (R package lme4, version {v}).
+tr: Tahmin edilebildiği yerde her çalışma için rastgele etki içeren ayrı lojistik modeller kullanıldı (R paketi lme4, sürüm {v}).
+ar: استخدمنا نماذج لوجستية منفصلة بتأثير عشوائي لكل دراسة حيثما أمكن تقديره (حزمة lme4 في R، الإصدار {v}).
+
+# ---- the plots and their settings
+
+en: ROC plot
+tr: ROC grafiği
+ar: مخطط ROC
+
+en: ROC plot settings
+tr: ROC grafiği ayarları
+ar: إعدادات مخطط ROC
+
+en: A good test lies near the top left corner: it finds the people who have the condition and raises few false alarms.
+tr: İyi bir test sol üst köşeye yakındır: hastalığı olanları bulur ve az yanlış alarm verir.
+ar: يقع الاختبار الجيد قرب الزاوية العليا اليسرى: يكشف المصابين بالحالة ولا يعطي إلا القليل من الإنذارات الخاطئة.
+
+en: The confidence region shows where the summary point probably lies.
+tr: Güven bölgesi, özet noktanın büyük olasılıkla nerede olduğunu gösterir.
+ar: تُظهر منطقة الثقة أين تقع نقطة الملخص على الأرجح.
+
+en: The prediction region shows where the results of a new study would probably fall.
+tr: Tahmin bölgesi, yeni bir çalışmanın sonuçlarının büyük olasılıkla nereye düşeceğini gösterir.
+ar: تُظهر منطقة التنبؤ أين ستقع نتائج دراسة جديدة على الأرجح.
+
+en: With fewer than 10 studies the prediction region says little, so it is left out. You can turn it on beside the plot.
+tr: 10’dan az çalışmayla tahmin bölgesi pek bir şey söylemez, bu yüzden gösterilmedi. Grafiğin yanından açabilirsiniz.
+ar: مع أقل من 10 دراسات لا تفيد منطقة التنبؤ كثيرًا، لذا لم تُعرض. يمكنك تفعيلها بجانب الرسم.
+
+en: There is no curve and there are no regions here. The Summary tab says why.
+tr: Burada eğri ve bölgeler yok. Nedenini Özet sekmesi açıklar.
+ar: لا يوجد هنا منحنى ولا مناطق، ويوضح تبويب الملخص السبب.
+
+en: TP, FP, FN and TN
+tr: TP, FP, FN ve TN
+ar: ‏TP وFP وFN وTN
+
+en: Estimates and confidence intervals
+tr: Tahminler ve güven aralıkları
+ar: التقديرات وفترات الثقة
+
+en: Specificity under sensitivity
+tr: Özgüllük, duyarlılığın altında
+ar: النوعية تحت الحساسية
+
+en: By sensitivity
+tr: Duyarlılığa göre
+ar: حسب الحساسية
+
+en: By specificity
+tr: Özgüllüğe göre
+ar: حسب النوعية
+
+en: Percentages instead of decimals
+tr: Ondalık sayı yerine yüzde
+ar: نسب مئوية بدل الكسور العشرية
+
+en: Confidence interval lines and circles
+tr: Güven aralığı çizgileri ve daireler
+ar: خطوط فترات الثقة والدوائر
+
+en: Summary result
+tr: Özet sonuç
+ar: النتيجة المجمّعة
+
+en: Summary ROC curve
+tr: Özet ROC eğrisi
+ar: منحنى ROC الملخِّص
+
+en: What the plot shows
+tr: Grafiğin gösterdikleri
+ar: ما يعرضه الرسم
+
+en: Axis and size
+tr: Eksen ve boyut
+ar: المحور والحجم
+
+en: Confidence region
+tr: Güven bölgesi
+ar: منطقة الثقة
+
+en: Prediction region
+tr: Tahmin bölgesi
+ar: منطقة التنبؤ
+
+en: From 10 studies on
+tr: 10 çalışmadan itibaren
+ar: بدءًا من 10 دراسات
+
+en: Always
+tr: Her zaman
+ar: دائمًا
+
+en: Never
+tr: Hiçbir zaman
+ar: أبدًا
+
+en: Larger circles for larger studies
+tr: Büyük çalışmalara büyük daire
+ar: دوائر أكبر للدراسات الأكبر
+
+en: Line of a useless test
+tr: Yararsız testin çizgisi
+ar: خط الاختبار عديم الفائدة
+
+en: Specificity from 1 to 0 on the axis
+tr: Eksende özgüllük, 1’den 0’a
+ar: النوعية على المحور من 1 إلى 0
+
+en: The theme, colours, font and sizes are set beside the forest plot.
+tr: Tema, renkler, yazı tipi ve boyutlar orman grafiğinin yanından ayarlanır.
+ar: تُضبط السمة والألوان والخط والأحجام بجانب مخطط الغابة.
+
+en: The studies, the summary point, the curve and the regions.
+tr: Çalışmalar, özet nokta, eğri ve bölgeler.
+ar: الدراسات ونقطة الملخص والمنحنى والمناطق.
+
+en: Each study, the pooled results and the numbers per 1,000 people as CSV.
+tr: Her çalışma, birleştirilmiş sonuçlar ve 1.000 kişi başına sayılar, CSV olarak.
+ar: كل دراسة والنتائج المجمّعة والأعداد لكل 1000 شخص بصيغة CSV.
+
+# ---- from Convert
+
+en: Add to Analyze
+tr: Analiz sayfasına ekle
+ar: أضف إلى صفحة التحليل
+
+en: Study {n}
+tr: Çalışma {n}
+ar: دراسة {n}
+
+en: 1 study added from Convert
+tr: Dönüştür sayfasından 1 çalışma eklendi
+ar: أُضيفت دراسة واحدة من صفحة التحويل
+
+en: {n} studies added from Convert
+tr: Dönüştür sayfasından {n} çalışma eklendi
+ar: عدد الدراسات المضافة من صفحة التحويل: {n}
+
+# ---- the tour
+
+en: One row per study: people with the condition whom the test found (TP) or missed (FN), and people without it whom it alarmed (FP) or cleared (TN).
+tr: Her çalışma için bir satır: hastalığı olup testin bulduğu (TP) veya kaçırdığı (FN) kişiler; hastalığı olmayıp yanlış alarm alan (FP) veya testi negatif çıkan (TN) kişiler.
+ar: صف لكل دراسة: مصابون كشفهم الاختبار (TP) أو فاتوه (FN)، وغير مصابين أعطاهم إنذارًا خاطئًا (FP) أو برّأهم (TN).
+
+en: Leave the pooling method as it is: Pooled uses the simpler model only when the full one fails. You can also type how common the condition is.
+tr: Birleştirme yöntemini olduğu gibi bırakın: Pooled daha basit modeli yalnızca tam model başarısız olursa kullanır. Hastalığın görülme sıklığını da yazabilirsiniz.
+ar: اترك طريقة الدمج كما هي: لا يستخدم Pooled النموذج الأبسط إلا إذا تعذّر النموذج الكامل. ويمكنك أيضًا كتابة مدى شيوع الحالة.
+
+en: Pooled sensitivity and specificity in plain words, with likelihood ratios and what the results mean for 1,000 people.
+tr: Birleştirilmiş duyarlılık ve özgüllük sade bir dille; olabilirlik oranları ve sonuçların 1.000 kişi için anlamıyla birlikte.
+ar: الحساسية والنوعية المجمّعتان بلغة واضحة، مع نسب الإمكان وما تعنيه النتائج لكل 1000 شخص.
+
+en: The forest plot shows the sensitivity and the specificity of every study. Customise colours, columns and layout beside it.
+tr: Orman grafiği her çalışmanın duyarlılığını ve özgüllüğünü gösterir. Renkleri, sütunları ve düzeni yanında özelleştirin.
+ar: يُظهر مخطط الغابة حساسية كل دراسة ونوعيتها. خصّص الألوان والأعمدة والتخطيط بجانبه.
+
+en: The ROC plot shows each study as a circle, with the summary point and its curve.
+tr: ROC grafiği her çalışmayı bir daire olarak, özet nokta ve eğrisiyle birlikte gösterir.
+ar: يُظهر مخطط ROC كل دراسة على شكل دائرة، مع نقطة الملخص ومنحناها.
+
+en: Each circle is a study. A good test lies near the top left corner. The dashed diagonal is a test that is no better than guessing.
+tr: Her daire bir çalışmadır. İyi bir test sol üst köşeye yakındır. Kesikli köşegen, tahmin etmekten daha iyi olmayan bir testtir.
+ar: كل دائرة دراسة. يقع الاختبار الجيد قرب الزاوية العليا اليسرى. والقطر المتقطع اختبار ليس أفضل من التخمين.
+
+en: The filled circle is the pooled result. This text says what the two regions around it mean.
+tr: Dolu daire birleştirilmiş sonuçtur. Bu metin, çevresindeki iki bölgenin ne anlama geldiğini söyler.
+ar: الدائرة الممتلئة هي النتيجة المجمّعة. ويوضح هذا النص معنى المنطقتين حولها.
+
+en: Show or hide the curve and the regions, name the studies, or turn the axis round. The R script follows every choice.
+tr: Eğriyi ve bölgeleri gösterin veya gizleyin, çalışmaları adlandırın ya da ekseni çevirin. R betiği her seçimi izler.
+ar: أظهر المنحنى والمناطق أو أخفها، أو سمِّ الدراسات، أو اعكس المحور. ويتبع نص R كل اختيار.
+
+en: Here are the results for 1,000 people. Type how common the condition is under Model to see your own setting.
+tr: Sonuçların 1.000 kişi için karşılığı burada. Kendi ortamınızı görmek için hastalığın görülme sıklığını “Model” altında yazın.
+ar: هذه النتائج لكل 1000 شخص. اكتب مدى شيوع الحالة ضمن «النموذج» لترى ما يناسب بيئتك.
+
+# ---- the Learn note and its picture
+
+en: How well does a test find a condition?
+tr: Bir test hastalığı ne kadar iyi bulur?
+ar: ما مدى قدرة الاختبار على كشف الحالة؟
+
+en: These studies ask how well a test finds a condition. Each one gives four numbers. Of the people who have the condition, the test finds some (true positives, TP) and misses others (false negatives, FN). Of the people who do not have it, the test clears some (true negatives, TN) and gives others a false alarm (false positives, FP). Sensitivity is the share of people with the condition who test positive. Specificity is the share of people without it who test negative.
+tr: Bu çalışmalar bir testin hastalığı ne kadar iyi bulduğunu sorar. Her biri dört sayı verir. Hastalığı olanların bir kısmını test bulur (doğru pozitif, TP), bir kısmını kaçırır (yanlış negatif, FN). Hastalığı olmayanların bir kısmında test negatif çıkar (doğru negatif, TN), bir kısmına yanlış alarm verir (yanlış pozitif, FP). Duyarlılık, hastalığı olanlar içinde testi pozitif çıkanların payıdır. Özgüllük, hastalığı olmayanlar içinde testi negatif çıkanların payıdır.
+ar: تسأل هذه الدراسات عن مدى قدرة الاختبار على كشف حالة ما، وتعطي كل دراسة أربعة أعداد. من بين المصابين يكشف الاختبار بعضهم (إيجابي صحيح، TP) ويفوته آخرون (سلبي خاطئ، FN). ومن بين غير المصابين يبرّئ الاختبار بعضهم (سلبي صحيح، TN) ويعطي آخرين إنذارًا خاطئًا (إيجابي خاطئ، FP). الحساسية هي نسبة من كانت نتيجتهم إيجابية بين المصابين، والنوعية هي نسبة من كانت نتيجتهم سلبية بين غير المصابين.
+
+en: The two depend on each other. A stricter cut-off gives fewer false alarms but misses more people. So Pooled uses the bivariate model, which pools both at once and estimates how they move together across the studies. With few studies that model can fail. Pooled then uses a simpler one, and says so.
+tr: İkisi birbirine bağlıdır. Daha katı bir kesim noktası daha az yanlış alarm verir ama daha çok kişiyi kaçırır. Bu yüzden Pooled, ikisini aynı anda birleştiren ve çalışmalar arasında birlikte nasıl değiştiklerini tahmin eden iki değişkenli modeli kullanır. Az çalışmayla bu model başarısız olabilir. O zaman Pooled daha basit bir model kullanır ve bunu söyler.
+ar: تعتمد كل منهما على الأخرى. فالحد الفاصل الأشد يعطي إنذارات خاطئة أقل لكنه يفوّت أشخاصًا أكثر. لذا يستخدم Pooled النموذج ثنائي المتغير الذي يدمجهما معًا ويقدّر كيف تتغيران معًا عبر الدراسات. وقد يتعذّر هذا النموذج مع قلة الدراسات، فيستخدم Pooled نموذجًا أبسط ويخبرك بذلك.
+
+en: What a positive result means for one person also depends on how common the condition is. Where it is rare, more of the positive results are false alarms, even with a good test. That is why the Summary shows what the results mean for 1,000 people.
+tr: Pozitif bir sonucun bir kişi için anlamı, hastalığın ne kadar yaygın olduğuna da bağlıdır. Hastalığın nadir olduğu yerde, test iyi olsa bile pozitif sonuçların daha büyük bir kısmı yanlış alarmdır. Özet sekmesinin sonuçların 1.000 kişi için anlamını göstermesi bu yüzdendir.
+ar: يتوقف معنى النتيجة الإيجابية للشخص الواحد أيضًا على مدى شيوع الحالة. فحيث تكون نادرة تكون نسبة أكبر من النتائج الإيجابية إنذارات خاطئة، حتى مع اختبار جيد. ولهذا يعرض الملخص ما تعنيه النتائج لكل 1000 شخص.
+
+en: What to do: write down the cut-off each study used. If it was the same one, report the summary point with its intervals. If the cut-offs differed, report the curve. Judge how much the studies differ by how far their circles lie apart in the ROC plot, not by I².
+tr: Ne yapmalı: her çalışmanın kullandığı kesim noktasını not edin. Hepsi aynıysa özet noktayı aralıklarıyla bildirin. Kesim noktaları farklıysa eğriyi bildirin. Çalışmaların ne kadar farklı olduğuna I² ile değil, ROC grafiğinde dairelerin birbirinden ne kadar uzak olduğuna bakarak karar verin.
+ar: ما العمل: دوّن الحد الفاصل الذي استخدمته كل دراسة. إن كان واحدًا فاذكر نقطة الملخص مع فتراتها، وإن اختلفت الحدود فاذكر المنحنى. واحكم على اختلاف الدراسات بتباعد دوائرها في مخطط ROC لا بقيمة I².
+
+en: 1 − specificity
+tr: 1 − özgüllük
+ar: ‏1 − النوعية
+
+en: Each circle is a study, larger when it has more people. A perfect test would lie in the top left corner.
+tr: Her daire bir çalışmadır; kişi sayısı arttıkça büyür. Kusursuz bir test sol üst köşede olurdu.
+ar: كل دائرة دراسة، وتكبر كلما زاد عدد أفرادها. ويقع الاختبار المثالي في الزاوية العليا اليسرى.
+
+en: The filled circle is the summary point: a sensitivity of 0.67 and a specificity of 0.84.
+tr: Dolu daire özet noktadır: duyarlılık 0,67, özgüllük 0,84.
+ar: الدائرة الممتلئة هي نقطة الملخص: حساسية 0.67 ونوعية 0.84.
+
+en: The curve shows how sensitivity rises when more false alarms are accepted.
+tr: Eğri, daha çok yanlış alarm kabul edildiğinde duyarlılığın nasıl arttığını gösterir.
+ar: يُظهر المنحنى كيف ترتفع الحساسية عند قبول إنذارات خاطئة أكثر.
+
+en: On the dashed line a test is no better than guessing.
+tr: Kesikli çizgi üzerinde test, tahmin etmekten daha iyi değildir.
+ar: على الخط المتقطع لا يكون الاختبار أفضل من التخمين.
+
+en: Lymphangiography for lymph node metastases in cervical cancer, 17 studies (Scheidler et al., JAMA 1997).
+tr: Rahim ağzı kanserinde lenf nodu metastazları için lenfanjiyografi, 17 çalışma (Scheidler ve ark., JAMA 1997).
+ar: تصوير الأوعية اللمفية للكشف عن نقائل العقد اللمفية في سرطان عنق الرحم، 17 دراسة (Scheidler وزملاؤه، JAMA 1997).

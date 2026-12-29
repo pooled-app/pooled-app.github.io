@@ -167,7 +167,7 @@ translateHome();
   <div class="band kinds">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Ten kinds of data, from two-arm trials to whole networks</h2>
+        <h2>Eleven kinds of data, from two-arm trials to whole networks</h2>
         <p>Pick what your studies report and start with an empty table. Or take the tour: it walks you through the analysis on published data, and puts your own data back when it ends.</p>
       </div>
       <ul class="kind-list" id="kind-list"></ul>
@@ -261,6 +261,7 @@ translateHome();
         <p class="hint">You can paste your data straight into the table: copy it from Excel or Google Sheets, click the first cell and paste.</p>
         <div class="table-wrap scroll"><table class="grid" id="grid"></table></div>
         <p class="hint example-src" id="example-src" data-no-i18n hidden></p>
+        <p class="hint" id="dta-key" hidden>TP: has the condition, and the test is positive. FP: does not have it, but the test is positive. FN: has it, but the test is negative. TN: does not have it, and the test is negative.</p>
         <div class="empty-hint" id="empty-hint" hidden>
           <p>Type your studies into the table, paste them straight from Excel, or upload an Excel or CSV file. To see how Pooled works first, press Example to fill the table with a published meta-analysis.</p>
         </div>
@@ -285,9 +286,10 @@ translateHome();
         <div class="fields">
           <label class="f arm"><span>Experimental group</span><input id="l-e" type="text" autocomplete="off" placeholder="e.g. Drug"></label>
           <label class="f arm"><span>Control group</span><input id="l-c" type="text" autocomplete="off" placeholder="e.g. Placebo"></label>
-          <label class="f wide"><span>Outcome (axis title)</span><input id="l-xlab" type="text" autocomplete="off" placeholder="e.g. All-cause mortality"></label>
-          <label class="f"><span>Left of the null line</span><input id="l-left" type="text" autocomplete="off" placeholder="e.g. Favours drug"></label>
-          <label class="f"><span>Right of the null line</span><input id="l-right" type="text" autocomplete="off" placeholder="e.g. Favours placebo"></label>
+          <label class="f wide"><span id="l-xlab-t">Outcome (axis title)</span><input id="l-xlab" type="text" autocomplete="off" placeholder="e.g. All-cause mortality"></label>
+          <label class="f wide dta-only" hidden><span>Condition it looks for</span><input id="l-cond" type="text" autocomplete="off" placeholder="e.g. lymph node metastases"></label>
+          <label class="f not-dta"><span>Left of the null line</span><input id="l-left" type="text" autocomplete="off" placeholder="e.g. Favours drug"></label>
+          <label class="f not-dta"><span>Right of the null line</span><input id="l-right" type="text" autocomplete="off" placeholder="e.g. Favours placebo"></label>
           <label class="f extra-sub"><span>Subgroup column name</span><input id="l-sub" type="text" autocomplete="off" placeholder="e.g. Study design"></label>
           <label class="f extra-cov"><span>Covariate name</span><input id="l-cov" type="text" autocomplete="off" placeholder="e.g. Publication year"></label>
           <label class="f wide"><span>Plot language</span><select id="s-plotlang"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="ar" lang="ar">العربية</option></select></label>
@@ -299,13 +301,15 @@ translateHome();
         <summary class="card-h"><h2 id="model-h">Model</h2><span class="sum" id="model-sum"></span></summary>
         <p class="hint"><a class="more" href="#learn/models">What do these settings mean?</a> <button class="linkish" type="button" data-tour="model">Show me how</button></p>
         <div class="fields">
-          <label class="f wide"><span>Effect measure</span><select id="s-sm"></select></label>
+          <label class="f wide" id="w-sm"><span>Effect measure</span><select id="s-sm"></select></label>
           <label class="f rate-only" id="w-per"><span>Show rates per</span><select id="s-per"></select></label>
           <label class="f rate-only" id="w-unit"><span>Unit of the time you entered</span><input id="l-unit" type="text" autocomplete="off" placeholder="person-years"></label>
           <label class="f wide" id="w-method"><span>Pooling method</span><select id="s-method"></select></label>
           <label class="f wide net-only" id="w-ref"><span>Reference treatment</span><select id="s-ref"></select></label>
           <label class="f wide net-only" id="w-small"><span>For ranking, smaller values of the outcome are</span><select id="s-small"><option value="desirable">Better (for example pain, deaths)</option><option value="undesirable">Worse (for example quitting smoking, recovery)</option></select></label>
-          <fieldset class="f wide checks-row">
+          <label class="f dta-only" hidden><span>Confidence level</span><select id="s-level"></select></label>
+          <label class="f wide dta-only" hidden><span>How common the condition is, in %</span><input id="l-prev" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 5, 20 (empty: as in the studies)"></label>
+          <fieldset class="f wide checks-row" id="w-models">
             <legend>Models to show</legend>
             <label class="chk"><input type="checkbox" id="c-random" checked> Random effects</label>
             <label class="chk"><input type="checkbox" id="c-common"> Common effect</label>
@@ -331,6 +335,7 @@ translateHome();
         <button role="tab" type="button" id="t-netgraph" aria-controls="p-netgraph" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.4"/><circle cx="18" cy="7" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8.4 7h7.2M7.2 9.1l3.6 6.8M16.8 9.1l-3.6 6.8"/></svg>Network graph</button>
         <button role="tab" type="button" id="t-league" aria-controls="p-league" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg>League table</button>
         <button role="tab" type="button" id="t-split" aria-controls="p-split" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5l3-6 3 12 3-6h2"/></svg>Consistency</button>
+        <button role="tab" type="button" id="t-roc" aria-controls="p-roc" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M4 20C5 10 10 6 20 5"/><circle cx="9" cy="10" r="1.6"/></svg>ROC plot</button>
         <button role="tab" type="button" id="t-code" aria-controls="p-code" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>R script</button>
         <button role="tab" type="button" id="t-export" aria-controls="p-export" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
       </div>
@@ -358,7 +363,7 @@ translateHome();
               <button class="btn sm" type="button" id="b-custom" aria-expanded="true" aria-controls="custom">Customise</button>
             </div>
             <figure class="plate result-plate" id="forest-plate"><div class="plot-host" id="forest-host"></div></figure>
-            <p class="note-links"><a data-note="reading" href="#learn/reading" data-no-i18n></a> <a data-note="pi" href="#learn/pi" data-no-i18n></a></p>
+            <p class="note-links"><a data-note="reading" href="#learn/reading" data-no-i18n></a> <a class="not-dta" data-note="pi" href="#learn/pi" data-no-i18n></a></p>
             <details class="fig" id="fig"><summary><span id="fig-t">Several outcomes in one figure</span> <b class="fig-count" id="fig-count"></b></summary><div class="fig-body" id="fig-body"></div></details>
           </div>
           <aside class="custom" id="custom" aria-label="Forest plot settings"></aside>
@@ -414,6 +419,17 @@ translateHome();
         <div class="net-look" id="split-look" data-no-i18n></div>
         <figure class="plate result-plate"><div class="plot-host" id="split-host"></div></figure>
         <div id="split-text" data-no-i18n></div>
+      </div>
+      <div role="tabpanel" id="p-roc" aria-labelledby="t-roc" class="panel" hidden>
+        <div id="roc-read" class="readout"></div>
+        <p class="note-links"><a data-note="accuracy" href="#learn/accuracy" data-no-i18n></a></p>
+        <div class="plot-bench">
+          <div class="plot-col">
+            <div class="plot-bar"><span class="plot-meta" id="roc-meta"></span></div>
+            <figure class="plate result-plate"><div class="plot-host" id="roc-host"></div></figure>
+          </div>
+          <aside class="custom" id="roc-custom" aria-label="ROC plot settings"></aside>
+        </div>
       </div>
       <div role="tabpanel" id="p-code" aria-labelledby="t-code" class="panel" hidden>
         <div class="code-bar">
@@ -501,23 +517,24 @@ translateHome();
         <li><a href="#learn/cumulative" data-to="cumulative"><span class="tn">18</span><span class="rt">Cumulative meta-analysis</span></a></li>
         <li><a href="#learn/tsa" data-to="tsa"><span class="tn">19</span><span class="rt">Trial sequential analysis</span></a></li>
         <li><a href="#learn/nma" data-to="nma"><span class="tn">20</span><span class="rt">Network meta-analysis</span></a></li>
-        <li><a href="#learn/from-paper" data-to="from-paper"><span class="tn">21</span><span class="rt">Finding results in a paper</span></a></li>
-        <li><a href="#learn/from-graph" data-to="from-graph"><span class="tn">22</span><span class="rt">Reading numbers off a graph</span></a></li>
-        <li><a href="#learn/medians" data-to="medians"><span class="tn">23</span><span class="rt">Medians, standard errors and confidence intervals</span></a></li>
-        <li><a href="#learn/many-studies" data-to="many-studies"><span class="tn">24</span><span class="rt">Converting many studies the same way</span></a></li>
-        <li><a href="#learn/baseline" data-to="baseline"><span class="tn">25</span><span class="rt">Change from baseline</span></a></li>
-        <li><a href="#learn/hazard" data-to="hazard"><span class="tn">26</span><span class="rt">Hazard ratios from papers and curves</span></a></li>
-        <li><a href="#learn/risk-numbers" data-to="risk-numbers"><span class="tn">27</span><span class="rt">Numbers at risk under a curve</span></a></li>
-        <li><a href="#learn/survival-at" data-to="survival-at"><span class="tn">28</span><span class="rt">Survival at one point in time</span></a></li>
-        <li><a href="#learn/several" data-to="several"><span class="tn">29</span><span class="rt">One study, several results</span></a></li>
-        <li><a href="#learn/two-people" data-to="two-people"><span class="tn">30</span><span class="rt">Comparing two people’s extraction</span></a></li>
-        <li><a href="#learn/in-articles" data-to="in-articles"><span class="tn">31</span><span class="rt">Checking a sheet against the articles</span></a></li>
-        <li><a href="#learn/figure-data" data-to="figure-data"><span class="tn">32</span><span class="rt">Choosing what a figure shows</span></a></li>
-        <li><a href="#learn/wording" data-to="wording"><span class="tn">33</span><span class="rt">Wording the result for your article</span></a></li>
+        <li><a href="#learn/accuracy" data-to="accuracy"><span class="tn">21</span><span class="rt">Diagnostic accuracy</span></a></li>
+        <li><a href="#learn/from-paper" data-to="from-paper"><span class="tn">22</span><span class="rt">Finding results in a paper</span></a></li>
+        <li><a href="#learn/from-graph" data-to="from-graph"><span class="tn">23</span><span class="rt">Reading numbers off a graph</span></a></li>
+        <li><a href="#learn/medians" data-to="medians"><span class="tn">24</span><span class="rt">Medians, standard errors and confidence intervals</span></a></li>
+        <li><a href="#learn/many-studies" data-to="many-studies"><span class="tn">25</span><span class="rt">Converting many studies the same way</span></a></li>
+        <li><a href="#learn/baseline" data-to="baseline"><span class="tn">26</span><span class="rt">Change from baseline</span></a></li>
+        <li><a href="#learn/hazard" data-to="hazard"><span class="tn">27</span><span class="rt">Hazard ratios from papers and curves</span></a></li>
+        <li><a href="#learn/risk-numbers" data-to="risk-numbers"><span class="tn">28</span><span class="rt">Numbers at risk under a curve</span></a></li>
+        <li><a href="#learn/survival-at" data-to="survival-at"><span class="tn">29</span><span class="rt">Survival at one point in time</span></a></li>
+        <li><a href="#learn/several" data-to="several"><span class="tn">30</span><span class="rt">One study, several results</span></a></li>
+        <li><a href="#learn/two-people" data-to="two-people"><span class="tn">31</span><span class="rt">Comparing two people’s extraction</span></a></li>
+        <li><a href="#learn/in-articles" data-to="in-articles"><span class="tn">32</span><span class="rt">Checking a sheet against the articles</span></a></li>
+        <li><a href="#learn/figure-data" data-to="figure-data"><span class="tn">33</span><span class="rt">Choosing what a figure shows</span></a></li>
+        <li><a href="#learn/wording" data-to="wording"><span class="tn">34</span><span class="rt">Wording the result for your article</span></a></li>
     </ol>
     <i class="rail-fill" aria-hidden="true"></i>
   </nav>
-  <button class="toc-pill" id="learn-pill" type="button" data-to="learn-toc"><span class="tn" id="learn-pill-n">01</span><span class="pl-of">/ 33</span><span class="pl-t">Contents</span></button>
+  <button class="toc-pill" id="learn-pill" type="button" data-to="learn-toc"><span class="tn" id="learn-pill-n">01</span><span class="pl-of">/ 34</span><span class="pl-t">Contents</span></button>
   <div class="band doc">
     <div class="doc-in">
       <h1 id="learn-h">Learn the numbers on your forest plot</h1>
@@ -561,29 +578,30 @@ translateHome();
           <li><a href="#learn/cumulative" data-to="cumulative"><span class="tn">18</span><span class="tx"><span class="tt">Cumulative meta-analysis</span><span class="td">How did the evidence build up, study by study?</span></span><span class="tm" aria-hidden="true"></span></a></li>
           <li><a href="#learn/tsa" data-to="tsa"><span class="tn">19</span><span class="tx"><span class="tt">Trial sequential analysis</span><span class="td">Is there enough evidence to be conclusive?</span></span><span class="tm" aria-hidden="true"></span></a></li>
           <li><a href="#learn/nma" data-to="nma"><span class="tn">20</span><span class="tx"><span class="tt">Network meta-analysis</span><span class="td">Three or more treatments compared at once.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/accuracy" data-to="accuracy"><span class="tn">21</span><span class="tx"><span class="tt">Diagnostic accuracy</span><span class="td">How well does a test find a condition?</span></span><span class="tm" aria-hidden="true"></span></a></li>
           </ol>
         </div>
         <div class="tg">
           <h2 class="tg-h">From paper to table</h2>
           <ol class="tl">
-          <li><a href="#learn/from-paper" data-to="from-paper"><span class="tn">21</span><span class="tx"><span class="tt">Finding results in a paper</span><span class="td">Tables, sentences and figures, and what to check.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/from-graph" data-to="from-graph"><span class="tn">22</span><span class="tx"><span class="tt">Reading numbers off a graph</span><span class="td">Points, error bars, and how exact a reading is.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/medians" data-to="medians"><span class="tn">23</span><span class="tx"><span class="tt">Medians, standard errors and confidence intervals</span><span class="td">Turning what a paper prints into a mean and SD.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/many-studies" data-to="many-studies"><span class="tn">24</span><span class="tx"><span class="tt">Converting many studies the same way</span><span class="td">The same rule for every row, and which rows to check.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/baseline" data-to="baseline"><span class="tn">25</span><span class="tx"><span class="tt">Change from baseline</span><span class="td">What the correlation r does, and what to do without it.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/hazard" data-to="hazard"><span class="tn">26</span><span class="tx"><span class="tt">Hazard ratios from papers and curves</span><span class="td">Which numbers to trust most.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/risk-numbers" data-to="risk-numbers"><span class="tn">27</span><span class="tx"><span class="tt">Numbers at risk under a curve</span><span class="td">What they add, and how to check what Pooled read.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/survival-at" data-to="survival-at"><span class="tn">28</span><span class="tx"><span class="tt">Survival at one point in time</span><span class="td">Reading any month off a curve, and when not to trust it.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/several" data-to="several"><span class="tn">29</span><span class="tx"><span class="tt">One study, several results</span><span class="td">Time points, extra groups and counting people once.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/two-people" data-to="two-people"><span class="tn">30</span><span class="tx"><span class="tt">Comparing two people’s extraction</span><span class="td">Finding the slips before they reach your analysis.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/in-articles" data-to="in-articles"><span class="tn">31</span><span class="tx"><span class="tt">Checking a sheet against the articles</span><span class="td">Is each number really in the paper?</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/from-paper" data-to="from-paper"><span class="tn">22</span><span class="tx"><span class="tt">Finding results in a paper</span><span class="td">Tables, sentences and figures, and what to check.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/from-graph" data-to="from-graph"><span class="tn">23</span><span class="tx"><span class="tt">Reading numbers off a graph</span><span class="td">Points, error bars, and how exact a reading is.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/medians" data-to="medians"><span class="tn">24</span><span class="tx"><span class="tt">Medians, standard errors and confidence intervals</span><span class="td">Turning what a paper prints into a mean and SD.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/many-studies" data-to="many-studies"><span class="tn">25</span><span class="tx"><span class="tt">Converting many studies the same way</span><span class="td">The same rule for every row, and which rows to check.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/baseline" data-to="baseline"><span class="tn">26</span><span class="tx"><span class="tt">Change from baseline</span><span class="td">What the correlation r does, and what to do without it.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/hazard" data-to="hazard"><span class="tn">27</span><span class="tx"><span class="tt">Hazard ratios from papers and curves</span><span class="td">Which numbers to trust most.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/risk-numbers" data-to="risk-numbers"><span class="tn">28</span><span class="tx"><span class="tt">Numbers at risk under a curve</span><span class="td">What they add, and how to check what Pooled read.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/survival-at" data-to="survival-at"><span class="tn">29</span><span class="tx"><span class="tt">Survival at one point in time</span><span class="td">Reading any month off a curve, and when not to trust it.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/several" data-to="several"><span class="tn">30</span><span class="tx"><span class="tt">One study, several results</span><span class="td">Time points, extra groups and counting people once.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/two-people" data-to="two-people"><span class="tn">31</span><span class="tx"><span class="tt">Comparing two people’s extraction</span><span class="td">Finding the slips before they reach your analysis.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/in-articles" data-to="in-articles"><span class="tn">32</span><span class="tx"><span class="tt">Checking a sheet against the articles</span><span class="td">Is each number really in the paper?</span></span><span class="tm" aria-hidden="true"></span></a></li>
           </ol>
         </div>
         <div class="tg">
           <h2 class="tg-h">Showing the result</h2>
           <ol class="tl">
-          <li><a href="#learn/figure-data" data-to="figure-data"><span class="tn">32</span><span class="tx"><span class="tt">Choosing what a figure shows</span><span class="td">Columns, lines, and several outcomes in one figure.</span></span><span class="tm" aria-hidden="true"></span></a></li>
-          <li><a href="#learn/wording" data-to="wording"><span class="tn">33</span><span class="tx"><span class="tt">Wording the result for your article</span><span class="td">What a confidence interval lets you say.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/figure-data" data-to="figure-data"><span class="tn">33</span><span class="tx"><span class="tt">Choosing what a figure shows</span><span class="td">Columns, lines, and several outcomes in one figure.</span></span><span class="tm" aria-hidden="true"></span></a></li>
+          <li><a href="#learn/wording" data-to="wording"><span class="tn">34</span><span class="tx"><span class="tt">Wording the result for your article</span><span class="td">What a confidence interval lets you say.</span></span><span class="tm" aria-hidden="true"></span></a></li>
           </ol>
         </div>
       </nav>
@@ -720,6 +738,13 @@ translateHome();
         <p>P-scores rank the treatments from 0 to 1; they are the frequentist analogue of SUCRA, and say nothing about the size of the differences, so always read them with the estimates. The league table gives every pair. Network meta-analysis assumes consistency: that direct and indirect evidence agree. Check it with the test between designs and the node-splitting table, and look for clinical reasons if they disagree.</p>
         <p>It also assumes transitivity: apart from the treatments they compare, the trials should be alike, on average, in everything that could change the effect. Ask whether the patients in any one trial could have been in any of the others.</p>
         <p class="do">What to do: compare the trials’ patients, doses and settings before you run the network. Report the estimates with their intervals, not the ranking alone. If the consistency test finds no disagreement, do not take that as proof that the evidence agrees: these tests have little power.</p>
+      </article>
+      <article id="accuracy">
+        <h2>Diagnostic accuracy</h2>
+        <p>These studies ask how well a test finds a condition. Each one gives four numbers. Of the people who have the condition, the test finds some (true positives, TP) and misses others (false negatives, FN). Of the people who do not have it, the test clears some (true negatives, TN) and gives others a false alarm (false positives, FP). Sensitivity is the share of people with the condition who test positive. Specificity is the share of people without it who test negative.</p>
+        <p>The two depend on each other. A stricter cut-off gives fewer false alarms but misses more people. So Pooled uses the bivariate model, which pools both at once and estimates how they move together across the studies. With few studies that model can fail. Pooled then uses a simpler one, and says so.</p>
+        <p>What a positive result means for one person also depends on how common the condition is. Where it is rare, more of the positive results are false alarms, even with a good test. That is why the Summary shows what the results mean for 1,000 people.</p>
+        <p class="do">What to do: write down the cut-off each study used. If it was the same one, report the summary point with its intervals. If the cut-offs differed, report the curve. Judge how much the studies differ by how far their circles lie apart in the ROC plot, not by I².</p>
       </article>
       <article id="from-paper">
         <h2>Finding results in a paper</h2>

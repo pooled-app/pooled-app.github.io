@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Diagnostic accuracy: tests</title>
+<style>body{font:15px/1.5 system-ui;margin:24px}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left}figure{border:1px solid #ddd;display:inline-block;margin:8px}iframe{width:1280px;height:900px;border:0}</style>
+<h1>Diagnostic accuracy: tests</h1><p id="sum">Running…</p><table id="bad"></table><div id="show"></div>
+<script type="module">
+// Tests diagnostic accuracy: the R it writes, its checks and texts, and (with ?r, about a minute) the model against published
+// results, both plots with every setting, and the exported script, in webR. ?r&show also puts the plots on this page.
+let pass = 0; const fails = [], Q = new URLSearchParams(location.search);
+const check = (label, got, want, ok = JSON.stringify(got) === JSON.stringify(want)) => { ok ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
+const has = (label, text, part) => check(label, String(text).includes(part) ? part : text, part);
+const step = async (name, fn) => { try { await fn(); } catch (e) { check(name, `crashed: ${e.message}`, 'no crash'); } };
+const S = await import('../assets/scenarios.js'), D = await import('../assets/dta.js');
+const table = rows => rows.map(r => Object.fromEntries(S.colsOf('dta', {}).map((c, i) => [c.key, r[i]])));
+const LAG = table(S.SCENARIOS.dta.example.rows);
+const model = (over = {}) => ({ ...S.defaultsFor('dta'), scn: 'dta', ...over, plot: { ...S.PLOT_DEFAULTS, ...over.plot }, labels: { ...S.defaultsFor('dta').labels, ...over.labels } });
+const fill = (s, v = {}) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m), fmt = (x, d) => (x == null ? 'NA' : x.toFixed(d));
+const kit = (plot = {}) => ({ t: fill, fmt, esc: s => s, ltr: s => s, plot: { ...S.PLOT_DEFAULTS, ...plot }, copyBox: (a, b) => b, noteLink: () => '' });
+
+await step('files', async () => {
+  const r = await (await fetch('../tools/ggforest/dta.R', { cache: 'reload' })).text();
+  check('the site has the current version of the R file (run tools/ggforest/build.py)', (await import('../assets/ggforest.js')).DTA.trim() === r.trim(), true); check('plain ASCII', /[^\x00-\x7f]/.test(r), false);
+});
+await step('how common the condition is', () => {
+  for (const [typed, want] of [['', []], ['5, 20', [5, 20]], ['5,20', [5, 20]], ['5 20', [5, 20]], ['5%; 12.5%', [5, 12.5]], ['0', null], ['100', null], ['five', null], ['-3', null]]) check(`"${typed}"`, S.prevalences(typed), want);
+});
+await step('the R calls', () => {
+  check('as it starts', [S.dtaCode(model()), S.dtaPeopleCode(model())], ['fit <- dta_fit(dat)', 'dta_people(fit)']);
+  check('chosen', [S.dtaCode(model({ method: 'separate', level: 90 })), S.dtaPeopleCode(model({ prev: '5, 12.5' }))], ['fit <- dta_fit(dat, model = "separate", level = 0.9)', 'dta_people(fit, prevalence = c(0.05, 0.125))']);
+  check('a level that is not offered', S.dtaCode(model({ level: '95); stop(' })), 'fit <- dta_fit(dat)'); check('a method that is not', S.dtaCode(model({ method: 'x")' })), 'fit <- dta_fit(dat)');
+  const s = S.fullScript('dta', LAG, model({ prev: '10' }), null); for (const x of ['install.packages("lme4")', 'dta_fit <- function(', 'dta_people(fit, prevalence = c(0.1))', 'dta_forest(fit', 'dta_roc(fit']) has('script', s, x);
+});
+await step('the checks', () => {
+  const row = v => { const out = []; D.dtaRowChecks(v, 'Ash', fill, k => out.push(k), (kind, m) => out.push(`${kind}: ${m}`)); return out; };
+  check('a good study', row({ tp: 8, fp: 2, fn: 2, tn: 18 }), []); check('nobody tested', row({ tp: 0, fp: 0, fn: 0, tn: 0 }), ['tp']);
+  has('nobody with the condition', row({ tp: 0, fp: 2, fn: 0, tn: 9 }), 'info: Ash has nobody with the condition'); has('nobody without', row({ tp: 3, fp: 0, fn: 1, tn: 0 }), 'info: Ash has nobody without'); has('FP and TN swapped', row({ tp: 8, fp: 18, fn: 2, tn: 2 }), ''); has('worse than guessing', row({ tp: 3, fp: 12, fn: 7, tn: 8 }), 'warn: Ash: here the test does worse');
+  check('one study is not enough', D.dtaTableChecks([{ tp: 1, fp: 1, fn: 1, tn: 1 }], { prev: '' }, fill).length, 1); check('a wrong percentage', D.dtaTableChecks(LAG, { prev: '120' }, fill).length, 1);
+});
+
+if (Q.has('r')) {
+  const N = await import('../assets/engine.js'); await N.startEngine(); await N.ensurePackages(['lme4']);
+  const show = (label, svg) => { if (!Q.has('show')) return; const f = document.createElement('figure'); f.innerHTML = `<figcaption>${label}</figcaption>${svg}`; document.getElementById('show').append(f); };
+  const run = async (rows, over) => { const st = model(over), v = await N.results(`{ ${S.dataFrameCode('dta', rows, st)}; dat <<- dat; ${S.dtaCode(st)}; fit <<- fit; pooled_dta(fit, ${S.dtaPeopleCode(st)}) }`); if (!v.ok) throw new Error(v.error); return { ...v.value, m: st, k: v.value.k }; };
+  const two = x => [x.est, x.lower, x.upper].map(v => v.toFixed(2));
+  // Telomerase in urine for bladder cancer, 10 studies (Glas et al., J Urology 2003; the data are also in R's mada and meta4diag packages).
+  const TEL = table([['Ito', 25, 1, 8, 25], ['Rahat', 17, 3, 4, 11], ['Kavaler', 88, 16, 16, 31], ['Yoshida', 16, 3, 10, 80], ['Ramakumar', 40, 1, 17, 137], ['Landman', 38, 6, 9, 24], ['Kinoshita', 23, 0, 19, 12], ['Gelmini', 27, 2, 6, 18], ['Cheng', 14, 3, 3, 29], ['Cassel', 37, 22, 7, 7]]);
+  let lag;
+  await step('published answers', async () => {
+    lag = await run(LAG); check('Scheidler: the bivariate model', [lag.kind, lag.k, lag.why], ['bivariate', 17, '']);
+    // Plana et al. 2022, https://doi.org/10.1186/s12874-022-01788-2, Table 1: 0.67 [0.61; 0.74], 0.84 [0.76; 0.89], odds ratio 10.64 [5.83; 19.40]
+    check('sensitivity', [lag.sens.est.toFixed(2), lag.sens.upper.toFixed(2)], ['0.67', '0.74']); check('its lower limit, to the last printed digit', Math.abs(lag.sens.lower - 0.61) < 0.01, true); check('specificity', two(lag.spec), ['0.84', '0.76', '0.89']); check('diagnostic odds ratio', two(lag.dor), ['10.64', '5.83', '19.40']);
+    has('the Learn note draws the same summary point', (await (await fetch('../assets/learn-pictures.js')).text()), `SE = ${+Math.log(lag.sens.est / (1 - lag.sens.est)).toFixed(4)}, SP = ${+Math.log(lag.spec.est / (1 - lag.spec.est)).toFixed(4)}`);
+    const tel = await run(TEL, { method: 'full' }); check('Telomerase: 0.77 [0.70; 0.82] and 0.91', [two(tel.sens), tel.spec.est.toFixed(2)], [['0.77', '0.70', '0.82'], '0.91']);
+    const auto = await run(TEL); check('left to choose: the correlation is at its limit, so the simpler model', [auto.kind, auto.why, auto.curve], ['separate', 'correlation', false]);
+  });
+  await step('what must hold for any table', async () => {
+    const p = (await run(LAG, { prev: '10, 50' })).people; check('1,000 people', p.prevalence.map((_, i) => Math.round(p.tp[i] + p.fn[i] + p.fp[i] + p.tn[i])), [1000, 1000]); check('and those with the condition', p.tp.map((x, i) => Math.round(x + p.fn[i])), [100, 500]);
+    check('PPV from the counts', p.ppv.map((x, i) => Math.abs(x - p.tp[i] / (p.tp[i] + p.fp[i])) < 1e-9), [true, true]); check('NPV too', p.npv.map((x, i) => Math.abs(x - p.tn[i] / (p.tn[i] + p.fn[i])) < 1e-9), [true, true]);
+    const turned = await run([...LAG].reverse()); check('the order of the studies does not matter', Math.abs(turned.sens.est - lag.sens.est) < 1e-4 && Math.abs(turned.spec.est - lag.spec.est) < 1e-4, true);
+    const wide = await run(LAG, { level: 99 }); check('99% is wider', wide.sens.lower < lag.sens.lower && wide.sens.upper > lag.sens.upper, true);
+  });
+  await step('few or awkward studies', async () => {
+    const all = await run(table([['A', 10, 3, 0, 20], ['B', 12, 2, 0, 30], ['C', 8, 1, 0, 9]])); check('nobody missed in any study: exact, without ratios', [all.exact, all.sens.est, all.lr_neg.est], [['sens'], 1, null]); has('and it says so', D.dtaSummary(all, kit()), 'exact interval');
+    const pair = await run(LAG.slice(0, 2)); check('two studies run', pair.k, 2); has('few studies are named', D.dtaSummary(pair, kit()), 'Few studies'); const none = await run([...LAG.slice(0, 6), ...table([['D', 0, 2, 0, 19]])]); check('a study with nobody ill counts for specificity', [none.k, none.studies.sens.est.at(-1), none.studies.spec.n.at(-1)], [7, null, 21]);
+    for (const f of [all, pair, none]) { check('no holes in the text', /undefined|NaN|\{\w+\}/.exec(D.dtaSummary(f, kit()) + D.rocText(f, kit()) + D.dtaCSV(f))?.[0] ?? '', ''); for (const code of [S.dtaForestCode(f.m), S.dtaRocCode(f.m)]) { await N.results(`{ ${S.dataFrameCode('dta', f === all ? table([['A', 10, 3, 0, 20], ['B', 12, 2, 0, 30], ['C', 8, 1, 0, 9]]) : f === pair ? LAG.slice(0, 2) : [...LAG.slice(0, 6), ...table([['D', 0, 2, 0, 19]])], f.m)}; dat <<- dat; ${S.dtaCode(f.m)}; fit <<- fit; 1 }`); const r = await N.forestSVG(code); check(`${f.k} studies, ${code.slice(0, 10)}`, r.ok ? '' : r.error, ''); if (r.ok) show(`${f.k} studies`, r.value); } }
+  });
+  await step('the plots', async () => {
+    const sub = LAG.map((r, i) => ({ ...r, subgroup: i % 2 ? 'Second' : 'First' })), size = {};
+    await run(LAG);
+    const LOOKS = [['as it starts', {}], ['stacked', { dta_stacked: true }], ['numbers only', { dta_counts: false, dta_percent: true, digits: 3 }], ['bare', { dta_counts: false, dta_estimates: false, dta_curve: false, dta_conf: false, dta_pred: 'no', dta_chance: false, dta_by_size: false }], ['named, turned round', { dta_names: true, dta_reversed: true, dta_pred: 'yes', dta_sort: 'sens', dta_width: 18 }], ['Turkish, serif', { plot_lang: 'tr', font: 'serif', fontsize: 16 }], ['Arabic', { plot_lang: 'ar', dta_sort: 'name' }], ['large', { fontsize: 20, dta_width: 20, plotwidth: 16 }], ['small', { fontsize: 7, dta_width: 8, plotwidth: 4 }],
+      ...Object.keys(S.THEMES).map(k => [`theme ${k}`, S.THEMES[k].plot])];
+    for (const [name, plot] of LOOKS) for (const [kind, code] of [['forest', S.dtaForestCode], ['roc', S.dtaRocCode]]) {
+      const c = code(model({ plot })), r = await N.forestSVG(c), label = `${name}: ${kind}`; check(label, r.ok ? '' : r.error, ''); if (!r.ok) continue; show(label, r.value); size[label] = r.size;
+      const ink = (await N.results(`pooled_ink(pooled_svg(${JSON.stringify(c)}, ${r.size.w}, ${r.size.h}), ${r.size.w}, ${r.size.h})`)).value; check(`${label}: nothing past the edges`, ink, '0 or more on every side', Object.values(ink).length === 4 && Object.values(ink).every(x => x >= 0));
+    }
+    check('stacked is taller', size['stacked: forest'].h > size['as it starts: forest'].h, true);
+    for (const code of [S.dtaForestCode(model()), S.dtaRocCode(model({ plot: { plot_lang: 'ar' } }))]) { const p = await N.plotPDF(code, 7, 7); check('as PDF', p.ok ? new TextDecoder().decode(p.bytes.slice(0, 5)) : p.error, '%PDF-'); }
+    const st = model({ use_sub: true, labels: { sub: 'Decade' } }), f = await N.results(`{ ${S.dataFrameCode('dta', sub, st)}; dat <<- dat; ${S.dtaCode(st)}; fit <<- fit; 1 }`); check('subgroups fit', f.ok, true); const r = await N.forestSVG(S.dtaRocCode(st)); check('subgroups in the ROC plot', r.ok ? ['First', 'Second'].map(x => r.value.includes(`>${x}`)) : r.error, [true, true]); if (r.ok) show('subgroups', r.value);
+  });
+  await step('the script', async () => {
+    for (const lang of ['en', 'tr', 'ar']) { const s = S.fullScript('dta', LAG, model({ prev: '10', plot: { plot_lang: lang } }), null).replace(/^dta_(forest|roc)\(/gm, 'invisible(dta_$1(').replace(/^(invisible\(dta_.*)$/gm, '$1)');
+      const r = await N.results(`{ e <- new.env(); grDevices::pdf(NULL); on.exit(grDevices::dev.off()); utils::capture.output(eval(parse(text = ${JSON.stringify(s)}), envir = e)); p <- e$fit$pooled; list(sens = p["sens", 1], dor = p["dor", 1]) }`); check(`${lang}: runs and gives the same`, r.ok ? [[r.value.sens].flat()[0].toFixed(4), [r.value.dor].flat()[0].toFixed(2)] : r.error, [lag.sens.est.toFixed(4), '10.64']); }
+  });
+}
+window.pageResult = { pass, fails };
+document.getElementById('sum').textContent = `${pass} passed, ${fails.length} failed. DONE`;
+document.getElementById('bad').innerHTML = fails.map(f => `<tr>${f.map(x => `<td>${String(x).replace(/</g, '&lt;').slice(0, 600)}</td>`).join('')}</tr>`).join('');
+</script>
+</html>

@@ -85,10 +85,10 @@ await step('pictures', async () => {
   check('visitors cannot call it', (await as(null, 'select public.figure_room()')).error, '42501');
 });
 await step('the types of a saved analysis', async () => {
-  const save = type => as(B, "insert into public.analyses (title, type, doc) values ('One', $1, '{}')", [type]), all = async () => { const out = []; for (const x of ['binary', 'netbin', 'netcont', 'cor', 'rate', 'inc', 'unknown']) { const r = await save(x); out.push(r.error || r); } return out; };
-  check('every type of analysis can be saved, an unknown type cannot', await all(), [1, 1, 1, 1, 1, 1, '23514']);
+  const save = type => as(B, "insert into public.analyses (title, type, doc) values ('One', $1, '{}')", [type]), all = async () => { const out = []; for (const x of ['binary', 'netbin', 'netcont', 'cor', 'rate', 'inc', 'dta', 'unknown']) { const r = await save(x); out.push(r.error || r); } return out; };
+  check('every type of analysis can be saved, an unknown type cannot', await all(), [1, 1, 1, 1, 1, 1, 1, '23514']);
   await db.exec("delete from public.analyses; alter table public.analyses drop constraint analyses_type_check, add constraint analyses_type_check check (type in ('binary', 'continuous', 'proportion', 'mean', 'generic'))");
-  await db.exec(await file('../supabase/schema.sql')); check('also in a database made earlier, once the script is run again', await all(), [1, 1, 1, 1, 1, 1, '23514']);
+  await db.exec(await file('../supabase/schema.sql')); check('also in a database made earlier, once the script is run again', await all(), [1, 1, 1, 1, 1, 1, 1, '23514']);
 });
 await step('who sees a saved analysis, and how many fit', async () => {
   await db.exec('delete from public.analyses'); const save = who => as(who, "insert into public.analyses (title, type, doc) values ('Mine', 'binary', '{}')");

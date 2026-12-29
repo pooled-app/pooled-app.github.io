@@ -27,7 +27,9 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/dta.js`, `tools/ggforest/dta.R` | Diagnostic accuracy: its results, checks and plot settings, and the R functions for the model and its two plots. `tests/dta.html` checks them; add `?r&cdn=1` for the part in R. |
 | `assets/stats.js` | The Statistics page's tests: how a table of people is read, what stops a test, and the R of each test, plot and script. No page code. |
 | `assets/stats-text.js`, `assets/stats-examples.js` | What each result says in words and tables, and the published examples. |
-| `assets/stats-page.js` | The Statistics page (`#stats`, `#stats/t2`): the table, the list of tests, the choices, the result and its downloads. |
+| `assets/stats-sheet.js` | The Statistics page's sheet: the table people type in, paste into and undo. Also the table itself (`fromRows`, `put`, `columnsOf`), without page code. |
+| `assets/stats-column.js` | The window of one column on that sheet: its name, kind, the meaning and order of its answers, and missing codes. |
+| `assets/stats-page.js` | The Statistics page (`#stats`, `#stats/t2`): its two sides, the list of tests, the choices, the result and its downloads. |
 | `assets/more.js` | The *More analyses* tab: subgroups, meta-regression, trim-and-fill, cumulative meta-analysis, trial sequential analysis, and the Baujat, Galbraith and L’Abbé plots. |
 | `assets/article.js` | The *Interpretation for your article* texts: one short paragraph for each analysis, saying only what the numbers support. |
 | `assets/tour.js` | What runs a guided tour: the card, the highlight, the steps, waiting for R. |
@@ -102,7 +104,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `tests/paper.html` | Checks the reader on about 240 made-up examples and some 2,900 generated ways of writing a result. |
 | `tests/checks.html` | Checks each of the ten checks with made-up tables: ones it must flag, and near misses it must not. |
 | `tests/export.html` | Checks the exported files on made-up tables. Add `?r` to run the exported script in R and compare it with `meta` called by hand. |
-| `tests/stats.html` | The Statistics page: reading tables, what stops a test, the page, and the plan. Add `?r&cdn=1` to run every test, plot and script in R (about a minute) against numbers checked with jamovi's package and published results. |
+| `tests/stats.html` | The Statistics page: reading tables, typing on the sheet, a column's window, what stops a test, the two sides, and the plan. Add `?r&cdn=1` to run every test, plot and script in R (about a minute) against numbers checked with jamovi's package and published results. |
 | `tests/ggforest.html` | Checks the ggplot2 style and the several-outcome figure. Add `?r` to compare every number it draws with what `meta` reports (about two minutes; the figure needs the network for `patchwork`), and `?r&show` to see the plots. |
 | `tests/plots.html` | Draws the forest plot in every layout and data type, in Turkish and Arabic too, and checks that nothing overlaps, runs off the page or loses its axis numbers. Run it with `?cdn` as well: that loads R from the public server, as the live site does, and the local copy can hide faults there (it hid cut-short fonts once). `?show` keeps the plots on the page. |
 | `tests/patients.html` | Checks the rebuilt patients and the Cox model against trials whose patients are known. |
@@ -252,8 +254,11 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 ## The Statistics page
 
 - **One page, one list:** a new test is one entry in `TESTS` (`stats.js`), its R in `body`, its plots in `kindsOf`, its words in `stats-text.js`, and its example in `EG` and its line in `LEAD` (`stats-page.js`).
+- **Two sides:** the sheet or the test's choices, and the results, which stay in sight. The line between them moves from 35% to 65%, and either side can take the whole page. Under 900 px they are three tabs: Data, Test, Results.
+- **The sheet** (`stats-sheet.js`): a table is never changed in place. Each change makes a new one that shares the columns that stayed the same, so undo is a list of tables (50 steps) and only a changed column is read again. Only the rows in sight are drawn. A row left out (`out`) stays on the sheet and is in no test, script or file.
+- **Four kinds of columns** (`column` in `stats.js`): `number` (Continuous), `ordinal`, `group` (Nominal) and `id`. Names, dates and values that are all different become `id`, which no test offers and Table 1 leaves out. Labels, order and missing codes belong to the column and stay when a newer file has a column of the same name (`carry`). A rank test also takes an ordinal column of plain numbers, such as a pain score.
 - **One R body:** the page and the downloaded script run the same code, so they cannot disagree. Names go into it only through `q()`, which escapes them.
-- **People's rows** stay in memory: never in `localStorage`, an account, the counting or the script. Signing in or out clears them (`switchOwner` in `app.js`).
+- **People's rows** stay in memory, and so do the steps of undo, which *Remove it now* empties too: never in `localStorage`, an account, the counting or the script. Signing in or out clears them (`switchOwner` in `app.js`).
 - **Choices that differ from jamovi:** Welch is the default for the t test and ANOVA; Levene is around the median; Dunn is adjusted by Holm; the Wilcoxon tests use the classic normal approximation when there are ties, which R changed in 4.6.
 - **Licences:** jamovi is AGPL and its package `jmv` GPL. Nothing is copied from them; `jmv` was only used to compare numbers.
 - **The text for the article** (`out.article` in `stats-text.js`): the finding with its size, interval and test; then the values; then what the interval still allows for, and any assumption that failed. It never says "significant", "no difference" or a judging word without the limit it uses, and it doesn't describe the plot. In Turkish and Arabic no ending may be glued to the user's own words.

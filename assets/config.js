@@ -3,8 +3,8 @@
 // touches real accounts, and it wears an amber STAGING label. When Pooled gets a web address of its own, add it here first.
 export const LIVE = location.hostname === 'pooled-app.github.io';
 if (!LIVE) {
-  const s = document.createElement('style');   // not in the page's text, so nothing has to be translated
-  s.textContent = 'body::after{content:"STAGING";position:fixed;inset-block-end:12px;inset-inline-start:12px;z-index:99;padding:5px 10px;border-radius:999px;background:#ffb020;color:#241600;font:600 11px/1 system-ui,sans-serif;letter-spacing:.08em;pointer-events:none}@media print{body::after{display:none}}';
+  const s = document.createElement('style');   // not in the page's text, so nothing has to be translated. On Statistics it stands at the other side, off the table
+  s.textContent = 'body::after{content:"STAGING";position:fixed;inset-block-end:12px;inset-inline-start:12px;z-index:99;padding:5px 10px;border-radius:999px;background:#ffb020;color:#241600;font:600 11px/1 system-ui,sans-serif;letter-spacing:.08em;pointer-events:none}body:has(.view[data-view=stats]:not([hidden]))::after,body:has(.view[data-view=stats]:not([hidden])) #test-plan{inset-inline:auto 12px}@media print{body::after{display:none}}';
   document.head.append(s);
 }
 

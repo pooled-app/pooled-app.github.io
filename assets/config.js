@@ -20,7 +20,7 @@ export const [SUPABASE_URL, SUPABASE_KEY] = LIVE
 
 // Counting visitors (assets/count.js), on the live site only: the address of the counting service and Pooled's number there.
 // Both are public. While either is empty nothing is counted. The address must also be in the rule at the top of index.html.
-export const COUNT_URL = 'https://gateway.umami.is/api/send', COUNT_ID = '';
+export const COUNT_URL = 'https://gateway.umami.is/api/send', COUNT_ID = 'b8c93f3a-d5c4-458b-a726-a7194602a45f';
 
 // Show "Continue with Google" only after Google is set up under Supabase › Authentication › Sign In / Providers.
 // It is not set up for pooled-staging: on a copy, use an email address and a password.

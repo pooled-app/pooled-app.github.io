@@ -75,6 +75,7 @@ translateHome();
       <a href="#convert" data-nav="convert">Convert</a>
       <a href="#graph" data-nav="graph"><span class="nav-l">Graph Reader</span><span class="nav-s">Graph</span></a>
       <a href="#compare" data-nav="compare">Compare</a>
+      <a href="#stats" data-nav="stats"><span class="nav-l">Statistics</span><span class="nav-s">Stats</span></a>
       <a href="#learn" data-nav="learn">Learn</a>
       <a href="#about" data-nav="about">About</a>
     </nav>
@@ -490,6 +491,14 @@ translateHome();
     <p class="lede">Two people extract the same studies, each in their own file. Open both files, and Pooled shows every value that differs.</p>
     <p class="cv-tours" id="tours-compare" data-no-i18n></p>
     <div id="cp-host"></div>
+  </div>
+</section>
+
+<section class="view" data-view="stats" aria-labelledby="stats-h" hidden>
+  <div class="band cv-band">
+    <h1 id="stats-h">Statistics</h1>
+    <p class="lede">The everyday tests for a study of your own: pick a test, and Pooled gives the result, a plot, a sentence for your article and the R script.</p>
+    <div id="st-host"></div>
   </div>
 </section>
 
@@ -948,6 +957,7 @@ translateHome();
 
       <h2>Without an account</h2>
       <p>The analysis runs in R inside your browser. Your table, settings and plots are not sent to any server. A draft is kept on this device so a reload does not lose your work; clearing your browser’s site data removes it. Papers you open on the Convert page also stay on this device, until you remove them there. So do figures, unless you save a project to your account.</p>
+      <p>The table of people you open on the Statistics page is not kept anywhere, not even on this device: it is gone when you close or reload the page.</p>
 
       <h2>With an account</h2>
       <p>We store your email address, your password in hashed form (never readable, even by us), the analyses and projects you choose to save to your account, and your plan. What you do not save stays only in your browser, where each account has its own My Data, Analyze page and calculators.</p>
@@ -978,7 +988,7 @@ translateHome();
   <div class="foot-in">
     <span class="brand small"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</span>
     <p>Statistics by the meta package for R. R in the browser by webR.</p>
-    <nav aria-label="Footer"><a href="#analyze">Analyze</a><a href="#convert">Convert</a><a href="#data" data-for="in">My Data</a><a href="#graph">Graph Reader</a><a href="#compare">Extraction Comparison</a><a href="#learn">Learn</a><a href="#about">About</a><a href="#feedback" data-for="in">Feedback</a><a href="#privacy">Privacy</a></nav>
+    <nav aria-label="Footer"><a href="#analyze">Analyze</a><a href="#convert">Convert</a><a href="#data" data-for="in">My Data</a><a href="#graph">Graph Reader</a><a href="#compare">Extraction Comparison</a><a href="#stats">Statistics</a><a href="#learn">Learn</a><a href="#about">About</a><a href="#feedback" data-for="in">Feedback</a><a href="#privacy">Privacy</a></nav>
     <nav class="foot-guides" id="foot-guides" aria-label="Guides"><a href="/hazard-ratio-from-kaplan-meier-curve/">Hazard ratio from a survival curve</a><a href="/median-iqr-to-mean-sd/">Median to mean and SD</a><a href="/forest-plot-maker/">Forest plot maker</a><a href="/network-meta-analysis/">Network meta-analysis online</a><a href="/graph-digitizer/">Graph digitizer</a><a href="/trial-sequential-analysis/">Trial sequential analysis</a></nav>
   </div>
 </footer>

@@ -68,6 +68,8 @@ export default {
  "My analyses": "Analizlerim",
  "Sign in or create an account": "Giriş yapın veya hesap oluşturun",
  "Profile": "Profil",
+ "Statistics": "İstatistik",
+ "Stats": "Testler",
  "Trial sequential analysis": "Ardışık deneme analizi",
  "Eleven kinds of data, from two-arm trials to whole networks": "On bir tür veri, iki kollu denemelerden tüm ağlara kadar",
  "Subgroups, meta-regression, trim-and-fill, cumulative and trial sequential analysis": "Alt gruplar, meta-regresyon, kırp-ve-doldur, kümülatif ve ardışık deneme analizi",

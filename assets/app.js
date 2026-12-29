@@ -245,8 +245,8 @@ const drawn = () => ({ ...ran(), plot: st.plot, scn: st.scn });
 const rows = () => st.data[st.scn];
 
 // ---------------------------------------------------------------- router
-const VIEWS = ['home', 'analyze', 'convert', 'data', 'graph', 'compare', 'learn', 'about', 'library', 'profile', 'feedback', 'privacy'];
-const viewTitle = v => v === 'home' ? t('Pooled: meta-analysis in your browser') : `${t({ data: 'My Data', graph: 'Graph Reader', compare: 'Extraction Comparison', library: 'My analyses', profile: 'Profile', privacy: 'Privacy' }[v] || v[0].toUpperCase() + v.slice(1))} · Pooled`;
+const VIEWS = ['home', 'analyze', 'convert', 'data', 'graph', 'compare', 'stats', 'learn', 'about', 'library', 'profile', 'feedback', 'privacy'];
+const viewTitle = v => v === 'home' ? t('Pooled: meta-analysis in your browser') : `${t({ data: 'My Data', graph: 'Graph Reader', compare: 'Extraction Comparison', stats: 'Statistics', library: 'My analyses', profile: 'Profile', privacy: 'Privacy' }[v] || v[0].toUpperCase() + v.slice(1))} · Pooled`;
 // A Learn note has its own address, #learn/funnel, and its own title.
 const noteAt = () => { const [h, id] = location.hash.slice(1).split('/'); return h === 'learn' && id ? document.querySelector(`.doc article[id="${CSS.escape(id)}"]`) : null; };
 function pageTitle() {
@@ -278,6 +278,7 @@ function route(e) {
   if (view === 'data') showData();
   if (view === 'graph') showGraph(part);
   if (view === 'compare') showCompare();
+  if (view === 'stats') showStats(part);
   if (view === 'analyze' && SCENARIOS[part]) { history.replaceState(history.state, '', '#analyze'); openType(part, key === 'example'); }   // #analyze/netbin/example, from the pages in tools/guides
   countPage(view === 'home' ? '' : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
   if (view === 'analyze') { startEngine().catch(() => {}); if (ranWith === null && running === null) begin(); requestAnimationFrame(showActiveTab); }
@@ -310,9 +311,9 @@ function switchOwner() {
   saveNow(); owner = now; if (!was) Own.bring(owner);
   st = loadSaved(Own.analyzeStore(owner).read()) || freshState(); showState();
   extractor = comparer = null; for (const id of ['extract', 'cp-host']) $(id).replaceWith($(id).cloneNode(false));
-  restartConvert(); if (was) grapher?.then(x => x?.clear()); project?.then(x => x?.switched());
+  restartConvert(); if (was) { grapher?.then(x => x?.clear()); stats?.then(x => x?.clear()); } project?.then(x => x?.switched());
   const open = v => !document.querySelector(`[data-view=${v}]`).hidden;
-  if (open('data')) showData(); if (open('compare')) showCompare(); if (open('graph') && !was) showGraph();
+  if (open('data')) showData(); if (open('compare')) showCompare(); if (open('graph') && !was) showGraph(); if (open('stats') && was) showStats(location.hash.split('/')[1]);
 }
 // Saved projects (project-page.js): the extraction table and its figures in the account. Loaded with the table.
 let project = null;
@@ -338,6 +339,15 @@ function showGraph(key) {
   })).catch(() => { grapher = null; $('gr-host').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   grapher.then(x => x?.show(key));
 }
+// The Statistics page (stats-page.js): everyday tests on a table with one row for each person, or on a paper's numbers. The table is kept only in memory.
+let stats = null;
+function showStats(id) {
+  startEngine().catch(() => {});
+  stats ??= import('./stats-page.js').then(m => m.initStats({ host: $('st-host'), t, lang: getLang, icon: ICON, save: saveFile, copy: copyText, toast, run: runR, packages: ensurePackages, svg: plotSVG, mount: mountSVG, download: downloadPlot, engine: engineState, highlight: highlightR, allow, paidMark }))
+    .catch(() => { stats = null; $('st-host').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
+  stats.then(x => x?.show(id));
+}
+onLang.push(() => stats?.then(x => x?.redraw()));
 // The My Data page: the extraction table.
 function showData() {
   const out = signedOut(), gate = $('data-gate'); gate.hidden = !out; $('data-in').hidden = out; gate.innerHTML = out ? dataGate(Own.hasUnowned()) : ''; if (out) return;

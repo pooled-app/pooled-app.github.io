@@ -68,6 +68,8 @@ export default {
  "My analyses": "تحليلاتي",
  "Sign in or create an account": "سجّل الدخول أو أنشئ حسابًا",
  "Profile": "الملف الشخصي",
+ "Statistics": "الإحصاء",
+ "Stats": "إحصاء",
  "Trial sequential analysis": "تحليل التجارب المتتابعة",
  "Eleven kinds of data, from two-arm trials to whole networks": "أحد عشر نوعًا من البيانات، من التجارب ذات الذراعين إلى الشبكات الكاملة",
  "Subgroups, meta-regression, trim-and-fill, cumulative and trial sequential analysis": "المجموعات الفرعية، والانحدار التلوي، والتشذيب والملء، والتحليل التراكمي، وتحليل التجارب المتتابعة",

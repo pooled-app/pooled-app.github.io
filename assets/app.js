@@ -430,12 +430,11 @@ if ('IntersectionObserver' in window) {
 }
 // The film on the home page: assets/promo/<language>-<wide or tall>.mp4, with a picture of the same name. It plays, without sound,
 // while it is on the screen, unless the visitor paused it, asked for less motion or is saving data.
-const FILMS = ['en'];   // languages that have a film of their own; the others get the English one
 const film = $('film'), tallFilm = matchMedia('(max-width:700px)');
 let filmOn = false, filmHeld = matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
 const playFilm = () => { if (filmOn && !filmHeld) film.play().catch(() => {}); };
 function setFilm() {
-  const name = `assets/promo/${FILMS.includes(getLang()) ? getLang() : 'en'}-${tallFilm.matches ? 'tall' : 'wide'}`;
+  const name = `assets/promo/${getLang()}-${tallFilm.matches ? 'tall' : 'wide'}`;
   if (film.getAttribute('src') === `${name}.mp4`) return;
   film.poster = `${name}.jpg`; film.src = `${name}.mp4`; playFilm();
 }

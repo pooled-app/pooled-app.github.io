@@ -43,7 +43,7 @@ await step('what the page may load', async () => {   // the rule at the top of i
 });
 await step('the film on the home page', async () => {
   const film = () => $('#film');
-  for (const [lang, width, name] of [['en', 1280, 'en-wide'], ['en', 390, 'en-tall'], ['ar', 1280, 'en-wide'], ['tr', 390, 'en-tall']]) {
+  for (const [lang, width, name] of [['en', 1280, 'en-wide'], ['en', 390, 'en-tall'], ['ar', 1280, 'ar-wide'], ['tr', 390, 'tr-tall']]) {
     await open('', lang, width); check(`${lang} at ${width}px`, [film().getAttribute('src'), film().getAttribute('poster')], [`assets/promo/${name}.mp4`, `assets/promo/${name}.jpg`]);
     check('it is silent, and its files are there', [film().muted, ...await Promise.all([film().src, film().poster].map(u => fetch(u, { method: 'HEAD' }).then(r => r.ok)))], [true, true, true]);
     check('it is not wider than the page', D.documentElement.scrollWidth <= width, true);

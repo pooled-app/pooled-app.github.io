@@ -394,7 +394,7 @@ export const typed = st => CARDS.some(c => {
     || (Array.isArray(rows) && rows.some(r => [r?.s, ...Object.values(r?.c || {})].some(x => typeof x === 'string' && x.trim())));
 });
 // maxRows: how many rows the table for many studies holds.
-export function initConvert({ host, t, copy, runR, store, note = () => '', save: saveFile = () => {}, maxRows }) {
+export function initConvert({ host, t, copy, runR, store, note = () => '', save: saveFile = () => {}, opened = () => {}, maxRows }) {
   const T = (s, vars) => esc(t(s, vars && Object.fromEntries(Object.entries(vars).map(([k, x]) => [k, Array.isArray(x) ? t(x[0]) : x]))));
   const $ = s => host.querySelector(s), { mark, list } = abbreviations(t); abbrTips(host, list);
   let st = {}; try { st = store.read() || {}; } catch { /* nothing saved */ }
@@ -528,7 +528,7 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
   // ---- events
   const markAll = () => allBoxes(card, rawOf(card)).forEach(b => done.add(b[0]));
   const go = id => {
-    card = CARDS.find(c => c.id === id) || card; many.quiet(); done.clear(); markAll(); save(); drawCard();
+    card = CARDS.find(c => c.id === id) || card; many.quiet(); done.clear(); markAll(); save(); drawCard(); opened(card.id);
     if ($('.cv-card').getBoundingClientRect().top < 70) $('.cv-main').scrollIntoView();   // 70: under the site's header
   };
   const redraw = focus => { save(); drawCard(); $(focus)?.focus(); };

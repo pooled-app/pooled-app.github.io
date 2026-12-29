@@ -28,7 +28,7 @@
      'unsafe-eval' is there because R (webR) does not start without it. No code of Pooled uses eval.
      Changed one of the scripts written in this page, or a library's version? Its code here (sha256-…, or sha384-… in the importmap) has to change too:
      tests/pages.html says which one and prints the new code. README, "What the page may load". -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-trFzQzd4GeDed/FqB0vGGsc9h+5g0ydRSPSD3pnU57s=' 'sha256-hHLZthNkGbc7/m+GGzlhVzeE1wVBkpNxiDimpzRh+Jo=' 'sha256-d8EAnP63zu7Qlqt8T4kxavIMuMim552kHIIH78zvEK8=' 'unsafe-eval' blob: https://cdn.jsdelivr.net/npm/webr@0.6.1/ https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/; worker-src 'self' blob:; connect-src 'self' blob: data: https://oymkrqhxyznjfiyuolie.supabase.co https://shcejmiyvbmicbkrnukf.supabase.co https://cdn.jsdelivr.net https://repo.r-wasm.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-trFzQzd4GeDed/FqB0vGGsc9h+5g0ydRSPSD3pnU57s=' 'sha256-hHLZthNkGbc7/m+GGzlhVzeE1wVBkpNxiDimpzRh+Jo=' 'sha256-d8EAnP63zu7Qlqt8T4kxavIMuMim552kHIIH78zvEK8=' 'unsafe-eval' blob: https://cdn.jsdelivr.net/npm/webr@0.6.1/ https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/; worker-src 'self' blob:; connect-src 'self' blob: data: https://oymkrqhxyznjfiyuolie.supabase.co https://shcejmiyvbmicbkrnukf.supabase.co https://cdn.jsdelivr.net https://repo.r-wasm.org https://gateway.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' blob: data:; media-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'">
 <script type="importmap">
 {"integrity": {
   "https://cdn.jsdelivr.net/npm/webr@0.6.1/dist/webr.js": "sha384-hVVb9SM9V0PokFivGXRjnKUepaCT0IW0RBVRKPkFvufM1tpmwWyaPzS8w3b9nfza",
@@ -927,8 +927,14 @@ translateHome();
       <p>If you sign in with Google, Google tells us your email address and name. We do not get your Google password or access to anything else in your Google account.</p>
       <p>When you send a message from the Feedback page, it goes with your email address to our mailbox at Google (Gmail). Resend, a mail service, carries it there and keeps a copy for 30 days. Our database notes only that you sent one and when, to limit how many can be sent. Deleting your account does not delete messages you have sent; write to us and we will delete them.</p>
 
+      <h2>Counting visits</h2>
+      <p>To learn which tools people use, this site counts the pages opened, the steps of starting R and the downloads by file type. With each count goes the language of the page, the kind of browser and device, the website you came from, and roughly where you are (country and city). Your data, file names, account and email address are never part of it.</p>
+      <p>The counts are kept in the European Union for six months by Umami, a counting service. Umami sees your IP address when a count arrives. It uses the address to work out the place, and to make a code that recognises the same browser until the end of the week. The address is not kept with the counts, but Umami may keep it for a time in its security records.</p>
+      <p>If your browser asks websites not to track you, nothing is counted. You can also switch it off here, for this browser:</p>
+      <label class="chk"><input type="checkbox" id="count-me"> Count my visits</label>
+
       <h2>What we do not do</h2>
-      <p>No advertising, no tracking or analytics scripts, and we do not sell or share your data. Pooled sets no cookies; your session and preferences are kept in your browser’s local storage.</p>
+      <p>No advertising, no following you to other websites, and we do not sell or share your data. Pooled sets no cookies; your session and preferences are kept in your browser’s local storage.</p>
 
       <h2>Other services the page uses</h2>
       <p>Like most websites, the page loads files from other services, which see your IP address when it does: fonts from Google Fonts, and R, its packages and program code (including Tesseract.js, when you read survival curves) from jsDelivr and the R-universe/webR repositories. They do not see your data.</p>
@@ -939,7 +945,7 @@ translateHome();
 
       <h2>Questions</h2>
       <p>Write to <a href="mailto:pooledmeta@gmail.com">pooledmeta@gmail.com</a>, use the <a href="#feedback">Feedback page</a> when you are signed in, or open an issue on <a href="https://github.com/pooled-app/pooled-app.github.io/issues" rel="noopener">Pooled’s GitHub page</a>, which anyone can read.</p>
-      <p class="fine">Last updated 26 December 2026.</p>
+      <p class="fine">Last updated 29 December 2026.</p>
     </div>
   </div>
 </section>

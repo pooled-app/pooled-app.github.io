@@ -1,0 +1,21 @@
+# Pooled translations: counting visits, in the privacy notice (assets/count.js, index.html).
+
+en: Counting visits
+tr: Ziyaretlerin sayılması
+ar: عدّ الزيارات
+
+en: To learn which tools people use, this site counts the pages opened, the steps of starting R and the downloads by file type. With each count goes the language of the page, the kind of browser and device, the website you came from, and roughly where you are (country and city). Your data, file names, account and email address are never part of it.
+tr: Hangi araçların kullanıldığını öğrenmek için bu site açılan sayfaları, R’nin başlama adımlarını ve dosya türüne göre indirmeleri sayar. Her sayımla birlikte sayfanın dili, tarayıcı ve cihaz türü, geldiğiniz web sitesi ve yaklaşık konumunuz (ülke ve şehir) gider. Verileriniz, dosya adlarınız, hesabınız ve e-posta adresiniz hiçbir zaman buna dahil değildir.
+ar: لمعرفة الأدوات التي يستخدمها الناس، يعدّ هذا الموقع الصفحات المفتوحة وخطوات بدء تشغيل R والتنزيلات بحسب نوع الملف. ويُرسل مع كل عدّ لغة الصفحة ونوع المتصفح والجهاز والموقع الذي أتيت منه ومكانك التقريبي (البلد والمدينة). ولا تدخل فيه أبدًا بياناتك ولا أسماء ملفاتك ولا حسابك ولا بريدك الإلكتروني.
+
+en: The counts are kept in the European Union for six months by Umami, a counting service. Umami sees your IP address when a count arrives. It uses the address to work out the place, and to make a code that recognises the same browser until the end of the week. The address is not kept with the counts, but Umami may keep it for a time in its security records.
+tr: Sayımlar, bir sayım hizmeti olan Umami tarafından Avrupa Birliği’nde altı ay saklanır. Bir sayım ulaştığında Umami IP adresinizi görür. Bu adresi konumu belirlemek ve aynı tarayıcıyı hafta sonuna kadar tanıyan bir kod oluşturmak için kullanır. Adres sayımlarla birlikte saklanmaz, ancak Umami onu güvenlik kayıtlarında bir süre tutabilir.
+ar: تُحفظ الأعداد في الاتحاد الأوروبي ستة أشهر لدى Umami، وهي خدمة عدّ. ترى Umami عنوان IP الخاص بك عند وصول كل عدّ، وتستخدمه لتحديد المكان ولإنشاء رمز يتعرّف على المتصفح نفسه حتى نهاية الأسبوع. لا يُحفظ العنوان مع الأعداد، لكن قد تحتفظ به Umami مدة في سجلاتها الأمنية.
+
+en: If your browser asks websites not to track you, nothing is counted. You can also switch it off here, for this browser:
+tr: Tarayıcınız web sitelerinden sizi izlememelerini istiyorsa hiçbir şey sayılmaz. Bu tarayıcı için sayımı buradan da kapatabilirsiniz:
+ar: إذا كان متصفحك يطلب من المواقع عدم تتبّعك فلا يُعدّ شيء. ويمكنك أيضًا إيقاف العدّ في هذا المتصفح من هنا:
+
+en: Count my visits
+tr: Ziyaretlerimi say
+ar: عُدّ زياراتي

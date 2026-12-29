@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Visit counting checks</title>
+<style>body{font:15px/1.5 system-ui;margin:24px}td,th{padding:3px 8px;border-bottom:1px solid #ddd;text-align:start;font-size:13px;vertical-align:top}iframe{width:1200px;height:800px;border:1px solid #ddd}</style></head>
+<body><h1>Visit counting checks</h1><p id="sum">Running…</p>
+<table><thead><tr><th>Failed check</th><th>Got</th><th>Expected</th></tr></thead><tbody id="t"></tbody></table><div id="host"></div>
+<script type="module">
+// What assets/count.js sends, when it stays silent, and which page names the site gives it. The counting service is pretended:
+// nothing is ever sent. window.pageResult holds the outcome.
+let pass = 0; const fails = [];
+const check = (label, got, want) => { JSON.stringify(got) === JSON.stringify(want) ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
+const step = async (label, fn) => { try { await fn(); } catch (e) { check(label, `crashed: ${e.message}`, 'no crash'); } };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const until = async (fn, ms = 15000) => { for (const t0 = Date.now(); Date.now() - t0 < ms; await wait(50)) { const v = fn(); if (v) return v; } throw new Error(`waited too long for ${fn}`); };
+const kept = { ...localStorage }; localStorage.clear();
+const text = f => fetch(`../${f}`, { cache: 'no-store' }).then(r => r.text());
+// The file as on the live site: its settings are put in, and a hidden browser counts as a person's.
+const code = await text('assets/count.js'), IMPORT = /^import .* from '\.\/config\.js';$/m;
+const as = (live, url = 'https://count.example/api/send') => import(URL.createObjectURL(new Blob([code.replace(IMPORT, `const LIVE = ${live}, COUNT_URL = '${url}', COUNT_ID = 'our-number';`)], { type: 'text/javascript' })));
+const say = (k, v) => Object.defineProperty(navigator, k, { value: v, configurable: true });
+say('webdriver', false); say('globalPrivacyControl', false); say('doNotTrack', null);
+const own = window.fetch, sent = []; window.fetch = (u, o) => { if (!String(u).startsWith('https://count.example/')) return own(u, o); sent.push({ ...o, body: JSON.parse(o.body) }); return Promise.reject(new TypeError('no network')); };
+const said = () => sent.splice(0).map(x => { const p = x.body.payload; return [p.url, p.name, p.data].filter(v => v !== undefined); });
+
+await step('what is sent', async () => {
+  check('the settings are where this page puts its own', IMPORT.test(code), true);
+  const c = await as(true); c.countPage('convert/hr'); const [m] = sent;
+  check('one page, and nothing but these words', Object.keys(m.body.payload), ['website', 'hostname', 'url', 'referrer', 'language', 'salt']);
+  check('no cookies, and not the address of the page', [m.credentials, m.referrerPolicy], ['omit', 'no-referrer']); check('its name', said(), [['/convert/hr']]);
+  c.countPage('convert/hr'); c.countPage(''); c.countPage(''); c.countPage('analyze/binary'); check('the same page twice in a row is one, Home too', said(), [['/'], ['/analyze/binary']]);
+  c.countDownload('My secret review 2026.PNG'); check('a download is its type, never its name', said(), [['/analyze/binary', 'download', { type: 'png', page: 'analyze/binary' }]]);
+  check('another site is its name only', [c.cameFrom('https://www.google.com/search?q=my+illness'), c.cameFrom(''), c.cameFrom(`${location.origin}/forest-plot-maker/?x=1#y`)], ['https://www.google.com', '', '/forest-plot-maker/']);
+  check('the word changes on Sunday', ['2026-12-26T23:59:00Z', '2026-12-27T00:00:00Z', '2027-01-02T23:59:00Z', '2027-01-03T00:00:00Z'].map(d => c.week(new Date(d))), ['2026-12-20', '2026-12-27', '2026-12-27', '2027-01-03']);
+});
+await step('starting R', async () => {
+  const { engineCounter } = await as(true), told = []; let now = 1000; const on = engineCounter((n, d) => told.push(d ? [n, d] : [n]), () => now);
+  for (const [phase, st, ms] of [['idle', 0, 0], ['loading', 1, 0], ['loading', 1, 2000], ['loading', 2, 3000], ['loading', 2, 4000], ['loading', 3, 1000], ['ready', 3, 400], ['ready', 3, 0]]) { now += ms; on({ phase, step: st, detail: 'never sent' }); }
+  check('each step once, and the time it took', told.splice(0), [['R 1 download'], ['R 2 packages'], ['R 3 meta'], ['R 4 ready', { seconds: 10 }]]);
+  on({ phase: 'loading', step: 1 }); on({ phase: 'error', step: 1, detail: 'never sent' }); on({ phase: 'loading', step: 1 }); check('a failure says at which step, and a new try counts again', told, [['R 1 download'], ['R failed', { step: 1 }], ['R 1 download']]);
+});
+await step('when nothing is sent', async () => {
+  const quiet = async (label, c) => { c.countPage('about'); c.countDownload('a.csv'); check(label, said(), []); };
+  await quiet('a copy of the site', await as(false)); await quiet('before the service is set up', await as(true, ''));
+  for (const [k, v] of [['webdriver', true], ['globalPrivacyControl', true], ['doNotTrack', '1']]) { say(k, v); await quiet(k, await as(true)); say(k, k === 'doNotTrack' ? null : false); }
+  localStorage.setItem('pooled.count', 'off'); await quiet('switched off', await as(true)); localStorage.removeItem('pooled.count');
+});
+await step('the switch in the privacy notice', async () => {
+  const box = document.createElement('input'); box.type = 'checkbox'; box.id = 'count-me'; document.body.append(box);
+  const c = await as(true); check('on at first', [box.checked, box.disabled], [true, false]);
+  box.click(); c.countPage('about'); check('off', [localStorage.getItem('pooled.count'), said()], ['off', []]); await as(true); check('it is remembered', box.checked, false);
+  box.click(); c.countPage('learn'); check('on again', [localStorage.getItem('pooled.count'), said()], [null, [['/learn']]]);
+  say('globalPrivacyControl', true); await as(true); check('the browser has already said no', [box.checked, box.disabled], [false, true]); say('globalPrivacyControl', false); box.remove();
+});
+await step('the site', async () => {
+  const conf = await import('../assets/config.js'), rule = /Content-Security-Policy" content="([^"]+)/.exec(await text('index.html'))[1], allowed = /connect-src ([^;]+)/.exec(rule)[1].split(' ');
+  if (conf.COUNT_URL) check('the page may reach the counting address', allowed.includes(new URL(conf.COUNT_URL).origin), true);
+  localStorage.setItem('pooled.lang', 'en');
+  const frame = document.createElement('iframe'); frame.src = `../index.html?t=${Date.now()}#access_token=secret&type=recovery`; document.getElementById('host').append(frame);
+  await until(() => frame.contentDocument?.querySelector('#kind-list li')); const W = frame.contentWindow, count = await W.eval(`import('${new URL('../assets/count.js', location)}')`);
+  const at = () => count.message().payload.url, go = async (h, want) => { W.location.hash = h; await until(() => at() === want, 5000).catch(() => {}); check(`#${h}`, at(), want); };
+  check('a key in the address is never part of the name', JSON.stringify(count.message()).includes('secret'), false); check('it is Home', at(), '/');
+  await go('about', '/about'); await go('learn/funnel', '/learn/funnel'); await go('learn/no-such-note', '/learn'); await go('convert/calc/hr', '/convert/hr'); await go('convert/calc/<b>x', '/convert'); await go('analyze', '/analyze/binary');
+  W.document.querySelector('#scn-tabs [data-scn=netbin]').click(); check('another data type is a page', at(), '/analyze/netbin');
+  await go('convert', '/convert'); const other = [...W.document.querySelectorAll('#convert [data-card]')].find(b => !b.matches('[aria-current]') && b.offsetParent); other.click(); check('a calculator chosen on the page too', at(), `/convert/${other.dataset.card}`);
+  W.location.hash = 'privacy'; await wait(200); check('the switch is in the notice', [W.document.querySelector('#count-me').offsetParent !== null, W.document.querySelector('#count-me').closest('label').textContent.trim()], [true, 'Count my visits']);
+});
+
+localStorage.clear(); for (const k in kept) localStorage.setItem(k, kept[k]);
+window.pageResult = { pass, fails }; document.getElementById('host').remove();
+document.getElementById('sum').textContent = `${pass} passed, ${fails.length} failed`;
+document.getElementById('t').innerHTML = fails.map(f => `<tr>${f.map(x => `<td>${x.replace(/</g, '&lt;')}</td>`).join('')}</tr>`).join('');
+</script></body></html>

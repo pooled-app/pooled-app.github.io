@@ -457,9 +457,9 @@ en: What we do not do
 tr: Yapmadıklarımız
 ar: ما لا نفعله
 
-en: No advertising, no tracking or analytics scripts, and we do not sell or share your data. Pooled sets no cookies; your session and preferences are kept in your browser’s local storage.
-tr: Reklam yok, izleme veya analiz betikleri yok; verilerinizi satmayız ya da paylaşmayız. Pooled çerez kullanmaz; oturumunuz ve tercihleriniz tarayıcınızın yerel depolamasında tutulur.
-ar: لا إعلانات، ولا نصوص تتبّع أو تحليلات، ولا نبيع بياناتك ولا نشاركها. لا يضع Pooled ملفات تعريف ارتباط؛ تُحفظ جلستك وتفضيلاتك في التخزين المحلي لمتصفحك.
+en: No advertising, no following you to other websites, and we do not sell or share your data. Pooled sets no cookies; your session and preferences are kept in your browser’s local storage.
+tr: Reklam yok, sizi başka web sitelerinde izlemek yok; verilerinizi satmayız ya da paylaşmayız. Pooled çerez kullanmaz; oturumunuz ve tercihleriniz tarayıcınızın yerel depolamasında tutulur.
+ar: لا إعلانات، ولا تتبّع لك في مواقع أخرى، ولا نبيع بياناتك ولا نشاركها. لا يضع Pooled ملفات تعريف ارتباط؛ تُحفظ جلستك وتفضيلاتك في التخزين المحلي لمتصفحك.
 
 en: Other services the page uses
 tr: Sayfanın kullandığı diğer hizmetler
@@ -489,9 +489,9 @@ en: Every night we make a locked copy of the accounts and everything saved in th
 tr: Veritabanının kaybolması ihtimaline karşı her gece hesapların ve içlerine kaydedilen her şeyin kilitli bir kopyasını alırız. Sildikleriniz bu kopyalarda en fazla 30 gün daha kalır, sonra oradan da silinir. Kopyaları GitHub saklar, ancak açamaz.
 ar: نأخذ كل ليلة نسخة مقفلة من الحسابات وكل ما حُفظ فيها، تحسّبًا لفقدان قاعدة البيانات. ويبقى ما تحذفه في هذه النسخ مدة تصل إلى 30 يومًا، ثم يزول منها أيضًا. يخزّن GitHub هذه النسخ ولا يستطيع فتحها.
 
-en: Last updated 26 December 2026.
-tr: Son güncelleme: 26 Aralık 2026.
-ar: آخر تحديث: 26 ديسمبر 2026.
+en: Last updated 29 December 2026.
+tr: Son güncelleme: 29 Aralık 2026.
+ar: آخر تحديث: 29 ديسمبر 2026.
 
 en: Profile
 tr: Profil

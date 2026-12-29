@@ -15,6 +15,7 @@ import { svgToCanvas, canvasToTIFF, pageColour } from './raster.js';
 import { parseTable, isHeader, namedGroups, plainNumber, unclearComma, sameNames, linkedGroups } from './table.js';
 import { initAccount, saveToAccount, renderLibrary, renderProfile, renderFeedback, dataGate, accountsOn, accountKit, storedUser } from './account.js';
 import * as Own from './owner.js';
+import { countPage, countDownload, engineCounter } from './count.js';
 
 {
 // ---------------------------------------------------------------- helpers
@@ -69,7 +70,7 @@ async function saveFile(name, data, mime, altName) {
     const blob = data instanceof Blob ? data : new Blob([data], { type: mime });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = name;
-    document.body.append(a); a.click(); a.remove();
+    document.body.append(a); a.click(); a.remove(); countDownload(name);
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   } catch { if (typeof data === 'string') textFallback(name, data); }
 }
@@ -268,6 +269,7 @@ function route(e) {
   if (view === 'compare') showCompare();
   if (view === 'analyze' && SCENARIOS[part]) { history.replaceState(history.state, '', '#analyze'); openType(part, key === 'example'); }   // #analyze/netbin/example, from the pages in tools/guides
   if (view === 'analyze') { startEngine().catch(() => {}); if (!lastFit) schedule(0); requestAnimationFrame(showActiveTab); }
+  countPage(view === 'home' ? '' : view === 'analyze' ? `analyze/${st.scn}` : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
   const y = left; left = undefined; numberStep();
   if (y !== undefined) { scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); return; }   // twice: a page can draw itself again just after it opens
   const note = noteAt();
@@ -369,7 +371,7 @@ let typed = null;   // convert-page.js: are there numbers in what was kept?
 function showConvert(key) {
   const host = $('convert'), store = Own.convertStore(owner);
   converter ??= import('./convert-page.js').then(m => { typed = m.typed; return m.initConvert({
-    host, store, t, copy: copyText, save: saveFile, note: noteLink, runR: code => ensurePackages(['estmeansd']).then(() => runR(code)),
+    host, store, t, copy: copyText, save: saveFile, note: noteLink, opened: id => countPage(`convert/${id}`), runR: code => ensurePackages(['estmeansd']).then(() => runR(code)),
   }); }).catch(() => { converter = null; $('convert').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   if (key) { const eg = tryCard === key; tryCard = null; converter.then(c => c?.open(key, eg)); }   // #convert/calc/hr opens that calculator
   offerNumbers(); if (!typed) converter.then(offerNumbers);
@@ -586,6 +588,7 @@ function setScenario(k, example = false) {
   ['netgraph-read', 'league-read', 'split-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
   syncTabs(); selectTab(st.tab); renderExport();
   schedule(0);
+  if (location.hash === '#analyze') countPage(`analyze/${k}`);
 }
 
 const undoStack = [];
@@ -2366,6 +2369,7 @@ function showEngine(s) {
   }
 }
 onEngine(showEngine);
+onEngine(engineCounter());
 onLang.push(() => showEngine(engineState()));
 $('eng-pill').addEventListener('click', () => { location.hash = 'analyze'; });
 

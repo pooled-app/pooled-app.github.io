@@ -26,8 +26,6 @@ export const COUNT_URL = 'https://gateway.umami.is/api/send', COUNT_ID = 'b8c93f
 // It is not set up for pooled-staging: on a copy, use an email address and a password.
 export const GOOGLE_SIGN_IN = LIVE;
 
-// Paid plans (assets/plan.js). On only for the copies on Cloudflare, and on localhost when the address has ?plans. ?plans=off
-// shows a copy as the live site is now. The live site stays free for everyone until sales start; then this becomes true and
-// supabase/plans.sql is run on the live database.
-const asked = new URLSearchParams(location.search).get('plans');
-export const PLANS = !LIVE && asked !== 'off' && (location.hostname.endsWith('.pooled-app.pages.dev') || asked !== null);
+// Paid plans (assets/plan.js). On only for the copies on Cloudflare, and on localhost when the address has ?plans. The live
+// site stays free for everyone until sales start; then this becomes true and supabase/plans.sql is run on the live database.
+export const PLANS = !LIVE && (location.hostname.endsWith('.pooled-app.pages.dev') || new URLSearchParams(location.search).has('plans'));

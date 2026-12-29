@@ -334,7 +334,7 @@ Setting up a project:
 
 ## Paid plans
 
-Being built; the live site is free for everyone. `PLANS` in `assets/config.js` turns them on, only on the test site and on localhost with `?plans` in the address; `?plans=off` shows a test copy as the live site is now (`node tools/shot.mjs plans '#convert'`).
+Being built; the live site is free for everyone. `PLANS` in `assets/config.js` turns them on, only on the test site and on localhost with `?plans` in the address (`node tools/shot.mjs plans '#convert'`).
 
 | | Free | Student | Researcher |
 |---|---|---|---|

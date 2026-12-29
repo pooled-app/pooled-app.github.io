@@ -96,6 +96,7 @@ await step('the account', async () => {
   await load('#library', { was: { plan: 'pro' } }); await wait(300); check('but not for a visitor', locked(), true);
 });
 await step('changing your own plan on the test site', async () => {
+  await load('#convert', { query: '?plans=off&lang=en' }); await until(() => $('#test-plan button')); check('no address turns the plans off on a test copy', locked(), true);
   await load('#convert'); await until(() => $('#test-plan button')); $('#test-plan button').click(); await until(() => $('#dlg-auth').open); check('a visitor signs in first', $('#dlg-auth').open, true);
   const row = { plan: 'free', paid_plan: 'student', paid_until: soon(5) }; await load('#convert', { row, was: row, on: { 'pooled.runs:11111111-1111-4111-8111-111111111111': '{}' } }); const s = await until(() => $('#test-plan select')); check('it shows the plan you have', [s.value, s.options.length], ['student', 3]);
   const first = D; s.value = 'free'; s.dispatchEvent(new W.Event('change', { bubbles: true })); await until(() => asked.some(x => /rpc\/test_plan/.test(x))); await until(() => open.contentDocument !== first); check('the page opens again with the free analyses from the start', localStorage.getItem('pooled.runs:11111111-1111-4111-8111-111111111111'), null);

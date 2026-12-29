@@ -39,6 +39,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `sw.js` | Service worker: keeps R and its packages after the first visit (about 10 s first visit, about 4 s after, on a fast connection). |
 | `404.html` | Styled page for addresses that do not exist. |
 | `tools/guides/text.py`, `tools/guides/build.py` | The guide pages that search engines can find (survival curve to HR, median to mean, forest plot, network, graph digitizer, trial sequential analysis), in three languages, and `sitemap.xml`. The first holds the words, the second writes `<slug>/`, `tr/<slug>/` and `ar/<slug>/`: do not edit those by hand. Style and pictures: `assets/guides/`. |
+| `googlebc5369b23763c6f4.html` | Proves to Google Search Console that the site is ours. Do not delete or change it, or Google drops the proof. |
 | `robots.txt` | Lets search engines in, except to `tests/`, and names the sitemap. |
 | `og.png`, `icon.svg`, `apple-touch-icon.png` | Link-preview image (1200 × 630), tab icon and home-screen icon. |
 | `serve.py` | A small local web server that asks the browser to recheck files, for testing. |

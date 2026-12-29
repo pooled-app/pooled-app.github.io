@@ -43,6 +43,10 @@ en: Network meta-analysis online
 tr: Çevrimiçi ağ meta-analizi
 ar: التحليل التلوي الشبكي عبر الإنترنت
 
+en: Graph digitizer
+tr: Grafikten veri okuma
+ar: استخراج الأرقام من الرسوم البيانية
+
 en: A quick drawing. R draws the finished plot in a few seconds.
 tr: Bu hızlı bir çizim. R, asıl grafiği birkaç saniye içinde çizer.
 ar: هذا رسم سريع. يرسم R المخطط النهائي خلال ثوانٍ.

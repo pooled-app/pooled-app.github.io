@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build.py from tools/guides/text.py: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial sequential analysis online, free | Pooled</title>
+<meta name="description" content="Does your meta-analysis have enough participants? Get the required information size, the monitoring boundaries and the Z-curve in your browser. Free.">
+<meta property="og:title" content="Trial sequential analysis online, free">
+<meta property="og:description" content="Does your meta-analysis have enough participants? Get the required information size, the monitoring boundaries and the Z-curve in your browser. Free.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/trial-sequential-analysis/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/trial-sequential-analysis/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/trial-sequential-analysis/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/trial-sequential-analysis/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/trial-sequential-analysis/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/trial-sequential-analysis/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/trial-sequential-analysis/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/trial-sequential-analysis/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/trial-sequential-analysis/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main>
+<h1>Run a trial sequential analysis online</h1>
+<p class="lede">Each new trial gives a meta-analysis another chance of a false positive. Trial sequential analysis (TSA) allows for that, and tells you how many participants a firm answer needs. Pooled runs it in your browser with the R package RTSA.</p>
+<a class="btn" href="/?lang=en#analyze/binary">Open Analyze</a>
+<p class="fine">Free, with no account. Your data stays in your browser.</p>
+<figure><img src="/assets/guides/tsa.svg" width="648" height="396" alt="Trial sequential analysis plot. The Z-curve of six trials passes the usual limit, falls back, and never reaches the monitoring boundary"><figcaption>Aspirin after a heart attack and the risk of death, the six trials published by 1980, set to detect a 10% lower risk. Data: <a href="https://doi.org/10.1177/096228029300200202">Fleiss, Stat Methods Med Res 1993</a>. Drawn by Pooled.</figcaption></figure>
+<p class="out"><b><bdi>RR 0.91</bdi></b> <span>TSA-adjusted 95% CI 0.74 to 1.13, common effect. The trials had 10,816 of the 33,000 or so participants needed (33%).</span></p>
+<h2>How to do it</h2>
+<ol>
+<li>On Analyze, choose events or means in two groups and paste your studies, the oldest first.</li>
+<li>Choose the effect measure: risk ratio, odds ratio, risk difference or mean difference.</li>
+<li>Open the More analyses tab and choose Trial sequential analysis.</li>
+<li>Enter the smallest effect worth detecting. Set the type I error, the power and the correction for heterogeneity, then run it.</li>
+<li>Read the required information size and whether the Z-curve crossed a boundary. Download the plot as PNG, SVG or PDF.</li>
+</ol>
+<h2>How to read the plot</h2>
+<p>The black line gains a point with each trial. After five aspirin trials it was past the green line, the usual limit of p = 0.05, so the benefit looked proven. The sixth trial, the largest, brought it back. The red boundary asks for stronger evidence while there is little of it, and the line never reached it. The answer was still open in 1980: in 1988 a much larger trial, ISIS-2, did find fewer deaths with aspirin.</p>
+<h2>Choose the smallest effect before you look</h2>
+<p>The answer depends heavily on the smallest effect worth detecting. Take it from what would matter to patients, not from your own result, and write it in your protocol. A smaller effect needs many more participants.</p>
+<h2>What Cochrane says</h2>
+<p>The Cochrane Handbook discourages this analysis in most reviews and says not to base the main conclusions on it. Plan it in advance and report it as a secondary analysis. It says nothing about risk of bias. <a href="/?lang=en#learn/tsa">More on trial sequential analysis</a>.</p>
+<h2>More guides</h2>
+<ul class="next"><li><a href="/hazard-ratio-from-kaplan-meier-curve/">Hazard ratio from a survival curve</a></li><li><a href="/median-iqr-to-mean-sd/">Median to mean and SD</a></li><li><a href="/forest-plot-maker/">Forest plot maker</a></li><li><a href="/network-meta-analysis/">Network meta-analysis online</a></li><li><a href="/graph-digitizer/">Graph digitizer</a></li></ul>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

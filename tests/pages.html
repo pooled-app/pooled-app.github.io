@@ -41,6 +41,20 @@ await step('what the page may load', async () => {   // the rule at the top of i
   check('a copy of the site never uses the live accounts', [used.LIVE, used.SUPABASE_URL === own[0]], [false, false]);
   await open(''); const ran = () => W.eval('window.slipped'); D.body.insertAdjacentHTML('beforeend', '<img src="x:" onerror="window.slipped = 1">'); const x = D.createElement('script'); x.textContent = 'window.slipped = 2'; D.body.append(x); await wait(300); check('text slipped into the page does not run', ran(), undefined);
 });
+await step('the film on the home page', async () => {
+  const film = () => $('#film');
+  for (const [lang, width, name] of [['en', 1280, 'en-wide'], ['en', 390, 'en-tall'], ['ar', 1280, 'en-wide'], ['tr', 390, 'en-tall']]) {
+    await open('', lang, width); check(`${lang} at ${width}px`, [film().getAttribute('src'), film().getAttribute('poster')], [`assets/promo/${name}.mp4`, `assets/promo/${name}.jpg`]);
+    check('it is silent, and its files are there', [film().muted, ...await Promise.all([film().src, film().poster].map(u => fetch(u, { method: 'HEAD' }).then(r => r.ok)))], [true, true, true]);
+    check('it is not wider than the page', D.documentElement.scrollWidth <= width, true);
+  }
+  const refused = []; await open(''); D.addEventListener('securitypolicyviolation', e => refused.push(e.violatedDirective)); let plays = 0; film().play = () => { plays++; return Promise.resolve(); };
+  await wait(200); check('nothing is loaded before anyone scrolls to it', [plays, film().networkState === 2], [0, false]);
+  const calm = W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  film().scrollIntoView({ behavior: 'instant', block: 'center' }); await wait(400); check('it plays once on the screen', plays, calm ? 0 : 1);
+  film().dispatchEvent(new W.Event('pause')); W.scrollTo({ top: 0, behavior: 'instant' }); await wait(400); film().scrollIntoView({ behavior: 'instant', block: 'center' }); await wait(400); check('once paused it stays paused', plays, calm ? 0 : 1);
+  delete film().play; film().load(); await film().play().catch(() => {}); await wait(300); check('the rule lets it load', refused, []);
+});
 await step('Graph Reader', async () => {
   await open('#graph'); await until(() => $('.gr-start'));
   check('it is a page of its own', [shown(), marked(), $('.view:not([hidden]) h1').textContent, D.title], [['graph'], ['graph'], 'Graph Reader', 'Graph Reader · Pooled']);

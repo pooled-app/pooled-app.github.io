@@ -2021,6 +2021,8 @@ export default {
  "Forest plot maker": "رسم مخطط الغابة",
  "Network meta-analysis online": "التحليل التلوي الشبكي عبر الإنترنت",
  "A quick drawing. R draws the finished plot in a few seconds.": "هذا رسم سريع. يرسم R المخطط النهائي خلال ثوانٍ.",
+ "See Pooled in one minute": "تعرّف على Pooled في دقيقة واحدة",
+ "Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script": "فيلم بلا صوت: تحويل الأرقام الواردة في الأبحاث، وقراءة الرسوم، ومقارنة جدولي مراجعَين، ودمج الدراسات، والمخططات، ونص R",
  "SD = standard deviation": "SD = الانحراف المعياري",
  "SE = standard error": "SE = الخطأ المعياري",
  "SEM = standard error of the mean": "SEM = الخطأ المعياري للمتوسط",

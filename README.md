@@ -32,6 +32,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/i18n.js` | Languages: picks English, Turkish or Arabic, translates the page and switches Arabic to right to left. |
 | `assets/i18n/tr.js`, `assets/i18n/ar.js`, `assets/i18n/home-*.js` | The Turkish and Arabic dictionaries. The small `home-` ones hold the home page only, so it shows before the rest has loaded. Generated: edit `tools/i18n/*.txt` instead. |
 | `tools/i18n/*.txt`, `tools/build_i18n.py` | Every string in English, Turkish and Arabic, three lines each, and the script that builds the dictionaries from them (not uploaded). |
+| `assets/promo/` | The film on the home page, without sound: `en-wide.mp4` (computers), `en-tall.mp4` (phones) and a `.jpg` of the same name for each, shown before it plays. For another language, add its four files (`tr-wide.mp4` and so on) and its code to `FILMS` in `app.js`. |
 | `assets/raster.js` | SVG to PNG and TIFF at 150, 300 or 600 dpi. |
 | `assets/site.css` | All styles, light and dark. |
 | `sw.js` | Service worker: keeps R and its packages after the first visit (about 10 s first visit, about 4 s after, on a fast connection). |

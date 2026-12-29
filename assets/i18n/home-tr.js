@@ -57,6 +57,8 @@ export default {
  "Median to mean and SD": "Medyandan ortalama ve SS’ye",
  "Forest plot maker": "Orman grafiği oluşturma",
  "Network meta-analysis online": "Çevrimiçi ağ meta-analizi",
+ "See Pooled in one minute": "Pooled’u bir dakikada tanıyın",
+ "Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script": "Sessiz film: makalelerdeki sayıları dönüştürme, şekilleri okuma, iki değerlendiricinin tablolarını karşılaştırma, çalışmaları birleştirme, grafikler ve R betiği",
  "Feedback": "Geri bildirim",
  "Sign out": "Çıkış yap",
  "Account": "Hesap",

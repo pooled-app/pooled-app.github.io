@@ -139,6 +139,12 @@ fieldset.f{border:0;padding:0;margin:0}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
 .sec-head p{color:var(--mute);margin:0}
 @media(max-width:760px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+/* The film is never taller than the window, and its title keeps to its width. */
+.film{padding-top:0}
+.film .wrap{max-width:clamp(520px,(100svh - 160px)*16/9,1240px)}
+#film{display:block;width:100%;height:auto;aspect-ratio:16/9}
+@media(max-width:700px){.film .wrap{max-width:clamp(240px,(100svh - 110px)*9/16,520px)}#film{aspect-ratio:9/16}}
+
 .kinds{background:var(--sheet);border-block:1px solid var(--rule)}
 .kind-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .kind-list li{position:relative;display:grid;grid-template-columns:72px minmax(0,1.2fr) minmax(0,1.3fr) auto 28px;gap:20px;align-items:center;padding:18px 8px;border-bottom:1px solid var(--rule);transition:background .2s}

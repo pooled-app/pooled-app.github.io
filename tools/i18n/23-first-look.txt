@@ -46,3 +46,11 @@ ar: التحليل التلوي الشبكي عبر الإنترنت
 en: A quick drawing. R draws the finished plot in a few seconds.
 tr: Bu hızlı bir çizim. R, asıl grafiği birkaç saniye içinde çizer.
 ar: هذا رسم سريع. يرسم R المخطط النهائي خلال ثوانٍ.
+
+en: See Pooled in one minute
+tr: Pooled’u bir dakikada tanıyın
+ar: تعرّف على Pooled في دقيقة واحدة
+
+en: Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script
+tr: Sessiz film: makalelerdeki sayıları dönüştürme, şekilleri okuma, iki değerlendiricinin tablolarını karşılaştırma, çalışmaları birleştirme, grafikler ve R betiği
+ar: فيلم بلا صوت: تحويل الأرقام الواردة في الأبحاث، وقراءة الرسوم، ومقارنة جدولي مراجعَين، ودمج الدراسات، والمخططات، ونص R

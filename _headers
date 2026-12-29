@@ -1,0 +1,6 @@
+# Read by Cloudflare Pages only (GitHub Pages sends no headers of our choosing). Keeps every pages.dev copy of Pooled out of
+# search engines. A web address of our own on Cloudflare would not match these lines, so it stays findable.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow

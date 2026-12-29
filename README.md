@@ -9,7 +9,8 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `index.html` | The whole site: Home, Analyze, Convert, Graph Reader, Learn, About, My analyses, Feedback and Privacy (hash routes). |
 | `assets/account.js` | Accounts: sign-in, sign-up, password reset, saving to the account, My analyses. Off unless `assets/config.js` names a Supabase project. |
 | `assets/vendor/` | Supabase's own sign-in library, unchanged (`dist/umd/supabase.js` of the npm package) and its licence. Kept here because it holds people's sessions. New version: replace the file, and its name in `account.js`. |
-| `assets/config.js` | The Supabase project address, its publishable key, and whether Google sign-in is shown. |
+| `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google sign-in is shown. |
+| `_headers` | Tells Cloudflare Pages to keep the test copies out of search engines. GitHub Pages ignores it. |
 | `supabase/schema.sql` | The database: tables, access rules (row-level security), per-plan limits, account deletion. Run once in Supabase (not uploaded). |
 | `supabase/projects.sql` | The same for saved projects: their table, the private bucket for figure pictures, access rules and limits. Run after `schema.sql`. |
 | `supabase/feedback.sql`, `supabase/functions/feedback/` | The Feedback page: how many messages an account can send in a day, and the function on Supabase that mails them. See *Feedback*. |
@@ -304,6 +305,16 @@ Setting it up: run `supabase/feedback.sql`; deploy the function with **Verify JW
 - `'unsafe-eval'` is there because webR does not start without it. Pooled's own code must not use `eval` or `new Function`.
 - Background workers (R's, PDF.js's and Tesseract's) are held to the list of addresses but not to fingerprints. They cannot see the saved session.
 - GitHub Pages sends no headers of our choosing, so the rule cannot stop other sites from showing Pooled in a frame.
+
+## The test site
+
+Risky changes are tried on a copy, never on the live site.
+
+- **Where:** the branch `staging` is at https://staging.pooled-app.pages.dev (Cloudflare Pages, free plan). Every other branch gets a preview address of its own, shown on its pull request. The live site stays on GitHub Pages, from `main`.
+- **How a change goes live:** branch from `main`, merge it into `staging`, try it there, then merge the same branch into `main`. Not `staging` into `main`: that would publish everything on trial at once.
+- **What is different on a copy** (`LIVE` in `assets/config.js`): an amber STAGING label, and a database of its own, the Supabase project `pooled-staging`. Your live account does not exist there. localhost counts as a copy too. Sign in with an email address and a password; Google is not set up for it, and the Feedback page cannot send mail.
+- **A change to the database** goes to `pooled-staging` first, then to the live project, with the same SQL.
+- A free Supabase project pauses after a week without visits: open it in the Supabase dashboard and choose Restore.
 
 ## Put it online
 

@@ -30,6 +30,7 @@ a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* Light or dark: apply the saved choice before the page draws, so it never flashes. */
 (function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
 </script>
+<script type="module" src="/assets/config.js"></script>
 <style>:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[lang=ar] h1,:root[lang=ar] .fig,:root[lang=ar] .brand{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-style:normal;letter-spacing:0}:root[lang=ar] h1{line-height:1.35}</style>
 </head>
 <body>

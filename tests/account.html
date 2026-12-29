@@ -6,6 +6,7 @@
 <script type="module">
 // What the sign-in window says when a mail was sent, may not come, or cannot be sent. The account service is never reached:
 // this page answers in its place. The Supabase library itself comes from the network. window.pageResult holds the outcome.
+import { GOOGLE_SIGN_IN } from '../assets/config.js';
 let pass = 0; const fails = [];
 const check = (label, got, want) => { JSON.stringify(got) === JSON.stringify(want) ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
 const step = async (label, fn) => { try { await fn(); } catch (e) { check(label, `crashed: ${e.message}`, 'no crash'); } };
@@ -31,11 +32,11 @@ await step('the menu without an account', async () => {
 });
 await step('creating an account', async () => {
   $('b-acct').click(); D.querySelector('[data-act="signin"]').click(); await until(() => $('dlg-auth').open); D.querySelector('#auth-tabs [data-m="signup"]').click();
-  refuse = 'email_address_not_authorized'; await send('new@example.com', 'long-enough-1'); check('no mail can be sent to this address: it says what to do', text('auth-err'), 'Pooled cannot send mail to this address at the moment. Continue with Google instead.');
+  refuse = 'email_address_not_authorized'; await send('new@example.com', 'long-enough-1'); check('no mail can be sent to this address: it says what to do', text('auth-err'), `Pooled cannot send mail to this address at the moment.${GOOGLE_SIGN_IN ? ' Continue with Google instead.' : ' Try again later.'}`);
   refuse = null; await send('new@example.com', 'long-enough-1'); check('it does not promise a link', text('auth-sent-p'), 'If new@example.com is new to Pooled, we sent it a link. Open it on this device to finish. It can take a minute to arrive; check your spam folder too.');
   check('it says why none may come', [$('auth-sent-why').hidden, text('auth-sent-why')], [false, 'No mail? You may already have an account. Go back and sign in with your password or with Google.']);
   $('auth-resend').click(); await toast(/If new@example\.com is waiting for a link, we sent it again\./); check('sent again as a new account', [calls.at(-1)[0], calls.at(-1)[1].type], ['/auth/v1/resend', 'signup']);
-  $('auth-sent-back').click(); check('back to sign in, where Google is', [$('auth-sent').hidden, $('auth-google').hidden], [true, false]);
+  $('auth-sent-back').click(); check('back to sign in, where Google is, if it is set up here', [$('auth-sent').hidden, $('auth-google').hidden], [true, !GOOGLE_SIGN_IN]);
 });
 await step('a forgotten password', async () => {
   $('auth-forgot').click(); await send('ada@example.com'); check('it does not promise a link either', text('auth-sent-p'), 'If ada@example.com has an account, we sent it a link. Open it on this device to choose a new password. It can take a minute to arrive; check your spam folder too.');

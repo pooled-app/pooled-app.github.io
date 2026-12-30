@@ -2010,6 +2010,7 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-top{padding:9px max(1.4vw,16px) 9px;border-bottom:1px solid var(--rule)}
 .ws-top .hint{margin:0 0 8px;max-width:78ch}
 .ws-top .cv-note{margin:8px 0 0}
+.ws-from{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;color:var(--mute);font-size:13.5px;line-height:1.4}.ws-from>span:nth-child(2){flex:1 1 220px}
 .ws-top .cv-err{margin:6px 0 0}
 .ws-tools,.ws-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ws-tools .chk{margin-inline:6px;font-size:14px}
@@ -2027,7 +2028,7 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-list-up .chk{margin:0;font-size:14px}
 .ws-pill{min-height:34px;padding:0 13px;border:1px solid var(--rule);border-radius:99px;background:transparent;color:var(--ink);font:500 14px/1.2 var(--sans);cursor:pointer}
 .ws-pill:hover{background:var(--sheet)}
-.ws-pill[aria-current]{border-color:var(--acc);background:var(--acc-soft)}
+.ws-pill[aria-current],.ws-pill[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft)}
 /* one result */
 .ws-card+.ws-card{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
 .ws-ch{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 14px}
@@ -2049,6 +2050,9 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 @media (prefers-reduced-motion:no-preference){.ws-cb .hit{animation:hit .6s ease-out}}
 @keyframes hit{from{background:color-mix(in srgb,#e0a030 45%,transparent)}}
 .ws-ask{width:min(520px,calc(100vw - 32px));padding:20px}
+.sta-choices{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}.sta-choice{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding-inline:9px 13px}
+.ws :is(select,input,button.linkish):disabled{opacity:.55;cursor:not-allowed}
+.ws-paste textarea{width:100%;margin:0 0 14px}
 .ws-ask h2{margin:0 0 6px;font-size:24px}.ws-ask p{margin:0 0 16px}
 @media(min-width:900px){.ws-see{display:none}.ws-test .run-row:has(.ws-see){border-color:transparent;background:none}}
 .ws-tab small{margin-inline-start:6px;font:inherit;color:var(--mute)}
@@ -2092,7 +2096,6 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws .sh-in:focus{outline:0;box-shadow:inset 0 0 0 2px var(--acc)}
 .ws .sh-in.out{text-decoration:line-through}
 .sh-in::selection{background:color-mix(in srgb,var(--acc) 20%,transparent)}
-.eg .sh-row{color:var(--mute)}
 /* one column's window (stats-column.js) */
 .sh-col{position:fixed;inset:auto;margin:0;width:min(390px,calc(100vw - 24px));max-height:min(640px,var(--room,100dvh));overflow:auto}
 .sh-col::backdrop{background:transparent}
@@ -2123,7 +2126,8 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
   .ws[data-see=out] .ws-right,.ws:not([data-see=out]) .ws-left{display:flex}
   .ws-data{height:calc(100dvh - var(--mast) - 53px);min-height:430px}
   .ws-data .btn.sm,.ws-foot .btn{min-height:44px}.ws .ic,.sh-col .ic,.ws-tests .ic{width:44px;height:44px}.sh-codes .ic{width:38px}
-  .ws-top{max-height:38dvh;overflow:auto}
+  .ws-top{max-height:42dvh;overflow:auto}
+  .ws-from{flex-wrap:nowrap}.ws-from>span:nth-child(2){flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ws-from>.ws-eg{flex:none}   /* the whole source stands beside the test */
   .ws-test,.ws-out{overflow:visible;padding-inline:16px}.ws-card{scroll-margin-top:calc(var(--mast) + 62px)}
   .ws-list-up{padding-inline:16px}.ws-pill,.ws-list-up .btn{min-height:44px}.ws-acts{width:100%;justify-content:space-between}
   .ws .sh-in,.sh-col input[type=text]{font-size:16px}
@@ -2197,6 +2201,14 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-fit em{padding:3px 8px;border-radius:99px;background:var(--acc-soft);font:500 12px/1.2 var(--sans)}
 .sta-test>.cv-note{margin-bottom:18px}
 .sta-name{margin:0}
+.sta-test .card-h [data-tour]{margin-inline-start:14px}
+/* the table that a test reads, in small */
+.sta-draw{margin:0 0 18px;font-size:13px;color:var(--mute)}.sta-draw>p{margin:0 0 6px}
+.sta-draw>div{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px}.sta-draw>div>i{align-self:center;font-style:normal}
+.sta-draw figure{margin:0}.sta-draw figcaption{margin-top:4px;font-size:12.5px}
+.sta-draw table{border-collapse:collapse;background:var(--sheet);color:var(--ink)}
+.sta-draw th,.sta-draw td{padding:3px 9px;border:1px solid var(--rule);text-align:start;font-weight:400;white-space:nowrap}.sta-draw th{background:var(--paper);font-weight:600}
+.sta-draw .sh-k{min-width:16px;height:16px;font-size:10px}
 .sta-form .cv-row,.sta-out .cv-row{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
 .sta-form .table-wrap{width:fit-content;max-width:100%;margin-bottom:10px}
 .sta-grid thead .t{background:var(--sheet)}

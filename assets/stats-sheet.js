@@ -5,6 +5,7 @@
 // { cols: [{ name, cells, from, note, type, labels, order, missing, keep, extra, made, fault }], n, named, out, filters, off }
 //   cells: texts, short of the empty end. from: its name in the file. note: a description. type, labels, order, missing, extra: see
 //   column() in stats.js. keep: answers that nobody has are shown too. n: rows on the screen. out: numbers of the rows left out.
+//   given: the person named this column, so a name of its own stays when a table without names is pasted. of: the example this table came from (stats-page.js).
 //   made, fault, filters: columns worked out from others, and filters (stats-calc.js). off: the rows that the filters leave out.
 import { column, hasNames, onlyOnce, isBlank } from './stats.js';
 import { parseTable } from './table.js';
@@ -18,7 +19,7 @@ export const empty = nameOf => ({ cols: Array.from({ length: COLS }, (_, i) => (
 // There is always one empty row and one empty column after the last, to type on.
 function tidy(s, nameOf) {
   const end = s.cols.at(-1), cols = (!end || end.made || last(end.cells)) && s.cols.length < MOST ? [...s.cols, { name: onlyOnce(nameOf(s.cols.length), new Set(s.cols.map(c => c.name))), cells: [] }] : s.cols;
-  return { ...s, cols, n: Math.max(ROWS, height(s) + 1) };
+  return { ...s, cols, n: Math.max(ROWS, height(s) + 1), of: height(s) ? s.of : undefined };
 }
 export function fromRows(rows, nameOf, head) {
   const full = rows.map(r => r.map(clean)).filter(r => r.some(Boolean)), named = head ?? hasNames(full), first = named ? full[0] : [], body = named ? full.slice(1) : full, width = Math.min(MOST, full.reduce((n, r) => Math.max(n, r.length), 0)), used = new Set(), cols = [];
@@ -28,7 +29,7 @@ export function fromRows(rows, nameOf, head) {
 // The first row becomes the names of the columns, or goes back to being a row.
 export function promote(s, on, nameOf) {
   if (on === s.named || !height(s)) return s; const used = new Set(), by = on ? -1 : 1;
-  const cols = s.cols.map((c, i) => { if (c.made) return { ...c, name: onlyOnce(c.name, used) }; const { from, ...rest } = c, top = c.cells[0]; return on ? { ...rest, name: onlyOnce(top || nameOf(i), used), cells: c.cells.slice(1), ...(top && { from: top }) } : { ...rest, name: onlyOnce(nameOf(i), used), cells: last(c.cells) || from ? [from ?? '', ...c.cells] : [] }; });
+  const cols = s.cols.map((c, i) => { if (c.made) return { ...c, name: onlyOnce(c.name, used) }; const { from, ...rest } = c, top = c.cells[0]; return on ? { ...rest, name: onlyOnce(top || (c.given ? c.name : nameOf(i)), used), cells: c.cells.slice(1), ...(top && { from: top }) } : { ...rest, name: onlyOnce(nameOf(i), used), cells: last(c.cells) || from ? [from ?? '', ...c.cells] : [] }; });
   return tidy({ ...s, cols, named: on, out: new Set([...s.out].map(r => r + by).filter(r => r >= 0)) }, nameOf);
 }
 // A block of cells, with its top left corner at row r and column c.
@@ -38,9 +39,14 @@ export function put(s, r, c, block, nameOf) {
   for (let j = 0; j < wide; j++) { if (cols[c + j].made) continue; const old = cols[c + j].cells, cells = Array.from({ length: Math.max(old.length, r + block.length) }, (_, i) => old[i] ?? ''); block.forEach((row, i) => { cells[r + i] = clean(row[j]); }); cols[c + j] = { ...cols[c + j], cells }; }
   return tidy({ ...s, cols }, nameOf);
 }
-export const setColumn = (s, i, what) => { const x = what.name ? renamed(s, s.cols[i].name, what.name) : s; return { ...x, cols: x.cols.map((c, j) => (j === i ? { ...c, ...what } : c)) }; };
+export const setColumn = (s, i, what) => { const x = what.name ? renamed(s, s.cols[i].name, what.name) : s; return { ...x, cols: x.cols.map((c, j) => (j === i ? { ...c, ...what, ...(what.name && { given: true }) } : c)) }; };
 // A new column stands after the last one that is in use.
 export function addColumn(s, col, nameOf) { const i = s.cols.findLastIndex(c => c.made || last(c.cells)) + 1, used = new Set(s.cols.slice(0, i).map(c => c.name)), mine = { cells: [], ...col, name: onlyOnce(col.name, used) }; return tidy({ ...s, cols: [...s.cols.slice(0, i), mine, ...s.cols.slice(i).map(c => ({ ...c, name: onlyOnce(c.name, used) }))] }, nameOf); }
+// Rows taken away for good; what was left out below them moves up with its row.
+export function dropRows(s, list, nameOf) {
+  const gone = new Set(list), up = r => r - list.filter(x => x < r).length;
+  return tidy({ ...s, cols: s.cols.map(c => ({ ...c, cells: c.cells.filter((_, r) => !gone.has(r)) })), out: new Set([...s.out].filter(r => !gone.has(r)).map(up)) }, nameOf);
+}
 export const dropColumns = (s, list, nameOf) => { const cols = s.cols.filter((_, i) => !list.includes(i)); return cols.some(c => !c.made) ? tidy({ ...s, cols }, nameOf) : empty(nameOf); };
 // A newer file of the same study: its columns keep the names, kinds, labels and order given before, found by their name in the file.
 export function carry(old, s, nameOf) {
@@ -120,11 +126,10 @@ export function initSheet({ box, t, rtl, changed, fresh, whole, locked, head, le
   function move(r, c, more) {
     keep(); const p = { r: Math.max(0, Math.min(now.n - 1, r)), c: Math.max(0, Math.min(now.cols.length - 1, c)) }; to = p; if (!more) at = p; see(); paint(); fill(); if (document.activeElement !== inp) { inp.focus({ preventScroll: true }); inp.select(); }
   }
-  // Tab goes along the row, then to the next one. A column that is still empty is only entered while the first row of a table is typed.
+  // Tab goes along the row, through empty columns too, and after the last column to the next row.
   function tab(by) {
-    keep(); const used = c => last(now.cols[c].cells) > 0, more = c => used(c) || !now.cols[at.c].cells.some((x, r) => x && r !== at.r);
-    if (by > 0) { if (at.c + 1 < now.cols.length && more(at.c + 1)) return move(at.r, at.c + 1), true; return at.r + 1 < now.n && (move(at.r + 1, 0), true); }
-    if (at.c) return move(at.r, at.c - 1), true; let end = now.cols.findLastIndex((_, c) => used(c)); return at.r > 0 && (move(at.r - 1, Math.max(0, end)), true);
+    keep(); const c = at.c + by; if (c >= 0 && c < now.cols.length) return move(at.r, c), true;
+    const r = at.r + by; return r >= 0 && r < now.n && (move(r, by > 0 ? 0 : now.cols.length - 1), true);
   }
   function wipe() { const g = range(); commit(put(now, g.r1, g.c1, Array.from({ length: g.r2 - g.r1 + 1 }, () => Array(g.c2 - g.c1 + 1).fill('')), nameOf)); }
   const leaveOut = list => { const out = new Set(now.out), back = list.every(r => out.has(r)); for (const r of list) if (back) out.delete(r); else out.add(r); commit({ ...now, out }); };
@@ -132,7 +137,7 @@ export function initSheet({ box, t, rtl, changed, fresh, whole, locked, head, le
   // Into an empty sheet the text goes as a table of its own; into a table it goes where the cursor is.
   function paste(text) {
     const block = cellsOf(text); if (!block.some(r => r.some(Boolean))) return false; const g = range();
-    if (!height(now) || (fresh() && block.flat().length > 1)) { at = to = { r: 0, c: 0 }; commit(fromRows(block, nameOf)); box.scrollTop = 0; }
+    if ((!height(now) && (hasNames(block) || !now.cols.some(c => c.given))) || (fresh() && block.flat().length > 1)) { at = to = { r: 0, c: 0 }; commit(fromRows(block, nameOf)); box.scrollTop = 0; }
     else if (block.length > 1 && now.named && now.cols.every(c => c.made || !last(c.cells) || block[0].includes(c.from ?? c.name) || block[0].includes(c.name))) whole(block);   // the same table again, corrected in Excel
     else if (now.cols.slice(g.c1, g.c1 + Math.max(...block.map(r => r.length))).some(c => c.made)) locked();
     else if (block.length === 1 && block[0].length === 1) commit(put(now, g.r1, g.c1, Array.from({ length: g.r2 - g.r1 + 1 }, () => Array(g.c2 - g.c1 + 1).fill(block[0][0])), nameOf));
@@ -184,13 +189,16 @@ export function initSheet({ box, t, rtl, changed, fresh, whole, locked, head, le
     if (e.pointerType === 'mouse') return; if (e.target === inp) { typing = true; return; } const d = e.target.closest('[data-r]'); if (d) move(+d.dataset.r, +d.dataset.c);
   });
   let frame = 0; const soon = () => { frame ||= requestAnimationFrame(() => { frame = 0; paint(); }); };
-  box.addEventListener('scroll', soon, { passive: true }); new ResizeObserver(() => { if (box.clientHeight) redraw(); }).observe(box);
+  box.addEventListener('scroll', soon, { passive: true });
+  let sized = 0; new ResizeObserver(() => { sized ||= requestAnimationFrame(() => { sized = 0; if (box.clientHeight) redraw(); }); }).observe(box);   // in the next frame: drawing here could change the size again, which browsers report as an error
   redraw();
 
   return {
     get table() { return now; }, get view() { return view; }, get filled() { return height(now) > 0; }, get undoable() { return past.length > 0; }, get redoable() { return next.length > 0; }, nameOf,
+    held: () => ({ now, past, next }), hold(x) { ({ past, next } = x); at = to = { r: 0, c: 0 }; set(x.now); },   // everything, with the steps of undo, while a tour uses the sheet
     load(s) { past = []; next = []; at = to = { r: 0, c: 0 }; box.scrollTop = 0; set(s); }, commit, undo, redo, paste, keep, redraw() { redraw(); fill(); },
     outSelected() { keep(); const g = range(), l = []; for (let r = g.r1; r <= g.r2; r++) if (now.cols.some(c => c.cells[r])) l.push(r); if (l.length) leaveOut(l); },
+    deleteSelected() { keep(); const g = range(), l = []; for (let r = g.r1; r <= Math.min(g.r2, height(now) - 1); r++) l.push(r); if (l.length) commit(dropRows(now, l, nameOf)); return l.length; },
     focus() { inp.focus({ preventScroll: true }); inp.select(); }, show(c) { at = to = { r: at.r, c }; see(); paint(); fill(); }, headOf: i => top.querySelector(`[data-col="${i}"]`),
   };
 }

@@ -286,7 +286,7 @@ function route(e) {
   if (view === 'compare') showCompare();
   if (view === 'analyze' && SCENARIOS[part]) { history.replaceState(history.state, '', '#analyze'); openType(part, key === 'example'); }   // #analyze/netbin/example, from the pages in tools/guides
   countPage(view === 'home' ? '' : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
-  if (view === 'analyze') { startEngine().catch(() => {}); if (ranWith === null && running === null) { if (again) schedule(0); else begin(); again = false; } requestAnimationFrame(showActiveTab); }
+  if (view === 'analyze') { startEngine().catch(() => {}); if (ranWith === null && running === null) begin(); requestAnimationFrame(showActiveTab); }
   const y = left; left = undefined; numberStep();
   if (y !== undefined) { scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); return; }   // twice: a page can draw itself again just after it opens
   const note = noteAt();
@@ -1470,10 +1470,12 @@ function compare() {
 }
 function done(key, status) { ranWith = key; running = null; doneFn = status; compare(); }
 function blank() { clearTimeout(schedT); clearResults(); if (isNet()) warmNet(); else if (isDta()) ensurePackages(['lme4']).catch(() => {}); }
-// A table that has just been opened. An example shows its results at once; your own table waits for the button.
+// A table that has just been opened. An example shows its results at once, and so does a table whose result went because R was
+// started afresh (again); your own table waits for the button.
+let again = '';
 function begin() {
-  validate();
-  if (isExample()) schedule(0);
+  validate(); const same = again === input(); again = '';
+  if (isExample() || same) schedule(0);
   else if (isBlank(rows(), COLS())) blank();
   else { clearPlots(t('Press Run analysis to draw this plot.'), t('Press Run analysis to see these analyses.')); renderEmpty(); compare(); }
 }
@@ -2669,14 +2671,13 @@ onEngine(engineCounter());
 onLang.push(() => showEngine(engineState()));
 // The button starts R, or starts it afresh, and stays on the page. R forgets everything then, so the result on Analyze is worked out
 // again (the same table never uses a second free analysis). A result of an older table goes instead: its plots could not be drawn any more.
-let again = false;
 addEventListener('unhandledrejection', e => { if (e.reason?.name === 'Restarted') e.preventDefault(); });   // plots R was drawing just then are drawn again
 $('eng-pill').addEventListener('click', async () => {
   if (engineState().phase === 'loading') return;
-  const now = input(); again = ranWith === now || running === now;
+  const now = input(); again = ranWith === now || running === now ? now : '';
   runId++; ranWith = running = null;
   const started = restartEngine(t('R was restarted. Try again.'));
-  if (location.hash === '#analyze') { if (again) schedule(0); else begin(); again = false; }
+  if (location.hash === '#analyze') begin();
   try { await started; } catch { return; }
   stats?.then(x => x?.again());
 });

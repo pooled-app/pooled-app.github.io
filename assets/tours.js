@@ -229,7 +229,7 @@ const LINES = [[702.6, 184.1], [675.3, 227.4]];   // a clear place on each curve
 const OWN = ['12 24 36 48 60', '91.8 80.3 74.3 68.1 63.4', '92.4 76.1 65.3 56.4 52.6'];
 const tapLines = () => { press('[data-step="points"]'); const el = one('.gr-pic'); if (el && !one('.gr-main')) tap(el, LINES, el.width, el.height); };
 const sourceForm = show => { if (Boolean(one('.ex-src')) !== show) press(show ? '.ex-grid [data-act="source"]' : '[data-act="src-done"]'); };
-const settle = () => { for (let n = $$('.cp-cell:not(.ok)').length; n > 0; n--) { one('.cp-cell:not(.ok)').click(); press('.cp-settle input[value="a"]'); } };
+const cpTab = k => () => press(`[data-tab="${k}"][aria-selected="false"]`), settle = () => { cpTab('settle')(); for (let n = $$('.cp-item:not(.ok)').length; n > 0; n--) { one('.cp-item:not(.ok)').click(); press('.cp-settle input[value="a"]'); } cpTab('end')(); };
 const ASTHMA = ['Gibson et al., Cochrane Database Syst Rev 2002, CD001117', 'https://doi.org/10.1002/14651858.CD001117'];
 
 const CONVERT = {
@@ -274,10 +274,10 @@ const CONVERT = {
   },
   compare: {
     title: 'Comparing two files', tool: 'compare', at: 'compare', source: ASTHMA, steps: [
-      { el: part('.cp-sides'), wait: part('.cp-sides'), cap: 'Two people extract the same studies, each in their own Excel, Google Sheets or CSV file. Open both here. Here, two numbers in the second file were changed on purpose.' },
-      { el: part('.cp-sum'), wait: part('.cp-sum'), cap: 'This is how often the two files agree, counted over the values that both have.' },
-      { el: part('.cp-wrap'), wait: part('.cp-wrap'), do: () => { if (!one('.cp-cell.on')) $$('.cp-cell').at(-1)?.click(); }, cap: 'Every value that differs is marked. Press one, look at the paper together, and choose the right value. Here a decimal point is in the wrong place.' },
-      { el: part('.cp-rel'), wait: part('.cp-rel'), cap: 'How often you agree in each column. Categories such as risk of bias get a kappa, numbers their largest difference. Below is a paragraph for your article.' },
+      { el: part('.cp-top'), wait: part('.cp-top'), cap: 'Two people extract the same studies, each in their own Excel, Google Sheets or CSV file. Open both, and they stand here with how often they agree. In this example, two numbers of the second file were changed on purpose.' },
+      { el: part('.cp-work'), wait: part('.cp-work'), do: () => { cpTab('settle')(); $$('.cp-item').at(-1)?.click(); }, cap: 'Every value that differs is in this list. Press one, look at the paper together, and choose the right value. Here a decimal point is in the wrong place.' },
+      { el: part('.cp-arts'), wait: part('.cp-arts'), do: cpTab('verify'), cap: 'Add the articles here, and Pooled looks for every number of your sheets in them and shows the place. The articles stay on your computer.' },
+      { el: part('.cp-rel'), wait: part('.cp-rel'), do: cpTab('rel'), cap: 'A paragraph for your article, and how often you agree in each column. Categories such as risk of bias get a kappa, numbers an ICC and their largest difference.' },
       { el: part('.cp-end'), wait: part('.cp-end'), do: settle, cap: 'When every difference is settled, download the agreed file. It also lists what was decided, and why.' },
     ],
   },

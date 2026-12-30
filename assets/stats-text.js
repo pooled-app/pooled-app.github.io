@@ -3,6 +3,8 @@
 // words(id, r, facts, opts, h) → { label, big, unit, ci, note, read: [..], tables: [{ title, head, rows, foot }], checks: [{ is, text, go }], article, sub }
 // r: the numbers of R. h: { t, iso, rtl, names }. iso keeps a number's minus sign in its place inside Arabic. All texts come back translated and unescaped.
 // A group called Yes or 1 says nothing in a sentence: it gets the name of its column too.
+import { modelWords } from './stats-models-text.js';
+import { isModel } from './stats-models.js';
 export const PLAIN = /^(yes|no|true|false|y|n|\d{1,2}|[-+]|evet|hayır|var|yok|نعم|لا)$/i;
 const named = (r, facts, y, g) => {
   const full = (col, l) => (col && PLAIN.test(l) ? `${col}: ${l}` : l), G = l => full(g, l), list = x => (x ? [].concat(x) : x);
@@ -254,6 +256,7 @@ export function words(id, r, facts, opts, { t, iso = s => s, rtl = false, names 
       else for (const [v, tab] of rest) { const sum = cols.map((_, j) => tab.reduce((a, x) => a + x[j], 0)); out.tables.push({ title: v.name, head: ['', ...cols], rows: [...tab.map((x, k) => [v.levels[k], ...x.map((n, j) => (sum[j] ? `${n} (${pct(n / sum[j])})` : '–'))]), [t('Total'), ...sum.map(String)]], foot: v.missing ? t('missing: {n}', { n: v.missing }) : '' }); }
     }
   }
+  if (isModel(id)) modelWords(id, r, facts, opts, out, { t, iso, N, P, pct, ci, span, df, list, clear, places, main, side, text, inside, run, say, limits, C, S, names, fmtP, pHead, normal, series, event, strength });
   if (tail) say('info', t('This is a one-sided test: it looks in one direction only. Use it only if you chose that direction before you saw the data, and say so in your article. The intervals are the usual two-sided ones.'));
   if (facts.dropped > 0) say('info', t(facts.by !== undefined && facts.by !== null ? '{k} of {n} rows were left out, because their group is missing.' : ['t2', 'mw'].includes(id) ? 'Rows left out: {k} of {n}. A value is missing there, or the row belongs to a group that is not compared.' : 'Rows left out: {k} of {n}. A value is missing there.', { k: facts.dropped, n: facts.dropped + facts.used }));
   out.article = [out.article, ...limits].filter(Boolean).join(' '); out.read = out.read.filter(Boolean); return out;

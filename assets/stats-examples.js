@@ -1,6 +1,8 @@
-// The example data of the Statistics page. Both are published and come with R (package MASS), rows and values unchanged (their yes and no in words: SAY, below).
+// The example data of the Statistics page. All are published and come with R (birth and weight with its package MASS), rows and values unchanged (their yes and no in words: SAY, below).
 // birth: 189 births at Baystate Medical Center, Springfield, 1986. Hosmer & Lemeshow, Applied Logistic Regression, Wiley 1989.
 // weight: 72 young women treated for anorexia, weight in lb before and after. Hand et al., A Handbook of Small Data Sets, Chapman & Hall 1993, data set 285.
+// lung: 228 people with advanced lung cancer (R package survival). Loprinzi et al., J Clin Oncol 1994;12:601-607.
+// jaw: distance from the pituitary to the maxillary fissure of 27 children, every two years (R package nlme). Potthoff & Roy, Biometrika 1964;51:313-326.
 // approval (counts only): 1,600 Americans asked twice, a month apart, whether they approve of the president. Agresti, Categorical Data
 // Analysis, Wiley 1990, page 350; R's help for mcnemar.test.
 const ROWS = {
@@ -265,9 +267,266 @@ Family therapy,83.5,92.5
 Family therapy,89.9,93.8
 Family therapy,86,91.7
 Family therapy,87.3,98`,
+lung: `306,Died,74,Men,1
+455,Died,68,Men,0
+1010,Alive,56,Men,0
+210,Died,57,Men,1
+883,Died,60,Men,0
+1022,Alive,74,Men,1
+310,Died,68,Women,2
+361,Died,71,Women,2
+218,Died,53,Men,1
+166,Died,61,Men,2
+170,Died,57,Men,1
+654,Died,68,Women,2
+728,Died,68,Women,1
+71,Died,60,Men,
+567,Died,57,Men,1
+144,Died,67,Men,1
+613,Died,70,Men,1
+707,Died,63,Men,2
+61,Died,56,Women,2
+88,Died,57,Men,1
+301,Died,67,Men,1
+81,Died,49,Women,0
+624,Died,50,Men,1
+371,Died,58,Men,0
+394,Died,72,Men,0
+520,Died,70,Women,1
+574,Died,60,Men,0
+118,Died,70,Men,3
+390,Died,53,Men,1
+12,Died,74,Men,2
+473,Died,69,Women,1
+26,Died,73,Men,2
+533,Died,48,Men,2
+107,Died,60,Women,2
+53,Died,61,Men,2
+122,Died,62,Women,2
+814,Died,65,Men,2
+965,Alive,66,Women,1
+93,Died,74,Men,2
+731,Died,64,Women,1
+460,Died,70,Men,1
+153,Died,73,Women,2
+433,Died,59,Women,0
+145,Died,60,Women,2
+583,Died,68,Men,1
+95,Died,76,Women,2
+303,Died,74,Men,0
+519,Died,63,Men,1
+643,Died,74,Men,0
+765,Died,50,Women,1
+735,Died,72,Women,1
+189,Died,63,Men,0
+53,Died,68,Men,0
+246,Died,58,Men,0
+689,Died,59,Men,1
+65,Died,62,Men,0
+5,Died,65,Women,0
+132,Died,57,Men,2
+687,Died,58,Women,1
+345,Died,64,Women,1
+444,Died,75,Women,2
+223,Died,48,Men,1
+175,Died,73,Men,1
+60,Died,65,Women,1
+163,Died,69,Men,1
+65,Died,68,Men,2
+208,Died,67,Women,2
+821,Alive,64,Women,0
+428,Died,68,Men,0
+230,Died,67,Men,1
+840,Alive,63,Men,0
+305,Died,48,Women,1
+11,Died,74,Men,2
+132,Died,40,Men,1
+226,Died,53,Women,1
+426,Died,71,Women,1
+705,Died,51,Women,0
+363,Died,56,Women,1
+11,Died,81,Men,0
+176,Died,73,Men,0
+791,Died,59,Men,0
+95,Died,55,Men,1
+196,Alive,42,Men,1
+167,Died,44,Women,1
+806,Alive,44,Men,1
+284,Died,71,Men,1
+641,Died,62,Women,1
+147,Died,61,Men,0
+740,Alive,44,Women,1
+163,Died,72,Men,2
+655,Died,63,Men,0
+239,Died,70,Men,1
+88,Died,66,Men,1
+245,Died,57,Women,1
+588,Alive,69,Women,0
+30,Died,72,Men,2
+179,Died,69,Men,1
+310,Died,71,Men,1
+477,Died,64,Men,1
+166,Died,70,Women,0
+559,Alive,58,Women,0
+450,Died,69,Women,1
+364,Died,56,Men,1
+107,Died,63,Men,1
+177,Died,59,Men,2
+156,Died,66,Men,1
+529,Alive,54,Women,1
+11,Died,67,Men,1
+429,Died,55,Men,1
+351,Died,75,Women,2
+15,Died,69,Men,0
+181,Died,44,Men,1
+283,Died,80,Men,1
+201,Died,75,Women,0
+524,Died,54,Women,1
+13,Died,76,Men,2
+212,Died,49,Men,2
+524,Died,68,Men,2
+288,Died,66,Men,2
+363,Died,80,Men,1
+442,Died,75,Men,0
+199,Died,60,Women,2
+550,Died,69,Women,1
+54,Died,72,Men,2
+558,Died,70,Men,0
+207,Died,66,Men,1
+92,Died,50,Men,1
+60,Died,64,Men,1
+551,Alive,77,Women,2
+543,Alive,48,Women,0
+293,Died,59,Women,1
+202,Died,53,Men,1
+353,Died,47,Men,0
+511,Alive,55,Women,1
+267,Died,67,Men,0
+511,Alive,74,Women,2
+371,Died,58,Women,1
+387,Died,56,Men,2
+457,Died,54,Men,1
+337,Died,56,Men,0
+201,Died,73,Women,2
+404,Alive,74,Men,1
+222,Died,76,Men,2
+62,Died,65,Women,1
+458,Alive,57,Men,1
+356,Alive,53,Women,1
+353,Died,71,Men,0
+163,Died,54,Men,1
+31,Died,82,Men,0
+340,Died,59,Women,0
+229,Died,70,Men,1
+444,Alive,60,Men,0
+315,Alive,62,Women,0
+182,Died,53,Women,1
+156,Died,55,Men,2
+329,Died,69,Men,2
+364,Alive,68,Women,1
+291,Died,62,Men,2
+179,Died,63,Men,1
+376,Alive,56,Women,1
+384,Alive,62,Women,0
+268,Died,44,Women,1
+292,Alive,69,Men,2
+142,Died,63,Men,1
+413,Alive,64,Men,1
+266,Alive,57,Women,0
+194,Died,60,Women,1
+320,Died,46,Men,0
+181,Died,61,Men,1
+285,Died,65,Men,0
+301,Alive,61,Men,1
+348,Died,58,Women,0
+197,Died,56,Men,1
+382,Alive,43,Women,0
+303,Alive,53,Men,1
+296,Alive,59,Women,1
+180,Died,56,Men,2
+186,Died,55,Women,1
+145,Died,53,Women,1
+269,Alive,74,Women,0
+300,Alive,60,Men,0
+284,Alive,39,Men,0
+350,Died,66,Women,0
+272,Alive,65,Women,1
+292,Alive,51,Women,0
+332,Alive,45,Women,0
+285,Died,72,Women,2
+259,Alive,58,Men,0
+110,Died,64,Men,1
+286,Died,53,Men,0
+270,Died,72,Men,1
+81,Died,52,Men,2
+131,Died,50,Men,1
+225,Alive,64,Men,1
+269,Died,71,Men,1
+225,Alive,70,Men,0
+243,Alive,63,Women,1
+279,Alive,64,Men,1
+276,Alive,52,Women,0
+135,Died,60,Men,1
+79,Died,64,Women,1
+59,Died,73,Men,1
+240,Alive,63,Women,0
+202,Alive,50,Women,0
+235,Alive,63,Women,0
+105,Died,62,Men,2
+224,Alive,55,Women,0
+239,Died,50,Women,2
+237,Alive,69,Men,1
+173,Alive,59,Women,1
+252,Alive,60,Women,0
+221,Alive,67,Men,1
+185,Alive,69,Men,1
+92,Alive,64,Women,2
+13,Died,65,Men,1
+222,Alive,65,Men,1
+192,Alive,41,Women,1
+183,Died,76,Men,2
+211,Alive,70,Women,2
+175,Alive,57,Women,0
+197,Alive,67,Men,1
+203,Alive,71,Women,1
+116,Died,76,Men,1
+188,Alive,77,Men,1
+191,Alive,39,Men,0
+105,Alive,75,Women,2
+174,Alive,66,Men,1
+177,Alive,58,Women,1`,
+jaw: `Boys,26,25,29,31
+Boys,21.5,22.5,23,26.5
+Boys,23,22.5,24,27.5
+Boys,25.5,27.5,26.5,27
+Boys,20,23.5,22.5,26
+Boys,24.5,25.5,27,28.5
+Boys,22,22,24.5,26.5
+Boys,24,21.5,24.5,25.5
+Boys,23,20.5,31,26
+Boys,27.5,28,31,31.5
+Boys,23,23,23.5,25
+Boys,21.5,23.5,24,28
+Boys,17,24.5,26,29.5
+Boys,22.5,25.5,25.5,26
+Boys,23,24.5,26,30
+Boys,22,21.5,23.5,25
+Girls,21,20,21.5,23
+Girls,21,21.5,24,25.5
+Girls,20.5,24,24.5,26
+Girls,23.5,24.5,25,26.5
+Girls,21.5,23,22.5,23.5
+Girls,20,21,21,22.5
+Girls,21.5,22.5,23,25
+Girls,23,23,23.5,24
+Girls,20,21,22,21.5
+Girls,16.5,19,19,19.5
+Girls,24.5,25,28,28`,
 };
 const HEAD = {
   birth: ['Smoking in pregnancy', 'Birth weight (g)', 'Size at birth', 'Ethnic group', 'Mother’s age (years)', 'Mother’s weight (lb)', 'Blood pressure before'],
+  lung: ['Follow-up (days)', 'Outcome', 'Age (years)', 'Sex', 'Performance status'],
+  jaw: ['Child', 'Age 8', 'Age 10', 'Age 12', 'Age 14'],
   weight: ['Treatment', 'Weight before (lb)', 'Weight after (lb)'],
 };
 // The Yes and No of these columns, in words that stand alone in a sentence. Low is under 2,500 g.
@@ -275,9 +534,11 @@ const SAY = { 0: { Yes: 'Smoker', No: 'Non-smoker' }, 2: { Yes: 'Low weight', No
 const SOURCE = {
   birth: '189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, Applied Logistic Regression, 1989).',
   weight: '72 young women treated for anorexia, weighed before and after (Hand and others, A Handbook of Small Data Sets, 1993).',
+  lung: '228 people with advanced lung cancer, followed until they died or the study ended (Loprinzi and others, Journal of Clinical Oncology, 1994).',
+  jaw: 'A distance in the face of 27 children, measured on X-rays at 8, 10, 12 and 14 years (Potthoff and Roy, Biometrika, 1964).',
   peas: '556 peas that Gregor Mendel counted in 1865. His theory expected them in the ratio 9 to 3 to 3 to 1.',
   approval: '1,600 Americans who were asked twice whether they approve of the president (Agresti, Categorical Data Analysis, 1990).',
 };
 export const source = (id, t) => t(SOURCE[id]);
 // The names of the columns and the groups come in the page's language.
-export const example = (id, t) => [HEAD[id].map(h => t(h)), ...ROWS[id].split('\n').map(r => r.split(',').map((c, j) => (/\d/.test(c) ? c : t((id === 'birth' && SAY[j]?.[c]) || c))))];
+export const example = (id, t) => [HEAD[id].map(h => t(h)), ...ROWS[id].split('\n').map(r => r.split(',').map((c, j) => (!c || /\d/.test(c) ? c : t((id === 'birth' && SAY[j]?.[c]) || c))))];

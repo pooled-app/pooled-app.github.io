@@ -2063,6 +2063,15 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .sta-every{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px}.sta-every .linkish{min-height:28px;font-size:14px}
 .sta-shape{width:fit-content;margin-bottom:16px}.sta-shape button{white-space:normal}
 .sta-ys{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 16px}
+.sta-terms{list-style:none;margin:0 0 .5rem;padding:0;display:grid;gap:.35rem}
+.sta-terms li{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.3rem .5rem;border:1px solid var(--rule);border-radius:8px}
+.sta-terms label span{white-space:nowrap}
+.sta-terms label{display:flex;align-items:center;gap:.35rem;font-size:.85em;color:var(--mute);margin-inline-start:auto}
+.sta-terms select{max-width:11rem;padding:.2rem .4rem}
+.sta-terms button{border:0;background:none;color:inherit;font-size:1.15em;line-height:1;padding:.25rem .5rem;cursor:pointer;margin-inline-start:auto}
+.sta-terms label + button{margin-inline-start:0}
+.sta-cut input{width:100%;accent-color:var(--acc)}
+.sta-cut output{font-weight:600}
 .sta-chip{display:inline-flex;align-items:center;gap:2px;min-height:34px;max-width:100%;padding-inline-start:13px;border:1px solid var(--acc);border-radius:99px;background:var(--acc-soft);font-size:14.5px;overflow:hidden}
 .sta-chip button{width:32px;height:32px;border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}.sta-chip button:hover{color:var(--acc)}
 .sta-ys select{width:auto;max-width:100%;min-height:34px;padding-block:2px;border-style:dashed;border-radius:99px;font-size:14.5px;color:var(--mute)}

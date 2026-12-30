@@ -1,6 +1,6 @@
 # Pooled
 
-Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via webR 0.6.1) and returns the pooled estimate, heterogeneity statistics, forest, funnel and leave-one-out plots, and the R script that reproduces every number. It also does subgroup analysis, meta-regression, trim-and-fill, cumulative meta-analysis, trial sequential analysis (`RTSA` 0.2.2) and network meta-analysis (`netmeta` 3.7.0).
+Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via webR 0.6.1) and returns the pooled estimate, heterogeneity statistics, forest, funnel and leave-one-out plots, and the R script that reproduces every number. It also does subgroup analysis, meta-regression, trim-and-fill, cumulative meta-analysis, trial sequential analysis with futility boundaries (`RTSA` 0.2.2) and network meta-analysis (`netmeta` 3.7.0).
 
 ## What is where
 

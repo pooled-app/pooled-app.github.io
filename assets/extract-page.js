@@ -42,7 +42,7 @@ export function initExtract({ host, t, note = () => '', toast, go, store, auto: 
   let at = { outcome: st?.at?.outcome ?? null, control: st?.at?.control ?? null, sub: st?.at?.sub ?? '', study: st?.at?.study ?? '' };   // study: the study the open outcome stands under in the list. all: its other studies are shown too
   let tab = '', panel = null, open = null, sets = false, typing = false, saveFailed = false;   // tab: what is open in the list. 'table': one outcome, '': nothing. panel: { paste, as, name }, { add }, or for an Excel file { file, base, book } with several sheets and { file, base, heads, paste } with one
   const past = [];
-  let naming = null; const folded = new Set(Array.isArray(st?.shut) ? st.shut : []);   // folded: the lines whose outcomes are hidden, a file's by its name and All studies as '/'. naming: { kind, key }, the heading being renamed
+  let naming = null; const folded = new Set(Array.isArray(st?.shut) ? st.shut : []);   // folded: the lines whose outcomes are hidden, a file's by its name and All studies as '/'. naming: { kind, key }, the heading or the line (by its id) being renamed
   const box = paperBox(t); let ask = null, reading = null;   // ask: { answers, n, needN, on } for the open source form; reading: what its words come to
 
   let auto = false; try { auto = pref?.read() === true; } catch { /* off */ }
@@ -64,7 +64,7 @@ export function initExtract({ host, t, note = () => '', toast, go, store, auto: 
   // go, because they hold the table as it was before the other tab's change.
   function sync() {
     if (saveFailed) return; let s = null; try { s = store.read(); } catch { return; } const now = JSON.stringify(s?.p), q = now && now !== kept && X.valid(s.p); if (!q) return;
-    kept = now; p = q; was = X.numbersOf(p); past.length = 0; typing = false; xp.ask = 0; ck.key = null; if (open && !p.rows.some(r => r.id === open.split('/')[0] && p.arms.some(a => a.id === open.split('/')[1]))) open = chg = null; draw(); project?.changed();
+    kept = now; p = q; was = X.numbersOf(p); past.length = 0; typing = false; naming = null; xp.ask = 0; ck.key = null; if (open && !p.rows.some(r => r.id === open.split('/')[0] && p.arms.some(a => a.id === open.split('/')[1]))) open = chg = null; draw(); project?.changed();
   }
   const change = fn => { snap(); fn(); save(); draw(); };
   const newRow = (name = who()) => { const r = { id: X.nextId(p, 'r'), study: name, outcome: outcome().id, time: '', cells: {} }; p.rows.push(r); return r; };
@@ -227,7 +227,7 @@ export function initExtract({ host, t, note = () => '', toast, go, store, auto: 
   const fileAt = id => (id?.startsWith('file:') ? files()[+id.slice(5)] : undefined);
   // A file with the whole table, or with the outcome, the study or the Excel file of the line it was asked on. An outcome comes with all its studies.
   function file(b, name, ext, type, make, alt = '') {
-    const id = b.dataset.out, o = outAt(id), f = fileAt(id), s = o ? undefined : studyAt(id), title = o ? outName(o) : s ?? f, q = o ? X.only(p, [o.id]) : s !== undefined ? X.only({ ...p, rows: p.rows.filter(r => r.study === s) }, outsBy(s).map(x => x.id)) : f === undefined ? p : X.only(p, outsOf(f).map(x => x.id)), own = title !== undefined ? `pooled-${title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 40) || 'outcome'}` : '';
+    const id = b.dataset.out, o = outAt(id), f = fileAt(id), s = o ? undefined : studyAt(id), title = o ? outName(o) : s ?? f ?? p.name, q = o ? X.only(p, [o.id]) : s !== undefined ? X.only({ ...p, rows: p.rows.filter(r => r.study === s) }, outsBy(s).map(x => x.id)) : f === undefined ? p : X.only(p, outsOf(f).map(x => x.id)), own = title !== undefined ? `pooled-${title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 40) || 'outcome'}` : '';
     const all = E.analyses(q, opts()), sub = all.some(a => E.groupings(q, a).includes(at.sub)) ? at.sub : '', m = b.closest('.ex-more'); if (m) { m.open = false; m.querySelector('summary').focus(); }
     download(`${own ? `${own}${name.replace(/^pooled-(extraction|table)/, '')}` : name}${ext}`, make(q, { ...opts(), subgroup: sub, ...(own ? { csv: `${own}.csv` } : {}) }), type, ...(alt ? [`${own || name}${ext}${alt}`] : []));
   }
@@ -309,23 +309,25 @@ export function initExtract({ host, t, note = () => '', toast, go, store, auto: 
   const FILES = [['xlsx', 'Excel file', 'The results with their sources, and the study details.'], ['csv', 'CSV file', 'With the column names R’s meta package expects.'], ['r', 'R script', 'Runs the analysis. Keep it in one folder with the CSV file.'], ['docx', 'Extraction report', 'A Word file that says where each number came from.'], ['table', 'Table file', 'To open again in Pooled, or to share with a colleague.']];
   // o: an outcome, name: the study it stands under. Without o: the line of that study, of a file (f) with its outcomes under it, or of everything.
   function lineHTML(o, f = null, name = '') {
-    const all = !o && !name && f === null, on = o && isOpen(o, name), out = o ? on : !folded.has(all ? '/' : name ? `study:${name}` : f), mine = name ? outsBy(name) : f === null ? p.outcomes : outsOf(f), ids = new Set(mine.map(x => x.id)), title = o ? outName(o) : all ? t('All studies') : name || f || t('Other outcomes'), id = o || name ? lineId(o, name) : all ? '' : `file:${files().indexOf(f)}`, n = o ? todoOf(o, name) : 0;
+    const all = !o && !name && f === null, on = o && isOpen(o, name), out = o ? on : !folded.has(all ? '/' : name ? `study:${name}` : f), mine = name ? outsBy(name) : f === null ? p.outcomes : outsOf(f), ids = new Set(mine.map(x => x.id)), title = o ? outName(o) : all ? p.name || t('All studies') : name || f || t('Other outcomes'), id = o || name ? lineId(o, name) : all ? '' : `file:${files().indexOf(f)}`, n = o ? todoOf(o, name) : 0;
     const x = o ? about(o, name) : { words: [all && grouped() && count(files().length, '1 file', '{n} files'), count(mine.length, '1 outcome', '{n} outcomes'), !name && count(all ? p.studies.length : new Set(p.rows.filter(r => ids.has(r.outcome) && r.study).map(r => r.study)).size, '1 study', '{n} studies')].filter(Boolean).join(' · ') };
     const left = o ? todoOf(o) : name ? new Set(mine.flatMap(q => flagsOf(q, name)).filter(q => !q.kept)).size : flags.filter(q => !q.kept && (all || q.outcomes.some(k => ids.has(k)))).length, bin = o ? ['del-outcome', 'Delete this outcome'] : name ? ['del-study', 'Delete this study'] : ['del-file', 'Delete this file'];
-    return `<li class="ex-it${on ? ' on' : ''}" data-it="${id}"><div class="ex-line">${o ? grip('outcome', (name ? outsBy(name) : outsOf(fileOf(o))).length, title) : name ? grip('study', studs().length, title) : all ? '' : grip('file', files().length, title)}<h3><button class="ex-name" type="button" data-act="pick" data-out="${id}" aria-expanded="${out}"><b><bdi>${esc(title)}</bdi></b> <small>${esc(x.words)}</small></button></h3><div class="ex-do">${
+    return `<li class="ex-it${on ? ' on' : ''}" data-it="${id}"><div class="ex-line">${o ? grip('outcome', (name ? outsBy(name) : outsOf(fileOf(o))).length, title) : name ? grip('study', studs().length, title) : all ? '' : grip('file', files().length, title)}<h3>${naming?.kind === 'line' && naming.key === id ? `<input class="ex-rn" type="text" data-rename value="${esc(o ? o.name : title)}" aria-label="${esc(`${t('Rename')}: ${title}`)}"${all ? ' maxlength="200"' : ''} autocomplete="off" spellcheck="false">` : `<button class="ex-name" type="button" data-act="pick" data-out="${id}" aria-expanded="${out}"><b><bdi>${esc(title)}</bdi></b> <small>${esc(x.words)}</small></button>`}</h3><div class="ex-do">${
       o ? `<button class="ex-todo" type="button" data-act="ck-go" data-out="${id}"${n ? '' : ' hidden'}>${T('{n} to check', { n })}</button><button class="btn sm" type="button" data-act="xp-go" data-out="${id}" aria-label="${esc(`${t('Analyze')}: ${title}`)}"${x.can ? '' : ' disabled'}>${T('Analyze')}</button>` : ''
     }<details class="ex-more ex-get"><summary class="btn sm" aria-label="${esc(`${t('Download')}: ${title}`)}">${T('Download')}</summary><div>${FILES.map(([k, l, d]) => `<button type="button" data-act="xp-${k}" data-out="${id}">${T(l)}<small>${T(d)}</small></button>`).join('')}${left ? `<p>${left === 1 ? T('1 check is still open in your table. It is noted in the files, next to its numbers.') : T('{n} checks are still open in your table. They are noted in the files, next to their numbers.', { n: left })}</p>` : ''}</div></details>${
+      f === '' ? '<span class="ex-bin ex-pen"></span>' : `<button class="ex-bin ex-pen" type="button" data-act="rename" data-kind="line" data-key="${id}" aria-label="${esc(`${t('Rename')}: ${title}`)}" title="${T('Rename')}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 11.5l.6-2.6L9.6 2.4l2 2-6.5 6.5z"/></svg></button>`}${
       all ? '' : `<button class="ex-bin" type="button" data-act="${bin[0]}" data-out="${id}" aria-label="${esc(`${t(bin[1])}: ${title}`)}" title="${T(bin[1])}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3.5h10M5 3.5v-2h4v2M3.2 3.5l.6 9h6.4l.6-9M5.8 6v4M8.2 6v4"/></svg></button>`
     }</div></div>${
       o && xp.ask && xp.of === id ? `<div class="xp-ask" role="alert"><p>${xp.ask === 1 ? T('Analyze already holds a table with 1 study of this kind of data. Replace it?') : T('Analyze already holds a table with {n} studies of this kind of data. Replace it?', { n: xp.ask })}</p><div class="tools"><button class="btn sm primary" type="button" data-act="xp-yes">${T('Replace it')}</button><button class="btn sm" type="button" data-act="xp-no">${T('Cancel')}</button></div></div>` : ''}${
       on ? `<div class="ex-body">${tableHTML()}</div>` : ''}${o || all || !out ? '' : `<ul class="ex-list ex-sub">${mine.map(x => lineHTML(x, null, name)).join('')}</ul>`}</li>`;
   }
-  const listHTML = () => `<div class="ex-top"><p>${T('Press a name to open or close it.')}</p><div class="tools">${undoBtn()}<details class="ex-more ex-new"><summary class="btn sm">${T('Add data')}</summary><div><button type="button" data-act="add-outcome">${T('Add an outcome')}</button><button type="button" data-act="paste">${T('Paste from a sheet')}</button>${fileBtn('')}<button class="danger" type="button" data-act="clear-all">${T('Clear everything')}</button></div></details></div></div>
+  const listHTML = () => `<div class="ex-top"><p>${T('Press a name to open or close it, or its pencil to rename it.')}</p><div class="tools">${undoBtn()}<details class="ex-more ex-new"><summary class="btn sm">${T('Add data')}</summary><div><button type="button" data-act="add-outcome">${T('Add an outcome')}</button><button type="button" data-act="paste">${T('Paste from a sheet')}</button>${fileBtn('')}<button class="danger" type="button" data-act="clear-all">${T('Clear everything')}</button></div></details></div></div>
     <ul class="ex-list">${lineHTML()}${folded.has('/') ? '' : [...studs().map(s => lineHTML(null, null, s)), ...(grouped() ? files().map(f => lineHTML(null, f)) : outsOf('').map(o => lineHTML(o)))].join('')}</ul>`;
   // While you type: only the line of the open outcome, so the table and your place in it stay.
   function freshLine() {
     const o = outcome(), li = o && tab === 'table' && $(`[data-it="${lineId(o, at.study)}"]`); if (!li) return; const x = about(o, at.study), n = todoOf(o, at.study), b = li.querySelector('.ex-todo');
-    li.querySelector('.ex-name small').textContent = x.words; li.querySelector('[data-act="xp-go"]').disabled = !x.can; b.hidden = !n; b.textContent = t('{n} to check', { n });
+    const said = li.querySelector('.ex-name small'); if (said) said.textContent = x.words;   // not while its name is a box
+    li.querySelector('[data-act="xp-go"]').disabled = !x.can; b.hidden = !n; b.textContent = t('{n} to check', { n });
   }
   // Opening or closing a line keeps it where it was on the screen, also when a table above it closes.
   function openLine(id, to) {
@@ -385,13 +387,27 @@ export function initExtract({ host, t, note = () => '', toast, go, store, auto: 
 
   // ---- a new name for a heading: false when it is empty, the same or taken
   function rename({ kind, key }, name) {
+    if (kind === 'line') return renameLine(key, name);
     const a = kind === 'arm' && p.arms.find(x => x.id === key), now = a ? armName(a) : key, before = JSON.stringify({ p, at }); if (!name || name === now) return false;
     const done = a ? !X.armsOf(p, outcome()).some(x => x !== a && X.armsShown(p, outcome()).includes(x) && X.same(armName(x)) === X.same(name)) && X.renameArm(p, key, name, outcome().file) : X.renameField(p, key, name, scope());
     if (!done) { toast(t('Another column already has this name.')); return false; } past.push(before); if (past.length > 50) past.shift(); save(); draw(); return true;
   }
+  // The same for a line of the list, by its id. All studies gets its own words back when its name is emptied.
+  function renameLine(id, name) {
+    const o = outAt(id), s = studyAt(id), f = fileAt(id), now = o ? o.name : s ?? f ?? p.name ?? t('All studies'), refold = (a, b) => { if (folded.delete(a)) folded.add(b); }; if (name === now || (!name && (id || !p.name))) return false;
+    const taken = o ? X.outcomeLike(p, { ...o, name, file: o.file }, o) && 'This outcome is already in your table.' : s ? ![undefined, s].includes(X.findStudy(p, name)?.name) && 'This study is already in your table.' : f && files().some(x => x !== f && X.same(x) === X.same(name)) && 'Another file already has this name.';
+    if (taken) { toast(t(taken)); return false; }
+    change(() => {
+      if (o) o.name = name; else if (s) { X.renameStudy(p, s, name); if (at.study === s) at.study = name; refold(`study:${s}`, `study:${name}`); }
+      else if (f) { for (const x of outsOf(f)) x.file = name; refold(f, name); } else if (name) p.name = name; else delete p.name;
+    }); return true;
+  }
   function named(el, keep) { const n = naming, name = el.value.replace(/\s+/g, ' ').trim(); naming = null; if (!keep || !rename(n, name)) draw(); return n; }
   const renameBtn = n => [...host.querySelectorAll('[data-act="rename"]')].find(b => b.dataset.kind === n.kind && b.dataset.key === n.key);
-  host.addEventListener('focusout', e => { if (naming && e.target.matches('[data-rename]')) named(e.target, true); });
+  // A press elsewhere keeps the name too, but only after the click, because drawing in between would take away what was pressed.
+  const settle = el => { if (naming && el?.isConnected) named(el, true); }; let pressed = false;
+  document.addEventListener('mousedown', () => { pressed = true; }, true); document.addEventListener('mouseup', () => { pressed = false; }, true);
+  host.addEventListener('focusout', e => { const el = e.target; if (!naming || !el.matches('[data-rename]')) return; if (pressed) document.addEventListener('mouseup', () => setTimeout(settle, 0, el), { once: true }); else settle(el); });
 
   // ---- events
   const rowOf = el => p.rows.find(r => r.id === el.closest('tr')?.dataset.row);
@@ -437,7 +453,7 @@ export function initExtract({ host, t, note = () => '', toast, go, store, auto: 
     const name = el.value.replace(/\s+/g, ' ').trim();
     if (d.scale) { const x = readNumber(name); if (x !== null && !Number.isFinite(x)) return el.setAttribute('aria-invalid', 'true'); return change(() => { const o = outcome(); if (name) o[d.scale] = name; else delete o[d.scale]; }); }
     if ('ref' in d) { sets = true; change(() => X.compareWith(p, outcome(), el.value)); open = null; draw(); return focus('[data-ref]'); }
-    if ('outname' in d) { const o = outcome(); if (!name || name === o.name || X.outcomeLike(p, { ...o, name, file: o.file }, o)) { el.value = o.name; return; } change(() => { o.name = name; }); }
+    if ('outname' in d) { const o = outcome(); if (!renameLine(o.id, name)) el.value = o.name; return; }
     if ('armname' in d) { if (!rename({ kind: 'arm', key: d.armname }, name)) el.value = armName(p.arms.find(x => x.id === d.armname)); return; }
   });
   host.addEventListener('focusin', e => { const f = e.target.dataset?.f; if (!f?.includes('.')) return; const [a, k] = f.split('.'); at.cell = { r: rowOf(e.target).id, a, k }; aimed(); });
@@ -545,7 +561,7 @@ export function initExtract({ host, t, note = () => '', toast, go, store, auto: 
     'del-field'(b) { const f = b.dataset.name; change(() => X.dropField(p, f, scope())); focus('[data-act="undo"]'); toast(t('Column removed. Undo brings it back.')); },
   };
   host.addEventListener('click', e => { const q = e.target.closest('[data-ask]'); if (!q) return; ask.answers[q.dataset.ask] = q.dataset.val; readQuote(); focus('.pb [data-ask], .pb [data-pn], .pb .primary') || focus('[data-s="quote"]'); });
-  host.addEventListener('click', e => { const b = e.target.closest('button[data-act]'); if (b && !b.disabled) ACT[b.dataset.act]?.(b); });
+  host.addEventListener('click', e => { const b = e.target.closest('button[data-act]'); if (b && !b.disabled) { settle($('[data-rename]')); ACT[b.dataset.act]?.(b); } });
   const shut = e => { const m = $('.ex-more[open]'); if (m && !(e.target instanceof Node && m.contains(e.target))) m.open = false; };
   document.addEventListener('click', shut);
   host.addEventListener('toggle', e => {

@@ -9,7 +9,7 @@ const SAYS = {
 };
 const MOST = 30;   // answers that are listed
 
-export function initColumn({ host, t, sheet }) {
+export function initColumn({ host, t, sheet, make }) {
   const d = document.createElement('dialog'), T = (s, v) => esc(t(s, v)); d.className = 'sh-col'; d.setAttribute('aria-labelledby', 'sh-col-h'); host.append(d); let i = 0;
   const col = () => sheet().table.cols[i], seen = () => sheet().view.cols.find(c => c.at === i), change = what => sheet().commit(setColumn(sheet().table, i, what));
   const count = () => sheet().table.cols.findLastIndex(c => c.cells.some(Boolean)) + 1;
@@ -22,7 +22,8 @@ export function initColumn({ host, t, sheet }) {
       <label class="f"><span>${T('Name')}</span><input type="text" data-c="name" value="${esc(c.name)}" dir="auto"></label>${c.from && c.from !== c.name ? `<p class="hint">${T('Imported as: {name}', { name: c.from })}</p>` : ''}
       <label class="f"><span>${T('Description (optional)')}</span><input type="text" data-c="note" value="${esc(c.note || '')}" dir="auto"></label>
       ${v ? `<fieldset class="f"><legend>${T('What it holds')}</legend><div class="sh-kinds">${Object.keys(KINDS).map(k => `<label data-k="${k}"><input type="radio" name="sh-kind" value="${k}"${v.type === k ? ' checked' : ''}><i class="sh-k" data-k="${k}" aria-hidden="true">${SIGN[k]}</i>${T(KINDS[k])}</label>`).join('')}</div><p class="hint">${T(SAYS[v.type])}</p></fieldset>
-      <p class="hint">${T('{n} values, {k} empty', { n: v.cells.length - empty, k: empty })}${v.bad.length ? `. ${T('Not numbers, so they count as missing: {list}', { list: v.bad.slice(0, 5).join(', ') + (v.bad.length > 5 ? '…' : '') })}` : ''}</p>` : `<p class="hint">${T('This column is empty.')}</p>`}
+      ${c.made ? `<p class="hint">${T('Worked out from other columns.')} <button type="button" class="linkish" data-make="edit">${T(c.made.calc !== undefined ? 'Change the formula' : 'Change the groups')}</button></p>` : ['number', 'group', 'ordinal'].includes(v.type) ? `<p class="hint"><button type="button" class="linkish" data-make="recode">${T('Group its values in a new column')}</button></p>` : ''}
+      <p class="hint">${T('{n} values, {k} empty', { n: v.cells.length - empty, k: empty })}${v.bad.length ? `. ${T('Not numbers, so they count as missing: {list}', { list: v.bad.slice(0, 5).join(', ') + (v.bad.length > 5 ? '…' : '') })}` : ''}</p>` : `<p class="hint">${c.fault ? T(...c.fault) : T('This column is empty.')}</p>${c.made ? `<p class="hint"><button type="button" class="linkish" data-make="edit">${T(c.made.calc !== undefined ? 'Change the formula' : 'Change the groups')}</button></p>` : ''}`}
       ${listed ? `<fieldset class="f"><legend>${T('Answers: what each one means, and their order')}</legend><ol class="sh-codes">${codes.map((x, j) => `<li><span class="sh-code"><bdi>${esc(x)}</bdi><small>${got.get(x) || 0}</small></span><input type="text" data-label="${esc(x)}" value="${esc(c.labels?.[x] || '')}" placeholder="${esc(x)}" aria-label="${T('What “{code}” means', { code: x })}" dir="auto"><button type="button" class="ic" data-up="${j}"${j ? '' : ' disabled'} aria-label="${T('Move “{code}” up', { code: x })}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button><button type="button" class="ic" data-down="${j}"${j + 1 < codes.length ? '' : ' disabled'} aria-label="${T('Move “{code}” down', { code: x })}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></li>`).join('')}</ol>
         ${v.codes.length > MOST ? `<p class="hint">${T('Here are the first {k} of {n} answers.', { k: MOST, n: v.codes.length })}</p>` : `<p class="hint">${T('Once you change the order, the first answer is the control group.')}</p>`}
         <label class="chk"><input type="checkbox" data-c="keep"${c.keep ? ' checked' : ''}> ${T('Keep answers that nobody gave')}</label>${c.keep ? `<label class="f"><span>${T('Add an answer that nobody gave, such as Grade 4')}</span><input type="text" data-c="extra" dir="auto"></label>` : ''}</fieldset>` : ''}
@@ -40,6 +41,7 @@ export function initColumn({ host, t, sheet }) {
   d.addEventListener('click', e => {
     if (e.target === d) return shut(); const b = e.target.closest('button'); if (!b) return; const x = b.dataset, s = sheet();
     if ('shut' in x) return shut();
+    if (x.make) { const name = col().name; d.close(); return x.make === 'edit' ? make().edit(i) : make().recode(-1, name); }
     if ('dropCol' in x) { d.close(); return s.commit(dropColumns(s.table, [i], s.nameOf)); }
     if (x.step) { i += +x.step; s.show(i); paint(`[data-step="${x.step}"]`); return place(); }
     const from = x.up ?? x.down; if (from !== undefined) { const l = [...seen().codes], j = +from, k = x.up !== undefined ? j - 1 : j + 1; [l[j], l[k]] = [l[k], l[j]]; change({ order: l }); paint(x.up !== undefined ? `[data-up="${k}"]` : `[data-down="${k}"]`); if (document.activeElement === document.body) d.querySelector(`[data-label="${CSS.escape(l[k])}"]`)?.focus(); }

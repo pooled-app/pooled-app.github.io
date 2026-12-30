@@ -786,14 +786,6 @@ en: Dunn, Holm
 tr: Dunn, Holm
 ar: دَن، هولم
 
-en: {a}, mean {m} (SD {s}, n = {n})
-tr: {a}, ortalama {m} (SS {s}, n = {n})
-ar: {a}، المتوسط {m} (الانحراف المعياري {s}، العدد {n})
-
-en: {a}, median {m} (Q1 to Q3: {q}, n = {n})
-tr: {a}, medyan {m} (Q1–Q3: {q}, n = {n})
-ar: {a}، الوسيط {m} (Q1 إلى Q3: {q}، العدد {n})
-
 en: H, Kruskal-Wallis test
 tr: H, Kruskal-Wallis testi
 ar: ‏H، اختبار كروسكال-واليس
@@ -1066,10 +1058,6 @@ ar: اسم المحور الرأسي
 en: Write the result on the plot
 tr: Sonucu grafiğe yaz
 ar: اكتب النتيجة على المخطط
-
-en: Box plot with every person
-tr: Her kişiyi gösteren kutu grafiği
-ar: مخطط صندوقي مع كل شخص
 
 en: Violin plot
 tr: Keman grafiği
@@ -2011,3 +1999,1134 @@ ar: لم تعد في الجدول: {list}
 en: Running tests on your own data comes with the Researcher plan.
 tr: Kendi verilerinizle test yapmak Araştırmacı planıyla gelir.
 ar: تشغيل الاختبارات على بياناتك متاح مع خطة الباحث.
+
+# ---- choosing a test, several outcomes, groups in separate columns
+en: Not sure? Pick your columns
+tr: Emin değil misiniz? Sütunlarınızı seçin
+ar: غير متأكد؟ اختر أعمدتك
+
+en: Press the columns your question is about, such as the outcome and the groups.
+tr: Sorunuzla ilgili sütunlara basın; örneğin sonuç ve gruplar.
+ar: اضغط الأعمدة التي يدور حولها سؤالك، مثل النتيجة والمجموعات.
+
+en: Fits best
+tr: En uygun
+ar: الأنسب
+
+en: No test here fits these columns together. Try two or three.
+tr: Buradaki hiçbir test bu sütunların hepsine birden uymuyor. İki veya üç sütun deneyin.
+ar: لا يناسب أي اختبار هنا هذه الأعمدة معًا. جرّب عمودين أو ثلاثة.
+
+en: Two groups and a measurement: compare the means.
+tr: İki grup ve bir ölçüm: ortalamaları karşılaştırın.
+ar: مجموعتان وقياس واحد: قارن المتوسطين.
+
+en: Three or more groups and a measurement: compare the means.
+tr: Üç veya daha çok grup ve bir ölçüm: ortalamaları karşılaştırın.
+ar: ثلاث مجموعات أو أكثر وقياس واحد: قارن المتوسطات.
+
+en: For few people whose values are skewed, or for scores.
+tr: Kişi sayısı az ve değerler çarpıksa ya da puanlar için.
+ar: لعدد قليل من الأشخاص قيمهم ملتوية التوزيع، أو للدرجات.
+
+en: To describe the people in each group.
+tr: Her gruptaki kişileri tanımlamak için.
+ar: لوصف الأشخاص في كل مجموعة.
+
+en: The same people measured twice: compare the two means.
+tr: Aynı kişiler iki kez ölçülmüş: iki ortalamayı karşılaştırın.
+ar: الأشخاص أنفسهم قيسوا مرتين: قارن المتوسطين.
+
+en: The same people measured twice, when the changes are skewed.
+tr: Aynı kişiler iki kez ölçülmüş ve değişimler çarpıksa.
+ar: الأشخاص أنفسهم قيسوا مرتين، عندما تكون التغيّرات ملتوية التوزيع.
+
+en: To see whether the two rise and fall together.
+tr: İkisinin birlikte artıp azalmadığını görmek için.
+ar: لمعرفة هل يرتفع الاثنان وينخفضان معًا.
+
+en: If each column holds the values of another group of people.
+tr: Her sütunda başka bir grubun değerleri varsa.
+ar: إذا كان كل عمود يحوي قيم مجموعة أخرى من الأشخاص.
+
+en: If both columns are the same people, measured twice.
+tr: İki sütun da aynı kişilere aitse ve iki kez ölçüldüyse.
+ar: إذا كان العمودان للأشخاص أنفسهم وقد قيسوا مرتين.
+
+en: To see how they all rise and fall together.
+tr: Hepsinin birlikte nasıl artıp azaldığını görmek için.
+ar: لمعرفة كيف ترتفع كلها وتنخفض معًا.
+
+en: To sum up each column.
+tr: Her sütunu özetlemek için.
+ar: لتلخيص كل عمود.
+
+en: To compare its mean with a value you know.
+tr: Ortalamasını bildiğiniz bir değerle karşılaştırmak için.
+ar: لمقارنة متوسطه بقيمة تعرفها.
+
+en: To sum it up and see whether it is normal.
+tr: Özetlemek ve normal dağılıp dağılmadığını görmek için.
+ar: لتلخيصه ومعرفة هل توزيعه طبيعي.
+
+en: To compare the percentage with a value you know.
+tr: Yüzdeyi bildiğiniz bir değerle karşılaştırmak için.
+ar: لمقارنة النسبة المئوية بقيمة تعرفها.
+
+en: To compare the counts with what you expected.
+tr: Sayıları beklediğiniz değerlerle karşılaştırmak için.
+ar: لمقارنة الأعداد بما كنت تتوقعه.
+
+en: To count each answer.
+tr: Her yanıtı saymak için.
+ar: لعدّ كل إجابة.
+
+en: The same people answered yes or no twice.
+tr: Aynı kişiler iki kez evet veya hayır yanıtı vermiş.
+ar: أجاب الأشخاص أنفسهم بنعم أو لا مرتين.
+
+en: A score in separate groups: compare the ranks.
+tr: Ayrı gruplarda bir puan: sıraları karşılaştırın.
+ar: درجة في مجموعات منفصلة: قارن الرتب.
+
+en: To compare the percentages between the groups.
+tr: Yüzdeleri gruplar arasında karşılaştırmak için.
+ar: لمقارنة النسب المئوية بين المجموعات.
+
+en: The same, when some counts are small.
+tr: Aynısı, bazı sayılar küçük olduğunda.
+ar: الشيء نفسه، عندما تكون بعض الأعداد صغيرة.
+
+en: Correlation matrix
+tr: Korelasyon matrisi
+ar: مصفوفة الارتباط
+
+en: three or more measurements
+tr: üç veya daha çok ölçüm
+ar: ثلاثة قياسات أو أكثر
+
+en: Shows how three or more measurements rise and fall together, two by two.
+tr: Üç veya daha çok ölçümün ikişer ikişer nasıl birlikte artıp azaldığını gösterir.
+ar: يبيّن كيف ترتفع ثلاثة قياسات أو أكثر وتنخفض معًا، اثنين اثنين.
+
+en: Binomial test
+tr: Binom testi
+ar: اختبار ذي الحدين
+
+en: a percentage against a known one
+tr: bir yüzde, bilinen bir yüzdeye karşı
+ar: نسبة مئوية مقابل نسبة معروفة
+
+en: Compares one percentage with a value you already know, such as a published rate of complications.
+tr: Bir yüzdeyi, yayımlanmış bir komplikasyon oranı gibi önceden bildiğiniz bir değerle karşılaştırır.
+ar: يقارن نسبة مئوية واحدة بقيمة تعرفها مسبقًا، مثل معدل مضاعفات منشور.
+
+en: Chi-square goodness of fit
+tr: Ki-kare uyum iyiliği testi
+ar: اختبار مربع كاي لحسن المطابقة
+
+en: counts against expected ones
+tr: sayılar, beklenen sayılara karşı
+ar: أعداد مقابل الأعداد المتوقعة
+
+en: Compares how many people gave each answer with what you expected, such as equal shares or a ratio of 2 to 1.
+tr: Her yanıtı veren kişi sayısını beklediğinizle karşılaştırır; örneğin eşit paylar ya da 2’ye 1 oranı.
+ar: يقارن عدد من أعطوا كل إجابة بما كنت تتوقعه، مثل حصص متساوية أو نسبة 2 إلى 1.
+
+en: How is your table arranged?
+tr: Tablonuz nasıl düzenlenmiş?
+ar: كيف رُتّب جدولك؟
+
+en: A column that names the group
+tr: Grubu belirten bir sütun
+ar: عمود يذكر المجموعة
+
+en: A column for each group
+tr: Her grup için bir sütun
+ar: عمود لكل مجموعة
+
+en: First group
+tr: Birinci grup
+ar: المجموعة الأولى
+
+en: Second group (the control group)
+tr: İkinci grup (kontrol grubu)
+ar: المجموعة الثانية (الضابطة)
+
+en: The column of each group
+tr: Her grubun sütunu
+ar: عمود كل مجموعة
+
+en: What was measured (for the text and the plot)
+tr: Ölçülen şey (metin ve grafik için)
+ar: ما الذي قيس (للنص والمخطط)
+
+en: These columns look like the same people measured more than once. This test is for separate groups.
+tr: Bu sütunlar, birden çok kez ölçülmüş aynı kişilere benziyor. Bu test ayrı gruplar içindir.
+ar: تبدو هذه الأعمدة قياسات متكررة للأشخاص أنفسهم. هذا الاختبار للمجموعات المنفصلة.
+
+en: Use the paired t test
+tr: Eşleştirilmiş t testini kullan
+ar: استخدم اختبار t للعينات المترابطة
+
+en: Your columns are all numbers. Are your groups in separate columns?
+tr: Sütunlarınızın hepsi sayı. Gruplarınız ayrı sütunlarda mı?
+ar: كل أعمدتك أرقام. هل مجموعاتك في أعمدة منفصلة؟
+
+en: Yes, a column for each group
+tr: Evet, her grup için bir sütun
+ar: نعم، عمود لكل مجموعة
+
+en: Choose the column of each group.
+tr: Her grubun sütununu seçin.
+ar: اختر عمود كل مجموعة.
+
+en: Add another outcome
+tr: Başka bir sonuç ekle
+ar: أضف نتيجة أخرى
+
+en: Of another kind
+tr: Başka türden
+ar: من نوع آخر
+
+en: Show all columns
+tr: Tüm sütunları göster
+ar: اعرض كل الأعمدة
+
+en: Show only the columns that fit
+tr: Yalnızca uygun sütunları göster
+ar: اعرض الأعمدة المناسبة فقط
+
+en: “{name}” is now {kind}.
+tr: “{name}” sütununun yeni türü: {kind}.
+ar: نوع «{name}» الآن: {kind}.
+
+en: More choices
+tr: Diğer seçenekler
+ar: خيارات أخرى
+
+en: Direction
+tr: Yön
+ar: الاتجاه
+
+en: Two-sided: a difference in either direction
+tr: İki yönlü: her iki yönde fark
+ar: ثنائي الاتجاه: فرق في أي من الاتجاهين
+
+en: Two-sided: a change in either direction
+tr: İki yönlü: her iki yönde değişim
+ar: ثنائي الاتجاه: تغيّر في أي من الاتجاهين
+
+en: Two-sided: a relation in either direction
+tr: İki yönlü: her iki yönde ilişki
+ar: ثنائي الاتجاه: علاقة في أي من الاتجاهين
+
+en: One-sided: {a} is higher than {b}
+tr: Tek yönlü: {a} daha yüksek, {b} daha düşük
+ar: أحادي الاتجاه: {a} أعلى من {b}
+
+en: One-sided: {a} is lower than {b}
+tr: Tek yönlü: {a} daha düşük, {b} daha yüksek
+ar: أحادي الاتجاه: {a} أقل من {b}
+
+en: One-sided: values rise
+tr: Tek yönlü: değerler artar
+ar: أحادي الاتجاه: القيم ترتفع
+
+en: One-sided: values fall
+tr: Tek yönlü: değerler azalır
+ar: أحادي الاتجاه: القيم تنخفض
+
+en: One-sided: above that value
+tr: Tek yönlü: o değerin üstünde
+ar: أحادي الاتجاه: فوق تلك القيمة
+
+en: One-sided: below that value
+tr: Tek yönlü: o değerin altında
+ar: أحادي الاتجاه: تحت تلك القيمة
+
+en: One-sided: they rise together
+tr: Tek yönlü: birlikte artarlar
+ar: أحادي الاتجاه: يرتفعان معًا
+
+en: One-sided: one falls as the other rises
+tr: Tek yönlü: biri artarken diğeri azalır
+ar: أحادي الاتجاه: ينخفض أحدهما مع ارتفاع الآخر
+
+en: Add the Mann-Whitney U test to the table
+tr: Mann-Whitney U testini tabloya ekle
+ar: أضف اختبار مان-ويتني U إلى الجدول
+
+en: Comparing every two groups
+tr: Grupların ikişer ikişer karşılaştırılması
+ar: مقارنة كل مجموعتين
+
+en: Games-Howell test
+tr: Games-Howell testi
+ar: اختبار جيمس-هويل
+
+en: Tukey’s test
+tr: Tukey testi
+ar: اختبار توكي
+
+en: t tests, Holm’s method
+tr: t testleri, Holm yöntemi
+ar: اختبارات t، طريقة هولم
+
+en: t tests, Bonferroni’s method
+tr: t testleri, Bonferroni yöntemi
+ar: اختبارات t، طريقة بونفيروني
+
+en: Dunn’s test, Holm’s method
+tr: Dunn testi, Holm yöntemi
+ar: اختبار دَن، طريقة هولم
+
+en: Dunn’s test, Bonferroni’s method
+tr: Dunn testi, Bonferroni yöntemi
+ar: اختبار دَن، طريقة بونفيروني
+
+en: Adjust the p values for the number of outcomes
+tr: p değerlerini sonuç sayısına göre düzelt
+ar: عدّل القيم الاحتمالية p بحسب عدد النتائج
+
+en: Adjust the p values for the number of pairs
+tr: p değerlerini çift sayısına göre düzelt
+ar: عدّل القيم الاحتمالية p بحسب عدد الأزواج
+
+en: Not adjusted
+tr: Düzeltme yok
+ar: بلا تعديل
+
+en: Holm’s method
+tr: Holm yöntemi
+ar: طريقة هولم
+
+en: Bonferroni’s method
+tr: Bonferroni yöntemi
+ar: طريقة بونفيروني
+
+en: Layers: a third column to allow for
+tr: Katmanlar: hesaba katılacak üçüncü sütun
+ar: الطبقات: عمود ثالث يؤخذ في الحسبان
+
+en: No layers
+tr: Katman yok
+ar: بلا طبقات
+
+en: Counts, if a row stands for several people
+tr: Bir satır birden çok kişiyi gösteriyorsa sayılar
+ar: الأعداد، إن كان الصف يمثل عدة أشخاص
+
+en: No, a row is one person
+tr: Hayır, her satır bir kişi
+ar: لا، الصف شخص واحد
+
+en: Percentages of each column
+tr: Sütun yüzdeleri
+ar: النسب المئوية من كل عمود
+
+en: Percentages of everyone
+tr: Herkesin içindeki yüzdeler
+ar: النسب المئوية من الجميع
+
+en: Expected counts
+tr: Beklenen sayılar
+ar: الأعداد المتوقعة
+
+en: Stars for small p values
+tr: Küçük p değerleri için yıldız
+ar: نجوم للقيم الاحتمالية p الصغيرة
+
+en: Intervals in the table
+tr: Tabloda aralıklar
+ar: الفترات داخل الجدول
+
+en: Columns to compare
+tr: Karşılaştırılacak sütunlar
+ar: الأعمدة المراد مقارنتها
+
+en: Select all
+tr: Tümünü seç
+ar: اختر الكل
+
+en: Choose mean or median for me
+tr: Ortalama mı medyan mı, benim için seç
+ar: اختر لي المتوسط أو الوسيط
+
+en: Median for columns with skewed values: a Shapiro-Wilk p below 0.05 and, with 50 people or more, a skewness beyond 0.5.
+tr: Değerleri çarpık sütunlar için medyan: Shapiro-Wilk p değeri 0.05’in altında ve en az 50 kişi varsa çarpıklık 0.5’in ötesinde.
+ar: الوسيط للأعمدة ملتوية التوزيع: قيمة p لاختبار شابيرو-ويلك أقل من 0.05، ومع 50 شخصًا أو أكثر التواء يتجاوز 0.5.
+
+en: Shown as a median: {list}
+tr: Medyan olarak gösterilenler: {list}
+ar: تُعرض بالوسيط: {list}
+
+en: Skewness and kurtosis
+tr: Çarpıklık ve basıklık
+ar: الالتواء والتفرطح
+
+en: Percentiles, such as 5, 95
+tr: Yüzdelikler, örneğin 5, 95
+ar: المئينات، مثل 5، 95
+
+en: A percentile is a number from 0 to 100: “{x}” is not.
+tr: Yüzdelik, 0 ile 100 arasında bir sayıdır; “{x}” öyle değil.
+ar: المئين رقم من 0 إلى 100، و«{x}» ليس كذلك.
+
+en: Compare the percentage with (%)
+tr: Yüzdeyi şununla karşılaştır (%)
+ar: قارن النسبة المئوية بهذه (%)
+
+en: Type the percentage to compare with, above 0 and below 100.
+tr: Karşılaştırılacak yüzdeyi yazın; 0’dan büyük, 100’den küçük olmalı.
+ar: اكتب النسبة المئوية للمقارنة، أكبر من 0 وأقل من 100.
+
+en: What you expected: equal shares, or a ratio such as 2 to 1
+tr: Beklediğiniz: eşit paylar ya da 2’ye 1 gibi bir oran
+ar: ما كنت تتوقعه: حصص متساوية، أو نسبة مثل 2 إلى 1
+
+en: Each expected share must be a number above 0.
+tr: Beklenen her pay 0’dan büyük bir sayı olmalı.
+ar: يجب أن تكون كل حصة متوقعة رقمًا أكبر من 0.
+
+en: Answer
+tr: Yanıt
+ar: الإجابة
+
+en: Count
+tr: Sayı
+ar: العدد
+
+en: Expected share
+tr: Beklenen pay
+ar: الحصة المتوقعة
+
+en: What was counted
+tr: Sayılan şey
+ar: ما الذي عُدّ
+
+en: How many had it
+tr: Kaç kişide görüldü
+ar: كم شخصًا حدث له
+
+en: Out of how many
+tr: Toplam kaç kişide
+ar: من أصل كم شخصًا
+
+en: The event
+tr: Olay
+ar: الحدث
+
+en: Fill in how many people had it, and how many there were.
+tr: Kaç kişide görüldüğünü ve toplam kişi sayısını girin.
+ar: أدخل عدد من حدث لهم، والعدد الكلي.
+
+en: Counts must be whole numbers, and those who had it cannot be more than everyone.
+tr: Sayılar tam sayı olmalı; olayın görüldüğü kişiler toplamdan fazla olamaz.
+ar: يجب أن تكون الأعداد صحيحة، ولا يمكن أن يزيد من حدث لهم على العدد الكلي.
+
+en: Tick at least three columns.
+tr: En az üç sütun işaretleyin.
+ar: حدّد ثلاثة أعمدة على الأقل.
+
+en: Tick {n} columns or fewer.
+tr: En çok {n} sütun işaretleyin.
+ar: حدّد {n} من الأعمدة على الأكثر.
+
+en: Every value of “{name}” is the same, so it cannot be correlated.
+tr: “{name}” sütunundaki tüm değerler aynı; bu yüzden korelasyon hesaplanamaz.
+ar: كل قيم «{name}» متساوية، فلا يمكن حساب ارتباطه.
+
+en: The layers need at least two different answers.
+tr: Katmanlar için en az iki farklı yanıt gerekir.
+ar: تحتاج الطبقات إلى إجابتين مختلفتين على الأقل.
+
+en: Round and yellow
+tr: Yuvarlak ve sarı
+ar: مستديرة وصفراء
+
+en: Wrinkled and yellow
+tr: Buruşuk ve sarı
+ar: مجعدة وصفراء
+
+en: Round and green
+tr: Yuvarlak ve yeşil
+ar: مستديرة وخضراء
+
+en: Wrinkled and green
+tr: Buruşuk ve yeşil
+ar: مجعدة وخضراء
+
+en: 556 peas that Gregor Mendel counted in 1865. His theory expected them in the ratio 9 to 3 to 3 to 1.
+tr: Gregor Mendel’in 1865’te saydığı 556 bezelye. Kuramına göre oran 9’a 3’e 3’e 1 olmalıydı.
+ar: 556 حبة بازلاء عدّها غريغور مندل عام 1865. وكانت نظريته تتوقعها بنسبة 9 إلى 3 إلى 3 إلى 1.
+
+en: Copy the tables for Word
+tr: Tabloları Word için kopyala
+ar: انسخ الجداول لبرنامج Word
+
+en: Details of
+tr: Ayrıntılar:
+ar: تفاصيل:
+
+en: Large square
+tr: Büyük kare
+ar: مربع كبير
+
+en: Violin
+tr: Keman
+ar: الكمان
+
+en: Box
+tr: Kutu
+ar: الصندوق
+
+en: A point for each person
+tr: Her kişi için bir nokta
+ar: نقطة لكل شخص
+
+en: Bar with 95% CI
+tr: %95 GA ile çubuk
+ar: عمود مع 95% CI
+
+en: Seen and expected
+tr: Gözlenen ve beklenen
+ar: المشاهد والمتوقع
+
+en: Every two columns
+tr: İkili sütunlar
+ar: كل عمودين
+
+en: Coloured table
+tr: Renkli tablo
+ar: جدول ملوّن
+
+# ---- worked-out columns, groups of values, filters
+en: Compute a column
+tr: Sütun hesapla
+ar: احسب عمودًا
+
+en: Group values
+tr: Değerleri grupla
+ar: جمّع القيم
+
+en: Filter rows
+tr: Satırları filtrele
+ar: رشّح الصفوف
+
+en: Change the formula
+tr: Formülü değiştir
+ar: غيّر الصيغة
+
+en: Change the groups
+tr: Grupları değiştir
+ar: غيّر المجموعات
+
+en: It is worked out again whenever its columns change. A row without one of the values stays empty.
+tr: Kullandığı sütunlar değiştikçe yeniden hesaplanır. Değerlerden biri eksik olan satır boş kalır.
+ar: يُحسب من جديد كلما تغيّرت أعمدته. ويبقى الصف فارغًا إن نقصته إحدى القيم.
+
+en: Ready formulas
+tr: Hazır formüller
+ar: صيغ جاهزة
+
+en: Mean of columns
+tr: Sütunların ortalaması
+ar: متوسط الأعمدة
+
+en: Mean score
+tr: Ortalama puan
+ar: متوسط الدرجات
+
+en: Z score
+tr: Z puanı
+ar: الدرجة المعيارية Z
+
+en: {name}, Z score
+tr: {name}, Z puanı
+ar: {name}، الدرجة المعيارية Z
+
+en: Log 10
+tr: Log 10
+ar: Log 10
+
+en: {name}, log10
+tr: {name}, log10
+ar: {name}، log10
+
+en: Formula
+tr: Formül
+ar: الصيغة
+
+en: Press to add
+tr: Eklemek için basın
+ar: اضغط للإضافة
+
+en: First values: {list}
+tr: İlk değerler: {list}
+ar: القيم الأولى: {list}
+
+en: No row has all the values this formula needs.
+tr: Hiçbir satırda bu formülün gerektirdiği tüm değerler yok.
+ar: لا يوجد صف فيه كل القيم التي تحتاج إليها هذه الصيغة.
+
+en: Write a formula first.
+tr: Önce bir formül yazın.
+ar: اكتب صيغة أولًا.
+
+en: Add the column
+tr: Sütunu ekle
+ar: أضف العمود
+
+en: “{name}” is the last column of your table.
+tr: “{name}”, tablonuzun son sütunu oldu.
+ar: «{name}» هو العمود الأخير في جدولك.
+
+en: No column is called “{name}”.
+tr: “{name}” adında bir sütun yok.
+ar: لا يوجد عمود اسمه «{name}».
+
+en: “{name}” does not belong in a formula.
+tr: “{name}” bir formülde kullanılamaz.
+ar: لا مكان لـ «{name}» في صيغة.
+
+en: Something is missing before “{name}”.
+tr: “{name}” öncesinde bir şey eksik.
+ar: هناك شيء ناقص قبل «{name}».
+
+en: The formula is not finished.
+tr: Formül tamamlanmamış.
+ar: الصيغة غير مكتملة.
+
+en: {name} takes one column or number.
+tr: {name} tek bir sütun veya sayı alır.
+ar: تأخذ {name} عمودًا واحدًا أو رقمًا واحدًا.
+
+en: This column is made of itself.
+tr: Bu sütun kendisine bağlı.
+ar: هذا العمود محسوب من نفسه.
+
+en: “{name}” cannot be worked out.
+tr: “{name}” hesaplanamıyor.
+ar: تعذّر حساب «{name}».
+
+en: Worked out from other columns.
+tr: Diğer sütunlardan hesaplandı.
+ar: محسوب من أعمدة أخرى.
+
+en: Group its values in a new column
+tr: Değerlerini yeni bir sütunda grupla
+ar: جمّع قيمه في عمود جديد
+
+en: Group the values of a column
+tr: Bir sütunun değerlerini grupla
+ar: جمّع قيم عمود
+
+en: The new column stands beside the old one, which stays as it is.
+tr: Yeni sütun tabloya eklenir; eskisi olduğu gibi kalır.
+ar: يُضاف العمود الجديد إلى الجدول، ويبقى القديم كما هو.
+
+en: Name of the new column
+tr: Yeni sütunun adı
+ar: اسم العمود الجديد
+
+en: {name}, groups
+tr: {name}, gruplar
+ar: {name}، مجموعات
+
+en: A new group begins at
+tr: Yeni grubun başladığı değerler
+ar: تبدأ مجموعة جديدة عند
+
+en: With 18; 65 there are three groups: below 18, from 18 to below 65, and 65 or more.
+tr: 18; 65 yazarsanız üç grup olur: 18’in altı, 18 ile 65’in altı arası, 65 ve üstü.
+ar: مع ‎18; 65 تتكوّن ثلاث مجموعات: أقل من 18، ومن 18 إلى أقل من 65، و65 فأكثر.
+
+en: Write the numbers where a new group begins, such as 18; 65.
+tr: Yeni grupların başladığı sayıları yazın; örneğin 18; 65.
+ar: اكتب الأرقام التي تبدأ عندها مجموعة جديدة، مثل ‎18; 65.
+
+en: {a} to < {b}
+tr: {a} – < {b}
+ar: {a} إلى < {b}
+
+en: Name of the group {name}
+tr: {name} grubunun adı
+ar: اسم المجموعة {name}
+
+en: Give two answers the same new name to join them. Leave a box empty to drop that answer.
+tr: İki yanıtı birleştirmek için ikisine de aynı yeni adı verin. Bir yanıtı çıkarmak için kutusunu boş bırakın.
+ar: أعطِ إجابتين الاسم الجديد نفسه لدمجهما. واترك المربع فارغًا لحذف تلك الإجابة.
+
+en: New name of “{code}”
+tr: “{code}” için yeni ad
+ar: الاسم الجديد لـ «{code}»
+
+en: Only rows that pass every filter are used. The others stay on the sheet, and a row without a value in that column is left out.
+tr: Yalnızca tüm filtrelerden geçen satırlar kullanılır. Diğerleri tabloda kalır; o sütunda değeri olmayan satır dışarıda bırakılır.
+ar: لا تُستخدم إلا الصفوف التي تجتاز كل المرشّحات. وتبقى الأخرى في الجدول، ويُستبعد الصف الذي لا قيمة له في ذلك العمود.
+
+en: Add a filter
+tr: Filtre ekle
+ar: أضف مرشّحًا
+
+en: Use these filters
+tr: Bu filtreleri kullan
+ar: استخدم هذه المرشّحات
+
+en: Use this filter
+tr: Bu filtreyi kullan
+ar: استخدم هذا المرشّح
+
+en: Remove this filter
+tr: Bu filtreyi kaldır
+ar: أزل هذا المرشّح
+
+en: A filter needs a number.
+tr: Filtre için bir sayı gerekir.
+ar: يحتاج المرشّح إلى رقم.
+
+en: {n} of {m} rows are used
+tr: {m} satırdan {n} tanesi kullanılıyor
+ar: يُستخدم {n} من {m} من الصفوف
+
+en: Left out by filters: {n}
+tr: Filtrelerin dışarıda bıraktığı: {n}
+ar: ما استبعدته المرشّحات: {n}
+
+en: Left out by a filter
+tr: Bir filtre dışarıda bıraktı
+ar: استبعده مرشّح
+
+en: Passes the filters
+tr: Filtrelerden geçiyor
+ar: يجتاز المرشّحات
+
+en: Only rows with {list}. Rows left out: {n}.
+tr: Yalnızca şu satırlar: {list}. Dışarıda bırakılan satırlar: {n}.
+ar: الصفوف التي فيها {list} فقط. الصفوف المستبعدة: {n}.
+
+# ---- the texts of the newer tests and choices
+en: A change this large in that direction would be unusual if nothing had changed ({p}).
+tr: Hiçbir şey değişmemiş olsaydı bu yönde bu kadar büyük bir değişim beklenmezdi ({p}).
+ar: تغيّر بهذا الحجم في هذا الاتجاه غير معتاد لو لم يتغيّر شيء ({p}).
+
+en: A difference this large in that direction would be unusual if the groups did not differ ({p}).
+tr: Gruplar farklı olmasaydı bu yönde bu kadar büyük bir fark beklenmezdi ({p}).
+ar: فرق بهذا الحجم في هذا الاتجاه غير معتاد لو لم تكن المجموعات مختلفة ({p}).
+
+en: The data do not clearly show a change in the direction you chose ({p}). That is not proof that there is none.
+tr: Veriler, seçtiğiniz yönde belirgin bir değişim göstermiyor ({p}). Bu, değişim olmadığının kanıtı değildir.
+ar: لا تُظهر البيانات بوضوح تغيّرًا في الاتجاه الذي اخترته ({p}). وليس هذا دليلًا على عدم وجوده.
+
+en: The data do not clearly show a difference in the direction you chose ({p}). That is not proof that there is none.
+tr: Veriler, seçtiğiniz yönde belirgin bir fark göstermiyor ({p}). Bu, fark olmadığının kanıtı değildir.
+ar: لا تُظهر البيانات بوضوح فرقًا في الاتجاه الذي اخترته ({p}). وليس هذا دليلًا على عدم وجوده.
+
+en: A share this far off would be unusual if the true one were {ref}% ({p}).
+tr: Gerçek pay %{ref} olsaydı bu kadar uzak bir pay beklenmezdi ({p}).
+ar: نسبة بهذا البعد غير معتادة لو كانت النسبة الحقيقية {ref}% ({p}).
+
+en: The data do not show a clear difference from {ref}% ({p}). That is not proof that there is none.
+tr: Veriler, %{ref} değerinden belirgin bir fark göstermiyor ({p}). Bu, fark olmadığının kanıtı değildir.
+ar: لا تُظهر البيانات فرقًا واضحًا عن {ref}% ({p}). وليس هذا دليلًا على عدم وجود فرق.
+
+en: “{e}” was seen in {k} of {n} people. You compared it with {ref}%.
+tr: “{e}”, {n} kişiden {k} kişide görüldü. Bunu %{ref} ile karşılaştırdınız.
+ar: ظهر «{e}» لدى {k} من أصل {n}. وقد قارنته بنسبة {ref}%.
+
+en: Share with “{e}”
+tr: “{e}” payı
+ar: نسبة «{e}»
+
+en: The share
+tr: Pay
+ar: النسبة
+
+en: Exact interval (Clopper-Pearson)
+tr: Kesin aralık (Clopper-Pearson)
+ar: الفترة الدقيقة (كلوبر-بيرسون)
+
+en: Wilson’s interval
+tr: Wilson aralığı
+ar: فترة ويلسون
+
+en: Cohen’s h = {h}: how far the share lies from {ref}%, on a scale that treats all shares alike.
+tr: Cohen h = {h}: payın %{ref} değerine uzaklığı; tüm paylara eşit davranan bir ölçekte.
+ar: معامل كوهين ⁦h = {h}⁩: بُعد النسبة عن {ref}% على مقياس يعامل كل النسب بالتساوي.
+
+en: exact binomial test
+tr: kesin binom testi
+ar: اختبار ذي الحدين الدقيق
+
+en: {e} was seen in {k} of {n} people ({est}), which was higher than the reference value of {ref}% ({test}).
+tr: {e}, {n} kişiden {k} kişide görüldü ({est}); bu, %{ref} olan referans değerden yüksekti ({test}).
+ar: {e}: ظهر لدى {k} من أصل {n} ({est})، وهي نسبة أعلى من القيمة المرجعية {ref}% ({test}).
+
+en: {e} was seen in {k} of {n} people ({est}), which was lower than the reference value of {ref}% ({test}).
+tr: {e}, {n} kişiden {k} kişide görüldü ({est}); bu, %{ref} olan referans değerden düşüktü ({test}).
+ar: {e}: ظهر لدى {k} من أصل {n} ({est})، وهي نسبة أقل من القيمة المرجعية {ref}% ({test}).
+
+en: {e} was seen in {k} of {n} people ({est}), which did not differ clearly from the reference value of {ref}% ({test}).
+tr: {e}, {n} kişiden {k} kişide görüldü ({est}); bu, %{ref} olan referans değerden belirgin biçimde farklı değildi ({test}).
+ar: {e}: ظهر لدى {k} من أصل {n} ({est})، ولم تختلف هذه النسبة بوضوح عن القيمة المرجعية {ref}% ({test}).
+
+en: {e} was seen in {k} of {n} people ({est}), which was not clearly higher than the reference value of {ref}% ({test}).
+tr: {e}, {n} kişiden {k} kişide görüldü ({est}); bu, %{ref} olan referans değerden belirgin biçimde yüksek değildi ({test}).
+ar: {e}: ظهر لدى {k} من أصل {n} ({est})، ولم تكن هذه النسبة أعلى بوضوح من القيمة المرجعية {ref}% ({test}).
+
+en: {e} was seen in {k} of {n} people ({est}), which was not clearly lower than the reference value of {ref}% ({test}).
+tr: {e}, {n} kişiden {k} kişide görüldü ({est}); bu, %{ref} olan referans değerden belirgin biçimde düşük değildi ({test}).
+ar: {e}: ظهر لدى {k} من أصل {n} ({est})، ولم تكن هذه النسبة أقل بوضوح من القيمة المرجعية {ref}% ({test}).
+
+en: The true share could plausibly lie as little as {lo} or as much as {hi} away from it.
+tr: Gerçek pay bu değerden {lo} kadar az ya da {hi} kadar çok uzakta olabilir.
+ar: قد تبتعد النسبة الحقيقية عن هذه القيمة بمقدار لا يتجاوز {lo} أو بمقدار يصل إلى {hi}.
+
+en: χ², goodness of fit
+tr: χ², uyum iyiliği
+ar: ‏χ²، حسن المطابقة
+
+en: Counts this far from the expected ones would be unusual if the expectation were true ({p}).
+tr: Beklenti doğru olsaydı, beklenenden bu kadar uzak sayılar görülmezdi ({p}).
+ar: أعداد بهذا البعد عن المتوقع غير معتادة لو كان التوقع صحيحًا ({p}).
+
+en: The counts do not clearly depart from the expected ones ({p}). That is not proof that the expectation is true.
+tr: Sayılar beklenenden belirgin biçimde sapmıyor ({p}). Bu, beklentinin doğru olduğunun kanıtı değildir.
+ar: لا تبتعد الأعداد بوضوح عن المتوقع ({p}). وليس هذا دليلًا على صحة التوقع.
+
+en: chi-square goodness-of-fit test
+tr: ki-kare uyum iyiliği testi
+ar: اختبار مربع كاي لحسن المطابقة
+
+en: chi-square goodness-of-fit test with simulated p value
+tr: benzetimle hesaplanan p değeriyle ki-kare uyum iyiliği testi
+ar: اختبار مربع كاي لحسن المطابقة بقيمة p محسوبة بالمحاكاة
+
+en: equal shares
+tr: eşit paylar
+ar: الحصص المتساوية
+
+en: the expected ratio of {r}
+tr: beklenen {r} oranı
+ar: النسبة المتوقعة {r}
+
+en: Counts in the order: {list}.
+tr: Sayıların sırası: {list}.
+ar: ترتيب الأعداد: {list}.
+
+en: The distribution of {y} departed from {as} ({est}).
+tr: Gözlenen {y} dağılımı şundan belirgin biçimde saptı: {as} ({est}).
+ar: توزيع {y}: ابتعد عن {as} ({est}).
+
+en: The distribution of {y} did not clearly depart from {as} ({est}).
+tr: Gözlenen {y} dağılımı şundan belirgin biçimde sapmadı: {as} ({est}).
+ar: توزيع {y}: لم يبتعد بوضوح عن {as} ({est}).
+
+en: The widest gap was for {e}: {k} people ({p1}) against {x} expected ({p2}).
+tr: En büyük fark {e} için görüldü: beklenen {x} ({p2}), gözlenen {k} kişi ({p1}).
+ar: كان أكبر فارق في {e}: العدد المشاهد {k} ({p1}) مقابل {x} متوقعًا ({p2}).
+
+en: Some expected counts are below 5 (lowest {m}), so the p value comes from 100,000 simulated tables. The formula gives {p}.
+tr: Bazı beklenen sayılar 5’in altında (en düşük {m}); bu yüzden p değeri 100.000 benzetim tablosundan hesaplandı. Formülün sonucu: {p}.
+ar: بعض الأعداد المتوقعة أقل من 5 (الأدنى {m})، لذا حُسبت القيمة الاحتمالية من 100,000 جدول محاكاة. وتعطي المعادلة {p}.
+
+en: Seen
+tr: Gözlenen
+ar: المشاهد
+
+en: Expected
+tr: Beklenen
+ar: المتوقع
+
+en: Standardised difference
+tr: Standartlaştırılmış fark
+ar: الفرق المعياري
+
+en: A standardised difference beyond 2 or −2 marks the answers that lie furthest from what was expected. Cohen’s w = {w}: the size of the whole departure.
+tr: 2 veya −2’nin ötesindeki standartlaştırılmış fark, beklenenden en uzak yanıtları gösterir. Cohen w = {w}: toplam sapmanın büyüklüğü.
+ar: الفرق المعياري الذي يتجاوز 2 أو ⁦−2⁩ يدل على الإجابات الأبعد عن المتوقع. معامل كوهين ⁦w = {w}⁩: حجم الابتعاد كله.
+
+en: Correlation matrix, {how}
+tr: Korelasyon matrisi, {how}
+ar: مصفوفة الارتباط، {how}
+
+en: Of the {n} pairs of measurements, {k} were clearly correlated ({how}): {list}.
+tr: {n} ölçüm çiftinden {k} tanesinde belirgin korelasyon vardı ({how}): {list}.
+ar: من بين {n} من أزواج القياسات، كان عدد المترابط منها بوضوح {k} ({how}): {list}.
+
+en: Of the {n} pairs of measurements, {k} were clearly correlated ({how}); the strongest were {list}.
+tr: {n} ölçüm çiftinden {k} tanesinde belirgin korelasyon vardı ({how}); en güçlüleri: {list}.
+ar: من بين {n} من أزواج القياسات، كان عدد المترابط منها بوضوح {k} ({how})؛ وأقواها: {list}.
+
+en: None of the {n} pairs of measurements was clearly correlated ({how}); the strongest was {list}.
+tr: {n} ölçüm çiftinin hiçbirinde belirgin korelasyon yoktu ({how}); en güçlüsü: {list}.
+ar: لم يكن أي من أزواج القياسات، وعددها {n}، مترابطًا بوضوح ({how})؛ وأقواها: {list}.
+
+en: Each correlation is based on {n} people.
+tr: Her korelasyon {n} kişiye dayanır.
+ar: يستند كل ارتباط إلى {n} من الأشخاص.
+
+en: The correlations are based on {n} to {m} people, those with both values.
+tr: Korelasyonlar, iki değeri de olan {n} ile {m} arasında kişiye dayanır.
+ar: تستند الارتباطات إلى عدد من {n} إلى {m} من الأشخاص، وهم من لديهم القيمتان.
+
+en: These associations do not show that one causes the other.
+tr: Bu ilişkiler, birinin diğerine neden olduğunu göstermez.
+ar: لا تدل هذه العلاقات على أن أحدها يسبب الآخر.
+
+en: The p values were adjusted for the {n} comparisons by {m}.
+tr: p değerleri {n} karşılaştırma için düzeltildi ({m}).
+ar: عُدّلت القيم الاحتمالية p لعدد المقارنات ({n}) باستخدام {m}.
+
+en: The p values were not adjusted for the {n} comparisons, so a single clear result among them may be due to chance.
+tr: p değerleri {n} karşılaştırma için düzeltilmedi; bu yüzden aralarındaki tek bir belirgin sonuç şansa bağlı olabilir.
+ar: لم تُعدّل القيم الاحتمالية p لعدد المقارنات ({n})، لذا قد تكون نتيجة واضحة واحدة بينها وليدة الصدفة.
+
+en: The p values were adjusted for the {n} outcomes by {m}.
+tr: p değerleri {n} sonuç için düzeltildi ({m}).
+ar: عُدّلت القيم الاحتمالية p لعدد النتائج ({n}) باستخدام {m}.
+
+en: The p values were not adjusted for the {n} outcomes tested.
+tr: p değerleri, test edilen {n} sonuç için düzeltilmedi.
+ar: لم تُعدّل القيم الاحتمالية p لعدد النتائج المختبرة ({n}).
+
+en: The p values are adjusted for {n} outcomes by {m}.
+tr: p değerleri {n} sonuç için düzeltildi ({m}).
+ar: القيم الاحتمالية p معدّلة لعدد النتائج ({n}) باستخدام {m}.
+
+en: With many pairs, some look clear by chance alone. You can adjust the p values among the choices of this test.
+tr: Çift sayısı çoksa bazıları yalnızca şans eseri belirgin görünür. p değerlerini bu testin seçeneklerinden düzeltebilirsiniz.
+ar: مع كثرة الأزواج يبدو بعضها واضحًا بالصدفة وحدها. يمكنك تعديل القيم الاحتمالية p من خيارات هذا الاختبار.
+
+en: You tested {n} outcomes. The more you test, the more likely it is that one looks clear by chance alone: name your main outcome in the article, or adjust the p values.
+tr: {n} sonuç test ettiniz. Ne kadar çok test yaparsanız, birinin yalnızca şans eseri belirgin görünme olasılığı o kadar artar: makalede ana sonucunuzu belirtin ya da p değerlerini düzeltin.
+ar: اختبرت عدة نتائج، وعددها {n}. وكلما زاد عددها زاد احتمال أن تبدو إحداها واضحة بالصدفة وحدها: حدّد النتيجة الرئيسية في بحثك، أو عدّل القيم الاحتمالية p.
+
+en: This is a one-sided test: it looks in one direction only. Use it only if you chose that direction before you saw the data, and say so in your article. The intervals are the usual two-sided ones.
+tr: Bu, tek yönlü bir testtir: yalnızca bir yöne bakar. Yalnızca verileri görmeden önce bu yönü seçtiyseniz kullanın ve makalenizde belirtin. Aralıklar, alışılmış iki yönlü aralıklardır.
+ar: هذا اختبار أحادي الاتجاه: ينظر في اتجاه واحد فقط. لا تستخدمه إلا إذا اخترت ذلك الاتجاه قبل أن ترى البيانات، واذكر ذلك في بحثك. أما الفترات فهي الثنائية المعتادة.
+
+en: p, one-sided
+tr: p, tek yönlü
+ar: ‏p أحادية الاتجاه
+
+en: one-sided
+tr: tek yönlü
+ar: أحادية الاتجاه
+
+en: p, Mann-Whitney
+tr: p, Mann-Whitney
+ar: ‏p، مان-ويتني
+
+en: adjusted {p}
+tr: düzeltilmiş {p}
+ar: بعد التعديل {p}
+
+en: adjusted by {m}
+tr: düzeltme: {m}
+ar: معدّلة باستخدام {m}
+
+en: Odds ratio (95% CI)
+tr: Odds oranı (%95 GA)
+ar: نسبة الأرجحية (95% CI)
+
+en: The mean did not clearly rise from “{a}” to “{b}” ({est}).
+tr: Ortalama, “{a}” ile “{b}” arasında belirgin biçimde artmadı ({est}).
+ar: لم يرتفع المتوسط بوضوح من «{a}» إلى «{b}» ({est}).
+
+en: The mean did not clearly fall from “{a}” to “{b}” ({est}).
+tr: Ortalama, “{a}” ile “{b}” arasında belirgin biçimde azalmadı ({est}).
+ar: لم ينخفض المتوسط بوضوح من «{a}» إلى «{b}» ({est}).
+
+en: Values did not clearly rise from “{a}” to “{b}” ({est}).
+tr: Değerler, “{a}” ile “{b}” arasında belirgin biçimde artmadı ({est}).
+ar: لم ترتفع القيم بوضوح من «{a}» إلى «{b}» ({est}).
+
+en: Values did not clearly fall from “{a}” to “{b}” ({est}).
+tr: Değerler, “{a}” ile “{b}” arasında belirgin biçimde azalmadı ({est}).
+ar: لم تنخفض القيم بوضوح من «{a}» إلى «{b}» ({est}).
+
+en: Values did not clearly rise on average ({est}).
+tr: Değerler ortalama olarak belirgin biçimde artmadı ({est}).
+ar: لم ترتفع القيم في المتوسط بوضوح ({est}).
+
+en: Values did not clearly fall on average ({est}).
+tr: Değerler ortalama olarak belirgin biçimde azalmadı ({est}).
+ar: لم تنخفض القيم في المتوسط بوضوح ({est}).
+
+en: {x} and {y} showed no clear positive correlation ({est}).
+tr: {x} ile {y} arasında belirgin bir pozitif korelasyon görülmedi ({est}).
+ar: لم يظهر ارتباط موجب واضح بين {x} و{y} ({est}).
+
+en: {x} and {y} showed no clear negative correlation ({est}).
+tr: {x} ile {y} arasında belirgin bir negatif korelasyon görülmedi ({est}).
+ar: لم يظهر ارتباط سالب واضح بين {x} و{y} ({est}).
+
+en: {y} was not clearly higher in the {a} group than in the {b} group ({est}).
+tr: {y}, {a} grubunda {b} grubuna göre belirgin biçimde yüksek değildi ({est}).
+ar: {y}: لم تكن القيم أعلى بوضوح في مجموعة {a} منها في مجموعة {b} ({est}).
+
+en: {y} was not clearly lower in the {a} group than in the {b} group ({est}).
+tr: {y}, {a} grubunda {b} grubuna göre belirgin biçimde düşük değildi ({est}).
+ar: {y}: لم تكن القيم أقل بوضوح في مجموعة {a} منها في مجموعة {b} ({est}).
+
+en: {y} was not clearly higher than the reference value of {mu} ({est}).
+tr: {y}, {mu} olan referans değerden belirgin biçimde yüksek değildi ({est}).
+ar: {y}: لم تكن القيم أعلى بوضوح من القيمة المرجعية {mu} ({est}).
+
+en: {y} was not clearly lower than the reference value of {mu} ({est}).
+tr: {y}, {mu} olan referans değerden belirgin biçimde düşük değildi ({est}).
+ar: {y}: لم تكن القيم أقل بوضوح من القيمة المرجعية {mu} ({est}).
+
+en: Hedges’ g = {g}: the same, corrected for small samples.
+tr: Hedges g = {g}: aynısı, küçük örneklemler için düzeltilmiş.
+ar: معامل هيدجز ⁦g = {g}⁩: القياس نفسه مصحّحًا للعينات الصغيرة.
+
+en: ω² = {o}: the same, without its leaning to high values. With one grouping column, partial η² equals η².
+tr: ω² = {o}: aynısı, yüksek değerlere kayma eğilimi olmadan. Tek gruplama sütunu varken kısmi η², η² ile aynıdır.
+ar: ‏ω² = {o}: القياس نفسه من دون ميله إلى القيم العالية. ومع عمود تجميع واحد تساوي η² الجزئية η².
+
+en: Student’s t tests with the spread of all groups together. The p values are adjusted for the number of pairs by {m}.
+tr: Tüm grupların ortak yayılımıyla Student t testleri. p değerleri çift sayısına göre düzeltildi ({m}).
+ar: اختبارات t لستيودنت بالتشتت المشترك لكل المجموعات. القيم الاحتمالية p معدّلة لعدد الأزواج باستخدام {m}.
+
+en: Welch’s t tests. The p values are adjusted for the number of pairs by {m}.
+tr: Welch t testleri. p değerleri çift sayısına göre düzeltildi ({m}).
+ar: اختبارات t لويلش. القيم الاحتمالية p معدّلة لعدد الأزواج باستخدام {m}.
+
+en: Bonferroni’s method, and so are the intervals
+tr: Bonferroni yöntemi; aralıklar da düzeltildi
+ar: طريقة بونفيروني، وكذلك الفترات
+
+en: Holm’s method, the intervals are not
+tr: Holm yöntemi; aralıklar düzeltilmedi
+ar: طريقة هولم، أما الفترات فغير معدّلة
+
+en: Dunn’s test, adjusted for the number of pairs by Bonferroni’s method. ε² = {e}: the share of the variation in ranks that lies between the groups.
+tr: Çift sayısına göre Bonferroni yöntemiyle düzeltilmiş Dunn testi. ε² = {e}: sıralardaki değişkenliğin gruplar arasında kalan payı.
+ar: اختبار دَن، معدّلًا لعدد الأزواج بطريقة بونفيروني. ⁦ε² = {e}⁩: نصيب ما بين المجموعات من تباين الرتب.
+
+en: Dunn, Bonferroni
+tr: Dunn, Bonferroni
+ar: دَن، بونفيروني
+
+en: Likelihood ratio (G test)
+tr: Olabilirlik oranı (G testi)
+ar: نسبة الإمكان (اختبار G)
+
+en: What each count would be if the groups did not differ.
+tr: Gruplar farklı olmasaydı her sayının ne olacağı.
+ar: ما كان سيكون عليه كل عدد لو لم تكن المجموعات مختلفة.
+
+en: Each row stands for as many people as “{w}” says.
+tr: Her satır, “{w}” sütunundaki sayı kadar kişiyi gösterir.
+ar: يمثل كل صف عددًا من الأشخاص يذكره العمود «{w}».
+
+en: In each layer of “{s}”
+tr: “{s}” sütununun her katmanında
+ar: في كل طبقة من «{s}»
+
+en: All layers together
+tr: Tüm katmanlar birlikte
+ar: كل الطبقات معًا
+
+en: Cochran-Mantel-Haenszel test
+tr: Cochran-Mantel-Haenszel testi
+ar: اختبار كوكران-مانتل-هانزل
+
+en: common odds ratio
+tr: ortak odds oranı
+ar: نسبة الأرجحية المشتركة
+
+en: Is the odds ratio alike in all layers? Breslow-Day test
+tr: Odds oranı tüm katmanlarda benzer mi? Breslow-Day testi
+ar: هل نسبة الأرجحية متشابهة في كل الطبقات؟ اختبار بريسلو-داي
+
+en: The odds ratio is not the same in all layers (Breslow-Day test, {p}). Report the layers one by one.
+tr: Odds oranı tüm katmanlarda aynı değil (Breslow-Day testi, {p}). Katmanları tek tek bildirin.
+ar: نسبة الأرجحية ليست واحدة في كل الطبقات (اختبار بريسلو-داي، {p}). اعرض الطبقات واحدة واحدة.
+
+en: The odds ratio was not the same in all layers of {s} (Breslow-Day test, {p}), so one common value hides those differences.
+tr: Odds oranı, {s} katmanlarının tümünde aynı değildi (Breslow-Day testi, {p}); bu yüzden tek bir ortak değer bu farkları gizler.
+ar: لم تكن نسبة الأرجحية واحدة في كل طبقات {s} (اختبار بريسلو-داي، {p})، ولذلك تخفي قيمة مشتركة واحدة هذه الفروق.
+
+en: Allowing for {s}, the odds of {e} in the {a} group were {or} times those in the {b} group ({est}).
+tr: {s} hesaba katıldığında, {e} için odds, {a} grubunda {b} grubundakinin {or} katıydı ({est}).
+ar: بعد أخذ {s} في الحسبان، كانت أرجحية {e} في مجموعة {a} تساوي {or} من أرجحيته في مجموعة {b} ({est}).
+
+en: Allowing for {s}, the odds of {e} did not differ clearly between the {a} and {b} groups ({est}).
+tr: {s} hesaba katıldığında, {e} için odds açısından {a} ve {b} grupları arasında belirgin bir fark bulunmadı ({est}).
+ar: بعد أخذ {s} في الحسبان، لم تختلف أرجحية {e} بوضوح بين مجموعتي {a} و{b} ({est}).
+
+en: Allowing for {s}, {y} differed between the groups ({est}).
+tr: {s} hesaba katıldığında, {y} gruplar arasında farklıydı ({est}).
+ar: بعد أخذ {s} في الحسبان: اختلف {y} بين المجموعات ({est}).
+
+en: Allowing for {s}, {y} did not differ clearly between the groups ({est}).
+tr: {s} hesaba katıldığında, {y} açısından gruplar arasında belirgin bir fark bulunmadı ({est}).
+ar: بعد أخذ {s} في الحسبان: لم يختلف {y} بوضوح بين المجموعات ({est}).
+
+en: Shape and percentiles
+tr: Şekil ve yüzdelikler
+ar: الشكل والمئينات
+
+en: Percentiles
+tr: Yüzdelikler
+ar: المئينات
+
+en: {n}th percentile
+tr: {n}. yüzdelik
+ar: المئين {n}
+
+en: Skewness (SE)
+tr: Çarpıklık (SH)
+ar: الالتواء (الخطأ المعياري)
+
+en: Kurtosis (SE)
+tr: Basıklık (SH)
+ar: التفرطح (الخطأ المعياري)
+
+en: Both are 0 for a normal distribution. A value more than twice its standard error (SE) away from 0 is a sign of skewed, or of flat or peaked, values.
+tr: Normal dağılımda ikisi de 0’dır. 0’dan standart hatasının (SH) iki katından daha uzak bir değer, değerlerin çarpık ya da basık veya sivri olduğuna işarettir.
+ar: كلاهما 0 في التوزيع الطبيعي. والقيمة التي تبعد عن 0 أكثر من ضعف خطئها المعياري علامة على قيم ملتوية، أو مسطّحة أو مدبّبة التوزيع.
+
+en: Cumulative %
+tr: Kümülatif %
+ar: النسبة التراكمية %
+
+en: weight
+tr: ağırlık
+ar: الوزن
+
+en: height
+tr: boy
+ar: الطول
+
+en: none
+tr: yok
+ar: لا شيء
+
+en: Change (after minus before)
+tr: Değişim (sonra eksi önce)
+ar: التغيّر (بعد ناقص قبل)
+
+en: Change from {a} to {b}
+tr: Değişim: {a} – {b}
+ar: التغيّر من {a} إلى {b}
+
+en: Condition
+tr: Koşul
+ar: الشرط
+
+en: The column “{name}” has no values now.
+tr: “{name}” sütununda artık değer yok.
+ar: لم تعد في العمود «{name}» أي قيم.
+
+en: No row is left. Check your filters and the rows you left out.
+tr: Hiç satır kalmadı. Filtrelerinizi ve dışarıda bıraktığınız satırları kontrol edin.
+ar: لم يبقَ أي صف. راجع المرشّحات والصفوف التي استبعدتها.
+
+en: A worked-out column cannot be pasted over. Choose a cell beside it.
+tr: Hesaplanan bir sütunun üzerine yapıştırılamaz. Yanındaki bir hücreyi seçin.
+ar: لا يمكن اللصق فوق عمود محسوب. اختر خلية بجانبه.

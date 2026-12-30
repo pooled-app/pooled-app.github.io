@@ -617,6 +617,8 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       if (testOf(id) && id !== cur()?.id) { show_('test'); const c = st.cards.find(x => x.id === id); if (c) pick(c); else add(id); } else refresh();
     },
     redraw() { if (first) return; for (const k in today) today[k] = null; for (const c of st.cards) if (!c.mine) c.paper = null; const eg = !!st.sample; page(eg ? null : sheet.table); if (eg) { st.sample = true; sample(); paintData(); paintForm(); } refresh(); },
+    // R was started afresh: what it did not finish is worked out again.
+    again() { if (first) return; for (const c of st.cards) if (c.last?.error !== undefined || c.drawn?.error !== undefined) { if (!c.last?.b) c.last = null; c.sig = c.call = c.drawn = null; c.go = true; } refresh(); },
     plan() { if (!first) { paintForm(); paintOut(); refresh(); } },
     clear() { if (keeper) try { write(); } catch { /* no room */ } st.kept = null; st.own = st.sample = null; st.cards = []; st.auto = null; st.view = st.left = 'data'; first = true; clearTimeout(timer); sheet = null; host.innerHTML = ''; },
     state: st,

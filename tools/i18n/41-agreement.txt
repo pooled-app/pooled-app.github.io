@@ -674,9 +674,9 @@ en: {k} of {n} left
 tr: kalan {k} / {n}
 ar: بقي {k} من {n}
 
-en: All
-tr: Hepsi
-ar: الكل
+en: All differences
+tr: Bütün farklar
+ar: كل الاختلافات
 
 en: Not settled yet
 tr: Henüz karara bağlanmamış

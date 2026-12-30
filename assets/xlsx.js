@@ -65,10 +65,18 @@ async function workbook(b) {
     const [said, styles] = [await side('sharedStrings', 'sharedStrings.xml'), await side('styles', 'styles.xml')], strings = said ? all(said, 'si').map(words) : [], looks = formats(styles), from1904 = ['1', 'true'].includes(all(book, 'workbookPr')[0]?.getAttribute('date1904')), out = [];
     for (const s of all(book, 'sheet')) {
       const id = [...s.attributes].find(a => a.localName === 'id')?.value, rel = rels && all(rels, 'Relationship').find(r => r.getAttribute('Id') === id); if (!rel || !/\/worksheet$/.test(rel.getAttribute('Type'))) continue;   // a chart on a sheet of its own. Rows and cells that are only coloured can be a million, so they go before the rest is read
-      const text = await get(path(rel.getAttribute('Target'))), x = text && xml(text.replace(/<(?:c|row) r="[^"]*"[^<>]*\/>/g, '')); if (x) out.push({ name: s.getAttribute('name') || '', hidden: /hidden/i.test(s.getAttribute('state') || ''), ...sheet(x, strings, looks, from1904) });
+      const text = await get(path(rel.getAttribute('Target'))), x = text && xml(text.replace(/<(?:c|row) r="[^"]*"[^<>]*\/>/g, '')); if (!x) continue; const notes = await notesOf(path(rel.getAttribute('Target')), read); out.push({ name: s.getAttribute('name') || '', hidden: /hidden/i.test(s.getAttribute('state') || ''), ...sheet(x, strings, looks, from1904), ...(notes.length ? { notes } : {}) });
     }
     return out;
   } catch (e) { throw e?.why ? e : stop('damaged'); }
+}
+// The comments on the cells: [[row, column, text]]. A file without them, or with damaged ones, is still read.
+async function notesOf(at, read) {
+  try {
+    const dir = at.replace(/[^/]*$/, ''), rels = await read(`${dir}_rels/${at.slice(dir.length)}.rels`), to = rels && all(rels, 'Relationship').find(r => r.getAttribute('Type')?.endsWith('/comments'))?.getAttribute('Target'); if (!to) return [];
+    const parts = to.startsWith('/') ? to.slice(1).split('/') : `${dir}${to}`.split('/'), way = []; for (const p of parts) if (p === '..') way.pop(); else if (p !== '.') way.push(p);
+    const x = await read(way.join('/')); return !x ? [] : all(x, 'comment').map(c => [place(c.getAttribute('ref')), words(c).replace(/^\[Threaded comment\][\s\S]*?Comment:\s*/, '').replace(/\s+/g, ' ').trim()]).filter(([p, s]) => p && s).map(([p, s]) => [...p, s.slice(0, 1000)]);
+  } catch { return []; }
 }
 function sheet(x, strings, looks, from1904) {
   const rows = [], merges = []; let r = -1, blanks = 0, cells = 0;

@@ -486,10 +486,6 @@ en: Open it as my Pooled table
 tr: Pooled tablom olarak aç
 ar: فتحه كجدولي في Pooled
 
-en: The agreed file has the columns of file A, a list of every decision with its reason, and how often you agreed. Your two files stay as they are.
-tr: Üzerinde anlaşılan dosyada A dosyasının sütunları, gerekçesiyle her karar ve ne sıklıkta uyuştuğunuz bulunur. İki dosyanız olduğu gibi kalır.
-ar: يحتوي الملف المتفق عليه على أعمدة الملف A، وقائمة بكل قرار مع سببه، ومدى اتفاقكما. ويبقى ملفاك كما هما.
-
 en: Pooled finds no results it knows in this sheet, so it cannot be compared with a Pooled table. Open a file on both sides, or check how the sheet is read.
 tr: Pooled bu sayfada tanıdığı bir sonuç bulamadı; bu yüzden sayfa bir Pooled tablosuyla karşılaştırılamaz. İki tarafta da dosya açın ya da sayfanın nasıl okunduğunu denetleyin.
 ar: لا يجد Pooled في هذه الورقة نتائج يعرفها، لذا لا يمكن مقارنتها بجدول Pooled. افتح ملفًا في الجانبين، أو تحقق من كيفية قراءة الورقة.

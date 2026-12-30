@@ -430,7 +430,9 @@ export const PLOT_DEFAULTS = {
   lab_col: '#8c1c24', lab_cex: 1, lab_studlab: false, lab_labsize: 0.8, lab_col_line: '#000000', lab_lwd: 1.5, lab_ref: true, lab_text: 1,
   tsa_col_z: '#000000', tsa_col_bound: '#ff0000', tsa_col_naive: '#006400', tsa_col_fut: '#0000ff', tsa_lwd: 0.25, tsa_text: 1, tsa_head: true, tsa_note: true,
   // Network meta-analysis: the plots of netmeta, or those of network.R ("colour"). net_n: people under each treatment, in both.
-  net_look: 'meta', net_n: true, net_dashes: true,
+  net_look: 'meta', net_n: true, net_dashes: true, net_k: true, net_col_node: '#8c1c24', net_col_line: '#5b5e66', net_point: 1, net_line: 1, net_text: 1,
+  // Its two forest plots take fonts, sizes and colours from the forest plot above, and have an axis of their own.
+  net_sort: 'best', net_col_k: false, net_pscore: false, net_xlim_lo: '', net_xlim_hi: '', net_at: '',
   // Diagnostic accuracy: its forest plot, then its ROC plot. Fonts, sizes and the page colour are those of the forest plot above.
   dta_stacked: false, dta_counts: true, dta_estimates: true, dta_sort: 'entered', dta_percent: false,
   dta_col_square: '#1e293b', dta_col_study: '#1e293b', dta_col_pooled: '#8c1c24', dta_col_curve: '#1e293b',
@@ -463,7 +465,7 @@ export function relayout(p, layout) {
 }
 // What a theme never touches: the data in the plots, your axis and your own R code. It changes only how they look.
 const DATA_KEYS = /^(funnel_|export_|loo_|cum_|tf_|bub_|bau_|gal_|lab_|tsa_|net_|dta_|plot_lang$|xlim|at$|ref$|sort$|extra$|digits|show_|test_overall$)/;
-export const dataOf = p => Object.fromEntries(Object.entries(p).filter(([k]) => /^(plot_lang$|xlim|at$|ref$|sort$|extra$|digits|show_|test_overall$|net_n$|dta_(?!col_|width))/.test(k)));
+export const dataOf = p => Object.fromEntries(Object.entries(p).filter(([k]) => /^(plot_lang$|xlim|at$|ref$|sort$|extra$|digits|show_|test_overall$|net_(?!look|col_[nl]|point|line|text)|dta_(?!col_|width))/.test(k)));
 export function applyTheme(p, key) {
   const keep = Object.fromEntries(Object.entries(p).filter(([k]) => DATA_KEYS.test(k))), look = THEMES[key].plot || {};
   // Points take the colour of a theme that has one, and lose it again with the next theme: light points vanish on white.
@@ -496,8 +498,6 @@ export function onPage(p, call, accent, keep) { const c = pageOf(p); return c ? 
 function basePage(p, call) { const c = pageOf(p); return c ? `par(bg = ${rStr(c.paper)}, fg = ${rStr(c.mute)}, col = ${rStr(c.ink)}, col.axis = ${rStr(c.mute)}, col.lab = ${rStr(c.ink)}, col.main = ${rStr(c.ink)})\n${call}` : call; }
 // One colour laid thinly over another, for shading.
 const over = (paper, col, a) => `#${[1, 3, 5].map(i => Math.round(parseInt(paper.slice(i, i + 2), 16) * (1 - a) + parseInt(col.slice(i, i + 2), 16) * a).toString(16).padStart(2, '0')).join('')}`;
-// The forest plots without settings of their own (network) take the theme's colours.
-const themeCols = p => (pageOf(p) ? [['col.study', 'col_study'], ['col.square', 'col_square'], ['col.square.lines', 'col_square'], ['col.diamond', 'col_diamond'], ['col.diamond.lines', 'col_diamond']].map(([arg, k]) => `${arg} = ${rStr(p[k])}`) : []);
 
 // Leave-one-out settings that mirror a forest plot setting (used by themes and "Match the forest plot").
 export const LOO_FROM_FOREST = {
@@ -517,11 +517,12 @@ export function moreLook(p) {
     ...Object.fromEntries(['bau_col', 'gal_col', 'lab_col'].map(k => [k, pg ? p.col_diamond : d[k]])), lab_col_line: pg ? pg.ink : d.lab_col_line,
     tsa_col_z: pg ? pg.ink : d.tsa_col_z, tsa_col_bound: pg ? p.col_diamond : d.tsa_col_bound, tsa_col_naive: pg ? pg.mute : d.tsa_col_naive,
     tsa_col_fut: pg ? p.col_predict : d.tsa_col_fut,
+    net_col_node: coloured ? p.col_diamond : d.net_col_node, net_col_line: pg ? pg.mute : d.net_col_line,
   };
 }
 
 // A colour still at its start, chosen for a white page, takes the theme's on another one.
-const onTheme = (p, pg) => (pg ? { ...p, ...Object.fromEntries(Object.entries(moreLook(p)).filter(([k]) => /^(bub|bau|gal|lab|tsa|dta)_/.test(k) && p[k] === PLOT_DEFAULTS[k])) } : p);
+const onTheme = (p, pg) => (pg ? { ...p, ...Object.fromEntries(Object.entries(moreLook(p)).filter(([k]) => /^(bub|bau|gal|lab|tsa|dta|net)_/.test(k) && p[k] === PLOT_DEFAULTS[k])) } : p);
 
 // --- Plot language ----------------------------------------------------------
 // The words meta draws in the plots, for the plot language the user picks.
@@ -1156,35 +1157,83 @@ export function netCode(scn, st, rows) {
 // (202b) that keeps it right to left; 200e keeps the % beside its number.
 export const netColour = p => p?.net_look === 'colour';
 const NET_WORDS = {
-  tr: { study: '%s çalışma', studies: '%s çalışma', indirect_only: 'Yalnızca dolaylı karşılaştırılanlar', treatment: 'Tedavi', against: '%s ile karşılaştırma', random: 'rastgele etkiler modeli', common: 'ortak etki modeli', ci: '%95 GA', vs: '%s ve %s', comparison: 'Karşılaştırma', direct: 'Doğrudan tahmin', indirect: 'Dolaylı tahmin', network: 'Ağ tahmini', k: 'Çalışma', share: 'Doğrudan kanıt' },
-  ar: { study: '\u202bالدراسات: %s', studies: '\u202bالدراسات: %s', indirect_only: 'مقارنة غير مباشرة فقط', treatment: 'العلاج', against: '\u202bمقارنة مع %s', random: 'نموذج التأثيرات العشوائية', common: 'نموذج التأثير المشترك', ci: '\u202bفترة الثقة \u200e95%', vs: '\u202b%s مقابل %s', comparison: '\u202bالمقارنة', direct: 'التقدير المباشر', indirect: 'التقدير غير المباشر', network: 'تقدير الشبكة', k: 'الدراسات', share: 'الدليل المباشر' },
+  tr: { study: '%s çalışma', studies: '%s çalışma', indirect_only: 'Yalnızca dolaylı karşılaştırılanlar', treatment: 'Tedavi', against: '%s ile karşılaştırma', random: 'rastgele etkiler modeli', common: 'ortak etki modeli', ci: '%95 GA', vs: '%s ve %s', comparison: 'Karşılaştırma', direct: 'Doğrudan tahmin', indirect: 'Dolaylı tahmin', network: 'Ağ tahmini', k: 'Çalışma', share: 'Doğrudan kanıt', pscore: 'P-skoru' },
+  ar: { study: '\u202bالدراسات: %s', studies: '\u202bالدراسات: %s', indirect_only: 'مقارنة غير مباشرة فقط', treatment: 'العلاج', against: '\u202bمقارنة مع %s', random: 'نموذج التأثيرات العشوائية', common: 'نموذج التأثير المشترك', ci: '\u202bفترة الثقة \u200e95%', vs: '\u202b%s مقابل %s', comparison: '\u202bالمقارنة', direct: 'التقدير المباشر', indirect: 'التقدير غير المباشر', network: 'تقدير الشبكة', k: 'الدراسات', share: 'الدليل المباشر', pscore: 'درجة P' },
 };
+// Colourful has a colour for each treatment; "Modern" and the themes with a page colour draw the same plots in the theme's colours.
+const netModern = p => netColour(p) || p?.layout === 'ggplot';
+const inR = s => s.replace(/[\u202b\u200e]/g, m => `\\u${m.charCodeAt(0).toString(16)}`);
 function netColourCode(fn, p, args = []) {
   const c = pageOf(p), W = NET_WORDS[p.plot_lang], a = ['nm', ...args];
   if (p.font !== 'sans') a.push(`font = ${rStr(p.font)}`);
   if (c) a.push(`paper = ${rStr(c.paper)}, ink = ${rStr(c.ink)}, mute = ${rStr(c.mute)}`);
-  if (W) a.push(`words = c(${Object.entries(W).map(([k, v]) => `${k} = ${rStr(v)}`).join(', ')})`.replace(/[\u202b\u200e]/g, m => `\\u${m.charCodeAt(0).toString(16)}`));
+  if (W) a.push(inR(`words = c(${Object.entries(W).map(([k, v]) => `${k} = ${rStr(v)}`).join(', ')})`));
   return `${fn}(${a.join(', ')})`;
 }
+// The width network_rows() gives its plot, in cm, until you choose one.
+export const netWidth = p => +(9.4 * p.fontsize / 10).toFixed(1);
+// Sizes, axis and decimals of the two forest plots, for network.R.
+function netRowArgs(st) {
+  const p = st.plot, ax = axisOf(p, st.sm, 'net_'), a = netColour(p) ? [] : [`colours = ${rVec([p.col_square, p.col_study, p.col_diamond])}`];
+  if (+p.fontsize !== 10) a.push(`size = ${+p.fontsize}`);
+  a.push(`plot = ${isAuto(p, 'plotwidth') ? netWidth(p) : +p.plotwidth}`);
+  if (!isAuto(p, 'squaresize')) a.push(`square = ${+(p.squaresize / 0.8).toFixed(3)}`);
+  if (+p.lwd !== 1) a.push(`lwd = ${+p.lwd}`);
+  if (+p.spacing !== 1) a.push(`spacing = ${+p.spacing}`);
+  if (+p.digits !== 2) a.push(`digits = ${+p.digits}`);
+  if (ax.xlim) a.push(`xlim = ${`c(${ax.xlim.join(', ')})`}`);
+  if (ax.at) a.push(`at = c(${ax.at.join(', ')})`);
+  return a;
+}
+// The same for netmeta's own forest plots, which hand these on to meta's forest(). left: the columns before the plot, written out when
+// there are more than netmeta's own. RevMan 5 and JAMA leave the results out unless they are named.
+function netMetaArgs(st, left, leftlabs, more) {
+  const p = st.plot, d = PLOT_DEFAULTS, ax = axisOf(p, st.sm, 'net_'), W = NET_WORDS[p.plot_lang], own = p.layout !== 'meta', a = [];
+  if (own) a.push(`layout = ${rStr(p.layout)}`);
+  if (own || W || more) a.push(`leftcols = ${rVec([...left, ...(own ? ['effect', 'ci'] : [])])}`, inR(`leftlabs = ${rVec([...leftlabs, ...(own ? [st.sm, W?.ci || '95% CI'] : [])])}`));
+  if (own) a.push('rightcols = FALSE'); else if (W) a.push(inR(`rightlabs = ${rVec([st.sm, W.ci])}`));
+  if (p.font !== 'sans') a.push(`fontfamily = ${rStr(p.font)}`);
+  const set = (k, arg, v = +p[k]) => { if (p[k] !== d[k]) a.push(`${arg} = ${v}`); };
+  set('fontsize', 'fontsize'); if (!isAuto(p, 'fs_heading')) a.push(`fs.heading = ${+p.fs_heading}`);
+  if (!isAuto(p, 'squaresize')) a.push(`squaresize = ${+p.squaresize}`);
+  set('spacing', 'spacing'); if (!isAuto(p, 'plotwidth')) a.push(`plotwidth = "${+p.plotwidth}cm"`);
+  set('colgap', 'colgap', `"${+p.colgap}cm"`); set('lwd', 'lwd');
+  for (const [k, arg] of [['col_square', 'col.square'], ['col_square_lines', 'col.square.lines'], ['col_study', 'col.study']]) if (own || p[k] !== d[k]) a.push(`${arg} = ${rStr(p[k])}`);
+  set('digits', 'digits');
+  if (ax.xlim) a.push(`xlim = c(${ax.xlim.join(', ')})`);
+  if (ax.at) a.push(`at = c(${ax.at.join(', ')})`);
+  return a;
+}
+const netModel = (st, W) => W?.[st.random ? 'random' : 'common'];
 export function netgraphCode(st, rows = []) {
-  if (netColour(st?.plot)) return netColourCode('network_graph', st.plot, [...(st.plot.net_n ? ['n = TRUE'] : []), ...(st.plot.net_dashes ? [] : ['indirect = FALSE'])]);
+  const d = PLOT_DEFAULTS, pg = pageOf(st?.plot), p = onTheme({ ...d, ...st?.plot }, pg), x = (k, n) => +(n * p[k]).toFixed(2);
+  if (netColour(p)) return netColourCode('network_graph', p, [...(p.net_n ? ['n = TRUE'] : []), ...(p.net_dashes ? [] : ['indirect = FALSE']), ...(p.net_k ? [] : ['studies = FALSE']), ...[['net_point', 'circle'], ['net_line', 'line'], ['net_text', 'text']].filter(([k]) => +p[k] !== 1).map(([k, a]) => `${a} = ${+p[k]}`)]);
   // Room beside the graph for long treatment names, and the study counts away from the middle, where lines cross.
-  const longest = Math.max(0, ...netTreatments(rows).map(x => x.length)), room = `scale = ${Math.min(1.6, 1.1 + 0.02 * Math.max(0, longest - 8)).toFixed(2)}, pos.number.of.studies = 0.42${st?.plot?.net_n ? ', labels = paste0(nm$trts, "\\n(n = ", nm$n.trts, ")")' : ''}`;
-  const pg = pageOf(st?.plot);
-  if (pg) return basePage(st.plot, `netgraph(nm, thickness = "number.of.studies", lwd.max = 6, number.of.studies = TRUE, points = TRUE, cex.points = 4, col.points = ${rStr(st.plot.col_diamond)}, col = ${rStr(pg.mute)}, col.number.of.studies = ${rStr(pg.paper)}, bg.number.of.studies = ${rStr(pg.ink)}, multiarm = FALSE, plastic = FALSE, cex = 1.1, offset = 0.04, ${room})`);
-  return `netgraph(nm, thickness = "number.of.studies", lwd.max = 6, number.of.studies = TRUE, points = TRUE, cex.points = 4, col.points = "#8c1c24", col = "#5b5e66", multiarm = FALSE, plastic = FALSE, cex = 1.1, offset = 0.04, ${room})`;
+  const longest = Math.max(0, ...netTreatments(rows).map(t => t.length)) * p.net_text, room = `scale = ${Math.min(1.6, 1.1 + 0.02 * Math.max(0, longest - 8)).toFixed(2)}${p.net_k ? ', pos.number.of.studies = 0.42' : ''}${p.net_n ? ', labels = paste0(nm$trts, "\\n(n = ", nm$n.trts, ")")' : ''}`;
+  const a = ['nm', 'thickness = "number.of.studies"', `lwd.max = ${x('net_line', 6)}`, `number.of.studies = ${p.net_k ? 'TRUE' : 'FALSE'}`, 'points = TRUE', `cex.points = ${x('net_point', 4)}`, `col.points = ${rStr(p.net_col_node)}`, `col = ${rStr(p.net_col_line)}`];
+  if (pg && p.net_k) a.push(`col.number.of.studies = ${rStr(pg.paper)}`, `bg.number.of.studies = ${rStr(pg.ink)}`);
+  const graph = `netgraph(${[...a, 'multiarm = FALSE', 'plastic = FALSE', `cex = ${x('net_text', 1.1)}`, ...(p.net_k ? [`cex.number.of.studies = ${x('net_text', 1.1)}`] : []), 'offset = 0.04', room].join(', ')})`;
+  return (p.font === 'sans' ? '' : `par(family = ${rStr(p.font)})\n`) + basePage(p, graph);
 }
 export function netForestCode(st) {
-  if (netColour(st.plot)) return netColourCode('network_forest', st.plot, ['xlab', 'left', 'right'].filter(k => st.labels?.[k]).map(k => `${k} = ${rStr(st.labels[k])}`));
-  const a = ['nm', 'sortvar = -Pscore'];
-  if (st.labels?.xlab) a.push(`xlab = ${rStr(st.labels.xlab)}`);
-  if (st.labels?.left) a.push(`label.left = ${rStr(st.labels.left)}`);
-  if (st.labels?.right) a.push(`label.right = ${rStr(st.labels.right)}`);
-  if (st.plot.font !== 'sans') a.push(`fontfamily = ${rStr(st.plot.font)}`);
-  a.push(...themeCols(st.plot));
-  return onPage(st.plot, `forest(${a.join(', ')})`);
+  const p = st.plot, L = st.labels || {}, W = NET_WORDS[p.plot_lang], cols = [...(p.net_col_k ? ['k'] : []), ...(p.net_pscore ? ['pscore'] : [])], order = ['effect', 'name'].includes(p.net_sort) ? p.net_sort : '';
+  const words = ['xlab', 'left', 'right'].filter(k => L[k]);
+  if (netModern(p)) return netColourCode('network_forest', p, [...words.map(k => `${k} = ${rStr(L[k])}`), ...(L.smlab?.trim() ? [`heading = ${rStr(L.smlab.trim())}`] : []), ...(order ? [`order = ${rStr(order)}`] : []), ...(cols.length ? [`columns = ${rVec(cols)}`] : []), ...netRowArgs(st)]);
+  const a = ['nm', `sortvar = ${{ effect: 'TE', name: 'nm$trts' }[order] || '-Pscore'}`, ...words.map(k => `${{ xlab: 'xlab', left: 'label.left', right: 'label.right' }[k]} = ${rStr(L[k])}`)];
+  if (L.smlab?.trim()) a.push(`smlab = ${rStr(L.smlab.trim())}`);
+  else if (W) a.push(inR(`smlab = paste0(sprintf(${rStr(W.against)}, nm$reference.group), "\\n", ${rStr(netModel(st, W))})`));
+  a.push(...netMetaArgs(st, ['studlab', ...cols.map(c => (c === 'k' ? 'k' : 'Pscore'))], [W?.treatment || 'Treatment', ...cols.map(c => (c === 'k' ? W?.k || 'Studies' : W?.pscore || 'P-score'))], cols.length > 0));
+  return onPage(p, `forest(${a.join(', ')})`);
 }
-export function netsplitForestCode(st) { return netColour(st?.plot) ? netColourCode('network_split', st.plot) : onPage(st?.plot, `forest(${['netsplit(nm)', 'show = "both"', ...themeCols(st?.plot)].join(', ')})`); }
+export function netsplitForestCode(st) {
+  const p = st.plot, d = PLOT_DEFAULTS, W = NET_WORDS[p.plot_lang];
+  if (netModern(p)) return netColourCode('network_split', p, netRowArgs(st));
+  const a = ['netsplit(nm)', 'show = "both"'];
+  if (W) a.push(inR(`text.direct = ${rStr(W.direct)}, text.indirect = ${rStr(W.indirect)}, text.overall = ${rStr(W.network)}, smlab = ${rStr(netModel(st, W))}`));
+  a.push(...netMetaArgs(st, ['studlab', 'k', 'prop', 'I2'], [W?.comparison || 'Comparison', W?.k || 'Studies', W?.share || 'Direct\nevidence', 'I²']));
+  for (const [k, arg] of [['col_diamond', 'col.diamond'], ['col_diamond_lines', 'col.diamond.lines']]) if (p.layout !== 'meta' || p[k] !== d[k]) a.push(`${arg} = ${rStr(p[k])}`);
+  return onPage(p, `forest(${a.join(', ')})`);
+}
 // Once a boundary is crossed, plot() heads the graph with the final estimate beside the interval of another one, the
 // median unbiased estimate from that moment (print() gives the pair). Without it, the heading keeps the final interval.
 const TSA_HEADING = 'tsa$results$seq_inf[c("median_unbiased", "median_unbiased_z")] <- NULL';
@@ -1223,7 +1272,7 @@ function netScript(scn, rows, st, versions) {
     c(1, { name, ver: versions ? ` (${versions.netmeta ? `netmeta ${versions.netmeta}, ` : ''}meta ${versions.meta}, ${versions.R})` : '' }),
     c(2), '',
     `# install.packages("netmeta")   ${c(3)}`,
-    'library(netmeta)', KEEP_META8, '', ...(netColour(st.plot) ? [NETWORK, ''] : pageOf(st.plot) ? [ON_PAGE, ''] : []),
+    'library(netmeta)', KEEP_META8, '', ...(netModern(st.plot) ? [NETWORK, ''] : pageOf(st.plot) ? [ON_PAGE, ''] : []),
     dataFrameCode(scn, rows, st), '',
     c(4),
     netCode(scn, st, rows),

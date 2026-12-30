@@ -571,10 +571,6 @@ en: Deeks’ test
 tr: Deeks testi
 ar: اختبار ديكس
 
-en: Study circles
-tr: Çalışma daireleri
-ar: دوائر الدراسات
-
 en: Positive result
 tr: Pozitif sonuç
 ar: نتيجة إيجابية

@@ -208,7 +208,7 @@ const TOOLS = {
     title: 'ROC plot', scn: 'dta', tab: 'roc', steps: [
       { el: '#p-roc .plate', tab: 'roc', wait: drawn('roc-host'), cap: 'Each circle is a study. A good test lies near the top left corner. The dashed diagonal is a test that is no better than guessing.' },
       { el: '#roc-read', tab: 'roc', wait: () => $('#roc-read')?.textContent.trim(), cap: 'The filled circle is the pooled result. This text says what the two regions around it mean.' },
-      { el: '#roc-custom', tab: 'roc', wait: () => $('#roc-custom')?.children.length, cap: 'Show or hide the curve and the regions, name the studies, or turn the axis round. The R script follows every choice.' },
+      { el: '#custom', tab: 'roc', wait: () => $('#p-roc #custom')?.children.length, cap: 'Show or hide the curve and the regions, name the studies, or turn the axis round. The R script follows every choice.' },
       { el: '#p-summary .dta-people', tab: 'summary', wait: () => $('#p-summary .dta-people'), cap: 'Here are the results for 1,000 people. Type how common the condition is under Model to see your own setting.' },
       { el: '#p-fagan .plate', tab: 'fagan', wait: drawn('fagan-host'), cap: 'The nomogram shows what one result means for one person. Type the probability before the test beside it, and the lines move.' },
       { el: '#p-deeks .plate', tab: 'deeks', wait: drawn('deeks-host'), cap: 'The funnel plot asks if small studies report other results than large ones. Deeks’ test is the one made for test accuracy.' },

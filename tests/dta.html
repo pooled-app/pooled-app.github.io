@@ -34,6 +34,22 @@ await step('the R calls of the funnel plot and the nomogram', () => {
   check('the probability before the test', [['', ''], ['12,5', ''], ['', '5, 20'], ['30', '5'], ['x)', '5'], ['120', '']].map(([dta_pre, prev]) => S.dtaBefore(model({ prev, plot: { dta_pre } }))), [null, 0.125, 0.05, 0.3, 0.05, null]);
   const s = S.fullScript('dta', LAG, model({ use_sub: true }), null); for (const x of ['dta_compare(fit)', 'dta_deeks(fit)[', 'dta_deeks_plot(fit', 'dta_fagan(fit']) has('script', s, x); check('no comparison without subgroups', S.fullScript('dta', LAG, model(), null).includes('\ndta_compare(fit)'), false);
 });
+await step('the plot settings', () => {
+  const plot = p => model({ plot: p }), roc = p => S.dtaRocCode(plot(p)), forest = p => S.dtaForestCode(plot(p));
+  check('nothing chosen', [forest({}), roc({})], ['dta_forest(fit, size = 12)', 'dta_roc(fit, size = 12)']);
+  check('the forest plot', forest({ layout: 'JAMA', dta_summary: false, dta_spread: true, dta_weight: false, dta_gap: 2, fs_heading: 15 }), 'dta_forest(fit, layout = "JAMA", summary = FALSE, spread = TRUE, weight = FALSE, colgap = 2, size = 12, head = 15)');
+  check('the ROC plot', roc({ dta_pch: 23, dta_grid: false, dta_key: false, dta_labsize: 1.4, dta_sens_lo: '50%', dta_spec_lo: '0,6', dta_col_pred: '#123456' }), 'dta_roc(fit, from_sens = 0.5, from_spec = 0.6, size = 12, key = FALSE, grid = FALSE, pch = 23, label = 1.4, col_pred = "#123456")');
+  check('the nomogram', S.dtaFaganCode(plot({ dta_fagan_ci: false, dta_key: false, fs_heading: 15 })), 'dta_fagan(fit, intervals = FALSE, size = 12, key = FALSE)');
+  check('a place on an axis', ['0.6', '60', '60%', '0,6', '', 'x', '-1', '150', '1'].map(S.dtaPlace), [0.6, 0.6, 0.6, 0.6, null, null, null, null, 1]);
+  check('the axis', [['0.4', '', '0.4, 0.6, 1'], ['', '80', '0,2 0,4'], ['0.9', '0.2', '60,80'], ['x)', '', '0.5']].map(([dta_xlim_lo, dta_xlim_hi, dta_at]) => S.dtaAxis({ dta_xlim_lo, dta_xlim_hi, dta_at })), [{ from: 0.4, to: 1, at: [0.4, 0.6, 1] }, { from: 0, to: 0.8, at: [0.2, 0.4] }, { from: 0, to: 1, at: [0.6, 0.8] }, { from: 0, to: 1, at: null }]);
+  const from = { ...S.PLOT_DEFAULTS, dta_names: true, dta_sens_lo: '0.5', dta_pch: 22 }, looks = ['start', ...Object.keys(S.THEMES)].map(k => S.dtaTheme(from, k));
+  check('a theme keeps what the plot shows', looks.every(p => p.dta_names && p.dta_sens_lo === '0.5'), true); check('every theme looks different', new Set(looks.map(p => S.dtaRocCode(model({ plot: p })) + S.dtaForestCode(model({ plot: p })))).size, looks.length);
+  check('the start is the start', S.dtaTheme({ ...S.PLOT_DEFAULTS }, 'start'), { ...S.PLOT_DEFAULTS }); check('a file from before the prediction region had a colour', S.fillMore({ ...S.PLOT_DEFAULTS, dta_col_pooled: '#055925' }, { dta_col_pooled: '#055925' }).dta_col_pred, '#055925');
+  // Every setting of a panel is one Pooled knows, and every group a tab names is there.
+  const seen = [], add = (k) => { seen.push(k); return ''; }, kit2 = { chk: add, sel: add, rng: add, col: add, txt: add, hint: () => '', shapes: [] };
+  for (const tab of ['forest', 'roc', 'deeks', 'fagan']) { const body = D.dtaCustom(kit2, '', tab, false); check(`${tab}: its groups`, D.dtaGroups(tab).filter(g => !g || body[g.id] === undefined).length, 0); check(`${tab}: themes`, D.dtaGroups(tab).some(g => g.id === 'theme'), true); }
+  check('known settings', [...new Set(seen)].filter(k => !(k in S.PLOT_DEFAULTS)), []); check('each can be reset', [...new Set(seen)].filter(k => !D.DTA_GROUPS.some(g => g.keys.includes(k))), []);
+});
 await step('the checks', () => {
   const row = v => { const out = []; D.dtaRowChecks(v, 'Ash', fill, k => out.push(k), (kind, m) => out.push(`${kind}: ${m}`)); return out; };
   check('a good study', row({ tp: 8, fp: 2, fn: 2, tn: 18 }), []); check('nobody tested', row({ tp: 0, fp: 0, fn: 0, tn: 0 }), ['tp']);
@@ -121,11 +137,13 @@ if (Q.has('r')) {
     const sub = LAG.map((r, i) => ({ ...r, subgroup: i % 2 ? 'Second' : 'First' })), size = {};
     await run(LAG);
     const LOOKS = [['as it starts', {}], ['stacked', { dta_stacked: true }], ['numbers only', { dta_counts: false, dta_percent: true, digits: 3 }], ['bare', { dta_counts: false, dta_estimates: false, dta_curve: false, dta_conf: false, dta_pred: 'no', dta_chance: false, dta_by_size: false }], ['named, turned round', { dta_names: true, dta_reversed: true, dta_pred: 'yes', dta_sort: 'sens', dta_width: 18 }], ['Turkish, serif', { plot_lang: 'tr', font: 'serif', fontsize: 16 }], ['Arabic', { plot_lang: 'ar', dta_sort: 'name' }], ['large', { fontsize: 20, dta_width: 20, plotwidth: 16 }], ['small', { fontsize: 7, dta_width: 8, plotwidth: 4 }], ['named, 1 in 5,000', { dta_deeks_names: true, dta_deeks_width: 20, dta_pre: '0.02' }], ['no line, 99.5%', { dta_deeks_line: false, dta_pre: '99.5', fontsize: 14 }], ['Turkish funnel, narrow', { plot_lang: 'tr', dta_deeks_width: 8, dta_pre: '1' }],
-      ...Object.keys(S.THEMES).map(k => [`theme ${k}`, S.THEMES[k].plot])];
+      ['numbers first, spread', { layout: 'RevMan5', dta_spread: true, fs_heading: 16, dta_gap: 2 }], ['JAMA, stacked, no summary', { layout: 'JAMA', dta_stacked: true, dta_summary: false, dta_spread: true, plot_lang: 'tr' }], ['part of the axis', { dta_xlim_lo: '0.4', dta_xlim_hi: '0.9', dta_weight: false, dta_sens_lo: '0.5', dta_spec_lo: '0.7', dta_names: true, dta_pred: 'yes', dta_pch: 24, plotwidth: 4 }], ['no grid, no key', { dta_grid: false, dta_key: false, dta_pch: 22, dta_fagan_ci: false, fs_heading: 18, dta_deeks_names: true, dta_labsize: 1.5 }], ['Arabic, spread', { plot_lang: 'ar', dta_spread: true, layout: 'ggplot', dta_pch: 23 }],
+      ...['start', ...Object.keys(S.THEMES)].map(k => [`theme ${k}`, S.dtaTheme({ ...S.PLOT_DEFAULTS }, k)])];
     for (const [name, plot] of LOOKS) for (const [kind, code] of [['forest', S.dtaForestCode], ['roc', S.dtaRocCode], ['deeks', S.dtaDeeksCode], ['fagan', S.dtaFaganCode]]) {
       const c = code(model({ plot })), r = await N.forestSVG(c), label = `${name}: ${kind}`; check(label, r.ok ? '' : r.error, ''); if (!r.ok) continue; show(label, r.value); size[label] = r.size;
       const ink = (await N.results(`pooled_ink(pooled_svg(${JSON.stringify(c)}, ${r.size.w}, ${r.size.h}), ${r.size.w}, ${r.size.h})`)).value; check(`${label}: nothing past the edges`, ink, '0 or more on every side', Object.values(ink).length === 4 && Object.values(ink).every(x => x >= 0));
     }
+    check('part of the axes: the plot keeps its size', ['part of the axis: roc', 'as it starts: roc'].map(k => [size[k].w, size[k].h].map(x => +x.toFixed(1))).join(' = '), 'the same size', ['w', 'h'].every(d => Math.abs(size['part of the axis: roc'][d] - size['as it starts: roc'][d]) < 0.3));
     check('stacked is taller', size['stacked: forest'].h > size['as it starts: forest'].h, true);
     for (const code of [S.dtaForestCode(model()), S.dtaRocCode(model({ plot: { plot_lang: 'ar' } }))]) { const p = await N.plotPDF(code, 7, 7); check('as PDF', p.ok ? new TextDecoder().decode(p.bytes.slice(0, 5)) : p.error, '%PDF-'); }
     const st = model({ use_sub: true, labels: { sub: 'Decade' } }), f = await N.results(`{ ${S.dataFrameCode('dta', sub, st)}; dat <<- dat; ${S.dtaCode(st)}; fit <<- fit; 1 }`); check('subgroups fit', f.ok, true); const r = await N.forestSVG(S.dtaRocCode(st)); check('subgroups in the ROC plot', r.ok ? ['First', 'Second'].map(x => r.value.includes(`>${x}`)) : r.error, [true, true]); if (r.ok) show('subgroups', r.value);

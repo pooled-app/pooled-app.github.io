@@ -1,45 +1,62 @@
 // Diagnostic accuracy on the Analyze page: what it says about the pooled sensitivity and specificity, and the settings beside
-// its two plots. The model and the plots are R functions (tools/ggforest/dta.R); their calls are written in scenarios.js.
+// its four plots. The model and the plots are R functions (tools/ggforest/dta.R); their calls are written in scenarios.js.
 // h: the page's helpers. f: the result, as pooled_dta() in pooled.R gives it.
 import { dtaBefore, prevalences } from './scenarios.js';
 import { biasText } from './article.js';
 
-export const DTA_COLOURS = [['dta_col_square', 'Study squares'], ['dta_col_study', 'Confidence interval lines and circles'], ['dta_col_pooled', 'Summary result'], ['dta_col_curve', 'Summary ROC curve']];
 const PAGE = [['col_paper', 'Background'], ['col_ink', 'Text'], ['col_mute', 'Axis and small print']];
-// The groups of settings: beside the forest plot, then beside the ROC plot.
+// The colours each plot has.
+const COLOURS = {
+  forest: [['dta_col_square', 'Study squares'], ['dta_col_study', 'Confidence interval lines'], ['dta_col_pooled', 'Summary result']],
+  roc: [['dta_col_study', 'Studies'], ['dta_col_pooled', 'Summary result'], ['dta_col_curve', 'Summary ROC curve'], ['dta_col_pred', 'Prediction region']],
+  deeks: [['dta_col_study', 'Studies'], ['dta_col_pooled', 'Regression line']],
+  fagan: [['dta_col_pooled', 'Positive result'], ['dta_col_study', 'Negative result']],
+};
+// The groups of settings. The panel moves to the plot on screen, with those that change it.
 export const DTA_GROUPS = [
   { id: 'theme', title: 'Theme', keys: [] },
-  { id: 'dta-data', title: 'Data shown', keys: ['dta_counts', 'dta_estimates'] },
-  { id: 'dta-layout', title: 'Layout', keys: ['dta_stacked', 'dta_sort'] },
-  { id: 'dta-text', title: 'Text', keys: ['font', 'fontsize'] },
-  { id: 'dta-colours', title: 'Colours', keys: [...PAGE.map(x => x[0]), 'col_square', 'col_square_lines', 'col_study', 'col_diamond', 'col_diamond_lines', 'col_predict', ...DTA_COLOURS.map(x => x[0])] },
-  { id: 'dta-shapes', title: 'Shapes and spacing', keys: ['squaresize', 'lwd', 'spacing', 'plotwidth'] },
-  { id: 'dta-numbers', title: 'Numbers', keys: ['digits', 'dta_percent'] },
-  { id: 'deeks-show', title: 'What the plot shows', keys: ['dta_deeks_names', 'dta_deeks_line', 'dta_deeks_width'] },
+  { id: 'dta-data', title: 'Data shown', keys: ['dta_counts', 'dta_estimates', 'dta_summary', 'dta_spread'] },
+  { id: 'dta-layout', title: 'Layout', keys: ['layout', 'dta_stacked', 'dta_sort', 'dta_weight'] },
+  { id: 'roc-show', title: 'What the plot shows', keys: ['dta_curve', 'dta_conf', 'dta_pred', 'dta_chance', 'dta_names', 'dta_by_size', 'dta_grid', 'dta_key'] },
+  { id: 'deeks-show', title: 'What the plot shows', keys: ['dta_deeks_names', 'dta_deeks_line', 'dta_grid', 'dta_key'] },
   { id: 'fagan-pre', title: 'Before the test', keys: ['dta_pre'] },
+  { id: 'fagan-show', title: 'What the plot shows', keys: ['dta_fagan_ci', 'dta_key'] },
+  { id: 'dta-text', title: 'Text', keys: ['font', 'fontsize', 'fs_heading', 'dta_labsize'] },
+  { id: 'dta-colours', title: 'Colours', keys: [...PAGE.map(x => x[0]), 'col_square', 'col_square_lines', 'col_study', 'col_diamond', 'col_diamond_lines', 'col_predict', ...new Set(Object.values(COLOURS).flat().map(x => x[0]))] },
+  { id: 'dta-shapes', title: 'Shapes and spacing', keys: ['squaresize', 'lwd', 'spacing', 'plotwidth', 'dta_gap'] },
+  { id: 'roc-shapes', title: 'Shapes and sizes', keys: ['dta_pch', 'squaresize', 'lwd', 'dta_width'] },
+  { id: 'deeks-shapes', title: 'Shapes and sizes', keys: ['dta_pch', 'squaresize', 'lwd', 'dta_deeks_width'] },
+  { id: 'fagan-shapes', title: 'Shapes and sizes', keys: ['lwd'] },
+  { id: 'dta-axis', title: 'Axis', keys: ['dta_xlim_lo', 'dta_xlim_hi', 'dta_at'] },
+  { id: 'roc-axis', title: 'Axis', keys: ['dta_reversed', 'dta_sens_lo', 'dta_spec_lo'] },
+  { id: 'dta-numbers', title: 'Numbers', keys: ['digits', 'dta_percent'] },
 ];
-// The panel moves to the funnel plot and the nomogram, with the settings that change them.
+const DTA_TABS = {
+  forest: ['theme', 'dta-data', 'dta-layout', 'dta-text', 'dta-colours', 'dta-shapes', 'dta-axis', 'dta-numbers'], roc: ['theme', 'roc-show', 'dta-text', 'dta-colours', 'roc-shapes', 'roc-axis'],
+  deeks: ['theme', 'deeks-show', 'dta-text', 'dta-colours', 'deeks-shapes'], fagan: ['fagan-pre', 'theme', 'fagan-show', 'dta-text', 'dta-colours', 'fagan-shapes'],
+};
 export const dtaGroups = tab => (DTA_TABS[tab] || DTA_TABS.forest).map(id => DTA_GROUPS.find(g => g.id === id));
-const DTA_TABS = { forest: DTA_GROUPS.slice(0, 7).map(g => g.id), deeks: ['theme', 'deeks-show', 'dta-text', 'dta-colours', 'dta-shapes'], fagan: ['fagan-pre', 'theme', 'dta-text', 'dta-colours', 'dta-shapes'] };
-export const ROC_GROUPS = [
-  { id: 'roc-show', title: 'What the plot shows', keys: ['dta_curve', 'dta_conf', 'dta_pred', 'dta_by_size', 'dta_names', 'dta_chance'] },
-  { id: 'roc-axis', title: 'Axis and size', keys: ['dta_reversed', 'dta_width'] },
-];
-export function dtaCustom({ chk, sel, rng, col, txt, hint }, theme, tab) {
-  const own = tab === 'deeks' || tab === 'fagan';
+// groups: the studies are in subgroups, which the ROC plot shows by colour.
+export function dtaCustom({ chk, sel, rng, col, txt, hint, shapes }, theme, tab, groups) {
+  const plot = COLOURS[tab] ? tab : 'forest', key = chk('dta_key', 'Key under the plot'), size = rng('squaresize', 'Marker size', 0.3, 1.5, 0.01), line = rng('lwd', 'Line width', 0.5, 3, 0.25);
   return {
     theme,
-    'dta-data': chk('dta_counts', 'TP, FP, FN and TN') + chk('dta_estimates', 'Estimates and confidence intervals'),
-    'dta-layout': chk('dta_stacked', 'Specificity under sensitivity') + sel('dta_sort', 'Study order', [['entered', 'As entered'], ['name', 'By study name'], ['sens', 'By sensitivity'], ['spec', 'By specificity']]),
-    'dta-text': sel('font', 'Font', [['sans', 'Sans serif (Helvetica)'], ['serif', 'Serif (Times)'], ['mono', 'Monospace (Courier)']]) + rng('fontsize', 'Text size', 7, 20, 0.5, ' pt'),
-    'dta-colours': [...PAGE, ...(own ? [['dta_col_pooled', tab === 'deeks' ? 'Regression line' : 'Positive result'], ['dta_col_study', tab === 'deeks' ? 'Study circles' : 'Negative result']] : DTA_COLOURS)].map(([k, l]) => col(k, l)).join(''),
-    'dta-shapes': tab === 'fagan' ? rng('lwd', 'Line width', 0.5, 3, 0.25) : tab === 'deeks' ? rng('squaresize', 'Marker size', 0.3, 1.5, 0.01) + rng('lwd', 'Line width', 0.5, 3, 0.25) : rng('squaresize', 'Marker size', 0.3, 1.5, 0.01) + rng('lwd', 'Line width', 0.5, 3, 0.25) + rng('spacing', 'Row spacing', 0.8, 2, 0.05) + rng('plotwidth', 'Plot width', 4, 16, 0.5, ' cm'),
+    'dta-data': chk('dta_counts', 'TP, FP, FN and TN') + chk('dta_estimates', 'Estimates and confidence intervals') + chk('dta_summary', 'Summary result') + chk('dta_spread', 'Variance between studies, under the plot'),
+    'dta-layout': sel('layout', 'Layout', [['meta', 'Numbers after each plot'], ['RevMan5', 'RevMan 5'], ['JAMA', 'JAMA'], ['ggplot', 'Modern']]) + chk('dta_stacked', 'Specificity under sensitivity') + sel('dta_sort', 'Study order', [['entered', 'As entered'], ['name', 'By study name'], ['sens', 'By sensitivity'], ['spec', 'By specificity']]) + chk('dta_weight', 'Larger squares for larger studies'),
+    'dta-text': sel('font', 'Font', [['sans', 'Sans serif (Helvetica)'], ['serif', 'Serif (Times)'], ['mono', 'Monospace (Courier)']]) + rng('fontsize', 'Text size', 7, 20, 0.5, ' pt') + (plot === 'fagan' ? '' : rng('fs_heading', plot === 'forest' ? 'Heading size' : 'Size of the axis titles', 7, 20, 0.5, ' pt')) + (plot === 'roc' || plot === 'deeks' ? rng('dta_labsize', 'Size of the labels', 0.6, 1.6, 0.1, '×') : ''),
+    'dta-colours': [...PAGE, ...COLOURS[plot]].filter(([k]) => !(groups && plot === 'roc' && k === 'dta_col_study')).map(([k, l]) => col(k, l)).join('') + (groups && plot === 'roc' ? hint('Each subgroup has a colour of its own.') : ''),
+    'dta-shapes': size + line + rng('spacing', 'Row spacing', 0.8, 2, 0.05) + rng('plotwidth', 'Plot width', 4, 16, 0.5, ' cm') + rng('dta_gap', 'Column gap', 0.5, 3, 0.1, '×'),
     'dta-numbers': sel('digits', 'Decimals', [2, 3, 4].map(n => [n, String(n)])) + chk('dta_percent', 'Percentages instead of decimals'),
-    'deeks-show': chk('dta_deeks_line', 'Regression line of the test') + chk('dta_deeks_names', 'Label studies') + rng('dta_deeks_width', 'Plot width', 8, 20, 0.5, ' cm'),
+    'dta-axis': `<div class="two">${txt('dta_xlim_lo', 'Axis from', '0')}${txt('dta_xlim_hi', 'Axis to', '1')}</div>` + txt('dta_at', 'Tick marks', 'e.g. 0.6, 0.8, 1') + hint('Between 0 and 1, or a percentage such as 60. Other values are not used.'),
+    'deeks-show': chk('dta_deeks_line', 'Regression line of the test') + chk('dta_deeks_names', 'Label studies') + chk('dta_grid', 'Grid lines') + key,
+    'deeks-shapes': sel('dta_pch', 'Point shape', shapes) + size + line + rng('dta_deeks_width', 'Plot width', 8, 20, 0.5, ' cm'),
     'fagan-pre': txt('dta_pre', 'Probability of the condition before the test, in %', 'auto') + hint('How likely the condition is in the person tested. Empty: as under Model, or the median of the studies.'),
+    'fagan-show': chk('dta_fagan_ci', 'Confidence intervals') + key,
+    'fagan-shapes': line,
     'roc-show': chk('dta_curve', 'Summary ROC curve') + chk('dta_conf', 'Confidence region') + sel('dta_pred', 'Prediction region', [['auto', 'From 10 studies on'], ['yes', 'Always'], ['no', 'Never']]) +
-      chk('dta_by_size', 'Larger circles for larger studies') + chk('dta_names', 'Label studies') + chk('dta_chance', 'Line of a useless test'),
-    'roc-axis': chk('dta_reversed', 'Specificity from 1 to 0 on the axis') + rng('dta_width', 'Plot width', 8, 20, 0.5, ' cm') + hint('The theme, colours, font and sizes are set beside the forest plot.'),
+      chk('dta_by_size', 'Larger circles for larger studies') + chk('dta_names', 'Label studies') + chk('dta_chance', 'Line of a useless test') + chk('dta_grid', 'Grid lines') + key,
+    'roc-shapes': sel('dta_pch', 'Point shape', shapes) + size + line + rng('dta_width', 'Plot width', 8, 20, 0.5, ' cm'),
+    'roc-axis': chk('dta_reversed', 'Specificity from 1 to 0 on the axis') + `<div class="two">${txt('dta_sens_lo', 'Sensitivity from', '0')}${txt('dta_spec_lo', 'Specificity from', '0')}</div>` + hint('Both axes end at 1. Studies outside the plot are not drawn.'),
   };
 }
 

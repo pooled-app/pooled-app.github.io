@@ -272,10 +272,6 @@ en: ROC plot
 tr: ROC grafiği
 ar: مخطط ROC
 
-en: ROC plot settings
-tr: ROC grafiği ayarları
-ar: إعدادات مخطط ROC
-
 en: A good test lies near the top left corner: it finds the people who have the condition and raises few false alarms.
 tr: İyi bir test sol üst köşeye yakındır: hastalığı olanları bulur ve az yanlış alarm verir.
 ar: يقع الاختبار الجيد قرب الزاوية العليا اليسرى: يكشف المصابين بالحالة ولا يعطي إلا القليل من الإنذارات الخاطئة.
@@ -320,10 +316,6 @@ en: Percentages instead of decimals
 tr: Ondalık sayı yerine yüzde
 ar: نسب مئوية بدل الكسور العشرية
 
-en: Confidence interval lines and circles
-tr: Güven aralığı çizgileri ve daireler
-ar: خطوط فترات الثقة والدوائر
-
 en: Summary result
 tr: Özet sonuç
 ar: النتيجة المجمّعة
@@ -335,10 +327,6 @@ ar: منحنى ROC الملخِّص
 en: What the plot shows
 tr: Grafiğin gösterdikleri
 ar: ما يعرضه الرسم
-
-en: Axis and size
-tr: Eksen ve boyut
-ar: المحور والحجم
 
 en: Confidence region
 tr: Güven bölgesi
@@ -371,10 +359,6 @@ ar: خط الاختبار عديم الفائدة
 en: Specificity from 1 to 0 on the axis
 tr: Eksende özgüllük, 1’den 0’a
 ar: النوعية على المحور من 1 إلى 0
-
-en: The theme, colours, font and sizes are set beside the forest plot.
-tr: Tema, renkler, yazı tipi ve boyutlar orman grafiğinin yanından ayarlanır.
-ar: تُضبط السمة والألوان والخط والأحجام بجانب مخطط الغابة.
 
 en: The studies, the summary point, the curve and the regions.
 tr: Çalışmalar, özet nokta, eğri ve bölgeler.
@@ -616,3 +600,59 @@ ar: دُمجت الحساسية والنوعية في نموذجين منفصل�
 en: <b>For your Discussion.</b> Pooled sees only TP, FP, FN and TN. Add what they cannot show: the cut-offs, the risk of bias and applicability of the studies (QUADAS-2), and how certain the evidence is (GRADE).
 tr: <b>Tartışma bölümünüz için.</b> Pooled yalnızca TP, FP, FN ve TN sayılarını görür. Bunların gösteremediklerini ekleyin: kesim noktaları, çalışmaların yanlılık riski ve uygulanabilirliği (QUADAS-2) ve kanıtın ne kadar kesin olduğu (GRADE).
 ar: <b>لقسم المناقشة.</b> لا يرى Pooled إلا أعداد TP وFP وFN وTN. أضف ما لا تُظهره: الحدود الفاصلة، وخطر التحيز في الدراسات وقابليتها للتطبيق (QUADAS-2)، ومدى يقين الأدلة (GRADE).
+
+en: Shapes and sizes
+tr: Şekiller ve boyutlar
+ar: الأشكال والأحجام
+
+en: Numbers after each plot
+tr: Sayılar her grafiğin ardında
+ar: الأرقام بعد كل رسم
+
+en: Confidence intervals
+tr: Güven aralıkları
+ar: فترات الثقة
+
+en: Variance between studies, under the plot
+tr: Çalışmalar arası varyans, grafiğin altında
+ar: التباين بين الدراسات، أسفل الرسم
+
+en: Larger squares for larger studies
+tr: Büyük çalışmalara büyük kareler
+ar: مربعات أكبر للدراسات الأكبر
+
+en: Key under the plot
+tr: Grafiğin altında açıklama
+ar: مفتاح الرسم أسفله
+
+en: Size of the axis titles
+tr: Eksen başlıklarının boyutu
+ar: حجم عناوين المحاور
+
+en: Each subgroup has a colour of its own.
+tr: Her alt grubun kendi rengi vardır.
+ar: لكل مجموعة فرعية لونها الخاص.
+
+en: e.g. 0.6, 0.8, 1
+tr: örn. 0.6, 0.8, 1
+ar: مثال: 0.6, 0.8, 1
+
+en: Between 0 and 1, or a percentage such as 60. Other values are not used.
+tr: 0 ile 1 arasında ya da 60 gibi bir yüzde. Diğer değerler kullanılmaz.
+ar: بين 0 و1، أو نسبة مئوية مثل 60. لا تُستخدم القيم الأخرى.
+
+en: Sensitivity from
+tr: Duyarlılık başlangıcı
+ar: الحساسية من
+
+en: Specificity from
+tr: Özgüllük başlangıcı
+ar: النوعية من
+
+en: Both axes end at 1. Studies outside the plot are not drawn.
+tr: Her iki eksen de 1’de biter. Grafiğin dışında kalan çalışmalar çizilmez.
+ar: ينتهي كلا المحورين عند 1. لا تُرسم الدراسات الواقعة خارج الرسم.
+
+en: Slate and dark red
+tr: Arduvaz grisi ve koyu kırmızı
+ar: رمادي أردوازي وأحمر داكن

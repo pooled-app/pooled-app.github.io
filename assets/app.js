@@ -1,5 +1,5 @@
-import { defaultsFor, SCENARIOS, netColour, netWidth, netOrder, netRankCode, netFunnelCode, netFunnelHeight, rankHeight, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode, dtaDeeksCode, dtaFaganCode } from './scenarios.js';
-import { DTA_GROUPS, ROC_GROUPS, dtaGroups, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle, deeksRead, dtaDeeksText, faganRead, dtaFaganText } from './dta.js';
+import { defaultsFor, SCENARIOS, netColour, netWidth, netOrder, netRankCode, netFunnelCode, netFunnelHeight, rankHeight, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dtaTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode, dtaDeeksCode, dtaFaganCode } from './scenarios.js';
+import { DTA_GROUPS, dtaGroups, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle, deeksRead, dtaDeeksText, faganRead, dtaFaganText } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
 import { startEngine, restartEngine, onEngine, engineState, engineVersions, fitModel, results as runR, forestSVG, plotSVG, panelSVG, plotPDF, ensurePackages } from './engine.js';
@@ -2357,10 +2357,12 @@ function dataHTML() {
 }
 function renderDataChoices() { const e = $('data-choices'); if (e && !isNet()) e.innerHTML = dataHTML(); }
 const FONT_SEL = () => sel('font', 'Font', [['sans', 'Sans serif (Helvetica)'], ['serif', 'Serif (Times)'], ['mono', 'Monospace (Courier)']]);
+const DTA_START = { name: 'Slate and dark red', plot: { col_diamond: '#8c1c24' } };   // how the diagnostic plots start
 function renderCustom() {
   const p = st.plot, gg = p.layout === 'ggplot';   // ggplot2 has no use for a few of the forest() settings
-  const look = isNet() && (netColour(p) ? 'colour' : Object.keys(THEMES).find(k => Object.entries(applyTheme(p, k)).every(([x, v]) => p[x] === v))), body = {
-    theme: `<div class="themes">${isNet() ? `<button type="button" data-net-look aria-pressed="${look === 'colour'}"><i style="background:linear-gradient(90deg,#1d4ed8 34%,#d97706 34% 67%,#059669 67%)"></i>${esc(t('Colourful'))}</button>` : ''}${Object.entries(THEMES).map(([k, th]) => `<button type="button" data-theme-k="${k}"${isNet() ? ` aria-pressed="${look === k}"` : ''}><i style="background:${th.plot?.col_diamond || '#808080'}${th.plot?.col_paper ? `;box-shadow:0 0 0 3px ${th.plot.col_paper},0 0 0 4px var(--mute);margin-inline:5px 4px` : ''}"></i>${esc(t(th.name))}</button>`).join('')}</div>
+  const net = isNet(), dta = isDta(), is = q => Object.entries(q).every(([x, v]) => p[x] === v);
+  const look = net ? (netColour(p) ? 'colour' : Object.keys(THEMES).find(k => is(applyTheme(p, k)))) : dta && ['start', ...Object.keys(THEMES)].find(k => is(dtaTheme(p, k))), body = {
+    theme: `<div class="themes">${isNet() ? `<button type="button" data-net-look aria-pressed="${look === 'colour'}"><i style="background:linear-gradient(90deg,#1d4ed8 34%,#d97706 34% 67%,#059669 67%)"></i>${esc(t('Colourful'))}</button>` : ''}${Object.entries(dta ? { start: DTA_START, ...THEMES } : THEMES).map(([k, th]) => `<button type="button" data-theme-k="${k}"${net || dta ? ` aria-pressed="${look === k}"` : ''}><i style="background:${th.plot?.col_diamond || '#808080'}${th.plot?.col_paper ? `;box-shadow:0 0 0 3px ${th.plot.col_paper},0 0 0 4px var(--mute);margin-inline:5px 4px` : ''}"></i>${esc(t(th.name))}</button>`).join('')}</div>
       <div class="two"><button class="btn sm" type="button" id="b-theme-save">${t('Save theme')}</button><label class="btn sm file">${t('Load theme')}<input type="file" id="f-theme" accept=".json,application/json"></label></div>
       ${hint('A saved theme keeps every plot in your paper looking the same.')}`,
     data: `<div id="data-choices" class="grp" style="padding:0">${dataHTML()}</div>`,
@@ -2376,8 +2378,7 @@ function renderCustom() {
     numbers: `<div class="two">${sel('digits', 'Decimals', [0, 1, 2, 3, 4].map(n => [n, String(n)]))}${sel('digits_pval', 'p value decimals', [1, 2, 3, 4, 5].map(n => [n, String(n)]))}</div>`,
     advanced: `<label class="f"><span>${t('Extra forest() arguments')}</span><textarea id="p-extra" data-k="extra" rows="3" dir="ltr" placeholder='e.g. leftcols = c("studlab", "effect", "ci")'>${esc(p.extra)}</textarea></label>${hint('Added to the forest() call as written; see the meta documentation for all 283 arguments.')}`,
   };
-  const kit = { chk, sel, rng, col, txt, hint }, panel = list => list.map((g, i) => groupHTML(g, i, dtaBody[g.id], g.keys.length > 0)).join(''), dtaBody = isDta() ? dtaCustom(kit, body.theme, st.tab) : {};
-  $('roc-custom').innerHTML = isDta() ? panel(ROC_GROUPS) : '';
+  const kit = { chk, sel, rng, col, txt, hint, shapes: SHAPES }, panel = list => list.map((g, i) => groupHTML(g, i, dtaBody[g.id], g.keys.length > 0)).join(''), dtaBody = isDta() ? dtaCustom(kit, body.theme, st.tab, Boolean(cur().use_sub)) : {};
   $('custom').innerHTML = isNet() ? netCustom(body) : isDta() ? panel(dtaGroups(st.tab)) : GROUPS.filter(g => !(gg && g.id === 'advanced')).map((g, i) => groupHTML(g, i, body[g.id], g.keys.length > 0)).join('');
   $('funnel-custom').innerHTML = `<details open><summary>${t('Funnel plot')}</summary><div class="grp">${chk('funnel_contour', 'Contour-enhanced (90, 95, 99%)')}${chk('funnel_legend', 'Explain the shades (p values)')}${chk('funnel_studlab', 'Label studies')}<label class="col"><span>${t('Point colour')}</span><input type="color" id="p-funnel_col" data-k="funnel_col" value="${esc(p.funnel_col)}"></label>${sel('funnel_pch', 'Point shape', SHAPES)}${rng('funnel_cex', 'Point size', 0.5, 3, 0.1)}<button type="button" class="reset" data-reset="funnel">${t('Reset funnel plot')}</button></div></details>`;
   renderLooCustom(); more.panel();
@@ -2417,7 +2418,7 @@ function netCustom(body) {
 }
 // The panel stands beside the plot it is about.
 function placeCustom() {
-  const home = $(`p-${(isNet() && ['netgraph', 'split', 'netfunnel'].includes(st.tab)) || (isDta() && ['deeks', 'fagan'].includes(st.tab)) ? st.tab : 'forest'}`).querySelector('.plot-bench');
+  const home = $(`p-${(isNet() && ['netgraph', 'split', 'netfunnel'].includes(st.tab)) || (isDta() && ['roc', 'deeks', 'fagan'].includes(st.tab)) ? st.tab : 'forest'}`).querySelector('.plot-bench');
   if ($('custom').parentElement !== home) home.append($('custom'));
   if (isNet() || isDta()) reopen(() => renderCustom());
 }
@@ -2429,13 +2430,13 @@ const figure = initFigure({
   may: () => Boolean(tourSaved) || allow('figure'), downloadPlot: (...a) => downloadPlot(...a),
 });
 onLang.push(() => figure.relabel());
-const unitOf = k => (/(plotwidth|colgap|dta_width|deeks_width)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize|point|line)$/.test(k) ? '×' : '');
+const unitOf = k => (/(plotwidth|colgap|dta_width|deeks_width)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize|point|line|gap)$/.test(k) ? '×' : '');
 function onPlotInput(e) {
   const t = e.target;
   if (t.id === 'p-smlab') { cur().labels.smlab = t.value; replot(); return; }
   const k = t.dataset.k; if (!k) return;
   let v = t.type === 'checkbox' ? t.checked : t.value;
-  if (t.type === 'range' || ['digits', 'digits_pval', 'funnel_pch', 'loo_digits', 'cum_digits', 'tf_pch', 'bub_pos', 'bau_pch', 'gal_pch'].includes(k)) v = +v;
+  if (t.type === 'range' || ['digits', 'digits_pval', 'funnel_pch', 'loo_digits', 'cum_digits', 'tf_pch', 'dta_pch', 'bub_pos', 'bau_pch', 'gal_pch'].includes(k)) v = +v;
   if (k === 'layout') {
     if (v === st.plot.layout) return;
     const own = st.plot.plotwidth !== AUTO.plotwidth(st.plot);
@@ -2453,14 +2454,14 @@ function onPlotInput(e) {
   }
   replot();
 }
-['custom', 'funnel-custom', 'loo-custom', 'roc-custom', 'more'].forEach(id => {
+['custom', 'funnel-custom', 'loo-custom', 'more'].forEach(id => {
   $(id).addEventListener('input', onPlotInput);
   $(id).addEventListener('change', e => { if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') onPlotInput(e); });
   $(id).addEventListener('click', e => {
     const r = e.target.closest('[data-reset]');
     if (r) {
       const g = r.dataset.reset;
-      const keys = g === 'funnel' ? Object.keys(PLOT_DEFAULTS).filter(k => k.startsWith('funnel_')) : [...GROUPS, ...LOO_GROUPS, ...DTA_GROUPS, ...ROC_GROUPS, ...NET_GROUPS, ...Object.values(MORE_GROUPS).flat()].find(x => x.id === g).keys;
+      const keys = g === 'funnel' ? Object.keys(PLOT_DEFAULTS).filter(k => k.startsWith('funnel_')) : [...GROUPS, ...LOO_GROUPS, ...DTA_GROUPS, ...NET_GROUPS, ...Object.values(MORE_GROUPS).flat()].find(x => x.id === g).keys;
       if (g === 'layout') st.plot = relayout(st.plot, PLOT_DEFAULTS.layout);
       // On a page of another colour these plots go back to the theme, not to black on white; without it, they follow.
       const themed = ['dta-colours', 'net-colours'].includes(g), page = pageOf(st.plot), look = () => ({ ...Object.fromEntries(Object.entries(LOO_FROM_FOREST).map(([l, f]) => [l, st.plot[f]])), ...moreLook(st.plot) });
@@ -2474,8 +2475,8 @@ function onPlotInput(e) {
     if (e.target.closest('[data-net-look]')) { st.plot.net_look = 'colour'; reopen(() => renderCustom()); $(id).querySelector('[data-net-look]').focus(); replot(); return; }
     const th = e.target.closest('[data-theme-k]');
     if (th) {
-      st.plot = applyTheme(st.plot, th.dataset.themeK); if (isNet()) st.plot.net_look = 'meta';
-      reopen(() => renderCustom()); $(id).querySelector(`[data-theme-k="${th.dataset.themeK}"]`)?.focus(); replot(); toast(t('Theme: {name}', { name: t(THEMES[th.dataset.themeK].name) }));
+      const k = th.dataset.themeK; st.plot = (isDta() ? dtaTheme : applyTheme)(st.plot, k); if (isNet()) st.plot.net_look = 'meta';
+      reopen(() => renderCustom()); $(id).querySelector(`[data-theme-k="${th.dataset.themeK}"]`)?.focus(); replot(); toast(t('Theme: {name}', { name: t((THEMES[k] || DTA_START).name) }));
     }
     if (e.target.id === 'b-loo-match') {
       for (const [l, f] of Object.entries(LOO_FROM_FOREST)) st.plot[l] = st.plot[f];

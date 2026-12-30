@@ -1,7 +1,8 @@
 // "Check against the articles" on the Extraction Comparison page: people add the articles, and Pooled shows where each number of their
 // sheets is printed, or that it is not. It never calls a number wrong. source-check.js does the looking up, article-files.js the reading.
 // The articles are kept only while the page is open. compare-page.js puts html() on the page and passes its events here.
-import { index, lookUp, named, namesOf, numbersOf, trouble, within } from './source-check.js';
+import { lookUp, named, namesOf, numbersOf, trouble, within } from './source-check.js';
+import { articleIndex, checkTables, kindOf, sectionOf } from './table-check.js';
 import { convertedPairs, couples, printedForms } from './converted.js';
 import { initGraphCheck } from './graph-check.js';
 import { quote, place } from './pdf-text.js';
@@ -12,7 +13,7 @@ import { workbook } from './export.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]), LIST = 60;
 // Columns whose numbers name the study and are not its results.
 const NOT_VALUES = /\b(?:year|doi|pmid|pmcid|nct|registration|reference|ref|id|no\.?|page|date)\b|^#$|yıl|tarih|سنة|عام|تاريخ/iu;
-const RANK = { missing: 0, away: 1, elsewhere: 2, found: 3 }, year = s => /(?:19|20)\d\d/.exec(s)?.[0] || '', family = s => (/[\p{L}'’-]{2,}/u.exec(s)?.[0] || '').toLowerCase();
+const RANK = { missing: 0, swap: 1, order: 1, other: 1, away: 1, elsewhere: 2, found: 3 }, year = s => /(?:19|20)\d\d/.exec(s)?.[0] || '', family = s => (/[\p{L}'’-]{2,}/u.exec(s)?.[0] || '').toLowerCase();
 
 // Which studies of the sheets an article is about: the same first name and year, or the same name where only one study has it.
 export function studiesOf(article, studies) {
@@ -21,9 +22,6 @@ export function studiesOf(article, studies) {
   return named.length === 1 && !(year(named[0]) && year(article.name)) ? named : [];
 }
 
-// What a column holds, by its heading, and the group it is about: "Drug · Mean", "sd.e". Both, for one column with "3.1 ± 1.2".
-const edge = s => new RegExp(`(?<!\\p{L})(?:${s})(?!\\p{L})`, 'iu'), SD = edge('sd|s\\.d\\.|std\\.?(?:\\s?dev(?:iation)?\\.?)?|standard deviations?|ss|standart sapma|الانحراف المعياري|انحراف معياري'), MEAN = edge('means?|average|ortalama|المتوسط|متوسط'), SIZE = edge('n|total|sample size|toplam|العدد|المجموع|العدد الكلي');
-const kindOf = name => { let k = [['sd', SD], ['mean', MEAN]].filter(([, x]) => x.test(name)); if (!k.length) k = SIZE.test(name) ? [['n', SIZE]] : []; const rest = k.reduce((s, [, x]) => s.replace(x, ' '), name).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); return { is: k.map(x => x[0]).join('+'), group: rest }; };
 // The means and SDs of one study in one sheet that belong together, ready for convertedPairs(). cells: as checkRows() makes them.
 function pairsOf(cells, sizes) {
   const rows = new Map(), out = []; for (const c of cells) rows.set(c.r, [...(rows.get(c.r) || []), { c, ...kindOf(c.c.name) }]);
@@ -36,6 +34,13 @@ function pairsOf(cells, sizes) {
     out.push(...here);
   }
   return out.map((p, i) => { const others = out.map((q, j) => j).filter(j => j !== i), row = others.filter(j => out[j].r === p.r); return { ...p, mates: row.length ? row : others }; });
+}
+// f: what lookUp() found. y: what checkTables() says of the same number.
+function withTable(f, y) {
+  if (y.is === 'right' || y.is === 'row') return { ...f, state: f.state === 'elsewhere' ? f.state : 'found', hit: y.hit, sign: !f.hit || f.hit.n === y.hit.n ? f.sign : y.hit.sign, table: y };
+  if (y.is === 'swap' || y.is === 'order') return { ...f, state: y.is, hit: y.hit || f.hit, table: y };
+  // The row is certain and has another number there. It counts against a number only when that number was found nowhere beside the others, or when its own mean or SD stands in that very place.
+  return f.state === 'found' && !y.near ? f : { ...f, state: f.state === 'found' ? 'other' : f.state, table: y };
 }
 const sizesOf = a => a.sizes ??= [...new Set(a.pages.flatMap(p => p.runs.flatMap(r => [...r.str.matchAll(/\bn\s*=\s*(\d{1,5})\b/gi)].map(m => Number(m[1])))))].filter(n => n > 2).slice(0, 8);
 
@@ -52,8 +57,10 @@ export function checkRows(rows, articlesOf, namesFor = () => []) {
     const cells = l.flatMap(r => r.cells.flatMap(c => { const numbers = NOT_VALUES.test(c.name) ? [] : numbersOf(c.v).map(n => ({ ...n, size: kindOf(c.name).is === 'n' })); if (!numbers.length) return []; const row = words.map(i => r.cells[i].v).filter(Boolean).join(', '); return [{ r, c, numbers, row, key: JSON.stringify([r.sheet, same(r.study), row, c.name, c.v]) }]; })), flat = cells.flatMap(c => c.numbers);
     const names = namesFor(l[0].study, l[0].sheet), places = arts.map(a => named(a.index, names)), areas = arts.flatMap((article, k) => places[k].areas.map(a => ({ ...a, article }))); spots.set(spotKey(l[0].study, l[0].sheet), { areas, none: names.filter(n => places.every(p => p.none.includes(n))), also: [...new Set(places.flatMap(p => p.also))] });
     const found = arts.map((a, k) => lookUp(flat, a.index, places[k].areas)), own = pairsOf(cells, arts.flatMap(sizesOf)), turned = new Map(); let at = 0;
+    // What the tables add: the place in the right row and group, a number that stands under the other group, or what that place prints instead.
+    const placed = arts.map(a => checkTables(cells, a.index)); arts.forEach((a, k) => { let i = 0; for (const cell of cells) for (const n of cell.numbers.keys()) { const f = found[k][i], y = placed[k].get(cell)?.[n]; if (y) found[k][i] = withTable(f, y); i++; } });
     // What is not printed as a mean and SD may be printed in another form.
-    const open = new Set(flat.filter((n, i) => found.every(f => f[i].state !== 'found'))); const all = pairs.get(spotKey(l[0].study, l[0].sheet)) || []; pairs.set(spotKey(l[0].study, l[0].sheet), all);
+    const open = new Set(flat.filter((n, i) => found.every(f => !['found', 'swap', 'order'].includes(f[i].state)))); const all = pairs.get(spotKey(l[0].study, l[0].sheet)) || []; pairs.set(spotKey(l[0].study, l[0].sheet), all);
     for (const p of own) { const keys = p.cells.map(c => c.key); if (!all.some(q => String(q.keys) === String(keys))) all.push({ name: [p.cells[0].row, p.cells[0].c.name].filter(Boolean).join(' · '), nth: words.length && !own.some(q => q !== p && q.r === p.r) ? own.indexOf(p) : own.filter(q => q.r === p.r).indexOf(p), mean: p.mean, sd: p.sd, keys }); }
     if (own.some(p => open.has(p.mean) || open.has(p.sd))) for (const [k, a] of arts.entries()) {
       a.forms ??= printedForms(a.pages); a.couples ??= couples(a.forms); const area = places[k].areas;
@@ -131,7 +138,7 @@ export function initArticles({ host, t, T, B, draw, rows, save, today, names, gr
     errors = []; const l = [...files]; return queue = queue.then(async () => {
       for (const [i, f] of l.entries()) {
         status(t('Reading article {k} of {n}…', { k: i + 1, n: l.length })); if (list.some(a => a.name === f.name && a.file.size === f.size)) continue;
-        try { const a = await readArticle(f); list.push({ ...a, id: next++, file: f, index: index(a.pages), blind: a.pages.flatMap((p, i) => { const why = trouble(p); return why ? [{ page: i + 1, why }] : []; }), auto: all => (all.length === 1 ? all : studiesOf(a, all)) }); } catch (e) { errors.push({ name: f.name, why: WHY[e?.why] || WHY.damaged }); }
+        try { const a = await readArticle(f); list.push({ ...a, id: next++, file: f, index: articleIndex(a.pages), blind: a.pages.flatMap((p, i) => { const why = trouble(p); return why ? [{ page: i + 1, why }] : []; }), auto: all => (all.length === 1 ? all : studiesOf(a, all)) }); } catch (e) { errors.push({ name: f.name, why: WHY[e?.why] || WHY.damaged }); }
       }
       busy = ''; draw();
     });

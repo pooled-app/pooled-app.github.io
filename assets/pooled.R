@@ -24,8 +24,11 @@
   f <- .pooled_tau_scale(m)
   h$tau2 <- h$tau2 * f^2; h$tau <- h$tau * f
   if (!is.na(h$tau2_lower)) {
-    ok <- is.finite(m$TE) & is.finite(m$seTE)
-    ci <- try(suppressWarnings(stats::confint(metafor::rma.uni(yi = m$TE[ok] * f, sei = m$seTE[ok] * f, method = "DL"), type = "QP")$random), silent = TRUE)
+    ok <- is.finite(m$TE) & is.finite(m$seTE); y <- m$TE[ok] * f; se <- m$seTE[ok] * f
+    # The interval meta chose: Jackson's for DerSimonian-Laird, else the Q-profile. That one is the same for every way to estimate tau2, so DL, which needs no search, does for all.
+    ci <- try(suppressWarnings(stats::confint(
+      if (identical(m$method.tau.ci, "J")) metafor::rma.uni(yi = y, sei = se, weights = 1 / se, method = "GENQ") else metafor::rma.uni(yi = y, sei = se, method = "DL")
+    )$random), silent = TRUE)
     b <- if (inherits(ci, "try-error")) rep(NA_real_, 2) else as.numeric(ci["tau^2", c("ci.lb", "ci.ub")])
     h$tau2_lower <- b[1]; h$tau2_upper <- b[2]; h$tau_lower <- sqrt(b[1]); h$tau_upper <- sqrt(b[2])
   }

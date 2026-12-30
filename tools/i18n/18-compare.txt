@@ -937,3 +937,7 @@ ar: المتوسط: الورقة {s}، الرسم {g}
 en: SD: sheet {s}, graph {g}
 tr: SS: sayfa {s}, grafik {g}
 ar: الانحراف المعياري: الورقة {s}، الرسم {g}
+
+en: Two sheets of the same published trials. Two numbers in the second one are changed on purpose.
+tr: Yayımlanmış aynı çalışmaların iki sayfası. İkincideki iki sayı bilerek değiştirildi.
+ar: ورقتان للدراسات المنشورة نفسها. غُيّر رقمان في الورقة الثانية عمدًا.

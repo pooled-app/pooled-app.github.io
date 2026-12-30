@@ -40,12 +40,10 @@ export function initPractice({ box, t, note, toast, copy, save, runR }) {
       await g.show(); el.querySelector(eg === 'km' ? '[data-eg="km"]' : '[data-act="example"]:not([data-eg="km"])').click(); return [g];
     },
     curves() { return OPEN.graph('km'); },
-    // Two people's sheets of the published trials. Two numbers in the second are changed on purpose.
     async compare() {
-      const [{ EXAMPLE }, { parseTable }, { initCompare }] = await Promise.all([import('./extract-page.js'), import('./table.js'), import('./compare-page.js')]), el = host('compare'); box.append(el);
-      const [a, b] = [0, 1].map(() => parseTable(EXAMPLE[0])), row = name => b.find(r => r[0] === name); a[0][1] = b[0][1] = 'Time'; row('Lahdensuo 1996')[4] = '65'; row('Neri 1996')[6] = '1.4';
+      const { initCompare, exampleSides } = await import('./compare-page.js'), el = host('compare'); box.append(el);
       const c = initCompare({ host: el, t, toast: quiet, go: quiet, save, projects: async () => null, table: async () => ({ read: () => ({ rows: [], studies: [], outcomes: [], arms: [], fields: [] }), replace: yours }),
-        store: mem({ sides: [['First person', a], ['Second person', b]].map(([who, rows]) => ({ title: t(who), sheet: { name: '', rows, merges: [], blanks: 0 } })) }) });
+        store: mem({ sides: await exampleSides(t) }) });
       await c.show(); return [c];
     },
   };

@@ -847,7 +847,7 @@ export function forestCode(st, obj = 'm', scn = st.scn) {
   const narrow = obj === 'm' && scn && 20 + forestCols(scn, st).left.slice(1).reduce((n, c) => n + (WIDE[c.split('.')[0]] || 7), 0) < ({ RevMan5: 74, JAMA: 54 }[p.layout] || 44);
   if (narrow && st.use_sub && p.show_het) add('calcwidth.hetstat', 'calcwidth.hetstat = TRUE');
   if (narrow && !jama && (p.show_het || p.test_overall || (st.use_sub && p.show_subtest !== false))) add('addrows.below.overall', `addrows.below.overall = ${st.labels?.xlab ? 3 : 2}`);
-  if (!p.show_weights && obj === 'm') a.push(st.random && !st.common ? 'weight.study = "same"' : 'weight.study = "same"');
+  if (!p.show_weights && obj === 'm') a.push('weight.study = "same"');
   if (!p.show_het) a.push('hetstat = FALSE');
   if (p.test_overall) a.push('test.overall = TRUE');
   if (p.show_subtest === false && st.use_sub && obj === 'm') a.push('test.subgroup = FALSE');

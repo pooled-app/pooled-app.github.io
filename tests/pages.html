@@ -55,6 +55,11 @@ await step('the film on the home page', async () => {
   film().dispatchEvent(new W.Event('pause')); W.scrollTo({ top: 0, behavior: 'instant' }); await wait(400); film().scrollIntoView({ behavior: 'instant', block: 'center' }); await wait(400); check('once paused it stays paused', plays, calm ? 0 : 1);
   delete film().play; film().load(); await film().play().catch(() => {}); await wait(300); check('the rule lets it load', refused, []);
 });
+await step('left and right of the null line, and short messages', async () => {
+  for (const lang of ['en', 'ar', 'tr']) { await open('#analyze', lang); $('#card-labels').open = true; const [l, r] = ['#l-left', '#l-right'].map(s => $(s).getBoundingClientRect()); check(`${lang}: left is on the left`, [l.right < r.left, l.top === r.top, W.getComputedStyle($('#l-left')).direction], [true, true, lang === 'ar' ? 'rtl' : 'ltr']); }
+  await open('#compare'); (await until(() => $('#cp-host [data-act="example"]'))).click(); (await until(() => $('#cp-host [data-act="restart"]'))).click(); const on = () => $('#toast').classList.contains('on'); check('cleared, with Undo', [on(), $('#toast-a').hidden], [true, false]);
+  W.location.hash = '#analyze'; await until(() => shown()[0] === 'analyze'); check('the message about a page goes when you leave it', on(), false);
+});
 await step('Graph Reader', async () => {
   await open('#graph'); await until(() => $('.gr-start'));
   check('it is a page of its own', [shown(), marked(), $('.view:not([hidden]) h1').textContent, D.title], [['graph'], ['graph'], 'Graph Reader', 'Graph Reader · Pooled']);

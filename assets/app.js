@@ -45,15 +45,18 @@ await loadLang(chosenLang());
 translateStatic();
 const onLang = [];   // redraws to run when the language changes
 
-let toastT;
+// action: { label, fn, here }, a button such as Undo. here: it is about the open page only, so the message goes when you leave it.
+let toastT, toastHere = false;
+const hideToast = () => $('toast').classList.remove('on', 'act');
 function toast(msg, action) {
   const t = $('toast'), a = $('toast-a');
   $('toast-t').textContent = msg;
   a.hidden = !action; t.classList.toggle('act', !!action);
-  a.onclick = action ? () => { t.classList.remove('on', 'act'); action.fn(); } : null;
+  a.onclick = action ? () => { hideToast(); action.fn(); } : null;
+  toastHere = !!action?.here;
   if (action) a.textContent = action.label;
   t.classList.add('on');
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on', 'act'), action ? 8000 : 2600);
+  clearTimeout(toastT); toastT = setTimeout(hideToast, action ? 8000 : 2600);
 }
 
 // downloads: the claude.ai capability when present, a normal download elsewhere
@@ -266,6 +269,7 @@ function route(e) {
   const stay = !document.querySelector('[data-view=learn]').hidden;   // moving between notes glides; arriving jumps
   const [h, part, key] = location.hash.slice(1).split('/');
   const view = VIEWS.includes(h) ? h : 'home';
+  if (toastHere && document.querySelector(`.view[data-view=${view}]`).hidden) hideToast();
   if (e && document.querySelector(`.view[data-view=${view}]`).hidden) document.documentElement.classList.add('moved');   // from now on a page fades in (site.css); the first one does not
   document.querySelectorAll('.view').forEach(v => { v.hidden = v.dataset.view !== view; });
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -1735,7 +1739,7 @@ function renderNetSummary() {
   const f = lastFit, show = netShow(f), het = f.het, abbr = SM_ABBR[f.sm];
   const ps = Object.entries(f.pscore).sort((a, b) => b[1] - a[1]);
   const best = ps[0];
-  $('res-chip-v').textContent = `${t('Best by P-score')}: ${best ? best[0] : ''}`;
+  $('res-chip-v').textContent = `${t('Best by P-score')}: ${best ? `\u2068${best[0]}\u2069` : ''}`;
   $('res-chip').querySelector('.go').textContent = t('See results');
   updateChip();
   const H = [t('Treatment'), `${smName(f.sm)} ${t('vs {ref}', { ref: f.reference })}`, t('95% CI'), 'p', t('P-score')].map(esc);
@@ -1856,8 +1860,9 @@ const tour = initTour({
     const B = TABLES.bcg, bcg = { title: B.labels.xlab, scn: 'binary', rows: clone(B.rows), model: { ...defaultsFor('binary'), labels: { ...B.labels } }, axis: {} };
     st.figure.panels = n ? [p, bcg] : []; figure.reset();
   },
-  restore: () => {
-    if (practice.on) { practice.close(); }
+  // done: the last step was reached. The example of the comparison then stays, to try things on, unless there is a comparison of your own.
+  restore: done => {
+    if (practice.on) { practice.close(); if (done && toolAt() === 'compare') comparer?.then(x => x?.example()); }
     if (!tourSaved) return;
     const { k, data, model, pick, ...own } = tourSaved; tourSaved = null;
     Object.assign(st, own); st.data[k] = data; st.model[k] = model;

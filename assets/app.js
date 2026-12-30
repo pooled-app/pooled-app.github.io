@@ -1,4 +1,4 @@
-import { defaultsFor, SCENARIOS, netColour, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
+import { defaultsFor, SCENARIOS, netColour, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
 import { DTA_GROUPS, ROC_GROUPS, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
@@ -6,7 +6,7 @@ import { startEngine, onEngine, engineState, engineVersions, fitModel, results a
 import { initFigure } from './figure-page.js';
 import { valid as validFigure, empty as emptyFigure, AXIS as FIG_AXIS } from './figure.js';
 import { initMore } from './more.js';
-import { biasText, netText, netgraphText, leagueText, splitText, looText, resultText } from './article.js';
+import { biasText, netText, netgraphText, leagueText, splitText, looText, resultText, extraPer1000 } from './article.js';
 import { initTour } from './tour.js';
 import { TOURS, TABLES, tourFor, toolTours, toursByPage } from './tours.js';
 import { initPractice } from './practice.js';
@@ -93,8 +93,8 @@ async function copyText(text) {
 }
 
 // ---------------------------------------------------------------- formatting
-const SM_NAME = { OR: 'Odds ratio', RR: 'Risk ratio', RD: 'Risk difference', MD: 'Mean difference', SMD: 'Standardised mean difference', HR: 'Hazard ratio', PLOGIT: 'Proportion', PFT: 'Proportion', PAS: 'Proportion', PLN: 'Proportion', PRAW: 'Proportion', MRAW: 'Mean', MLN: 'Mean', ZCOR: 'Correlation', COR: 'Correlation', IRLN: 'Rate', IRS: 'Rate', IR: 'Rate', IRR: 'Incidence rate ratio', IRD: 'Incidence rate difference' };
-const SM_ABBR = { OR: 'OR', RR: 'RR', RD: 'RD', MD: 'MD', SMD: 'SMD', HR: 'HR', PLOGIT: '', PFT: '', PAS: '', PLN: '', PRAW: '', MRAW: '', MLN: '', ZCOR: 'r', COR: 'r', IRLN: '', IRS: '', IR: '', IRR: 'IRR', IRD: 'IRD' };
+const SM_NAME = { OR: 'Odds ratio', RR: 'Risk ratio', RD: 'Risk difference', MD: 'Mean difference', SMD: 'Standardised mean difference', ROM: 'Ratio of means', HR: 'Hazard ratio', PLOGIT: 'Proportion', PFT: 'Proportion', PAS: 'Proportion', PLN: 'Proportion', PRAW: 'Proportion', MRAW: 'Mean', MLN: 'Mean', ZCOR: 'Correlation', COR: 'Correlation', IRLN: 'Rate', IRS: 'Rate', IR: 'Rate', IRR: 'Incidence rate ratio', IRD: 'Incidence rate difference' };
+const SM_ABBR = { OR: 'OR', RR: 'RR', RD: 'RD', MD: 'MD', SMD: 'SMD', ROM: 'RoM', HR: 'HR', PLOGIT: '', PFT: '', PAS: '', PLN: '', PRAW: '', MRAW: '', MLN: '', ZCOR: 'r', COR: 'r', IRLN: '', IRS: '', IR: '', IRR: 'IRR', IRD: 'IRD' };
 function fmt(x, d = 2) {
   if (x == null || !Number.isFinite(x)) return 'NA';
   const a = Math.abs(x);
@@ -127,7 +127,7 @@ function blankRows(scn, m) { return Array.from({ length: BLANK_ROWS }, () => Obj
 // Is the table still exactly the example? Extra columns and labels may differ.
 function isExample(k = st.scn, s = st) {
   const cols = SCENARIOS[k].cols, text = L => JSON.stringify(L.map(r => cols.map(c => String(r[c.key] ?? ''))));
-  return text(s.data[k].filter(r => !isBlank([r], cols))) === text(exampleRows(k));
+  return s.model[k]?.input !== 'se' && text(s.data[k].filter(r => !isBlank([r], cols))) === text(exampleRows(k));
 }
 // Under the example table: what it is and the paper it comes from. Gone once the table is yours.
 function drawSource() {
@@ -141,6 +141,7 @@ function applyExample(k) {
   Object.assign(m.labels, X.labels);
   if (X.ref) { m.ref = X.ref; m.small = X.small; }
   if (X.per) m.per = X.per;
+  if (m.input) m.input = 'ci';
   const ex = EXTRA_EXAMPLE[k];
   if (ex) for (const [on, col, lab, name] of [['use_sub', 'subgroup', 'sub', 'sub'], ['use_cov', 'cov', 'cov', 'covName']]) if (m[on]) { st.data[k].forEach((r, i) => { r[col] = ex[col][i] ?? ''; }); m.labels[lab] = ex[name]; }
 }
@@ -679,6 +680,14 @@ function renderGrid() {
   $('b-col-cov').querySelector('span').textContent = t(m.use_cov ? 'Remove covariate column' : 'Covariate column');
   validate();
 }
+// An estimate with its interval, as an estimate with its standard error (ratios on the log scale).
+const withSE = (r, sm) => { const f = RATIO.has(sm) ? Math.log : x => x, [e, lo, hi] = ['est', 'lower', 'upper'].map(k => (String(r[k] ?? '').trim() ? f(+plainNumber(r[k])) : NaN)), z = (hi - lo) / 3.919928; return { studlab: r.studlab, te: Number.isFinite(e) ? String(+e.toFixed(4)) : '', se: z > 0 && Number.isFinite(z) ? String(+z.toFixed(4)) : '' }; };
+// Papers give an estimate with a 95% CI or with a standard error. Studies already typed with an interval are worked out for the other table, where it is empty.
+$('s-input').addEventListener('change', e => {
+  const m = cur(); pushHistory(); m.input = e.target.value;
+  if (m.input === 'se') st.data[st.scn] = rows().map(r => (String(r.te ?? '').trim() || String(r.se ?? '').trim() ? r : { ...r, ...withSE(r, m.sm) }));
+  renderGrid(); renderModel(); changed();
+});
 // Switch an extra column on or off. Turned on over the example table, it fills in example values.
 function toggleExtra(which) {
   const m = cur(), key = which === 'sub' ? 'use_sub' : 'use_cov'; if (!m[key] && !sample() && !allow('advanced')) return;
@@ -747,6 +756,7 @@ $('b-clear').addEventListener('click', () => {
 // are your own and replace is not set; then nothing changes.
 function fromExtraction({ scn, sm, labels, sub, rows: list }, replace) {
   const was = st.data[scn] || [], cols = colsOf(scn, st.model[scn]), full = r => !isBlank([r], cols), text = l => JSON.stringify(l.map(r => SCENARIOS[scn].cols.map(c => String(r[c.key] ?? ''))));
+  if (st.model[scn].input) st.model[scn].input = 'ci';   // the extraction table gives intervals
   const mine = was.filter(full); if (mine.length && !replace && text(mine) !== text(list) && text(mine) !== text(exampleRows(scn))) return mine.length;
   setScenario(scn); pushHistory(); unlinkType(scn);
   const m = cur(); if (sm) m.sm = sm; m.use_sub = !!sub; m.use_cov = false; Object.assign(m.labels, { left: '', right: '', smlab: '', cov: '' }, labels);
@@ -884,7 +894,7 @@ $('b-template').addEventListener('click', async () => {
   const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   const extra = (r, i) => cols.slice(S.cols.length).map(c => ex?.[c.key]?.[i] ?? '');
   const mine = rows().filter(r => !isBlank([r], cols)).map(r => cols.map(c => r[c.key] ?? ''));
-  const list = mine.length ? mine : S.example.rows.map((r, i) => [...r, ...extra(r, i)]);
+  const list = mine.length ? mine : S.example.rows.map((r, i) => [...(cur().input === 'se' ? Object.values(withSE({ studlab: r[0], est: r[1], lower: r[2], upper: r[3] }, cur().sm)) : r), ...extra(r, i)]);
   const csv = `\ufeff${[cols.map(c => c.key), ...list].map(r => r.map(q).join(',')).join('\n')}\n`;   // the mark at the start makes Excel read ş and ع correctly
   await saveFile(`pooled-${mine.length ? 'data' : 'example'}-${st.scn}.csv`, csv, 'text/csv');
   if (!mine.length) toast(t('The table is empty, so the file holds the example.'));
@@ -931,6 +941,8 @@ function readAnalysis(j) {
   const model = defaultsFor(j.type), M = j.model && typeof j.model === 'object' ? j.model : {};
   const pick = (k, list) => { if (typeof M[k] === 'string' && list.some(o => String(o[0]) === M[k])) model[k] = M[k]; };
   pick('sm', S.sm); if (S.methods) pick('method', S.methods); pick('method_tau', S.network ? NET_TAU : TAU);
+  if ('zero' in model) pick('zero', ZERO); if ('smd' in model) pick('smd', SMD); if ('input' in model) pick('input', INPUT);
+  if ('acr' in model && typeof M.acr === 'string') model.acr = M.acr.slice(0, 60); if ('allstudies' in model && typeof M.allstudies === 'boolean') model.allstudies = M.allstudies;
   for (const k of ['common', 'random', 'hk', 'prediction', 'use_sub', 'use_cov']) if (typeof M[k] === 'boolean') model[k] = M[k];
   if ('per' in model && PER.includes(M.per)) model.per = M.per;
   if (S.network) {
@@ -1108,9 +1120,12 @@ function validate() {
         const z1 = v['event.e'] === 0 || v['event.e'] === v['n.e'], z2 = v['event.c'] === 0 || v['event.c'] === v['n.c'];
         // What meta does with a zero cell depends on the measure: odds ratios lose studies where everyone had the event as well,
         // Peto adds nothing, and a risk difference needs 0.5 only for its standard error.
-        if (v['event.e'] === 0 && v['event.c'] === 0 && m.sm !== 'RD') msgs.push(['info', t('{name} has no events in either group. meta leaves it out of odds and risk ratio pooling.', { name })]);
+        if (v['event.e'] === 0 && v['event.c'] === 0 && m.sm !== 'RD') msgs.push(['info', t(zeroOf(m) && m.allstudies ? '{name} has no events in either group. It is included, as you chose under Model.' : '{name} has no events in either group. meta leaves it out of odds and risk ratio pooling.', { name })]);
         else if (v['event.e'] === v['n.e'] && v['event.c'] === v['n.c'] && m.sm === 'OR') msgs.push(['info', t('{name}: every patient in both groups had the event. meta leaves it out of odds ratio pooling.', { name })]);
         else if ((z1 || z2) && m.sm === 'RD') msgs.push(['info', t('{name} has a zero cell, so meta adds 0.5 to its cells for the standard error. The risk difference itself does not change.', { name })]);
+        else if ((z1 || z2) && m.method === 'GLMM') msgs.push(['info', t('{name} has a zero cell. The logistic model uses it as it is; only the study’s own row in the plots has 0.5 added.', { name })]);
+        else if ((z1 || z2) && zeroOf(m) === 'TACC') msgs.push(['info', t('{name} has a zero cell, so meta adds a small number to its cells that depends on the size of each group (treatment-arm correction).', { name })]);
+        else if ((z1 || z2) && zeroOf(m) === 'exact') msgs.push(['info', t('{name} has a zero cell. The Mantel-Haenszel common effect uses it as it is; the random effects result still needs 0.5 added to its cells.', { name })]);
         else if ((z1 || z2) && !(m.sm === 'OR' && m.method === 'Peto')) msgs.push(['info', t('{name} has a zero cell, so meta adds 0.5 to each of its cells (continuity correction).', { name })]);
       }
     }
@@ -1119,6 +1134,7 @@ function validate() {
       if (v['sd.c'] <= 0) flag('sd.c', t('the control SD must be above 0.'));
       if (v['n.e'] < 2) flag('n.e', t('needs at least 2 patients in the experimental group.'));
       if (v['n.c'] < 2) flag('n.c', t('needs at least 2 patients in the control group.'));
+      if (m.sm === 'ROM') for (const k of ['mean.e', 'mean.c']) if (v[k] <= 0) flag(k, t('a ratio of means needs means above 0.'));
     }
     if (st.scn === 'proportion') {
       if (v.n === 0) flag('n', t('the total is 0.'));
@@ -1145,7 +1161,10 @@ function validate() {
         else if (v['event.e'] === 0 || v['event.c'] === 0) msgs.push(['info', t('{name} has a group without events, so meta adds half an event to each group (continuity correction).', { name })]);
       }
     }
-    if (st.scn === 'generic') {
+    if (st.scn === 'generic' && m.input === 'se') {
+      if (v.se <= 0) flag('se', t('the standard error must be above 0.'));
+      else if (RATIO.has(m.sm) && Math.abs(v.te) > 5) flag('te', t('that is far from 0 for a logarithm. Enter ln of the ratio, not the ratio itself.'), 'warn');
+    } else if (st.scn === 'generic') {
       const rel = RATIO.has(m.sm);
       if (rel && (v.est <= 0 || v.lower <= 0 || v.upper <= 0)) flag('est', t('ratios must be above 0. Enter the ratio itself, not its logarithm.'));
       else if (v.lower >= v.upper) flag('lower', t('the lower limit must be below the upper limit.'));
@@ -1199,6 +1218,7 @@ function validate() {
   if (m.use_cov && out.length >= 2 && new Set(out.map(v => v.cov)).size < 2) msgs.push(['err', t('The covariate has the same value in every study, so meta-regression cannot use it.')]);
   if (out.length < 2 && !msgs.some(x => x[0] === 'err')) msgs.unshift(['err', t('A meta-analysis needs at least 2 studies; the table has {n}.', { n: out.length })]);
   if (st.scn === 'binary' && m.method === 'Peto' && m.sm !== 'OR') msgs.push(['err', t('The Peto method works only with the odds ratio. Choose odds ratio or another method.')]);
+  if (st.scn === 'binary' && m.method === 'GLMM' && m.sm !== 'OR') msgs.push(['err', t('The logistic model works only with the odds ratio. Choose odds ratio or another method.')]);
   const nErr = msgs.filter(x => x[0] === 'err').length;
   if (!nErr) msgs.unshift(['ok', t('{n} studies ready.', { n: out.length })]);
   return paintChecks(msgs, bad, out, nErr);
@@ -1220,6 +1240,10 @@ function renderModel() {
   $('s-sm').innerHTML = opt(S.sm, m.sm);
   $('w-method').hidden = !S.methods;
   if (S.methods) $('s-method').innerHTML = opt(S.methods, m.method);
+  $('w-input').hidden = !('input' in m); if ('input' in m) $('s-input').innerHTML = opt(INPUT, m.input);
+  $('w-smd').hidden = $('h-smd').hidden = !('smd' in m && m.sm === 'SMD'); if ('smd' in m) $('s-smd').innerHTML = opt(SMD, m.smd);
+  const zero = st.scn === 'binary' && zeroOf(m); $('w-zero').hidden = $('w-all').hidden = !zero;
+  if (zero) { $('s-zero').innerHTML = opt(ZERO.filter(([k]) => k !== 'exact' || (m.method || 'MH') === 'MH'), zero); $('c-all').checked = !!m.allstudies; }
   if (net && !NET_TAU.some(([k]) => k === m.method_tau)) m.method_tau = 'REML';
   $('s-tau').innerHTML = opt(net ? NET_TAU : TAU, m.method_tau);
   document.querySelectorAll('.net-only').forEach(el => { el.hidden = !net; });
@@ -1239,7 +1263,7 @@ function renderModel() {
   $('l-sub').value = m.labels.sub || ''; $('l-cov').value = m.labels.cov || '';
   $('c-random').checked = m.random; $('c-common').checked = m.common;
   $('c-hk').checked = m.hk; $('c-pred').checked = m.prediction;
-  const glmm = st.scn === 'proportion' && m.method === 'GLMM';
+  const glmm = m.method === 'GLMM';
   $('w-tau').hidden = !m.random || glmm || dta;
   $('w-hk').hidden = $('w-pred').hidden = !m.random || net || dta;
   document.querySelectorAll('.f.arm').forEach(el => { el.hidden = !S.arms; });
@@ -1254,7 +1278,8 @@ function renderModel() {
   refreshAxisNotes();
 }
 const bindSel = (id, key) => $(id).addEventListener('change', e => { cur()[key] = e.target.value; renderModel(); changed(); });
-bindSel('s-sm', 'sm'); bindSel('s-method', 'method'); bindSel('s-tau', 'method_tau'); bindSel('s-ref', 'ref'); bindSel('s-small', 'small');
+bindSel('s-sm', 'sm'); bindSel('s-method', 'method'); bindSel('s-tau', 'method_tau'); bindSel('s-ref', 'ref'); bindSel('s-small', 'small'); bindSel('s-zero', 'zero'); bindSel('s-smd', 'smd');
+$('c-all').addEventListener('change', e => { cur().allstudies = e.target.checked; changed(); });
 $('s-level').addEventListener('change', e => { cur().level = +e.target.value; updateSums(); changed(); });
 $('l-prev').addEventListener('input', e => { cur().prev = e.target.value; changed(); });
 $('s-per').addEventListener('change', e => { cur().per = +e.target.value; updateSums(); changed(); });
@@ -1277,7 +1302,7 @@ function updateSums() {
   const m = cur(), L = m.labels, S = SCENARIOS[st.scn];
   const arms = S.arms && (L.e || L.c) ? t('{e} vs {c}', { e: L.e || t('Experimental'), c: L.c || t('control') }) : '';
   $('labels-sum').textContent = [arms, L.xlab, st.plot.plot_lang !== 'en' ? PLOT_LANGS.find(([k]) => k === st.plot.plot_lang)?.[1] : ''].filter(Boolean).join(' · ') || t('Default labels');
-  const glmm = st.scn === 'proportion' && m.method === 'GLMM';
+  const glmm = m.method === 'GLMM';
   if (isNet()) {
     const ref = netRef(rows(), m);
     $('model-sum').textContent = [SM_ABBR[m.sm] || m.sm, m.random ? m.method_tau : t('Common effect'), ref ? t('vs {ref}', { ref }) : ''].filter(Boolean).join(' · ');
@@ -1402,7 +1427,7 @@ function changed() {
 }
 // What a run reads: the studies and the settings, without what ran() takes live. ranWith: what the results on the page were made
 // from. running: the same for a run that is still going.
-const input = () => { const m = cur(); return JSON.stringify([st.scn, clean.ok, clean.rows, { ...m, tsa: 0, labels: { ...m.labels, smlab: 0 } }]); };
+const input = () => { const m = cur(); return JSON.stringify([st.scn, clean.ok, clean.rows, { ...m, tsa: 0, acr: 0, labels: { ...m.labels, smlab: 0 } }]); };
 let doneFn = () => '', busyFn = doneFn;
 function compare() {
   if (running !== null && running === input()) { stale(!lastFit?.preview); setStatus(busyFn, true); return; }
@@ -1575,6 +1600,8 @@ function findingOf(f) {
       RR: ['The risk of {out} was <b>{pct}% lower</b> with {e} than with {c}.', 'The risk of {out} was <b>{pct}% higher</b> with {e} than with {c}.'],
       HR: ['The hazard of {out} was <b>{pct}% lower</b> with {e} than with {c}.', 'The hazard of {out} was <b>{pct}% higher</b> with {e} than with {c}.'] }[sm];
     return t(k[down ? 0 : 1], { out, pct, e, c });
+  } else if (sm === 'ROM') {
+    return t(down ? '{outcome} was <b>{pct}% lower</b> on average with {e} than with {c}.' : '{outcome} was <b>{pct}% higher</b> on average with {e} than with {c}.', { outcome: esc(L.xlab || t('The outcome')), pct, e, c });
   } else if (sm === 'IRR') {
     return t(down ? 'The rate of {out} was <b>{pct}% lower</b> with {e} than with {c}.' : 'The rate of {out} was <b>{pct}% higher</b> with {e} than with {c}.', { out, pct, e, c });
   } else if (sm === 'IRD') {
@@ -1601,10 +1628,11 @@ function interpret(f) {
     return t('The pooled {measure} is {est}, which means almost no difference between the groups. The 95% CI runs from {lo} to {hi} ({p}).', { measure: esc(lower(smName(sm))), est: fmt(P.est), lo: fmt(P.lower), hi: fmt(P.upper), p });
   let main = findingOf(f);
   const down = P.est < 1, pct = (Math.abs(1 - P.est) * 100).toFixed(0), out = esc(namesOf(f).out);
-  if (main) { /* nothing to add */ } else if (['OR', 'RR', 'HR'].includes(sm) && f.scn === 'generic') {
+  if (main) { /* nothing to add */ } else if (['OR', 'RR', 'HR', 'IRR'].includes(sm) && f.scn === 'generic') {
     const k = { OR: ['A pooled odds ratio of {est} means <b>{pct}% lower odds</b> of {out} in the exposed or treated group.', 'A pooled odds ratio of {est} means <b>{pct}% higher odds</b> of {out} in the exposed or treated group.'],
       RR: ['A pooled risk ratio of {est} means a <b>{pct}% lower risk</b> of {out} in the exposed or treated group.', 'A pooled risk ratio of {est} means a <b>{pct}% higher risk</b> of {out} in the exposed or treated group.'],
-      HR: ['A pooled hazard ratio of {est} means a <b>{pct}% lower hazard</b> of {out} in the exposed or treated group.', 'A pooled hazard ratio of {est} means a <b>{pct}% higher hazard</b> of {out} in the exposed or treated group.'] }[sm];
+      HR: ['A pooled hazard ratio of {est} means a <b>{pct}% lower hazard</b> of {out} in the exposed or treated group.', 'A pooled hazard ratio of {est} means a <b>{pct}% higher hazard</b> of {out} in the exposed or treated group.'],
+      IRR: ['A pooled incidence rate ratio of {est} means a <b>{pct}% lower rate</b> of {out} in the exposed or treated group.', 'A pooled incidence rate ratio of {est} means a <b>{pct}% higher rate</b> of {out} in the exposed or treated group.'] }[sm];
     main = t(k[down ? 0 : 1], { est: fmt(P.est), pct, out });
   } else if (sm === 'SMD') {
     const a = Math.abs(P.est);
@@ -1637,15 +1665,16 @@ function renderSummary() {
   const piOk = f.random && f.prediction && f.predict.lower != null && Number.isFinite(f.predict.lower);
   const nullV = f.null_effect;
   const piCross = piOk && f.predict.lower < nullV && f.predict.upper > nullV;
-  const methodLine = [modelName(f), f.random && !(f.scn === 'proportion' && f.method === 'GLMM') ? t('{m} estimate of τ²', { m: f.method_tau }) : null, f.random && f.method_random_ci === 'HK' ? t('Hartung-Knapp confidence interval') : null, `k = ${f.k}`].filter(Boolean).join(' · ');
+  const methodLine = [modelName(f), f.random && f.method !== 'GLMM' ? t('{m} estimate of τ²', { m: f.method_tau }) : null, f.random && f.method_random_ci === 'HK' ? t('Hartung-Knapp confidence interval') : null, `k = ${f.k}`].filter(Boolean).join(' · ');
   const isProp = SM_NAME[f.sm] === 'Proportion';
   const show = x => isProp ? fmt(x, Math.max(d, 2)) : fmt(x, d);
   const other = f.random && f.common ? `<p class="p">${t(Number.isFinite(f.pooled_common.p) ? 'Common effect: {est} {ci}, {p}' : 'Common effect: {est} {ci}', { est: show(f.pooled_common.est), ci: `[${show(f.pooled_common.lower)}; ${show(f.pooled_common.upper)}]`, p: pText(f.pooled_common.p) })}</p>` : '';
   const wKey = f.random ? 'w_random' : 'w_common';
   const S = f.studies; const n = S.studlab.length;
   const maxW = Math.max(...S[wKey].map(x => x || 0));
-  const H = [t('Study'), smName(f.sm), t('95% CI'), t('Weight')].map(esc);
-  const studyRows = S.studlab.map((s, i) => `<tr><td data-l="${H[0]}">${ltr(esc(s))}</td><td data-l="${H[1]}">${ltr(show(S.est[i]))}</td><td data-l="${H[2]}">${ltr(`[${show(S.lower[i])}; ${show(S.upper[i])}]`)}</td><td data-l="${H[3]}"><span class="wbar" style="width:${(S[wKey][i] / maxW * 60).toFixed(1)}px"></span>${ltr(fmt(S[wKey][i], 1) + '%')}</td></tr>`).join('');
+  const weighed = S[wKey].some(Number.isFinite);   // a logistic model has no weights
+  const H = [t('Study'), smName(f.sm), t('95% CI'), ...(weighed ? [t('Weight')] : [])].map(esc);
+  const studyRows = S.studlab.map((s, i) => `<tr><td data-l="${H[0]}">${ltr(esc(s))}</td><td data-l="${H[1]}">${ltr(show(S.est[i]))}</td><td data-l="${H[2]}">${ltr(`[${show(S.lower[i])}; ${show(S.upper[i])}]`)}</td>${weighed ? `<td data-l="${H[3]}"><span class="wbar" style="width:${(S[wKey][i] / maxW * 60).toFixed(1)}px"></span>${ltr(fmt(S[wKey][i], 1) + '%')}</td>` : ''}</tr>`).join('');
   const i2 = het.I2 ?? 0;
   $('res-chip-v').textContent = `${abbr || (isProp ? t('Proportion') : smName(f.sm))} \u2066${show(P.est)} [${show(P.lower)}; ${show(P.upper)}]\u2069${f.preview ? ' · ' + t('preview') : ''}`;
   $('res-chip').querySelector('.go').textContent = t('See results');
@@ -1676,13 +1705,41 @@ function renderSummary() {
     </div>
     ${noteLink(...(TYPE_NOTE[f.scn] ? [TYPE_NOTE[f.scn]] : []), 'models', 'het', 'pi')}
     ${f.subgroup ? subgroupHTML(f, show) : ''}
+    ${peopleHTML(f)}
     ${interpretHTML(f, show, piOk, piCross)}
     <h3 class="h3">${t('Studies')}</h3>
     <div class="scroll"><table class="data stack"><thead><tr>${H.map(h => `<th>${h}</th>`).join('')}</tr></thead>
-      <tbody>${studyRows}<tr class="pooled"><td data-l="${H[0]}">${t(f.random ? 'Random effects' : 'Common effect')}</td><td data-l="${H[1]}">${ltr(show(P.est))}</td><td data-l="${H[2]}">${ltr(`[${show(P.lower)}; ${show(P.upper)}]`)}</td><td data-l="${H[3]}">${ltr('100%')}</td></tr></tbody></table></div>
+      <tbody>${studyRows}<tr class="pooled"><td data-l="${H[0]}">${t(f.random ? 'Random effects' : 'Common effect')}</td><td data-l="${H[1]}">${ltr(show(P.est))}</td><td data-l="${H[2]}">${ltr(`[${show(P.lower)}; ${show(P.upper)}]`)}</td>${weighed ? `<td data-l="${H[3]}">${ltr('100%')}</td>` : ''}</tr></tbody></table></div>
     <p class="plot-meta" style="margin-top:10px">${esc(methodLine)}${n !== f.k ? ' · ' + esc(t(n - f.k === 1 ? '1 study not pooled' : '{n} studies not pooled', { n: n - f.k })) : ''}</p>
     ${f.notes?.length ? `<div class="notes"><p><b>${t('Notes from meta')}</b></p>${f.notes.map(x => `<p dir="ltr">${esc(x)}</p>`).join('')}</div>` : ''}`;
 }
+
+// Two groups with events: what the pooled result means for 1,000 people, at the median risk of the control groups or at risks typed here.
+const typedRisks = m => (String(m.acr ?? '').trim() ? prevalences(m.acr) : []);
+function peopleHTML(f) {
+  if (f.scn !== 'binary' || !(f.risk_c >= 0)) return '';
+  const typed = typedRisks(cur()), risks = typed?.length ? typed.map(x => x / 100) : f.risk_c > 0 && f.risk_c < 1 ? [f.risk_c] : [];
+  const N = namesOf(f), P = f.random ? f.pooled_random : f.pooled_common, dp = x => fmt(x, Math.abs(x) < 10 && x % 1 ? 1 : 0), range = (a, b) => ltr(`[${a}; ${b}]`), more = d => esc(t(d < 0 ? '{n} fewer' : '{n} more', { n: dp(Math.abs(d)) }));
+  const H = [t('Risk with {c}, per 1,000', { c: N.c }), t('Risk with {e}, per 1,000', { e: N.e }), t('Difference per 1,000'), t('Number needed to treat')].map(esc);
+  const line = r => {
+    const [d, lo, hi] = [P.est, P.lower, P.upper].map(x => extraPer1000(x, r, f.sm)), n = nnt(d, lo, hi);
+    return `<tr><td data-l="${H[0]}">${ltr(dp(1000 * r))}</td><td data-l="${H[1]}">${ltr(dp(1000 * r + d))} ${range(dp(1000 * r + lo), dp(1000 * r + hi))}</td><td data-l="${H[2]}">${more(d)} [${more(lo)}; ${more(hi)}]</td><td data-l="${H[3]}">${esc(n)}</td></tr>`;
+  };
+  return `<h3 class="h3">${t('What this means for 1,000 people')}</h3>
+    <label class="f people-risk"><span>${esc(t('Risk in the control group, in %'))}</span><input id="l-acr" type="text" inputmode="text" autocomplete="off" value="${esc(cur().acr || '')}" placeholder="${esc(f.risk_c > 0 && f.risk_c < 1 ? t('median of the studies: {x}', { x: fmt(100 * f.risk_c, 1) }) : t('e.g. 5, 20'))}"></label>
+    ${typed === null ? `<p class="err-box">${esc(t('Type percentages between 0 and 100, such as 5, 20.'))}</p>` : ''}
+    ${risks.length ? `<div class="scroll people"><table class="data stack"><thead><tr>${H.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${risks.map(line).join('')}</tbody></table></div>` : ''}
+    <p class="plot-meta">${t('95% CI in brackets. The number needed to treat is rounded up, and holds for as long as the studies followed people. The pooled {measure} is taken to be the same at every risk.', { measure: esc(lower(smName(f.sm))) })}</p>`;
+}
+// How many people to treat for one event fewer or one more. When the interval includes no effect, it runs from one of these to the other through infinity.
+function nnt(d, lo, hi) {
+  const one = x => { const n = Math.ceil(1000 / Math.abs(x) - 1e-6).toLocaleString(getLang() === 'en' ? 'en' : undefined); return t(x < 0 ? '{n} for one fewer' : '{n} for one more', { n }); };
+  if (Math.abs(d) < 1e-9) return '—';
+  if (lo < 0 && hi > 0) return t('{est} (95% CI from {a}, through no effect, to {b})', { est: one(d), a: one(lo), b: one(hi) });
+  const [near, far] = d < 0 ? [lo, hi] : [hi, lo], num = x => (Math.abs(x) < 1e-9 ? '∞' : String(Math.ceil(1000 / Math.abs(x) - 1e-6)));
+  return t('{est} (95% CI {lo} to {hi})', { est: one(d), lo: num(near), hi: num(far) });
+}
+$('p-summary').addEventListener('change', e => { if (e.target.id !== 'l-acr') return; cur().acr = e.target.value.trim().slice(0, 60); persist(); renderSummary(); $('l-acr')?.focus(); });
 
 // What article.js needs to write about the result on screen as the page does.
 // A p value that would round onto 0.05 or 0.10 keeps more decimals, so that the text never seems to contradict itself.
@@ -1693,7 +1750,7 @@ const wordsFor = f => {
   if (f.net) return w;
   const P = f.random ? f.pooled_random : f.pooled_common, L = lastFit.m.labels || {}, N = namesOf(f);
   const finding = f.sm === 'SMD' && !noChange(f) ? t(P.est < 0 ? '{outcome} was {d} standard deviations lower on average with {e} than with {c}' : '{outcome} was {d} standard deviations higher on average with {e} than with {c}', { outcome: L.xlab || t('The outcome'), d: fmt(Math.abs(P.est)), e: N.e, c: N.c }) : plain(findingOf(f));
-  return { ...w, P, I2: f.het.I2, e: N.e, c: N.c, out: L.xlab ? N.out : '', finding };
+  return { ...w, acr: f.scn === 'binary' ? typedRisks(cur())?.[0] : null, P, I2: f.het.I2, e: N.e, c: N.c, out: L.xlab ? N.out : '', finding };
 };
 // Text to copy into a paper, with its button. Nothing at all when there is no text.
 const copyBox = (title, text) => (text ? `<div class="rtext"><div class="rtext-h"><b>${esc(t(title))}</b><button class="btn sm" type="button" data-copy-results>${t('Copy paragraph')}</button></div><p>${esc(text)}</p></div>` : '');
@@ -2047,7 +2104,7 @@ async function drawFunnel() {
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the funnel plot: {error}', { error: r.error })); plots.funnel = null; }
   else plots.funnel = { svg: mountSVG(host, r.value, r.size, t('Funnel plot')), size: r.size, call };
   $('funnel-text').innerHTML = '';
-  if (!test) { $('egger').innerHTML = `<h3 class="h3">${esc(t('Egger’s test'))}</h3><p class="readout">${t(sm === 'COR' ? 'Pooled does not run a funnel plot test on untransformed correlations, because the standard error of a correlation depends on the correlation itself. Choose Fisher’s z as the effect measure to run it.' : 'Pooled does not run a funnel plot test on odds ratios taken from papers. Egger’s test can show asymmetry that is not real for odds ratios, and the tests made for them need the number of events in each group.')}</p>`; return; }
+  if (!test) { $('egger').innerHTML = `<h3 class="h3">${esc(t('Egger’s test'))}</h3><p class="readout">${t(sm === 'SMD' ? 'Pooled does not run a funnel plot test on standardised mean differences taken from papers. Egger’s test can show asymmetry that is not real for them, and the test made for them needs the number of people in each group.' : sm === 'COR' ? 'Pooled does not run a funnel plot test on untransformed correlations, because the standard error of a correlation depends on the correlation itself. Choose Fisher’s z as the effect measure to run it.' : 'Pooled does not run a funnel plot test on odds ratios taken from papers. Egger’s test can show asymmetry that is not real for odds ratios, and the tests made for them need the number of events in each group.')}</p>`; return; }
   const E = eg.ok ? eg.value : { error: eg.error }, name = t(BIAS_TEST[test]);
   const why = { Harbord: 'For odds ratios Pooled uses this test, because Egger’s test can show asymmetry that is not real.', Pustejovsky: 'For standardised mean differences Pooled uses this test, because Egger’s test can show asymmetry that is not real.' }[test];
   $('funnel-text').innerHTML = E.error ? '' : articleBox(biasText(E, name, wordsFor(lastFit)));

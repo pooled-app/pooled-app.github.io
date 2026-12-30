@@ -133,10 +133,6 @@ en: Ratios from papers
 tr: Makalelerden oranlar
 ar: نسب من الأبحاث
 
-en: HR, OR or RR with its 95% CI
-tr: %95 GA’sıyla HR, OR veya RR
-ar: HR أو OR أو RR مع فترة الثقة 95%
-
 en: Estimate
 tr: Tahmin
 ar: التقدير

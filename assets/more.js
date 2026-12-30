@@ -238,7 +238,7 @@ export function initMore(h) {
   }, (G, W) => galbraithText(outside(G), G.k, W), drawGalbraith);
   const labbe = () => studies('lab', 'pooled_labbe(m)', V => {
     const m = h.ran(), e = esc(m.labels.e || t('the experimental group')), both = m.common && m.random;
-    return `${t('The event rate was lower with {e} in {a} of {k} studies, and higher in {b}.', { e, a: V.lower, b: V.higher, k: V.k })} ${t('Studies below the diagonal had fewer events with {e}, and larger circles weigh more.', { e })} ${both
+    return `${t('The event rate was lower with {e} in {a} of {k} studies, and higher in {b}.', { e, a: V.lower, b: V.higher, k: V.k })} ${t(m.method === 'GLMM' ? 'Studies below the diagonal had fewer events with {e}, and larger circles are studies with more people.' : 'Studies below the diagonal had fewer events with {e}, and larger circles weigh more.', { e })} ${both
       ? t('The solid line is the random effects result and the dashed line the common effect result.') : t('The line is the pooled result.')} ${t('If the studies follow it from left to right, the effect is much the same at low and high event rates.')}`;
   }, (V, W) => labbeText(V, h.ran().labels.e || t('the experimental group'), h.ran().labels.c || t('the control group'), W), drawLabbe);
 

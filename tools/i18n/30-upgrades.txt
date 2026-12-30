@@ -1,0 +1,202 @@
+# Analyze: rare events, kinds of standardised difference, ratio of means, estimates with a standard error, 1,000 people
+en: Logistic model (GLMM, odds ratio only)
+tr: Lojistik model (GLMM, yalnızca odds oranı)
+ar: نموذج لوجستي (GLMM، لنسبة الأرجحية فقط)
+
+en: The logistic model works only with the odds ratio. Choose odds ratio or another method.
+tr: Lojistik model yalnızca odds oranıyla çalışır. Odds oranını veya başka bir yöntemi seçin.
+ar: لا يعمل النموذج اللوجستي إلا مع نسبة الأرجحية. اختر نسبة الأرجحية أو طريقة أخرى.
+
+en: Studies with no events in one group
+tr: Bir grubunda olay olmayan çalışmalar
+ar: الدراسات التي لا أحداث في إحدى مجموعتيها
+
+en: Add 0.5 to every cell (standard)
+tr: Her hücreye 0,5 ekle (standart)
+ar: إضافة 0.5 إلى كل خلية (المعتاد)
+
+en: Treatment-arm correction (TACC), for groups of unequal size
+tr: Tedavi kolu düzeltmesi (TACC), büyüklüğü farklı gruplar için
+ar: تصحيح ذراع العلاج (TACC)، للمجموعات غير المتساوية في الحجم
+
+en: No correction in Mantel-Haenszel
+tr: Mantel-Haenszel’de düzeltme yok
+ar: دون تصحيح في طريقة Mantel-Haenszel
+
+en: Include studies with no events in either group
+tr: İki grubunda da olay olmayan çalışmaları kat
+ar: إدراج الدراسات التي لا أحداث في أيٍّ من مجموعتيها
+
+en: {name} has no events in either group. It is included, as you chose under Model.
+tr: {name} çalışmasında iki grupta da olay yok. Model altında seçtiğiniz gibi analize katılır.
+ar: لا توجد أحداث في أيٍّ من مجموعتَي {name}. وهي مُدرجة، كما اخترت ضمن النموذج.
+
+en: {name} has a zero cell. The logistic model uses it as it is; only the study’s own row in the plots has 0.5 added.
+tr: {name} çalışmasında sıfır bir hücre var. Lojistik model onu olduğu gibi kullanır; yalnızca çalışmanın grafiklerdeki kendi satırında 0,5 eklenir.
+ar: في {name} خلية صفرية. يستخدمها النموذج اللوجستي كما هي؛ ولا يُضاف 0.5 إلا في صف الدراسة نفسها في الرسوم.
+
+en: {name} has a zero cell, so meta adds a small number to its cells that depends on the size of each group (treatment-arm correction).
+tr: {name} çalışmasında sıfır bir hücre var; bu yüzden meta hücrelerine her grubun büyüklüğüne bağlı küçük bir sayı ekler (tedavi kolu düzeltmesi).
+ar: في {name} خلية صفرية، لذا يضيف meta إلى خلاياها عددًا صغيرًا يعتمد على حجم كل مجموعة (تصحيح ذراع العلاج).
+
+en: {name} has a zero cell. The Mantel-Haenszel common effect uses it as it is; the random effects result still needs 0.5 added to its cells.
+tr: {name} çalışmasında sıfır bir hücre var. Mantel-Haenszel ortak etkisi onu olduğu gibi kullanır; rastgele etkiler sonucu için yine de hücrelerine 0,5 eklenmesi gerekir.
+ar: في {name} خلية صفرية. يستخدمها التأثير المشترك بطريقة Mantel-Haenszel كما هي؛ أما نتيجة التأثيرات العشوائية فتحتاج مع ذلك إلى إضافة 0.5 إلى خلاياها.
+
+en: Ratio of means
+tr: Ortalamalar oranı
+ar: نسبة المتوسطات
+
+en: Type of standardised difference
+tr: Standartlaştırılmış farkın türü
+ar: نوع الفرق المعياري
+
+en: Hedges’ g (corrected for small samples)
+tr: Hedges g (küçük örneklemler için düzeltilmiş)
+ar: Hedges’ g (مصحَّح للعينات الصغيرة)
+
+en: Glass’s Δ (SD of the control group)
+tr: Glass Δ (kontrol grubunun SS’si)
+ar: Glass’s Δ (الانحراف المعياري للمجموعة الضابطة)
+
+en: Do not mix final values and changes from baseline here: their SDs differ, so the standardised differences do not match. A mean difference can combine them.
+tr: Burada son değerlerle başlangıca göre değişimleri karıştırmayın: SS’leri farklıdır, bu yüzden standartlaştırılmış farklar uyuşmaz. Ortalama fark ikisini birleştirebilir.
+ar: لا تخلط هنا القيم النهائية بالتغيرات عن القيم الأساسية: فانحرافاتها المعيارية مختلفة، ولذلك لا تتوافق الفروق المعيارية. أما فرق المتوسطات فيمكنه الجمع بينهما.
+
+en: a ratio of means needs means above 0.
+tr: ortalamalar oranı için ortalamalar 0’dan büyük olmalıdır.
+ar: تحتاج نسبة المتوسطات إلى متوسطات أكبر من 0.
+
+en: {outcome} was <b>{pct}% lower</b> on average with {e} than with {c}.
+tr: {outcome}, {e} ile {c} grubuna göre ortalama <b>%{pct} daha düşüktü</b>.
+ar: {outcome}: <b>أقل بنسبة {pct}%</b> في المتوسط مع {e} مقارنةً بـ{c}.
+
+en: {outcome} was <b>{pct}% higher</b> on average with {e} than with {c}.
+tr: {outcome}, {e} ile {c} grubuna göre ortalama <b>%{pct} daha yüksekti</b>.
+ar: {outcome}: <b>أعلى بنسبة {pct}%</b> في المتوسط مع {e} مقارنةً بـ{c}.
+
+en: Estimate and 95% CI
+tr: Tahmin ve %95 GA
+ar: التقدير وفترة الثقة 95%
+
+en: Estimate and standard error
+tr: Tahmin ve standart hata
+ar: التقدير والخطأ المعياري
+
+en: A ratio or difference with its 95% CI or SE
+tr: %95 GA’sı veya SH’si ile bir oran ya da fark
+ar: نسبة أو فرق مع فترة الثقة 95% أو الخطأ المعياري
+
+en: ln of the ratio
+tr: Oranın ln’i
+ar: ln النسبة
+
+en: SE of the ln
+tr: ln’in SH’si
+ar: الخطأ المعياري لـ ln
+
+en: the standard error must be above 0.
+tr: standart hata 0’dan büyük olmalıdır.
+ar: يجب أن يكون الخطأ المعياري أكبر من 0.
+
+en: that is far from 0 for a logarithm. Enter ln of the ratio, not the ratio itself.
+tr: bir logaritma için 0’dan çok uzak. Oranın kendisini değil, ln’ini girin.
+ar: هذه القيمة بعيدة عن 0 بالنسبة إلى لوغاريتم. أدخل ln النسبة، لا النسبة نفسها.
+
+en: A pooled incidence rate ratio of {est} means a <b>{pct}% lower rate</b> of {out} in the exposed or treated group.
+tr: {est} değerindeki havuzlanmış insidans hızı oranı, maruz kalan veya tedavi edilen grupta {out} için <b>%{pct} daha düşük hız</b> anlamına gelir.
+ar: تعني نسبة معدلات الحدوث المجمّعة {est} أن <b>معدل {out} أقل بنسبة {pct}%</b> في المجموعة المعرَّضة أو المعالَجة.
+
+en: A pooled incidence rate ratio of {est} means a <b>{pct}% higher rate</b> of {out} in the exposed or treated group.
+tr: {est} değerindeki havuzlanmış insidans hızı oranı, maruz kalan veya tedavi edilen grupta {out} için <b>%{pct} daha yüksek hız</b> anlamına gelir.
+ar: تعني نسبة معدلات الحدوث المجمّعة {est} أن <b>معدل {out} أعلى بنسبة {pct}%</b> في المجموعة المعرَّضة أو المعالَجة.
+
+en: Pooled does not run a funnel plot test on standardised mean differences taken from papers. Egger’s test can show asymmetry that is not real for them, and the test made for them needs the number of people in each group.
+tr: Pooled, makalelerden alınan standartlaştırılmış ortalama farklarda huni grafiği testi yapmaz. Egger testi bunlarda gerçek olmayan bir asimetri gösterebilir; bunlar için geliştirilen test ise her gruptaki kişi sayısını gerektirir.
+ar: لا يُجري Pooled اختبار مخطط القمع على الفروق المعيارية المأخوذة من الأبحاث. فقد يُظهر اختبار Egger معها عدم تماثل غير حقيقي، والاختبار المخصص لها يحتاج إلى عدد الأشخاص في كل مجموعة.
+
+en: Risk in the control group, in %
+tr: Kontrol grubundaki risk, %
+ar: الخطر في المجموعة الضابطة، %
+
+en: median of the studies: {x}
+tr: çalışmaların ortancası: {x}
+ar: وسيط الدراسات: {x}
+
+en: e.g. 5, 20
+tr: örn. 5, 20
+ar: مثلًا 5, 20
+
+en: Type percentages between 0 and 100, such as 5, 20.
+tr: 0 ile 100 arasında yüzdeler yazın; örneğin 5, 20.
+ar: اكتب نسبًا مئوية بين 0 و100، مثل 5, 20.
+
+en: Risk with {c}, per 1,000
+tr: {c} ile risk, 1.000 kişide
+ar: الخطر مع {c}، لكل 1,000
+
+en: Risk with {e}, per 1,000
+tr: {e} ile risk, 1.000 kişide
+ar: الخطر مع {e}، لكل 1,000
+
+en: Difference per 1,000
+tr: Fark, 1.000 kişide
+ar: الفرق لكل 1,000
+
+en: Number needed to treat
+tr: Tedavi edilmesi gereken kişi sayısı
+ar: العدد اللازم علاجه
+
+en: {n} for one fewer
+tr: bir olay eksilmesi için {n}
+ar: {n} لحدث واحد أقل
+
+en: {n} for one more
+tr: bir olay artması için {n}
+ar: {n} لحدث واحد أكثر
+
+en: {est} (95% CI from {a}, through no effect, to {b})
+tr: {est} (%95 GA: {a} değerinden, etkisizlikten geçerek, {b} değerine)
+ar: {est} (فترة الثقة 95%: من {a}، مرورًا بانعدام التأثير، إلى {b})
+
+en: 95% CI in brackets. The number needed to treat is rounded up, and holds for as long as the studies followed people. The pooled {measure} is taken to be the same at every risk.
+tr: Köşeli parantez içinde %95 GA. Tedavi edilmesi gereken kişi sayısı yukarı yuvarlanır ve çalışmaların izlem süresi için geçerlidir. Havuzlanmış {measure} değerinin her riskte aynı olduğu varsayılır.
+ar: فترة الثقة 95% بين القوسين. يُقرَّب العدد اللازم علاجه إلى الأعلى، وينطبق على مدة المتابعة في الدراسات. ويُفترض أن {measure} المجمّعة ثابتة عند كل مستوى خطر.
+
+en: Studies below the diagonal had fewer events with {e}, and larger circles are studies with more people.
+tr: Köşegenin altındaki çalışmalarda {e} ile daha az olay görüldü; büyük daireler daha çok kişili çalışmalardır.
+ar: الدراسات الواقعة تحت القطر كانت الأحداث فيها أقل مع {e}، والدوائر الأكبر تمثل دراسات فيها أشخاص أكثر.
+
+# The text for the article
+en: At an assumed event rate of {r} per 1,000 with {c}, this corresponds to {x} events per 1,000 people (95% CI {lo} to {hi}).
+tr: {c} grubunda varsayılan olay oranında (1.000 kişide {r}) bu, 1.000 kişide {x} olaya karşılık gelir (%95 GA {lo} ile {hi}).
+ar: عند معدل أحداث مفترض مع {c} ({r} لكل 1,000 شخص)، يعادل ذلك عدد أحداث {x} لكل 1,000 شخص (فترة الثقة 95%: من {lo} إلى {hi}).
+
+en: Standardised mean differences were calculated as {name}.
+tr: Standartlaştırılmış ortalama farklar {name} olarak hesaplandı.
+ar: حُسبت الفروق المعيارية بين المتوسطات بطريقة {name}.
+
+en: Studies without events in one group were given the treatment-arm continuity correction.
+tr: Bir grubunda olay olmayan çalışmalara tedavi kolu süreklilik düzeltmesi uygulandı.
+ar: طُبِّق تصحيح الاستمرارية لذراع العلاج على الدراسات التي لا أحداث في إحدى مجموعتيها.
+
+en: The Mantel-Haenszel result used no continuity correction.
+tr: Mantel-Haenszel sonucunda süreklilik düzeltmesi kullanılmadı.
+ar: لم يُستخدم تصحيح الاستمرارية في نتيجة Mantel-Haenszel.
+
+en: Studies without events in either group were included.
+tr: İki grubunda da olay olmayan çalışmalar analize katıldı.
+ar: أُدرجت الدراسات التي لا أحداث في أيٍّ من مجموعتيها.
+
+en: The analysis used a random-effects logistic regression model.
+tr: Analizde rastgele etkili lojistik regresyon modeli kullanıldı.
+ar: استُخدم في التحليل نموذج انحدار لوجستي بتأثيرات عشوائية.
+
+en: The analysis used a common-effect logistic regression model.
+tr: Analizde ortak etkili lojistik regresyon modeli kullanıldı.
+ar: استُخدم في التحليل نموذج انحدار لوجستي بتأثير مشترك.
+
+# Learn, Zero cells
+en: Under Model you can choose another way. The treatment-arm correction adds numbers in proportion to the size of each group, for trials whose groups differ in size. Mantel-Haenszel also works without any correction. The logistic model (GLMM) uses the counts as they are and gives an odds ratio. You can also include studies with no events in either group, but they only pull a ratio towards no effect.
+tr: Model altında başka bir yol seçebilirsiniz. Tedavi kolu düzeltmesi, grupları farklı büyüklükte olan çalışmalar için her grubun büyüklüğüyle orantılı sayılar ekler. Mantel-Haenszel hiçbir düzeltme olmadan da çalışır. Lojistik model (GLMM) sayıları olduğu gibi kullanır ve odds oranı verir. İki grubunda da olay olmayan çalışmaları da katabilirsiniz, ancak bunlar oranı yalnızca etkisizliğe doğru çeker.
+ar: يمكنك اختيار طريقة أخرى ضمن النموذج. فتصحيح ذراع العلاج يضيف أعدادًا تتناسب مع حجم كل مجموعة، للتجارب التي تختلف مجموعاتها في الحجم. وتعمل طريقة Mantel-Haenszel أيضًا دون أي تصحيح. ويستخدم النموذج اللوجستي (GLMM) الأعداد كما هي ويعطي نسبة أرجحية. ويمكنك أيضًا إدراج الدراسات التي لا أحداث في أيٍّ من مجموعتيها، لكنها لا تفعل سوى سحب النسبة نحو انعدام التأثير.

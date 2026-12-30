@@ -266,6 +266,7 @@ body.resizing,body.resizing *{cursor:col-resize!important;user-select:none!impor
 /* Left and right are sides of the plot, which is never mirrored: they keep their places in Arabic, and only their text runs from the right. */
 [dir=rtl] .sides{direction:ltr}
 [dir=rtl] .sides>*{direction:rtl}
+.people-risk{max-width:320px;margin-bottom:10px}
 .checks-row{display:flex;flex-wrap:wrap;gap:4px 18px}
 .checks-row legend{margin-bottom:4px}
 .run-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule-2)}

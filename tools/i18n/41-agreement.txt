@@ -38,34 +38,6 @@ en: Another reason
 tr: Başka bir neden
 ar: سبب آخر
 
-en: poor
-tr: zayıf
-ar: ضعيف
-
-en: slight
-tr: önemsiz
-ar: طفيف
-
-en: fair
-tr: düşük
-ar: مقبول
-
-en: substantial
-tr: önemli
-ar: كبير
-
-en: almost perfect
-tr: neredeyse tam
-ar: شبه تام
-
-en: good
-tr: iyi
-ar: جيد
-
-en: excellent
-tr: mükemmel
-ar: ممتاز
-
 en: One says not reported, the other not applicable.
 tr: Biri bildirilmemiş, öteki uygulanamaz diyor.
 ar: يقول أحدهما «غير مذكور» والآخر «لا ينطبق».
@@ -201,18 +173,6 @@ ar: بُنيت فترات الثقة لكابا على فترة ويلسون.
 en: Every difference was settled before the analysis ({n} in all).
 tr: Bütün farklar analizden önce karara bağlandı (toplam {n}).
 ar: حُسمت كل الاختلافات قبل التحليل (وعددها {n}).
-
-en: {a} to {b}
-tr: {a} – {b}
-ar: من {a} إلى {b}
-
-en: Krippendorff’s alpha
-tr: Krippendorff alfası
-ar: ألفا كريبندورف
-
-en: Cohen’s kappa
-tr: Cohen kappası
-ar: كابا كوهين
 
 en: Kappa, linear weights
 tr: Kappa, doğrusal ağırlıklı

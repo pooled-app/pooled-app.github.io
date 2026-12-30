@@ -1,6 +1,7 @@
 // The Statistics page's models: regression, partial correlation, repeated measures, survival and ROC. What stops them, their R and their plots.
 // stats.js lists them with the other tests and runs them the same way (README, "The Statistics page"). No page code here.
 import { q, vec, num, lines, stop, isBlank, pair, wideNames, NORMAL } from './stats.js';
+import { AGREE, AGREE_KINDS, SHARED_AGREE, isAgree, prepareAgree, agreeBody, agreePlots } from './stats-agree.js';
 
 export const MODELS = [
   { id: 'pcor', set: 'Look for a relation', name: 'Partial correlation', sub: 'a relation, adjusted for others', needs: { x: 'num', y: 'num', zs: 'terms' } },
@@ -10,12 +11,13 @@ export const MODELS = [
   { id: 'cox', set: 'Several predictors together', name: 'Cox regression', sub: 'the outcome is the time to an event', needs: { time: 'num', event: 'grp', x1: 'terms', x2: 'terms?', x3: 'terms?' } },
   { id: 'rm', set: 'Before and after', name: 'Repeated-measures ANOVA', sub: 'the same people three times or more', needs: { ms: 'nums', g: 'grp?' } },
   { id: 'km', set: 'Time to an event', name: 'Survival curves', sub: 'Kaplan-Meier and the log-rank test', needs: { time: 'num', event: 'grp', g: 'grp?' } },
+  ...AGREE,
 ];
 export const isModel = id => MODELS.some(m => m.id === id);
 // The keys of `needs` that take a list of columns. The three blocks of a regression are added one after the other.
 export const LISTS = ['zs', 'ms', 'x1', 'x2', 'x3'], BLOCKS = ['x1', 'x2', 'x3'];
 export const packagesOf = (id, kind) => [...(id === 'km' || id === 'cox' ? ['survival'] : []), ...(kind ? ['ggplot2'] : []), ...(['surv', 'fell'].includes(kind) ? ['patchwork'] : [])];
-export const MODEL_KINDS = { pcor: ['partial'], roc: ['roc', 'spread'], lin: ['emm', 'rvf', 'qqr', 'cook'], logit: ['odds', 'emm', 'roc'], cox: ['odds', 'ph'], rm: ['course', 'people', 'qqr'], km: ['surv', 'fell'] };
+export const MODEL_KINDS = { pcor: ['partial'], roc: ['roc', 'spread'], lin: ['emm', 'rvf', 'qqr', 'cook'], logit: ['odds', 'emm', 'roc'], cox: ['odds', 'ph'], rm: ['course', 'people', 'qqr'], km: ['surv', 'fell'], ...AGREE_KINDS };
 
 // ---- which rows and columns, and what stops the model. → { stop } or { parts, facts, opts }
 const BIG = 12;
@@ -26,6 +28,7 @@ const terms = (lists, o, rows) => lists.flatMap((l, block) => l.map(col => {
   return { name: col.name, col, block, levels: [ref, ...levels.filter(l => l !== ref)] };
 }));
 export function prepare(id, { cols, pick, o }) {
+  if (isAgree(id)) return prepareAgree(id, { cols, pick, o });
   const at = k => cols[pick[k]], several = k => (pick[k] || []).map(i => cols[i]).filter(Boolean), n = cols[0]?.cells.length || 0;
   const has = c => i => (c.type === 'number' ? c.nums[i] !== null : !isBlank(c.cells[i])), score = c => i => c.nums[i] !== null, facts = {}, all = Array.from({ length: n }, (_, i) => i);
   const flat = (c, rows) => new Set(rows.map(i => (c.type === 'number' ? c.nums[i] : c.cells[i]))).size < 2;
@@ -109,7 +112,7 @@ judge <- function(positive, event) {
   list(tp = tp, fp = fp, fn = fn, tn = tn, sens = wilson(tp, tp + fn), spec = wilson(tn, tn + fp), ppv = wilson(tp, tp + fp), npv = wilson(tn, tn + fn), acc = wilson(tp + tn, length(event)))
 }`;
 const LISTED = 'listed <- function(x) lapply(x, function(v) if (length(v) > 1) as.list(v) else v)';
-export const SHARED_MODELS = [ESTIMATES, VIF, ADJUSTED, ROC, WILSON, 'library(survival)'];
+export const SHARED_MODELS = [ESTIMATES, VIF, ADJUSTED, ROC, WILSON, 'library(survival)', ...SHARED_AGREE];
 
 const of = list => list.flatMap((x, i) => Array(x.levels ? x.levels.length - 1 : 1).fill(i + 1));
 const legend = list => `# ${list.map((x, i) => `x${i + 1}: ${x.name.replace(/\s+/g, ' ')}${x.levels ? ` (against ${x.levels[0].replace(/\s+/g, ' ')})` : ''}`).join('; ')}`;
@@ -121,6 +124,7 @@ const fits = (o, fit) => {
 const manyOut = (o, cut) => `fits = lapply(fits, function(m) ${cut('estimates(m)')})${o.alone && o.terms.length > 1 ? `, alone = lapply(alone, function(m) ${cut('estimates(m)')})` : ''}`;
 
 export const modelBody = {
+  ...agreeBody,
   pcor: (raw, o) => ({ code: `# ${o.terms.map((x, i) => `z${i + 1}: ${x.name.replace(/\s+/g, ' ')}`).join('; ')}
 partial <- function(ranks) {   # the correlation of what the other columns leave unexplained
   s <- if (ranks) data.frame(lapply(d, function(v) if (is.numeric(v)) rank(v) else v)) else d
@@ -224,6 +228,7 @@ ticks <- pretty(c(0, max(d$time)), 5); ticks <- ticks[ticks <= max(d$time)]; lef
 figure <- patchwork::wrap_plots(figure, risk, ncol = 1, heights = c(1, ${Math.min(0.5, 0.09 * k + 0.02).toFixed(2)}))`];
   };
   return {
+    ...agreePlots(p, { fill, c1, c2, wrap, many }),
     partial: () => [`left <- as.data.frame(resid(lm(cbind(x, y) ~ ${(p.terms || []).map((_, i) => `z${i + 1}`).join(' + ')}, data = d)))`, `ggplot(left, aes(x, y)) + ${dots} +\n  geom_smooth(method = "lm", formula = y ~ x, colour = ${c2}, fill = ${c2}, alpha = 0.15, linewidth = 0.9)`],
     emm: () => (p.terms[p.at || 0].levels ? [`seen <- adjusted(fit, ${(p.at || 0) + 1})`, `ggplot(seen, aes(x, ${p.percent}est, colour = x)) + geom_errorbar(aes(ymin = ${p.percent}lo, ymax = ${p.percent}hi), width = 0.12, linewidth = 0.7) + geom_point(size = 3.4) +\n  scale_colour_manual(values = ${fill(p.terms[p.at || 0].levels.length)}, guide = "none") + ${wrap}`]
       : [`seen <- adjusted(fit, ${(p.at || 0) + 1})`, `ggplot(seen, aes(x, ${p.percent}est)) + geom_ribbon(aes(ymin = ${p.percent}lo, ymax = ${p.percent}hi), fill = ${c1}, alpha = 0.18) + geom_line(colour = ${c1}, linewidth = 1)`]),

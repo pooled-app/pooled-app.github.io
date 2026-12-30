@@ -247,6 +247,19 @@ export function netText(f, h) {
   ]);
 }
 
+// The funnel plot of a network. E: pooled_net_bias() in pooled.R
+export function netBiasText(E, h) {
+  const { t, fmt, pText } = h;
+  if (!E.ran) return t('Small-study effects, including publication bias, could not be assessed: the network had only {k} studies, and tests for funnel plot asymmetry need at least 10.', { k: E.k });
+  return join([
+    t(E.p < 0.1 ? 'Smaller studies in the network tended to give different results from larger ones (Egger’s test on the comparison-adjusted funnel plot, {k} studies: bias coefficient {bias}, SE {se}; {stats}).' : 'There was no clear evidence of small-study effects in the network (Egger’s test on the comparison-adjusted funnel plot, {k} studies: bias coefficient {bias}, SE {se}; {stats}).',
+      { k: E.k, bias: fmt(E.bias), se: fmt(E.se_bias), stats: `t = ${fmt(E.stat)}, df = ${E.df}, ${pText(E.p)}` }),
+    t(E.p < 0.1 ? 'Publication bias is one possible cause; real differences between small and large studies are another.' : 'The test has limited power, so publication bias cannot be ruled out.'),
+    t('Each study was compared with the average of its own pair of treatments, with the treatments ordered from the oldest or least active to the newest.'),
+    t('A p value below 0.10 was taken as a sign of funnel plot asymmetry.'),
+  ]);
+}
+
 // The shape of the network: which pairs were studied, and which most often.
 export function netgraphText(f, h) {
   const { t } = h, P = f.pairs, all = P.k.length, direct = P.k.filter(k => k > 0).length, max = Math.max(...P.k);

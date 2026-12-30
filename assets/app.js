@@ -1,4 +1,4 @@
-import { defaultsFor, SCENARIOS, netColour, netWidth, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
+import { defaultsFor, SCENARIOS, netColour, netWidth, netOrder, netRankCode, netFunnelCode, netFunnelHeight, rankHeight, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
 import { DTA_GROUPS, ROC_GROUPS, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
@@ -6,7 +6,7 @@ import { startEngine, onEngine, engineState, engineVersions, fitModel, results a
 import { initFigure } from './figure-page.js';
 import { valid as validFigure, empty as emptyFigure, AXIS as FIG_AXIS } from './figure.js';
 import { initMore } from './more.js';
-import { biasText, netText, netgraphText, leagueText, splitText, looText, resultText, extraPer1000 } from './article.js';
+import { biasText, netText, netgraphText, netBiasText, leagueText, splitText, looText, resultText, extraPer1000 } from './article.js';
 import { initTour } from './tour.js';
 import { TOURS, TABLES, tourFor, toolTours, toursByPage } from './tours.js';
 import { initPractice } from './practice.js';
@@ -244,7 +244,7 @@ const mine = m => (sample() || has('advanced') ? m : { ...m, use_sub: false, use
 const cfg = () => ({ ...mine(cur()), plot: st.plot, scn: st.scn });
 // The settings of the last run, which the results on the page belong to. Plots are drawn with these: R still holds that
 // run's model. The heading of the effect column and the numbers of the trial sequential analysis are asked beside the plots, so they are live.
-const ran = () => { const m = lastFit?.net ? lastFit.model : lastFit?.m; return m ? { ...m, tsa: cur().tsa, reg_sub: cur().reg_sub, bias: cur().bias, labels: { ...m.labels, smlab: cur().labels.smlab } } : cur(); };
+const ran = () => { const m = lastFit?.net ? lastFit.model : lastFit?.m; return m ? { ...m, tsa: cur().tsa, reg_sub: cur().reg_sub, bias: cur().bias, order: cur().order, labels: { ...m.labels, smlab: cur().labels.smlab } } : cur(); };
 const drawn = () => ({ ...ran(), plot: st.plot, scn: st.scn });
 const rows = () => st.data[st.scn];
 
@@ -551,6 +551,7 @@ matchMedia('(max-width: 600px)').addEventListener('change', () => drawHero());co
     dta: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M14 3v30h38" fill="none" stroke-width="1.6"/><path d="M14 33C16 14 26 8 50 6" fill="none" stroke-width="1.6"/><circle cx="19" cy="15" r="2.4" stroke="none"/><circle cx="27" cy="14" r="2.4" stroke="none"/><circle cx="32" cy="6" r="2.4" stroke="none"/></svg>',
     netbin: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M14 8L50 8L32 30Z" fill="none" stroke-width="1.6"/><circle cx="14" cy="8" r="4.5" stroke="none"/><circle cx="50" cy="8" r="4.5" stroke="none"/><circle cx="32" cy="30" r="4.5" stroke="none"/></svg>',
     netcont: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M10 18L28 6L54 12L44 31L28 6M10 18L44 31" fill="none" stroke-width="1.6"/><circle cx="10" cy="18" r="4" stroke="none"/><circle cx="28" cy="6" r="4" stroke="none"/><circle cx="54" cy="12" r="4" stroke="none"/><circle cx="44" cy="31" r="4" stroke="none"/></svg>',
+    netgen: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M12 9L52 9L32 29Z" fill="none" stroke-width="1.6"/><path d="M27 9h10M18 15l7 7M46 15l-7 7" stroke-width="4.5"/><circle cx="12" cy="9" r="3.6" stroke="none"/><circle cx="52" cy="9" r="3.6" stroke="none"/><circle cx="32" cy="29" r="3.6" stroke="none"/></svg>',
 };
 // The advanced analyses: name, drawing (also used by the More analyses tab) and Learn article.
 const ADVANCED = [
@@ -832,7 +833,7 @@ const ALIASES = {
   est: ['est', 'estimate', 'hr', 'or', 'rr', 'ratio', 'md', 'rd', 'effect'],
   lower: ['lower', 'lci', 'lcl', 'll', 'lowerci', 'lower95ci', 'cilb', 'lo'],
   upper: ['upper', 'hci', 'uci', 'ucl', 'ul', 'upperci', 'upper95ci', 'ciub', 'hi'],
-  treat: ['treat', 'treatment', 'intervention', 'arm', 'drug', 'group'],
+  treat: ['treat', 'treat1', 'treatment', 'treatment1', 'intervention', 'arm', 'drug', 'group'], treat2: ['treatment2', 'comparator', 'comparison', 'versus', 'vs', 'control', 'reference'],
   subgroup: ['subgroup', 'group', 'subgroups', 'category'],
   cov: ['cov', 'covariate', 'moderator', 'year', 'age'], cov2: ['covariate2', 'moderator2'],
   tp: ['tp', 'truepositive', 'truepositives'], fp: ['fp', 'falsepositive', 'falsepositives'], fn: ['fn', 'falsenegative', 'falsenegatives'], tn: ['tn', 'truenegative', 'truenegatives'],
@@ -967,6 +968,7 @@ function readAnalysis(j) {
   if (S.network) {
     if (typeof M.ref === 'string') model.ref = M.ref.slice(0, 300);
     pick('small', [['desirable'], ['undesirable']]);
+    if (Array.isArray(M.order)) model.order = M.order.filter(x => typeof x === 'string').slice(0, 100).map(x => x.slice(0, 300));
   }
   if (S.dta) { if (LEVELS.includes(M.level)) model.level = M.level; if (typeof M.prev === 'string') model.prev = M.prev.slice(0, 100); }
   if (M.tsa && typeof M.tsa === 'object') for (const k of Object.keys(TSA_DEFAULTS)) {
@@ -1184,7 +1186,7 @@ function validate() {
     if (st.scn === 'generic' && m.input === 'se') {
       if (v.se <= 0) flag('se', t('the standard error must be above 0.'));
       else if (RATIO.has(m.sm) && Math.abs(v.te) > 5) flag('te', t('that is far from 0 for a logarithm. Enter ln of the ratio, not the ratio itself.'), 'warn');
-    } else if (st.scn === 'generic') {
+    } else if (['generic', 'netgen'].includes(st.scn)) {
       const rel = RATIO.has(m.sm);
       if (rel && (v.est <= 0 || v.lower <= 0 || v.upper <= 0)) flag('est', t('ratios must be above 0. Enter the ratio itself, not its logarithm.'));
       else if (v.lower >= v.upper) flag('lower', t('the lower limit must be below the upper limit.'));
@@ -1203,6 +1205,7 @@ function validate() {
       if (v.sd <= 0) flag('sd', t('the SD must be above 0.'));
       if (v.n < 2) flag('n', t('needs at least 2 patients.'));
     }
+    if (st.scn === 'netgen' && v.treat && v.treat === v.treat2) flag('treat2', t('a treatment cannot be compared with itself.'));
     if (okRow) out.push(v);
   });
   const last = cols.filter(c => /^n(\.|$)/.test(c.key)).map(c => [c.key, c.key.replace(/^n/, 'mean')]), whole = x => Number.isInteger(+plainNumber(x)) && +plainNumber(x) >= 2;
@@ -1213,23 +1216,30 @@ function validate() {
     // A network needs every study to compare at least two different treatments, and three treatments in all.
     const by = new Map();
     out.forEach(v => { const k = v.studlab; if (!by.has(k)) by.set(k, []); by.get(k).push(v); });
-    const links = [], ratio = st.scn === 'netbin' && m.sm !== 'RD';
+    const links = [], ratio = st.scn === 'netbin' && m.sm !== 'RD', gen = st.scn === 'netgen';
     // As in two groups: where nobody (or, for odds ratios, everybody) had the event, a comparison says nothing and links nothing.
     const silent = (a, b) => ratio && ((a.event === 0 && b.event === 0) || (m.sm === 'OR' && a.event === a.n && b.event === b.n));
-    for (const [study, arms] of by) {
+    if (gen) for (const [study, list] of by) {
+      const T = netTreatments(list), pairs = new Set(list.map(v => [v.treat, v.treat2].sort().join('\n'))), need = T.length * (T.length - 1) / 2;
+      list.forEach(v => links.push([v.treat, v.treat2]));
+      if (pairs.size < list.length) msgs.push(['err', t('{name}: the same two treatments are compared twice.', { name: study })]);
+      else if (pairs.size < need) msgs.push(['err', t('{name} has {n} treatments, so it needs a row for each pair of them: {m} rows. The table has {k}.', { name: study, n: T.length, m: need, k: list.length })]);
+      else if (T.length > 2 && !fits(list, T, RATIO.has(m.sm))) msgs.push(['err', t('{name}: the results of its pairs do not fit together. Check the numbers, and that each estimate is the treatment in its row against the one it is compared with.', { name: study })]);
+    }
+    else for (const [study, arms] of by) {
       const tr = arms.map(v => v.treat);
       arms.forEach((a, i) => arms.slice(i + 1).forEach(b => { if (!silent(a, b)) links.push([a.treat, b.treat]); }));
       if (arms.length > 1 && ratio && arms.every(a => a.event === 0)) msgs.push(['info', t('{name} has no events in any group, so it is left out of odds and risk ratio networks.', { name: study })]);
       if (tr.length < 2) msgs.push(['err', t('{name}: a study needs at least two arms (one row per treatment).', { name: study })]);
       else if (new Set(tr).size < tr.length) msgs.push(['err', t('{name}: the same treatment appears twice. Combine those arms or name them differently.', { name: study })]);
     }
-    const names = out.map(v => v.treat), nT = new Set(names).size, groups = linkedGroups(names, links);
+    const names = out.flatMap(v => (gen ? [v.treat, v.treat2] : [v.treat])), nT = new Set(names).size, groups = linkedGroups(names, links);
     for (const same of sameNames(names)) msgs.push(['warn', t('{names} are counted as different treatments. If they are the same, write them the same way.', { names: new Intl.ListFormat(getLang(), { type: 'conjunction' }).format(same.map(x => `“${x}”`)) })]);
     if (by.size < 2 && !msgs.some(x => x[0] === 'err')) msgs.unshift(['err', t('A network meta-analysis needs at least 2 studies; the table has {n}.', { n: by.size })]);
     else if (nT < 3 && !msgs.some(x => x[0] === 'err')) msgs.push(['err', t('A network needs at least 3 treatments; the table has {n}. With 2, use Two groups instead.', { n: nT })]);
     else if (groups.length > 1 && !msgs.some(x => x[0] === 'err')) msgs.unshift(['err', t('These treatments are not connected to each other, so one network cannot compare them: {groups}. Add a study that links them, or analyse each group on its own.', { groups: groups.map(g => `(${g.join(', ')})`).join(', ') })]);
     const nErr = msgs.filter(x => x[0] === 'err').length;
-    if (!nErr) msgs.unshift(['ok', t('{k} studies, {a} arms and {n} treatments ready.', { k: by.size, a: out.length, n: nT })]);
+    if (!nErr) msgs.unshift(['ok', t(gen ? '{k} studies, {a} comparisons and {n} treatments ready.' : '{k} studies, {a} arms and {n} treatments ready.', { k: by.size, a: out.length, n: nT })]);
     return paintChecks(msgs, bad, out, nErr);
   }
   if (blank) return paintChecks([], bad, out, 1);
@@ -1242,6 +1252,14 @@ function validate() {
   const nErr = msgs.filter(x => x[0] === 'err').length;
   if (!nErr) msgs.unshift(['ok', t('{n} studies ready.', { n: out.length })]);
   return paintChecks(msgs, bad, out, nErr);
+}
+// Three groups of one study: A against B and B against C add up to A against C, apart from rounding, and no variance is larger than the other two together.
+function fits(list, T, ratio) {
+  const l = x => (ratio ? Math.log(x) : x), at = new Map(list.flatMap(v => { const d = l(v.est), s = (l(v.upper) - l(v.lower)) / 3.92; return [[`${v.treat}\n${v.treat2}`, [d, s]], [`${v.treat2}\n${v.treat}`, [-d, s]]]; }));
+  return T.every((a, i) => T.slice(i + 1).every((b, j) => T.slice(i + j + 2).every(c => {
+    const [ab, bc, ac] = [[a, b], [b, c], [a, c]].map(x => at.get(x.join('\n'))), [x, y, z] = [ab[1], bc[1], ac[1]].sort((p, q) => p - q);
+    return Math.abs(ab[0] + bc[0] - ac[0]) <= z / 2 && z * z < x * x + y * y;
+  })));
 }
 function paintChecks(msgs, bad, out, nErr) {
   $('grid').querySelectorAll('input').forEach(inp => inp.classList.toggle('bad', bad.has(`${inp.dataset.r}|${inp.dataset.c}`)));
@@ -1433,7 +1451,7 @@ $('b-run').addEventListener('click', () => schedule(0));
 
 // ---------------------------------------------------------------- running
 let lastFit = null, noPool = null, ranWith = null, running = null, runId = 0, dirty = {}, plots = {};
-const markDirty = () => { dirty = { forest: true, funnel: true, loo: true, more: true, netgraph: true, split: true, roc: true }; };
+const markDirty = () => { dirty = { forest: true, funnel: true, loo: true, more: true, netgraph: true, split: true, rank: true, netfunnel: true, roc: true }; };
 markDirty();
 // The reference treatment list follows the treatments typed into a network table.
 function refreshRef() {
@@ -1449,7 +1467,7 @@ function changed() {
 }
 // What a run reads: the studies and the settings, without what ran() takes live. ranWith: what the results on the page were made
 // from. running: the same for a run that is still going.
-const input = () => { const m = cur(); return JSON.stringify([st.scn, clean.ok, clean.rows, { ...m, tsa: 0, acr: 0, reg_sub: 0, bias: 0, labels: { ...m.labels, smlab: 0 } }]); };
+const input = () => { const m = cur(); return JSON.stringify([st.scn, clean.ok, clean.rows, { ...m, tsa: 0, acr: 0, reg_sub: 0, bias: 0, order: 0, labels: { ...m.labels, smlab: 0 } }]); };
 let doneFn = () => '', busyFn = doneFn;
 function compare() {
   if (running !== null && running === input()) { stale(!lastFit?.preview); setStatus(busyFn, true); return; }
@@ -1964,7 +1982,7 @@ document.addEventListener('click', e => {
 
 // ---------------------------------------------------------------- tabs
 const PAIR_TABS = ['summary', 'forest', 'funnel', 'loo', 'more', 'code', 'export'];
-const NET_TABS = ['summary', 'netgraph', 'forest', 'league', 'split', 'code', 'export'];
+const NET_TABS = ['summary', 'netgraph', 'forest', 'league', 'split', 'netfunnel', 'code', 'export'];
 const DTA_TABS = ['summary', 'forest', 'roc', 'code', 'export'];
 const ALL_TABS = [...new Set([...PAIR_TABS, ...NET_TABS, ...DTA_TABS])];
 const tabList = () => (isNet() ? NET_TABS : isDta() ? DTA_TABS : PAIR_TABS);
@@ -2040,7 +2058,8 @@ async function renderVisiblePlot() {
   else if (t === 'more' && dirty.more) { dirty.more = false; await more.render(); }
   else if (t === 'netgraph' && dirty.netgraph) await drawNetgraph();
   else if (t === 'roc' && dirty.roc) await drawRoc();
-  else if (t === 'league') drawLeague();
+  else if (t === 'league') { drawLeague(); if (dirty.rank) await drawRank(); }
+  else if (t === 'netfunnel' && dirty.netfunnel) await drawNetFunnel();
   else if (t === 'split' && dirty.split) await drawSplit();
   else if (t === 'summary' && dirty.forest) { /* warm the most-used plot quietly */ drawForest(true); }
 }
@@ -2111,6 +2130,39 @@ async function drawSplit() {
   const r = await forestSVG(call);
   if (!r.ok) { plotPlaceholder($('split-host'), t('R could not draw the plot: {error}', { error: r.error })); plots.split = null; return; }
   plots.split = { svg: mountSVG($('split-host'), r.value, r.size, t('Direct and indirect estimates')), size: r.size, call };
+}
+async function drawRank() {
+  dirty.rank = false;
+  const host = $('rank-host'), call = netRankCode(drawn(), lastFit.rows), r = await plotSVG(call, 7, rankHeight(lastFit.rows));
+  if (!lastFit?.net) return;
+  if (!r.ok) { plotPlaceholder(host, t('R could not draw the plot: {error}', { error: r.error })); plots.rank = null; return; }
+  plots.rank = { svg: mountSVG(host, r.value, r.size, t('Ranking')), size: r.size, call };
+}
+// The funnel plot of a network. It needs an order of the treatments, because small studies are expected to favour the newer of two.
+function renderOrder() {
+  const T = netOrder(lastFit.rows, drawn()), b = (i, d, l) => `<button type="button" class="btn sm" data-order="${i}" data-by="${d}" aria-label="${esc(t(l, { name: T[i] }))}"${T[i + d] === undefined ? ' disabled' : ''}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d < 0 ? 'M3.5 10L8 5.5 12.5 10' : 'M3.5 6L8 10.5 12.5 6'}"/></svg></button>`;
+  $('netfunnel-order').innerHTML = T.map((x, i) => `<li><span>${ltr(esc(x))}</span>${b(i, -1, 'Move {name} up')}${b(i, 1, 'Move {name} down')}</li>`).join('');
+}
+$('netfunnel-order').addEventListener('click', e => {
+  const b = e.target.closest('[data-order]'); if (!b || !lastFit?.net) return;
+  const T = netOrder(lastFit.rows, drawn()), i = +b.dataset.order, d = +b.dataset.by; [T[i], T[i + d]] = [T[i + d], T[i]]; cur().order = T;
+  persist(); renderCode(); renderOrder();
+  const again = $('netfunnel-order').querySelector(`[data-order="${i + d}"][data-by="${d}"]`); (again?.disabled ? again.parentElement.querySelector('button:not(:disabled)') : again)?.focus();
+  dirty.netfunnel = true; drawNetFunnel();
+});
+let funnelRun = 0;
+async function drawNetFunnel() {
+  dirty.netfunnel = false; renderOrder();
+  const f = lastFit, id = ++funnelRun, host = $('netfunnel-host'), order = netOrder(f.rows, drawn()), call = netFunnelCode(drawn(), f.rows); host.closest('.plate').classList.add('stale');
+  const [r, eg] = [await plotSVG(call, 7, netFunnelHeight(drawn(), f.rows)), await runR(`pooled_net_bias(nm, c(${order.map(x => JSON.stringify(x)).join(', ')}))`)];
+  if (id !== funnelRun || lastFit !== f) return;   // a newer order or result is on its way
+  host.closest('.plate').classList.remove('stale');
+  if (!r.ok) { plotPlaceholder(host, t('R could not draw the funnel plot: {error}', { error: r.error })); plots.netfunnel = null; }
+  else plots.netfunnel = { svg: mountSVG(host, r.value, r.size, t('Funnel plot')), size: r.size, call };
+  const E = eg.ok ? eg.value : { error: eg.error };
+  $('netfunnel-egger').innerHTML = `<h3 class="h3">${esc(t('Egger’s test'))}</h3><p class="readout">${E.error ? esc(E.error) : !E.ran ? t('This test needs at least 10 studies, and the network has {k}.', { k: E.k }) :
+    t(E.p < 0.1 ? 'The plot looks uneven: {stats}. Small and large studies may give different results.' : 'No clear sign that small and large studies give different results: {stats}.', { stats: ltr(`t = ${fmt(E.stat, 2)}, df = ${E.df}, ${pText(E.p)}`) }) + (E.alone ? ' ' + t(E.alone === 1 ? 'One pair of treatments was compared in one study only. That study always lies on the middle line and says nothing here.' : '{n} pairs of treatments were compared in one study only. Those studies always lie on the middle line and say nothing here.', { n: E.alone }) : '')}</p>`;
+  $('netfunnel-text').innerHTML = E.error ? '' : articleBox(netBiasText(E, wordsFor(f)));
 }
 const BIAS_TEST = { Egger: 'Egger’s test', Harbord: 'Harbord’s test', Peters: 'Peters’ test', Pustejovsky: 'Pustejovsky’s test' };
 async function drawFunnel() {
@@ -2317,6 +2369,7 @@ const NET_GROUPS = [
   { id: 'net-colours', title: 'Colours', keys: NET_COLOURS.map(c => c[0]) },
   { id: 'net-rows', title: 'Order and columns', keys: ['net_sort', 'net_col_k', 'net_pscore'] },
   { id: 'net-layout', title: 'Layout', keys: [] },
+  { id: 'net-fun', title: 'Points and names', keys: ['font', 'net_fun_cex', 'net_fun_legend'] },
   { id: 'net-axis', title: 'Axis', keys: ['net_xlim_lo', 'net_xlim_hi', 'net_at'] },
 ];
 function netCustom(body) {
@@ -2325,7 +2378,8 @@ function netCustom(body) {
   const colours = COLOR_KEYS.filter(([k]) => !(k === 'col_predict' || (modern && /_lines$/.test(k)) || (colour && !NET_COLOURS.some(c => c[0] === k)) || (st.tab !== 'split' && /diamond/.test(k)))).map(([k, l]) => col(k, l === 'Study squares' ? 'Squares' : l)).join('');
   const parts = {
     theme: body.theme,
-    'net-show': chk('net_n', 'People in each treatment (n)') + chk('net_k', 'Number of studies on each line') + (colour ? chk('net_dashes', 'Dashed lines for indirect comparisons') : ''),
+    'net-fun': FONT_SEL() + rng('net_fun_cex', 'Point size', 0.5, 3, 0.1, '×') + chk('net_fun_legend', 'Names of the comparisons'),
+    'net-show': (st.scn === 'netgen' ? '' : chk('net_n', 'People in each treatment (n)')) + chk('net_k', 'Number of studies on each line') + (colour ? chk('net_dashes', 'Dashed lines for indirect comparisons') : ''),
     'net-sizes': FONT_SEL() + rng('net_text', 'Text size', 0.6, 1.6, 0.1, '×') + rng('net_point', 'Circle size', 0.4, 2, 0.1, '×') + rng('net_line', 'Line width', 0.4, 2, 0.1, '×'),
     'net-colours': NET_COLOURS.slice(colour ? 2 : 0).map(([k, l]) => col(k, l)).join('') + (colour ? hint('Each treatment has a colour of its own.') : ''),
     'net-rows': sel('net_sort', 'Order of the treatments', [['best', 'Best P-score first'], ['effect', 'By effect size'], ['name', 'By name']]) + chk('net_col_k', 'Studies that compared it with the reference directly') + chk('net_pscore', 'P-score'),
@@ -2336,12 +2390,12 @@ function netCustom(body) {
     'net-axis': `<div class="two">${txt('net_xlim_lo', 'Axis from', 'auto')}${txt('net_xlim_hi', 'Axis to', 'auto')}</div>` + txt('net_at', 'Tick marks', RATIO.has(cur().sm) ? 'e.g. 0.25, 0.5, 1, 2' : 'e.g. -2, 0, 2') + axisHint('net_'),
     numbers: sel('digits', 'Decimals', [0, 1, 2, 3, 4].map(n => [n, String(n)])),
   };
-  const show = { netgraph: ['theme', 'net-show', 'net-sizes', 'net-colours'], split: ['theme', 'net-layout', 'text', 'colours', 'shapes', 'net-axis', 'numbers'] }[st.tab] || ['theme', 'net-rows', 'net-layout', 'text', 'colours', 'shapes', 'net-axis', 'numbers'];
+  const show = { netfunnel: ['theme', 'net-fun'], netgraph: ['theme', 'net-show', 'net-sizes', 'net-colours'], split: ['theme', 'net-layout', 'text', 'colours', 'shapes', 'net-axis', 'numbers'] }[st.tab] || ['theme', 'net-rows', 'net-layout', 'text', 'colours', 'shapes', 'net-axis', 'numbers'];
   return show.filter(id => !(id === 'net-layout' && colour)).map((id, i) => { const g = [...GROUPS, ...NET_GROUPS].find(x => x.id === id); return groupHTML(g, i, parts[id], g.keys.length > 0); }).join('');
 }
 // The panel stands beside the plot it is about.
 function placeCustom() {
-  const home = $(`p-${isNet() && ['netgraph', 'split'].includes(st.tab) ? st.tab : 'forest'}`).querySelector('.plot-bench');
+  const home = $(`p-${isNet() && ['netgraph', 'split', 'netfunnel'].includes(st.tab) ? st.tab : 'forest'}`).querySelector('.plot-bench');
   if ($('custom').parentElement !== home) home.append($('custom'));
   if (isNet()) reopen(() => renderCustom());
 }
@@ -2463,6 +2517,8 @@ function renderExport() {
       ${row('Network graph', 'Treatments and the comparisons between them, 7 × 6.2 inches.', plotBtns('netgraph'))}
       ${row('Forest plot', 'Every treatment against the reference, sized by meta; PDF is drawn by R itself.', plotBtns('forest'))}
       ${row('Direct and indirect estimates', 'Forest plot of the node-splitting results.', plotBtns('split'))}
+      ${row('Ranking', 'The P-score of each treatment as a bar chart.', plotBtns('rank'))}
+      ${row('Funnel plot', 'Each comparison around its own average.', plotBtns('netfunnel'))}
     </div>
     <div class="ex-sec"><h3>${t('Numbers and code')}</h3>
       ${row('Results table', 'Each treatment against the reference, P-scores and heterogeneity as CSV.', b('csv', 'CSV'))}
@@ -2502,11 +2558,11 @@ $('export').addEventListener('click', async e => {
     if (!mayDownload(fmtx)) return;
     if (dirty[what] || !plots[what]) {
       toast(t('Drawing the plot first…'));
-      const draw = { forest: () => drawForest(true), funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit, roc: drawRoc }[what];
+      const draw = { forest: () => drawForest(true), funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit, rank: drawRank, netfunnel: drawNetFunnel, roc: drawRoc }[what];
       if (draw) await draw();
     }
     const P = plots[what]; if (!P) { toast(t('That plot is not available.')); return; }
-    const name = `pooled-${{ loo: 'leave-one-out', netgraph: 'network-graph', split: 'direct-indirect' }[what] || what}`;
+    const name = `pooled-${{ loo: 'leave-one-out', netgraph: 'network-graph', split: 'direct-indirect', rank: 'ranking', netfunnel: 'funnel' }[what] || what}`;
     await downloadPlot(P, name, fmtx, what === 'loo' ? `${looCode(drawn())}\n${looForestCode(drawn())}` : P.call);
   } finally { btn.disabled = false; }
 });

@@ -311,6 +311,38 @@ export const SCENARIOS = {
       ],
     },
   },
+  // One row per comparison, as papers report it: a hazard ratio has no numbers for each arm.
+  netgen: {
+    name: 'Network, ratios',
+    short: 'A ratio or difference with its 95% CI for each pair, three or more treatments',
+    fn: 'netmeta',
+    network: true,
+    cols: [
+      { key: 'studlab', label: 'Study', type: 'text' },
+      { key: 'treat', label: 'Treatment', type: 'text' },
+      { key: 'treat2', label: 'Compared with', type: 'text' },
+      { key: 'est', label: 'Estimate', type: 'num' },
+      { key: 'lower', label: 'Lower 95% CI', type: 'num' },
+      { key: 'upper', label: 'Upper 95% CI', type: 'num' },
+    ],
+    sm: [['HR', 'Hazard ratio'], ['OR', 'Odds ratio'], ['RR', 'Risk ratio'], ['IRR', 'Incidence rate ratio'], ['MD', 'Mean difference'], ['SMD', 'Standardised mean difference'], ['RD', 'Risk difference']],
+    smDefault: 'HR',
+    example: {
+      title: 'Lung cancer with an EGFR mutation: survival without progression on targeted drugs',
+      labels: { xlab: 'Progression or death' },
+      ref: 'Chemotherapy', small: 'desirable',
+      source: ['Holleman et al., OncoTargets and Therapy 2019;12:1413-1421', 'https://doi.org/10.2147/OTT.S189438'],
+      // Table 2 of the paper. FLAURA is left out: its control group took either of two of these drugs.
+      rows: [
+        ['NEJ002 2010', 'Gefitinib', 'Chemotherapy', 0.3, 0.22, 0.41], ['WJTOG3405 2010', 'Gefitinib', 'Chemotherapy', 0.489, 0.336, 0.71],
+        ['IPASS 2011', 'Gefitinib', 'Chemotherapy', 0.48, 0.36, 0.64], ['First-SIGNAL 2012', 'Gefitinib', 'Chemotherapy', 0.544, 0.269, 1.1],
+        ['OPTIMAL 2011', 'Erlotinib', 'Chemotherapy', 0.16, 0.1, 0.26], ['EURTAC 2012', 'Erlotinib', 'Chemotherapy', 0.37, 0.25, 0.54],
+        ['ENSURE 2015', 'Erlotinib', 'Chemotherapy', 0.34, 0.22, 0.51], ['LUX-Lung 3 2013', 'Afatinib', 'Chemotherapy', 0.58, 0.43, 0.78],
+        ['LUX-Lung 6 2014', 'Afatinib', 'Chemotherapy', 0.28, 0.2, 0.39], ['LUX-Lung 7 2016', 'Afatinib', 'Gefitinib', 0.73, 0.57, 0.95],
+        ['CTONG0901 2017', 'Erlotinib', 'Gefitinib', 0.96, 0.69, 1.35], ['ARCHER 1050 2017', 'Dacomitinib', 'Gefitinib', 0.59, 0.47, 0.74],
+      ],
+    },
+  },
 };
 
 // Optional columns for the two-group and one-group data types: a subgroup (for subgroup
@@ -433,7 +465,7 @@ export const PLOT_DEFAULTS = {
   // Network meta-analysis: the plots of netmeta, or those of network.R ("colour"). net_n: people under each treatment, in both.
   net_look: 'meta', net_n: true, net_dashes: true, net_k: true, net_col_node: '#8c1c24', net_col_line: '#5b5e66', net_point: 1, net_line: 1, net_text: 1,
   // Its two forest plots take fonts, sizes and colours from the forest plot above, and have an axis of their own.
-  net_sort: 'best', net_col_k: false, net_pscore: false, net_xlim_lo: '', net_xlim_hi: '', net_at: '',
+  net_sort: 'best', net_col_k: false, net_pscore: false, net_xlim_lo: '', net_xlim_hi: '', net_at: '', net_fun_cex: 1.3, net_fun_legend: true,
   // Diagnostic accuracy: its forest plot, then its ROC plot. Fonts, sizes and the page colour are those of the forest plot above.
   dta_stacked: false, dta_counts: true, dta_estimates: true, dta_sort: 'entered', dta_percent: false,
   dta_col_square: '#1e293b', dta_col_study: '#1e293b', dta_col_pooled: '#8c1c24', dta_col_curve: '#1e293b',
@@ -1157,13 +1189,22 @@ function moreScript(scn, st, k) {
 
 // --- Network meta-analysis (netmeta) ------------------------------------------------
 // The treatments in table order, and the reference: the chosen one if it is in the data, else the first.
-export function netTreatments(rows) { return [...new Set(rows.map(r => String(r.treat ?? '').trim()).filter(Boolean))]; }
+export function netTreatments(rows) { return [...new Set(rows.flatMap(r => [r.treat, r.treat2]).map(x => String(x ?? '').trim()).filter(Boolean))]; }
 export function netRef(rows, st) { const T = netTreatments(rows); return T.includes(st.ref) ? st.ref : T[0] || ''; }
+// The treatments from the oldest or least active to the newest, for the funnel plot: the chosen order, or the reference and then the table's.
+export function netOrder(rows, st) { const T = netTreatments(rows), first = [...(Array.isArray(st.order) ? st.order : []), netRef(rows, st), ...T]; return [...new Set(first)].filter(x => T.includes(x)); }
 export function netCode(scn, st, rows) {
   const arm = scn === 'netbin' ? 'event = event, n = n' : 'n = n, mean = mean, sd = sd';
   const a = ['p', `reference.group = ${rStr(netRef(rows, st))}`, `common = ${st.common ? 'TRUE' : 'FALSE'}`, `random = ${st.random ? 'TRUE' : 'FALSE'}`];
   if (st.random) a.push(`method.tau = ${rStr(st.method_tau)}`);
   a.push(`small.values = ${rStr(st.small || 'desirable')}`);
+  if (scn === 'netgen') {
+    const rel = RATIO.has(st.sm), l = x => (rel ? `log(${x})` : x), several = new Set(rows.map(r => r.studlab)).size < rows.length;
+    a.splice(0, 1, 'TE = TE, seTE = seTE, treat1 = treat, treat2 = treat2', 'studlab = studlab', 'data = dat', `sm = ${rStr(st.sm)}`);
+    // Printed results are rounded, so those of a study with three groups never add up exactly. validate() stops real mistakes.
+    if (several) a.push('tol.multiarm = max(dat$seTE) / 2');
+    return `dat$TE <- ${l('dat$est')}\ndat$seTE <- (${l('dat$upper')} - ${l('dat$lower')}) / (2 * qnorm(0.975))\nnm <- netmeta(${a.join(',\n              ')})`;
+  }
   return `p <- pairwise(treat = treat, ${arm}, studlab = studlab, data = dat, sm = ${rStr(st.sm)})\nnm <- netmeta(${a.join(', ')})`;
 }
 // The network plots in colour (tools/ggforest/network.R). An Arabic line that also holds Latin names or numbers starts with a mark
@@ -1219,10 +1260,11 @@ function netMetaArgs(st, left, leftlabs, more) {
 }
 const netModel = (st, W) => W?.[st.random ? 'random' : 'common'];
 export function netgraphCode(st, rows = []) {
+  const sized = st?.scn !== 'netgen';   // nobody types the number of people beside a ratio
   const d = PLOT_DEFAULTS, pg = pageOf(st?.plot), p = onTheme({ ...d, ...st?.plot }, pg), x = (k, n) => +(n * p[k]).toFixed(2);
-  if (netColour(p)) return netColourCode('network_graph', p, [...(p.net_n ? ['n = TRUE'] : []), ...(p.net_dashes ? [] : ['indirect = FALSE']), ...(p.net_k ? [] : ['studies = FALSE']), ...[['net_point', 'circle'], ['net_line', 'line'], ['net_text', 'text']].filter(([k]) => +p[k] !== 1).map(([k, a]) => `${a} = ${+p[k]}`)]);
+  if (netColour(p)) return netColourCode('network_graph', p, [...(p.net_n && sized ? ['n = TRUE'] : []), ...(p.net_dashes ? [] : ['indirect = FALSE']), ...(p.net_k ? [] : ['studies = FALSE']), ...[['net_point', 'circle'], ['net_line', 'line'], ['net_text', 'text']].filter(([k]) => +p[k] !== 1).map(([k, a]) => `${a} = ${+p[k]}`)]);
   // Room beside the graph for long treatment names, and the study counts away from the middle, where lines cross.
-  const longest = Math.max(0, ...netTreatments(rows).map(t => t.length)) * p.net_text, room = `scale = ${Math.min(1.6, 1.1 + 0.02 * Math.max(0, longest - 8)).toFixed(2)}${p.net_k ? ', pos.number.of.studies = 0.42' : ''}${p.net_n ? ', labels = paste0(nm$trts, "\\n(n = ", nm$n.trts, ")")' : ''}`;
+  const longest = Math.max(0, ...netTreatments(rows).map(t => t.length)) * p.net_text, room = `scale = ${Math.min(1.6, 1.1 + 0.02 * Math.max(0, longest - 8)).toFixed(2)}${p.net_k ? ', pos.number.of.studies = 0.42' : ''}${p.net_n && sized ? ', labels = paste0(nm$trts, "\\n(n = ", nm$n.trts, ")")' : ''}`;
   const a = ['nm', 'thickness = "number.of.studies"', `lwd.max = ${x('net_line', 6)}`, `number.of.studies = ${p.net_k ? 'TRUE' : 'FALSE'}`, 'points = TRUE', `cex.points = ${x('net_point', 4)}`, `col.points = ${rStr(p.net_col_node)}`, `col = ${rStr(p.net_col_line)}`];
   if (pg && p.net_k) a.push(`col.number.of.studies = ${rStr(pg.paper)}`, `bg.number.of.studies = ${rStr(pg.ink)}`);
   const graph = `netgraph(${[...a, 'multiarm = FALSE', 'plastic = FALSE', `cex = ${x('net_text', 1.1)}`, ...(p.net_k ? [`cex.number.of.studies = ${x('net_text', 1.1)}`] : []), 'offset = 0.04', room].join(', ')})`;
@@ -1247,6 +1289,34 @@ export function netsplitForestCode(st) {
   for (const [k, arg] of [['col_diamond', 'col.diamond'], ['col_diamond_lines', 'col.diamond.lines']]) if (p.layout !== 'meta' || p[k] !== d[k]) a.push(`${arg} = ${rStr(p[k])}`);
   return onPage(p, `forest(${a.join(', ')})`);
 }
+// The ranking as bars, the best on top, and each comparison's studies around the average of that comparison (Chaimani, Salanti 2012).
+const NET_AXES = {
+  en: ['P-score (0: worst, 1: best)', '%s, centred at the average of its comparison', 'Standard error'],
+  tr: ['P-skoru (0: en kötü, 1: en iyi)', '%s, kendi karşılaştırmasının ortalamasına göre', 'Standart hata'],
+  ar: ['\u202bدرجة P (الأسوأ 0، الأفضل 1)', '\u202b%s بالنسبة إلى متوسط المقارنة نفسها', 'الخطأ المعياري'],
+};
+const NET_HUES = [['#1d4ed8', '#d97706', '#059669', '#c026d3', '#b91c1c', '#0891b2', '#65a30d', '#7c3aed'], ['#5b8def', '#d98a1f', '#1fa37a', '#c65bd0', '#e5605f', '#1f9fbd', '#7fa82f', '#9a7bf0']];
+const netPlot = st => { const d = PLOT_DEFAULTS, pg = pageOf(st.plot); return [onTheme({ ...d, ...st.plot }, pg), pg, NET_AXES[st.plot.plot_lang] || NET_AXES.en]; };
+const withFont = (p, code) => (p.font === 'sans' ? '' : `par(family = ${rStr(p.font)})\n`) + basePage(p, code);
+export const rankHeight = rows => +(1.1 + 0.36 * netTreatments(rows).length).toFixed(1);
+export function netRankCode(st, rows = []) {
+  const [p, pg, W] = netPlot(st), longest = Math.max(4, ...netTreatments(rows).map(x => x.length)), x = +(p.fontsize / 10).toFixed(2), of = st.random ? 'random' : 'common';
+  const fill = netColour(p) ? `network_look(nm, ${rStr(pg?.paper || '#ffffff')}, ${rStr(pg?.ink || '#1e293b')}, ${rStr(pg?.mute || '#475569')}, ${rStr(p.font)}, list())$col[names(rank)]` : rStr(p.net_col_node);
+  return `rank <- sort(netrank(nm)$ranking.${of})\n` + withFont(p, `par(mar = c(4.2, ${+(1.2 + 0.5 * x * Math.min(longest, 44)).toFixed(1)}, 0.6, 3), las = 1)\nbars <- barplot(rank, horiz = TRUE, xlim = c(0, 1), border = NA, col = ${fill}, cex.names = ${x}, xlab = ${inR(rStr(W[0]))})\ntext(rank, bars, sprintf("%.${+p.digits}f", rank), pos = 4, cex = ${x}, xpd = NA)`);
+}
+// The names of the comparisons stand under the plot: beside the points they would cover some. Two columns if they fit.
+const netFunnelKey = (st, rows) => {
+  const by = new Map(); if (st.plot.net_fun_legend) for (const r of rows) by.set(r.studlab, [...(by.get(r.studlab) || []), ...(r.treat2 ? [r.treat, r.treat2] : [r.treat])]);
+  const names = [...new Set([...by.values()].flatMap(T => T.flatMap((a, i) => T.slice(i + 1).filter(b => b !== a).map(b => [a, b].sort().join(':')))))], cols = Math.max(0, ...names.map(x => x.length)) > 42 ? 1 : 2;
+  return { cols, lines: Math.ceil(names.length / cols) };
+};
+export const netFunnelHeight = (st, rows) => +(5.5 + 0.2 * netFunnelKey(st, rows).lines).toFixed(1);
+export function netFunnelCode(st, rows = []) {
+  const [p, pg, W] = netPlot(st), dark = pg && parseInt(pg.paper.slice(1, 3), 16) < 110, key = netFunnelKey(st, rows);
+  const a = ['nm', `order = ${rVec(netOrder(rows, st))}`, 'pch = rep_len(c(16, 17, 15, 18), pairs)', `col = rep_len(${rVec(NET_HUES[dark ? 1 : 0])}, pairs)`, `cex = ${+p.net_fun_cex}`, inR(`xlab = ${rStr(W[1].replace('%s', st.sm))}, ylab = ${rStr(W[2])}`), 'legend = FALSE', ...(pg ? funnelLines(pg) : [])];
+  return 'pairs <- sum(nm$A.matrix > 0) / 2   # the comparisons that were studied directly\n' + withFont(p, `par(mar = c(${+(5 + key.lines).toFixed(1)}, 4.2, 0.8, 0.8))\nf <- funnel(${a.join(', ')})`) +
+    (key.lines ? `\nkey <- unique(f[, c("comparison", "pch", "col")])\nlegend(grconvertX(0.5, "ndc"), grconvertY(0.01, "ndc"), key$comparison, pch = key$pch, col = key$col, ncol = ${key.cols}, xjust = 0.5, yjust = 0, bty = "n", cex = 0.9, xpd = NA)` : '');
+}
 // Once a boundary is crossed, plot() heads the graph with the final estimate beside the interval of another one, the
 // median unbiased estimate from that moment (print() gives the pair). Without it, the heading keeps the final interval.
 const TSA_HEADING = 'tsa$results$seq_inf[c("median_unbiased", "median_unbiased_z")] <- NULL';
@@ -1269,9 +1339,9 @@ export function tsaPlotCode(st) {
   return `${TSA_HEADING}\np.tsa <- plot(tsa)\ny.axis <- p.tsa$scales$get_scales("y"); y.axis$name <- "Cumulative Z-score"   # RTSA writes Cummulative\n${TSA_AXIS(x)}${lwd}${add.length ? `p.tsa <- p.tsa + ${add.join(' +\n  ')}\n` : ''}` + onPage(p, 'print(p.tsa)', p.tsa_col_bound, cols.map(k => p[k]));
 }
 const NET_TXT = {
-  en: ['Network meta-analysis script written by Pooled on {date}', '{name}: netmeta(){ver}', 'Run it in R or RStudio to get the same results and plots.', 'once', 'Arm-level data to one row per comparison, then the network model', 'Network graph: line width is the number of studies', 'Forest plot against the reference, best P-score first', 'League table of every pair of treatments', 'Ranking by P-score', 'Consistency: direct against indirect evidence, and the design-by-treatment decomposition'],
-  tr: ['Pooled tarafından {date} tarihinde yazılan ağ meta-analizi betiği', '{name}: netmeta(){ver}', 'Aynı sonuçları ve grafikleri almak için R veya RStudio’da çalıştırın.', 'bir kez', 'Kol düzeyindeki veriler karşılaştırma başına bir satıra, ardından ağ modeli', 'Ağ grafiği: çizgi kalınlığı çalışma sayısıdır', 'Referansa karşı orman grafiği, en yüksek P-skoru önce', 'Her tedavi çiftinin lig tablosu', 'P-skoruna göre sıralama', 'Tutarlılık: doğrudan ve dolaylı kanıt, tasarım-tedavi ayrıştırması'],
-  ar: ['نص تحليل تلوي شبكي كتبه Pooled بتاريخ {date}', '{name}: الدالة netmeta(){ver}', 'شغّله في R أو RStudio للحصول على النتائج والرسوم نفسها.', 'مرة واحدة', 'بيانات الأذرع إلى صف لكل مقارنة، ثم نموذج الشبكة', 'مخطط الشبكة: عرض الخط هو عدد الدراسات', 'مخطط الغابة مقابل العلاج المرجعي، الأعلى في درجة P أولًا', 'جدول الدوري لكل زوج من العلاجات', 'الترتيب حسب درجة P', 'الاتساق: الدليل المباشر مقابل غير المباشر، وتفكيك التصميم والعلاج'],
+  en: ['Network meta-analysis script written by Pooled on {date}', '{name}: netmeta(){ver}', 'Run it in R or RStudio to get the same results and plots.', 'once', 'Arm-level data to one row per comparison, then the network model', 'Network graph: line width is the number of studies', 'Forest plot against the reference, best P-score first', 'League table of every pair of treatments', 'Ranking by P-score', 'Consistency: direct against indirect evidence, and the design-by-treatment decomposition', 'Estimates and standard errors on the scale of the analysis, then the network model', 'Comparison-adjusted funnel plot, with the treatments in your order, and Egger’s test (10 studies or more)'],
+  tr: ['Pooled tarafından {date} tarihinde yazılan ağ meta-analizi betiği', '{name}: netmeta(){ver}', 'Aynı sonuçları ve grafikleri almak için R veya RStudio’da çalıştırın.', 'bir kez', 'Kol düzeyindeki veriler karşılaştırma başına bir satıra, ardından ağ modeli', 'Ağ grafiği: çizgi kalınlığı çalışma sayısıdır', 'Referansa karşı orman grafiği, en yüksek P-skoru önce', 'Her tedavi çiftinin lig tablosu', 'P-skoruna göre sıralama', 'Tutarlılık: doğrudan ve dolaylı kanıt, tasarım-tedavi ayrıştırması', 'Analiz ölçeğinde tahminler ve standart hatalar, ardından ağ modeli', 'Karşılaştırmaya göre düzeltilmiş huni grafiği (tedaviler sizin sıranızla) ve Egger testi (en az 10 çalışma)'],
+  ar: ['نص تحليل تلوي شبكي كتبه Pooled بتاريخ {date}', '{name}: الدالة netmeta(){ver}', 'شغّله في R أو RStudio للحصول على النتائج والرسوم نفسها.', 'مرة واحدة', 'بيانات الأذرع إلى صف لكل مقارنة، ثم نموذج الشبكة', 'مخطط الشبكة: عرض الخط هو عدد الدراسات', 'مخطط الغابة مقابل العلاج المرجعي، الأعلى في درجة P أولًا', 'جدول الدوري لكل زوج من العلاجات', 'الترتيب حسب درجة P', 'الاتساق: الدليل المباشر مقابل غير المباشر، وتفكيك التصميم والعلاج', 'التقديرات والأخطاء المعيارية على مقياس التحليل، ثم نموذج الشبكة', 'مخطط القمع المعدّل حسب المقارنة، بترتيبك للعلاجات، واختبار Egger (10 دراسات أو أكثر)'],
 };
 function netScript(scn, rows, st, versions) {
   const S = SCENARIOS[scn], lang = st.plot?.plot_lang;
@@ -1279,7 +1349,7 @@ function netScript(scn, rows, st, versions) {
   const today = new Date();
   const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   const c = (i, v = {}) => '# ' + L[i].replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m);
-  const name = { tr: { netbin: 'Ağ, olaylar', netcont: 'Ağ, ortalamalar' }, ar: { netbin: 'شبكة، أحداث', netcont: 'شبكة، متوسطات' } }[lang]?.[scn] || S.name;
+  const name = { tr: { netbin: 'Ağ, olaylar', netcont: 'Ağ, ortalamalar', netgen: 'Ağ, oranlar' }, ar: { netbin: 'شبكة، أحداث', netcont: 'شبكة، متوسطات', netgen: 'شبكة، نِسب' } }[lang]?.[scn] || S.name;
   return [
     c(0, { date }),
     c(1, { name, ver: versions ? ` (${versions.netmeta ? `netmeta ${versions.netmeta}, ` : ''}meta ${versions.meta}, ${versions.R})` : '' }),
@@ -1287,14 +1357,15 @@ function netScript(scn, rows, st, versions) {
     `# install.packages("netmeta")   ${c(3)}`,
     'library(netmeta)', KEEP_META8, '', ...(netModern(st.plot) ? [NETWORK, ''] : pageOf(st.plot) ? [ON_PAGE, ''] : []),
     dataFrameCode(scn, rows, st), '',
-    c(4),
+    c(scn === 'netgen' ? 10 : 4),
     netCode(scn, st, rows),
     'summary(nm)', '',
     c(5), netgraphCode(st, rows), '',
     c(6), netForestCode(st), '',
     c(7), 'netleague(nm, digits = 2)', '',
-    c(8), 'netrank(nm)', '',
+    c(8), 'netrank(nm)', netRankCode(st, rows), '',
     c(9), 'netsplit(nm)', netsplitForestCode(st), 'decomp.design(nm)', '',
+    c(11), netFunnelCode(st, rows), 'if (nm$k >= 10) metabias(metagen(f$TE.adj, f$seTE, method.tau = "DL"), method.bias = "Egger")', '',
   ].join('\n');
 }
 
@@ -1374,7 +1445,7 @@ export function defaultsFor(scn) {
     use_sub: false, use_cov: false, use_cov2: false, reg_sub: false, tau_common: false, tsa: { ...TSA_DEFAULTS },
     ...(scn === 'binary' ? { zero: 'half', allstudies: false, acr: '' } : {}), ...(scn === 'continuous' ? { smd: 'Hedges' } : {}), ...(scn === 'generic' ? { input: 'ci' } : {}),
     ...(S.sm.some(([k]) => scaled(k)) ? { per: 1000 } : {}),
-    ...(S.network ? { ref: '', small: 'desirable', prediction: false } : {}),
+    ...(S.network ? { ref: '', small: 'desirable', order: [], prediction: false } : {}),
     ...(S.dta ? { level: 95, prev: '', prediction: false } : {}),
   };
 }

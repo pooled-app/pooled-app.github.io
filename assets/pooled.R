@@ -392,3 +392,13 @@ pooled_dta <- function(fit, people) {
     people = as.list(lapply(people, I)), studies = list(studlab = as.character(d$studlab), sens = side(fit$sens, d$tp + d$fn), spec = side(fit$spec, d$tn + d$fp)),
     version = as.character(utils::packageVersion("lme4")))
 }
+
+# Egger's test on the comparison-adjusted funnel plot, as funnel() of netmeta does it. order: from the oldest treatment to the newest.
+pooled_net_bias <- function(nm, order) {
+  if (nm$k < 10) return(list(ran = FALSE, k = nm$k))
+  grDevices::pdf(NULL); on.exit(grDevices::dev.off())
+  f <- funnel(nm, order = order, legend = FALSE); many <- table(f$comparison)
+  b <- metabias(metagen(f$TE.adj, f$seTE, method.tau = "DL"), method.bias = "Egger")
+  list(ran = TRUE, k = nm$k, m = nrow(f), alone = sum(many == 1), stat = .pooled_num(b$statistic), p = .pooled_num(b$pval),
+       bias = .pooled_num(b$estimate[1]), se_bias = .pooled_num(b$estimate[2]), df = .pooled_num(b$df))
+}

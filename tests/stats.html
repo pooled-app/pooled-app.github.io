@@ -147,6 +147,11 @@ await step('an example is a table like any other', async () => {
   await load('?lang=en', '#stats/chi'); await paste('Exposure\tOutcome\nSmoker\tLow\nNon-smoker\tNormal\nSmoker\tNormal\nNon-smoker\tLow'); check('own data: the first column is the groups, and nothing of the example is left', [picked(), tags(), $('[data-look="title"]')?.value || ''], [['Outcome', 'Exposure', 'Non-smoker', 'Low'], [], '']);
   key('End', { ctrlKey: true }); key('ArrowDown'); key('Home'); type('Vaper'); key('Tab'); type('Low'); key('Enter'); await wait(30); check('a third group: both choices are still there', [[...$('[data-opt="second"]').options].map(o => o.text).sort(), $('[data-opt="second"]').value, $('[data-opt="event"]').value], [['Non-smoker', 'Smoker', 'Vaper'], 'Non-smoker', 'Low']);
 });
+await step('typed cell by cell: missing outcome first', async () => {
+  await load('?lang=en', '#stats/chi'); await until(() => $('.sh-head bdi')); $('.ws-switch [data-left="data"]').click(); $('[data-act="blank"]').click(); await wait(30);
+  for (const [i, row] of [['Smoker', 'Low'], ['Smoker', 'Normal'], ['Non-smoker', 'Normal'], ['Vaper', 'Low']].entries()) { for (const x of row) { type(x); key('Tab'); } key('Home'); $(`[data-r="${i + 1}"][data-c="0"]`).dispatchEvent(new W.PointerEvent('pointerdown', { pointerType: 'mouse', bubbles: true, cancelable: true, button: 0 })); await wait(20); }
+  check('the first column is the groups', picked().slice(0, 2), ['Col 2', 'Col 1']);
+});
 await step('rows and columns of the sheet', async () => {
   const cell = (r, c, o = {}) => $(`[data-r="${r}"][data-c="${c}"]`).dispatchEvent(new W.PointerEvent('pointerdown', { pointerType: 'mouse', bubbles: true, cancelable: true, button: 0, ...o }));
   await load('?lang=en'); await paste('Arm\tAge\nA\t1\nB\t2\nC\t3\nD\t4'); $('[data-out="1"]').click(); await wait(30); cell(0, 0); $('[data-act="cut"]').click(); await wait(30); check('a deleted row is gone, and the row left out is still the same person', [seen(0, 0), $('[data-out="0"]').ariaPressed, rows()], ['B', 'true', rows()]); check('counted', rows().startsWith('2 rows, 2 columns · Rows you left out: 1'), true); $('[data-act="undo"]').click(); await wait(30); check('undo brings it back', seen(0, 0), 'A');

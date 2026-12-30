@@ -471,6 +471,8 @@ export const PLOT_DEFAULTS = {
   dta_col_square: '#1e293b', dta_col_study: '#1e293b', dta_col_pooled: '#8c1c24', dta_col_curve: '#1e293b',
   dta_curve: true, dta_conf: true, dta_pred: 'auto', dta_names: false, dta_by_size: true, dta_chance: true, dta_reversed: false, dta_width: 13,
   dta_deeks_names: false, dta_deeks_line: true, dta_deeks_width: 13, dta_pre: '',
+  dta_summary: true, dta_spread: false, dta_weight: true, dta_gap: 1, dta_xlim_lo: '', dta_xlim_hi: '', dta_at: '',
+  dta_col_pred: '#8c1c24', dta_pch: 21, dta_grid: true, dta_key: true, dta_labsize: 1, dta_sens_lo: '', dta_spec_lo: '', dta_fagan_ci: true,
 };
 
 // Settings whose meta default depends on another setting. The sliders show these values, and a value
@@ -499,7 +501,7 @@ export function relayout(p, layout) {
 }
 // What a theme never touches: the data in the plots, your axis and your own R code. It changes only how they look.
 const DATA_KEYS = /^(funnel_|export_|loo_|cum_|tf_|bub_|bau_|gal_|lab_|tsa_|net_|dta_|plot_lang$|xlim|at$|ref$|sort$|extra$|digits|show_|test_overall$)/;
-export const dataOf = p => Object.fromEntries(Object.entries(p).filter(([k]) => /^(plot_lang$|xlim|at$|ref$|sort$|extra$|digits|show_|test_overall$|net_(?!look|col_[nl]|point|line|text)|dta_(?!col_|width))/.test(k)));
+export const dataOf = p => Object.fromEntries(Object.entries(p).filter(([k]) => /^(plot_lang$|xlim|at$|ref$|sort$|extra$|digits|show_|test_overall$|net_(?!look|col_[nl]|point|line|text)|dta_(?!col_|width|gap|pch|grid|key|labsize))/.test(k)));
 export function applyTheme(p, key) {
   const keep = Object.fromEntries(Object.entries(p).filter(([k]) => DATA_KEYS.test(k))), look = THEMES[key].plot || {};
   // Points take the colour of a theme that has one, and lose it again with the next theme: light points vanish on white.
@@ -520,6 +522,7 @@ export function fillMore(p, given) {
   const m = moreLook(p), old = pageOf(p) ? Object.keys(m) : ['tf_col', 'tf_col_fill', 'cum_font'];
   for (const k of old) if (!(k in given)) p[k] = m[k];
   if (!('tf_cex' in given)) p.tf_cex = p.funnel_cex;
+  if (!('dta_col_pred' in given)) p.dta_col_pred = p.dta_col_pooled;   // the prediction region had the colour of the summary
   return p;
 }
 // The settings that differ from the start, for a saved analysis or theme. Those that withAuto() would fill in are always named.
@@ -541,11 +544,16 @@ export const LOO_FROM_FOREST = {
 };
 
 // The same for the plots under More analyses: what a theme gives them.
+// Diagnostic accuracy has journal colours of its own: Cochrane draws these studies as blue squares. "Classic grey" is a choice
+// here, not the start, which is slate and dark red.
+const DTA_OWN = { RevMan5: { dta_col_square: '#2040c8' }, JAMA: { dta_col_square: '#00008b', dta_col_study: '#000000', dta_col_curve: '#000000', dta_col_pooled: '#2b6ca3', dta_col_pred: '#2b6ca3' } };
+const DTA_GREY = { dta_col_square: '#bebebe', dta_col_study: '#000000', dta_col_curve: '#000000', dta_col_pooled: '#808080', dta_col_pred: '#808080' };
+export const dtaTheme = (p, key) => ({ ...applyTheme(p, key === 'start' ? 'meta' : key), ...(key === 'meta' ? DTA_GREY : {}) });
 export const CUM_FROM_FOREST = Object.fromEntries(Object.entries(LOO_FROM_FOREST).map(([l, f]) => [l.replace('loo_', 'cum_'), f]));
 export function moreLook(p) {
   const pg = pageOf(p), d = PLOT_DEFAULTS, coloured = pg || p.col_diamond !== d.col_diamond;   // any theme but the plain one
   return {
-    ...Object.fromEntries([['dta_col_square', 'col_square'], ['dta_col_study', 'col_study'], ['dta_col_pooled', 'col_diamond'], ['dta_col_curve', 'col_study']].map(([k, f]) => [k, coloured ? p[f] : d[k]])),
+    ...Object.fromEntries([['dta_col_square', 'col_square'], ['dta_col_study', 'col_study'], ['dta_col_pooled', 'col_diamond'], ['dta_col_curve', 'col_study'], ['dta_col_pred', 'col_diamond']].map(([k, f]) => [k, coloured ? p[f] : d[k]])), ...(pg ? {} : DTA_OWN[p.layout]),
     ...Object.fromEntries(Object.entries(CUM_FROM_FOREST).map(([c, f]) => [c, p[f]])), tf_col: p.funnel_col, tf_col_fill: p.funnel_col,
     bub_col: pg ? p.col_diamond : d.bub_col, bub_col_line: pg ? pg.ink : d.bub_col_line,
     ...Object.fromEntries(['bau_col', 'gal_col', 'lab_col'].map(k => [k, pg ? p.col_diamond : d[k]])), lab_col_line: pg ? pg.ink : d.lab_col_line,
@@ -1381,33 +1389,55 @@ export function prevalences(text) {
 export const dtaCode = st => `fit <- dta_fit(dat${['full', 'separate'].includes(st.method) ? `, model = "${st.method}"` : ''}${levelOf(st) === 95 ? '' : `, level = ${levelOf(st) / 100}`})`;
 export const dtaPeopleCode = st => { const p = prevalences(st.prev); return `dta_people(fit${p?.length ? `, prevalence = c(${p.map(x => +(x / 100).toFixed(6)).join(', ')})` : ''})`; };
 const DTA_WORDS = {
-  tr: { study: 'Çalışma', sens: 'Duyarlılık', spec: 'Özgüllük', ci: '%{n} GA', summary: 'Özet', fpr: '1 − özgüllük', each: 'Her daire bir çalışmadır', point: 'Özet nokta', curve: 'Özet ROC eğrisi', conf: '%{n} güven bölgesi', pred: '%{n} tahmin bölgesi',
+  tr: { study: 'Çalışma', sens: 'Duyarlılık', spec: 'Özgüllük', ci: '%{n} GA', summary: 'Özet', fpr: '1 − özgüllük', each: 'Her daire bir çalışmadır', mark: 'Her nokta bir çalışmadır', spread: 'Çalışmalar arası varyans (τ², logit ölçeği): duyarlılık %s, özgüllük %s', cor: 'Duyarlılık ile özgüllük arasındaki korelasyon: %.2f', point: 'Özet nokta', curve: 'Özet ROC eğrisi', conf: '%{n} güven bölgesi', pred: '%{n} tahmin bölgesi',
     dor: 'Tanısal odds oranı', ess: '1 / √ etkin örneklem büyüklüğü', line: 'Regresyon doğrusu (Deeks)', before: 'Test öncesi olasılık', lr: 'Olabilirlik oranı', after: 'Test sonrası olasılık', pos: 'Pozitif sonuç', neg: 'Negatif sonuç' },
-  ar: { study: 'الدراسة', sens: 'الحساسية', spec: 'النوعية', ci: '\u202bفترة الثقة \u200e{n}%', summary: 'الملخص', fpr: '\u202b1 − النوعية', each: 'كل دائرة تمثل دراسة', point: 'نقطة الملخص', curve: '\u202bمنحنى ROC الملخِّص', conf: '\u202bمنطقة الثقة \u200e{n}%', pred: '\u202bمنطقة التنبؤ \u200e{n}%',
+  ar: { study: 'الدراسة', sens: 'الحساسية', spec: 'النوعية', ci: '\u202bفترة الثقة \u200e{n}%', summary: 'الملخص', fpr: '\u202b1 − النوعية', each: 'كل دائرة تمثل دراسة', mark: 'كل نقطة تمثل دراسة', spread: '\u202bالتباين بين الدراسات (τ²، مقياس لوجت): الحساسية \u200e%s، النوعية \u200e%s', cor: '\u202bالارتباط بين الحساسية والنوعية: \u200e%.2f', point: 'نقطة الملخص', curve: '\u202bمنحنى ROC الملخِّص', conf: '\u202bمنطقة الثقة \u200e{n}%', pred: '\u202bمنطقة التنبؤ \u200e{n}%',
     dor: 'نسبة الأرجحية التشخيصية', ess: '\u202b1 / √ حجم العينة الفعّال', line: 'خط الانحدار (ديكس)', before: 'الاحتمال قبل الاختبار', lr: 'نسبة الإمكان', after: 'الاحتمال بعد الاختبار', pos: 'نتيجة إيجابية', neg: 'نتيجة سلبية' },
 };
 // What both plots take from the settings: only what differs from the functions' own start is written.
 function dtaLook(fn, st, args) {
   const pg = pageOf(st.plot), p = onTheme(st.plot, pg), W = DTA_WORDS[p.plot_lang], a = ['fit', ...args, `size = ${+p.fontsize}`];
   if (p.font !== 'sans') a.push(`font = ${rStr(p.font)}`);
+  if (fn !== 'dta_fagan' && +p.fs_heading !== +p.fontsize) a.push(`head = ${+p.fs_heading}`);
   if (fn !== 'dta_fagan' && +p.squaresize !== 0.8) a.push(`square = ${+p.squaresize}`);
+  if (fn !== 'dta_forest' && !p.dta_key) a.push('key = FALSE');
+  if (['dta_roc', 'dta_deeks_plot'].includes(fn)) {
+    if (!p.dta_grid) a.push('grid = FALSE');
+    if ([22, 23, 24].includes(+p.dta_pch)) a.push(`pch = ${+p.dta_pch}`);
+    if (+p.dta_labsize !== 1) a.push(`label = ${+p.dta_labsize}`);
+  }
   if (+p.lwd !== 1) a.push(`line = ${+p.lwd}`);
   if (p.dta_percent && ['dta_roc', 'dta_forest'].includes(fn)) a.push('percent = TRUE');
   for (const k of ['study', 'pooled', ...({ dta_roc: ['curve'], dta_forest: ['square'] }[fn] || [])]) if (p[`dta_col_${k}`] !== PLOT_DEFAULTS[`dta_col_${k}`]) a.push(`col_${k} = ${rStr(p[`dta_col_${k}`])}`);
+  if (fn === 'dta_roc' && p.dta_col_pred !== p.dta_col_pooled) a.push(`col_pred = ${rStr(p.dta_col_pred)}`);
   if (pg) a.push(`paper = ${rStr(pg.paper)}, ink = ${rStr(pg.ink)}, mute = ${rStr(pg.mute)}`);
   if (W) a.push(`words = list(${Object.entries(W).map(([k, v]) => `${k} = ${rStr(v.replace('{n}', levelOf(st)))}`).join(', ')})`.replace(/[\u202b\u200e]/g, m => `\\u${m.charCodeAt(0).toString(16)}`));
   return `${fn}(${a.join(', ')})`;
 }
 const DTA_ORDER = { name: 'order(dat$studlab)', sens: 'order(-fit$sens[, 1])', spec: 'order(-fit$spec[, 1])' };
+// A place on an axis of sensitivity or specificity: 0.6, or 60 as a percentage. null: not one.
+export function dtaPlace(v) { const s = String(v ?? '').replace(/[%٪]/g, '').trim().replace(',', '.'), x = s === '' ? NaN : +s, y = x > 1 ? x / 100 : x; return y >= 0 && y <= 1 ? +y.toFixed(4) : null; }
+export function dtaAxis(p) {
+  const from = dtaPlace(p.dta_xlim_lo) ?? 0, to = dtaPlace(p.dta_xlim_hi) ?? 1, ok = from < to, at = String(p.dta_at ?? '').split(/[;\s]+/).flatMap(x => (/^0,\d+,?$/.test(x) ? [x.replace(/,$/, '')] : x.split(','))).filter(Boolean).map(dtaPlace).filter(x => x != null);
+  return { from: ok ? from : 0, to: ok ? to : 1, at: at.length > 1 ? at : null };
+}
 export function dtaForestCode(st) {
-  const p = st.plot, a = [];
+  const p = st.plot, a = [], ax = dtaAxis(p);
   if (DTA_ORDER[p.dta_sort]) a.push(`order = ${DTA_ORDER[p.dta_sort]}`);
   if (p.dta_stacked) a.push('stacked = TRUE');
+  if (['RevMan5', 'JAMA', 'ggplot'].includes(p.layout)) a.push(`layout = ${rStr(p.layout)}`);
   if (!p.dta_counts) a.push('counts = FALSE');
   if (!p.dta_estimates) a.push('estimates = FALSE');
+  if (!p.dta_summary) a.push('summary = FALSE');
+  if (p.dta_spread) a.push('spread = TRUE');
+  if (!p.dta_weight) a.push('weight = FALSE');
   if (+p.digits !== 2) a.push(`digits = ${+p.digits}`);
   if (+p.spacing !== 1) a.push(`spacing = ${+p.spacing}`);
   if (+p.plotwidth !== 6) a.push(`width = ${+p.plotwidth}`);
+  if (+p.dta_gap !== 1) a.push(`colgap = ${+p.dta_gap}`);
+  if (ax.from > 0) a.push(`from = ${ax.from}`);
+  if (ax.to < 1) a.push(`to = ${ax.to}`);
+  if (ax.at) a.push(`at = c(${ax.at.join(', ')})`);
   return dtaLook('dta_forest', st, a);
 }
 export function dtaRocCode(st) {
@@ -1415,6 +1445,7 @@ export function dtaRocCode(st) {
   for (const [k, on] of [['curve', true], ['conf', true], ['by_size', true], ['chance', true], ['names', false], ['reversed', false]]) if (Boolean(p[`dta_${k}`]) !== on) a.push(`${k} = ${on ? 'FALSE' : 'TRUE'}`);
   if (p.dta_pred !== 'auto') a.push(`pred = ${p.dta_pred === 'yes' ? 'TRUE' : 'FALSE'}`);
   if (+p.dta_width !== 13) a.push(`width = ${+p.dta_width}`);
+  for (const k of ['sens', 'spec']) { const x = dtaPlace(p[`dta_${k}_lo`]); if (x > 0 && x < 1) a.push(`from_${k} = ${x}`); }
   return dtaLook('dta_roc', st, a);
 }
 export function dtaDeeksCode(st) {
@@ -1426,7 +1457,7 @@ export function dtaDeeksCode(st) {
 }
 // The probability before the test, from 0 to 1: typed beside the nomogram, else the first one under Model. null: the median of the studies.
 export const dtaBefore = st => { const p = (prevalences(String(st.plot.dta_pre ?? '').replace(',', '.'))?.[0] ?? prevalences(st.prev)?.[0]); return p ? +(p / 100).toFixed(6) : null; };
-export const dtaFaganCode = st => { const p = dtaBefore(st); return dtaLook('dta_fagan', st, p ? [`before = ${p}`] : []); };
+export const dtaFaganCode = st => { const p = dtaBefore(st); return dtaLook('dta_fagan', st, [...(p ? [`before = ${p}`] : []), ...(st.plot.dta_fagan_ci ? [] : ['intervals = FALSE'])]); };
 const DTA_TXT = {
   en: ['Diagnostic accuracy meta-analysis script written by Pooled on {date}', 'Sensitivity and specificity of a test: glmer() from the lme4 package{ver}', 'Run it in R or RStudio to get the same results and plots.', 'once', 'The functions first: the model, what it means for people, and the two plots', 'TP: has the condition and tests positive. FP: does not have it but tests positive. FN: has it but tests negative. TN: does not have it and tests negative', 'Sensitivity and specificity pooled together', 'Of 1,000 people tested, by how common the condition is', 'Forest plot (to save it, open pdf("forest.pdf", width = 14, height = 8) first and run dev.off() after it)', 'ROC plot', 'Subgroups compared: likelihood ratio tests', 'Deeks’ test and its funnel plot', 'Fagan nomogram: from the probability before the test to the probability after it'],
   tr: ['Pooled tarafından {date} tarihinde yazılan tanı doğruluğu meta-analizi betiği', 'Bir testin duyarlılığı ve özgüllüğü: lme4 paketinden glmer(){ver}', 'Aynı sonuçları ve grafikleri almak için R veya RStudio’da çalıştırın.', 'bir kez', 'Önce fonksiyonlar: model, insanlar için anlamı ve iki grafik', 'TP: hastalığı var, test pozitif. FP: hastalığı yok, test pozitif. FN: hastalığı var, test negatif. TN: hastalığı yok, test negatif', 'Duyarlılık ve özgüllük birlikte birleştirilir', 'Test edilen 1.000 kişide, hastalığın görülme sıklığına göre', 'Orman grafiği (kaydetmek için önce pdf("forest.pdf", width = 14, height = 8) açın, ardından dev.off() çalıştırın)', 'ROC grafiği', 'Alt grupların karşılaştırılması: olabilirlik oranı testleri', 'Deeks testi ve huni grafiği', 'Fagan nomogramı: test öncesi olasılıktan test sonrası olasılığa'],

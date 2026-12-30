@@ -229,6 +229,15 @@ await step('networks', async () => {
   const dead = [['S1', 'A', 5, 50], ['S1', 'B', 8, 50], ['S2', 'B', 0, 50], ['S2', 'C', 0, 50], ['S3', 'C', 4, 50], ['S3', 'D', 6, 50]];
   await net(dead); check('a study with no events does not link, for odds ratios', note(/not connected.*\(A, B\).*\(C, D\)/), true); check('and it says that study is left out', note(/S2 has no events/), true);
   await net(dead, 'RD'); check('but it does for risk differences', note(/not connected/), false);
+  const gen = async rows => { await choose('netgen'); await paste(tsv(rows)); }, line = [['S1', 'A', 'B', 0.5, 0.35, 0.71], ['S2', 'B', 'C', 0.8, 0.6, 1.07]];
+  await gen(line); check('ratios: a chain of comparisons is ready', note(/2 studies, 2 comparisons and 3 treatments ready/), true);
+  await gen([['Trial', 'Treatment 1', 'Treatment 2', 'HR', 'LCI', 'UCI'], ...line]); check('ratios: column names are recognised', [grid()[0], note(/2 comparisons and 3 treatments ready/)], [['S1', 'A', 'B', '0.5', '0.35', '0.71'], true]);
+  await gen([...line, ['S3', 'D', 'E', 0.8, 0.6, 1.07]]); check('ratios: groups that do not connect are named', note(/not connected.*\(A, B, C\).*\(D, E\)/), true);
+  await gen([...line, ['S3', 'A', 'A', 0.8, 0.6, 1.07]]); check('ratios: a treatment against itself', note(/cannot be compared with itself/), true);
+  await gen([...line, ['S1', 'B', 'A', 2, 1.41, 2.86]]); check('ratios: a pair twice, also the other way round', note(/S1: the same two treatments are compared twice/), true);
+  await gen([...line, ['S1', 'A', 'C', 0.4, 0.28, 0.57]]); check('ratios: three groups need three rows', note(/S1 has 3 treatments.*3 rows. The table has 2/), true);
+  await gen([...line, ['S1', 'A', 'C', 0.4, 0.28, 0.57], ['S1', 'B', 'C', 0.8, 0.56, 1.14]]); check('ratios: three rows that add up, one the other way round or not', note(/3 treatments ready/), true);
+  await gen([...line, ['S1', 'C', 'A', 0.4, 0.28, 0.57], ['S1', 'B', 'C', 0.8, 0.56, 1.14]]); check('ratios: the wrong way round is found', note(/S1: the results of its pairs do not fit together/), true);
 });
 await step('translations', async () => {
   const src = await (await fetch('../assets/app.js', { cache: 'no-store' })).text();
@@ -651,6 +660,27 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     D.querySelector('#custom [data-net-look]').click(); check('Colourful is marked', pressed(), 'Colourful'); D.querySelector('#custom [data-theme-k="jama"]').click(); check('a theme leaves Colourful', pressed(), 'JAMA journal style');
     await tab('code'); check('the R script follows', !!await until(() => /layout = "JAMA"/.test($('p-code').textContent)), true); await tab('forest'); D.querySelector('#custom [data-theme-k="meta"]').click();
     await choose('binary', 'RR'); check('back on the ordinary forest plot, with its own settings', [$('custom').closest('[role="tabpanel"]')?.id, !!D.querySelector('#custom [data-net-look]')], ['p-forest', false]);
+  });
+  if (new URLSearchParams(location.search).has('net')) await step('networks: ratios from papers', async () => {
+    await N.ensurePackages(['netmeta']);
+    const run = async (rows, over) => { const st = setup('netgen', over), T = table('netgen', rows), v = await N.results(`{ ${S.dataFrameCode('netgen', T, st)}; ${S.netCode('netgen', st, T)}; nm <<- nm; dat <<- dat; pooled_net(nm) }`); if (!v.ok) throw new Error(v.error); return v.value; };
+    const E = S.SCENARIOS.netgen.example, f = await run(E.rows, { sm: 'HR', ref: 'Chemotherapy', common: true, random: false }), of = (f, k) => { const i = f.vs_ref.treat.indexOf(k); return [f.vs_ref.est[i], f.vs_ref.lower[i], f.vs_ref.upper[i]]; };
+    // Table 3 of the paper, a Bayesian common-effect network. Erlotinib is not compared: FLAURA counted towards it there.
+    for (const [k, want] of [['Gefitinib', [0.43, 0.37, 0.49]], ['Afatinib', [0.37, 0.31, 0.44]], ['Dacomitinib', [0.25, 0.19, 0.33]]]) of(f, k).forEach((x, i) => near(`as published: ${k}, ${['estimate', 'lower', 'upper'][i]}`, x, want[i], 0.0101));
+    // The funnel plot test, by hand: each study minus the direct result of its pair, then a regression on the precision.
+    const order = ['Chemotherapy', 'Gefitinib', 'Erlotinib', 'Afatinib', 'Dacomitinib'], g = await run(E.rows, { sm: 'HR', ref: 'Chemotherapy' }), c = `c(${order.map(x => `"${x}"`).join(', ')})`;
+    const [mine, hand] = [await R(`pooled_net_bias(nm, ${c})`), await R(`{ a <- match(nm$treat1, ${c}) < match(nm$treat2, ${c}); y <- (nm$TE - nm$TE.direct.random[cbind(nm$treat1, nm$treat2)]) * ifelse(a, 1, -1); s <- summary(lm(I(y / nm$seTE) ~ I(1 / nm$seTE)))$coefficients; list(b = s[1, 1], p = s[1, 4]) }`)];
+    near('funnel plot test: bias', mine.bias, hand.b, 1e-6); near('funnel plot test: p', mine.p, hand.p, 1e-6); check('and pairs with one study', [mine.k, mine.alone], [12, 3]);
+    // Senn 2013, distributed with netmeta: 26 studies, one with three groups. Rounded as a paper prints them, the results stay.
+    const senn = await R('{ data(Senn2013, package = "netmeta"); d <- Senn2013; lapply(seq_len(nrow(d)), function(i) list(d$studlab[i], d$treat1[i], d$treat2[i], round(d$TE[i], 2), round(d$TE[i] - 1.959964 * d$seTE[i], 2), round(d$TE[i] + 1.959964 * d$seTE[i], 2))) }');
+    const h = await run(senn.map(r => r.flat()), { sm: 'MD', ref: 'plac', common: true, random: false }), k = await R('{ x <- netmeta(TE, seTE, treat1, treat2, studlab, data = Senn2013, sm = "MD", reference.group = "plac", tol.multiarm = 0.05); as.list(x$TE.common[, "plac"]) }');
+    for (const x of h.vs_ref.treat) near(`Senn: ${x}`, of(h, x)[0], [k[x]].flat()[0], 0.02);
+    const st = { ...setup('netgen', { sm: 'HR', ref: 'Chemotherapy' }), scn: 'netgen' }, code = S.fullScript('netgen', table('netgen', E.rows), st, null), ran = await N.results(`{ grDevices::pdf(NULL); on.exit(grDevices::dev.off()); utils::capture.output(eval(parse(text = ${JSON.stringify(code)}), envir = new.env())); TRUE }`); check('the exported script runs', ran.ok ? '' : ran.error, '');
+    await tab('summary'); await choose('netgen'); $('b-example').click(); await until(() => /Dacomitinib/.test(D.querySelector('#p-summary .net-best')?.textContent)); check('on the screen: Dacomitinib first', true, true);
+    await tab('netfunnel'); await until(() => D.querySelector('#netfunnel-host svg') && D.querySelector('#netfunnel-text p'), 60000); const names = () => [...D.querySelectorAll('#netfunnel-order li > span')].map(x => x.textContent.replace(/[\u2066-\u2069]/g, ''));
+    check('the reference is first in the order', names()[0], 'Chemotherapy'); D.querySelector('[data-order="0"][data-by="1"]').click(); check('a button moves a treatment', names().slice(0, 2), ['Gefitinib', 'Chemotherapy']); check('without making the results old', /Press Run/.test($('status')?.textContent || ''), false);
+    await tab('code'); check('and the script follows', !!await until(() => /order = c\("Gefitinib", "Chemotherapy"/.test($('p-code').textContent)), true);
+    await tab('league'); check('the ranking is drawn', !!await until(() => /0\.87/.test(D.querySelector('#rank-host svg')?.textContent), 60000), true); await choose('binary', 'RR');
   });
   // The page keeps answers that netmeta asks for again and again: every number must stay what netmeta gives by itself.
   if (new URLSearchParams(location.search).has('net')) for (const [scn, over] of [['netbin', { sm: 'OR' }], ['netcont', { sm: 'MD', method_tau: 'DL', common: true }]]) await step(`networks: the quick way gives the same, ${scn}`, async () => {

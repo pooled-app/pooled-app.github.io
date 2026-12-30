@@ -167,7 +167,7 @@ translateHome();
   <div class="band kinds">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Eleven kinds of data, from two-arm trials to whole networks</h2>
+        <h2>Twelve kinds of data, from two-arm trials to whole networks</h2>
         <p>Pick what your studies report and start with an empty table. Or take the tour: it walks you through the analysis on published data, and puts your own data back when it ends.</p>
       </div>
       <ul class="kind-list" id="kind-list"></ul>
@@ -344,6 +344,7 @@ translateHome();
         <button role="tab" type="button" id="t-netgraph" aria-controls="p-netgraph" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.4"/><circle cx="18" cy="7" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8.4 7h7.2M7.2 9.1l3.6 6.8M16.8 9.1l-3.6 6.8"/></svg>Network graph</button>
         <button role="tab" type="button" id="t-league" aria-controls="p-league" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg>League table</button>
         <button role="tab" type="button" id="t-split" aria-controls="p-split" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5l3-6 3 12 3-6h2"/></svg>Consistency</button>
+        <button role="tab" type="button" id="t-netfunnel" aria-controls="p-netfunnel" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L4 20h16z"/><path d="M12 4v16"/></svg>Funnel plot</button>
         <button role="tab" type="button" id="t-roc" aria-controls="p-roc" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M4 20C5 10 10 6 20 5"/><circle cx="9" cy="10" r="1.6"/></svg>ROC plot</button>
         <button role="tab" type="button" id="t-code" aria-controls="p-code" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>R script</button>
         <button role="tab" type="button" id="t-export" aria-controls="p-export" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button>
@@ -422,6 +423,9 @@ translateHome();
         <p class="note-links"><a data-note="nma" href="#learn/nma" data-no-i18n></a></p>
         <div class="scroll"><table class="league" id="league-table"></table></div>
         <div id="league-text" data-no-i18n></div>
+        <h3 class="sub-h">Ranking</h3>
+        <figure class="plate result-plate"><div class="plot-host" id="rank-host"></div></figure>
+        <p class="hint">The bars use the theme and colours of the Network graph.</p>
       </div>
       <div role="tabpanel" id="p-split" aria-labelledby="t-split" class="panel" hidden>
         <div id="split-read" class="readout"></div>
@@ -432,6 +436,21 @@ translateHome();
           <div class="plot-col">
             <figure class="plate result-plate"><div class="plot-host" id="split-host"></div></figure>
             <div id="split-text" data-no-i18n></div>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-netfunnel" aria-labelledby="t-netfunnel" class="panel" hidden>
+        <p class="readout">Each point is one study, placed around the average of the two treatments it compared. If the points spread evenly on both sides, small and large studies agree.</p>
+        <p class="note-links"><a data-note="funnel" href="#learn/funnel" data-no-i18n></a></p>
+        <details class="fold" open><summary>Order of the treatments</summary>
+          <p class="hint">Put the oldest or least active treatment first and the newest last, before you look at the plot. Each study then compares the older treatment with the newer one, so an effect that favours new treatments shows on one side.</p>
+          <ol class="order" id="netfunnel-order" data-no-i18n></ol>
+        </details>
+        <div class="plot-bench">
+          <div class="plot-col">
+            <div class="egger" id="netfunnel-egger" data-no-i18n></div>
+            <figure class="plate result-plate"><div class="plot-host" id="netfunnel-host"></div></figure>
+            <div id="netfunnel-text" data-no-i18n></div>
           </div>
         </div>
       </div>

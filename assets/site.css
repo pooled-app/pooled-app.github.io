@@ -926,6 +926,12 @@ table.league td.up{color:var(--mute)}
 .data tr.warn-row td{background:var(--acc-soft)}
 .data tr.warn-row td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
 .net-only[hidden],.extra-sub[hidden],.extra-cov[hidden]{display:none}
+.result-plate:has(>#rank-host){max-width:760px}
+.order{list-style:none;counter-reset:o;margin:0 0 14px;padding:0;max-width:420px}
+.order li{counter-increment:o;display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--rule)}
+.order li::before{content:counter(o);color:var(--mute);min-width:22px}
+.order li>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.order svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
 
 /* ---------------------------------------------------------------- guided tours */
 .empty-hint{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0 4px;padding:14px 16px;border:1px dashed var(--rule);border-radius:var(--r);background:var(--paper)}

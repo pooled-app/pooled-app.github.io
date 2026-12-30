@@ -46,6 +46,7 @@ const DATA = {
   inc: 'One row per study: the events and the time at risk, such as person-years, in each arm.',
   netbin: 'One row per arm, not per study: each study has a row for every treatment it compared, with events and totals.',
   netcont: 'One row per arm, not per study: each study has a row for every treatment it compared, with mean, SD and N.',
+  netgen: 'One row per comparison: the treatment, what it was compared with, and the ratio with its 95% confidence interval, as the paper reports them.',
   dta: 'One row per study: people with the condition whom the test found (TP) or missed (FN), and people without it whom it alarmed (FP) or cleared (TN).',
 };
 function kindTour(k) {
@@ -200,6 +201,7 @@ const TOOLS = {
       { el: '#league-table', tab: 'league', wait: () => $('#league-table td'), cap: 'The league table compares every pair. Results from the whole network are below the diagonal, and those from direct studies only are above it.' },
       { el: '#split-read', tab: 'split', wait: () => $('#split-read')?.textContent.trim(), cap: 'Consistency compares direct with indirect evidence. If they disagree, look for the reason before you trust the ranking.' },
       { el: '#split-table', tab: 'split', wait: () => $('#split-table td'), cap: 'Each row is one pair of treatments. These tests have little power, so a high p value does not prove that the two agree.' },
+      { el: '#p-netfunnel .plate', tab: 'netfunnel', wait: drawn('netfunnel-host'), cap: 'The funnel plot asks if small studies give different results. Put the treatments in order first, from the oldest to the newest.' },
     ],
   },
   accuracy: {

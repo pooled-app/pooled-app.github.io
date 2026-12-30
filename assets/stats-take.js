@@ -43,8 +43,11 @@ export function initSend({ host, t, send }) {
 // One Word file. l: [{ name, uses, words (what words() gave), png, w, h }].
 export async function toWord(l, { t, lang, today }) {
   const { wordKit } = await import('./report.js'), { para, lines, picture, pack } = wordKit({ lang, t }), WIDTH = 9900, P = (s, ...x) => para(bare(s), ...x);
-  // Each column as wide as its longest text asks for, within reason.
-  const table = x => { const cells = [x.head, ...x.rows].map(r => r.map(bare)), want = x.head.map((_, j) => Math.min(j ? 26 : 38, Math.max(5, ...cells.map(r => r[j].length)))), sum = want.reduce((a, b) => a + b, 0), cols = cells[0].map((h, j) => [h, Math.floor(want[j] / sum * Math.min(WIDTH, sum * 150))]); return [P(x.title, 'Heading2'), lines(cols, cells.slice(1)), x.foot ? P(x.foot, 'Note') : para('')]; };
+  // Each column as wide as its longest text asks for. If they do not fit on the page, the widest give way first, so that no number breaks over two lines.
+  const table = x => {
+    const cells = [x.head, ...x.rows].map(r => r.map(bare)), need = x.head.map((_, j) => 230 + (j ? 110 : 130) * Math.min(j ? 34 : 44, Math.max(j ? 4 : 6, ...cells.map(r => r[j].length)))); let cap = WIDTH; while (need.reduce((n, w) => n + Math.min(w, cap), 0) > WIDTH) cap -= 50;
+    return [P(x.title, 'Heading2'), lines(cells[0].map((h, j) => [h, Math.min(need[j], cap)]), cells.slice(1)), x.foot ? P(x.foot, 'Note') : para('')];
+  };
   const body = [P(t('Statistics'), 'Title'), P(t('Made with Pooled on {date}', { date: today }), 'Note')];
   l.forEach(({ name, uses, words: w, png, w: wide, h }, i) => {
     body.push(P(`${i + 1}. ${name}`, 'Heading1')); if (uses) body.push(P(uses, 'Note')); if (w.article) body.push(P(w.article)); body.push(...w.tables.flatMap(table));

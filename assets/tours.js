@@ -288,7 +288,8 @@ const CONVERT = {
     title: 'Comparing two files', tool: 'compare', at: 'compare', source: ASTHMA, steps: [
       { el: part('.cp-sides'), wait: part('.cp-sides'), cap: 'Two people extract the same studies, each in their own Excel, Google Sheets or CSV file. Open both here. Here, two numbers in the second file were changed on purpose.' },
       { el: part('.cp-sum'), wait: part('.cp-sum'), cap: 'This is how often the two files agree, counted over the values that both have.' },
-      { el: part('.cp-wrap'), wait: part('.cp-wrap'), do: () => { if (!one('.cp-cell.on')) $$('.cp-cell').at(-1)?.click(); }, cap: 'Every value that differs is marked. Press one, look at the paper together, and choose the right value below the table. Here a decimal point is in the wrong place.' },
+      { el: part('.cp-wrap'), wait: part('.cp-wrap'), do: () => { if (!one('.cp-cell.on')) $$('.cp-cell').at(-1)?.click(); }, cap: 'Every value that differs is marked. Press one, look at the paper together, and choose the right value. Here a decimal point is in the wrong place.' },
+      { el: part('.cp-rel'), wait: part('.cp-rel'), cap: 'How often you agree in each column. Categories such as risk of bias get a kappa, numbers their largest difference. Below is a paragraph for your article.' },
       { el: part('.cp-end'), wait: part('.cp-end'), do: settle, cap: 'When every difference is settled, download the agreed file. It also lists what was decided, and why.' },
     ],
   },

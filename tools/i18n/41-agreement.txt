@@ -1,0 +1,847 @@
+en: Categories
+tr: Kategoriler
+ar: فئات
+
+en: Ordered levels
+tr: Sıralı düzeyler
+ar: مستويات مرتّبة
+
+en: Typing slip
+tr: Yazım hatası
+ar: خطأ في الكتابة
+
+en: Wrong time point
+tr: Yanlış zaman noktası
+ar: نقطة زمنية خاطئة
+
+en: Wrong outcome
+tr: Yanlış sonuç ölçütü
+ar: مخرَج خاطئ
+
+en: Wrong group
+tr: Yanlış grup
+ar: مجموعة خاطئة
+
+en: Calculation
+tr: Hesaplama
+ar: خطأ في الحساب
+
+en: Missed
+tr: Gözden kaçmış
+ar: سقط سهوًا
+
+en: Judgement
+tr: Değerlendirme farkı
+ar: اختلاف في التقدير
+
+en: Another reason
+tr: Başka bir neden
+ar: سبب آخر
+
+en: poor
+tr: zayıf
+ar: ضعيف
+
+en: slight
+tr: önemsiz
+ar: طفيف
+
+en: fair
+tr: düşük
+ar: مقبول
+
+en: moderate
+tr: orta
+ar: متوسط
+
+en: substantial
+tr: önemli
+ar: كبير
+
+en: almost perfect
+tr: neredeyse tam
+ar: شبه تام
+
+en: good
+tr: iyi
+ar: جيد
+
+en: excellent
+tr: mükemmel
+ar: ممتاز
+
+en: One says not reported, the other not applicable.
+tr: Biri bildirilmemiş, öteki uygulanamaz diyor.
+ar: يقول أحدهما «غير مذكور» والآخر «لا ينطبق».
+
+en: {x} found something here, and the other wrote “{v}”.
+tr: {x} burada bir şey bulmuş, öteki “{v}” yazmış.
+ar: وجد {x} شيئًا هنا، وكتب الآخر «{v}».
+
+en: The same number, rounded.
+tr: Aynı sayı, yuvarlanmış.
+ar: الرقم نفسه مقرَّبًا.
+
+en: Two columns may be swapped: “{col}” has these numbers the other way round.
+tr: İki sütun yer değiştirmiş olabilir: “{col}” sütununda bu sayılar ters duruyor.
+ar: ربما تبدّل عمودان: في «{col}» هذان الرقمان معكوسان.
+
+en: The two groups may be swapped: the other group has these numbers the other way round.
+tr: İki grup yer değiştirmiş olabilir: öteki grupta bu sayılar ters duruyor.
+ar: ربما تبدّلت المجموعتان: في المجموعة الأخرى هذان الرقمان معكوسان.
+
+en: {x} may have the standard error: {s} × √{n} = {v}.
+tr: {x} standart hatayı yazmış olabilir: {s} × √{n} = {v}.
+ar: ربما كتب {x} الخطأ المعياري: {s} × √{n} = {v}.
+
+en: {x} may have the variance: {s}² = {v}.
+tr: {x} varyansı yazmış olabilir: {s}² = {v}.
+ar: ربما كتب {x} التباين: {s}² = {v}.
+
+en: {x} may have a percentage: {v}% of {n} is {w}.
+tr: {x} yüzde yazmış olabilir: {n} kişinin %{v} kadarı {w} eder.
+ar: ربما كتب {x} نسبة مئوية: {v}% من {n} تساوي {w}.
+
+en: The decimal point may be in the wrong place.
+tr: Ondalık ayırıcı yanlış yerde olabilir.
+ar: ربما كانت الفاصلة العشرية في غير موضعها.
+
+en: The numbers are the same, but the sign is not.
+tr: Sayılar aynı, ama işaretleri farklı.
+ar: الرقمان متساويان، لكن الإشارة مختلفة.
+
+en: Two digits may be swapped.
+tr: İki rakam yer değiştirmiş olabilir.
+ar: ربما تبدّل موضع رقمين.
+
+en: {x} may have read another row: {o} has {v} for {row}.
+tr: {x} başka bir satırı okumuş olabilir: {o} dosyasında {v}, {row} satırında.
+ar: ربما قرأ {x} صفًّا آخر: لدى {o} القيمة {v} عند {row}.
+
+en: {x} may have read another row: {o} has {v} there.
+tr: {x} başka bir satırı okumuş olabilir: {o} dosyasında {v} o satırda.
+ar: ربما قرأ {x} صفًّا آخر: لدى {o} القيمة {v} هناك.
+
+en: {x} may have read another column: {o} has {v} under {col}.
+tr: {x} başka bir sütunu okumuş olabilir: {o} dosyasında {v}, {col} altında.
+ar: ربما قرأ {x} عمودًا آخر: لدى {o} القيمة {v} تحت {col}.
+
+en: name of the tool
+tr: aracın adı
+ar: اسم الأداة
+
+en: version {v}
+tr: sürüm {v}
+ar: الإصدار {v}
+
+en: used {d}
+tr: kullanım: {d}
+ar: استُخدمت: {d}
+
+en: One person and an AI tool ({tool}) each extracted the data of {n} studies, in separate files.
+tr: Bir kişi ve bir yapay zekâ aracı ({tool}), {n} çalışmanın verilerini ayrı dosyalara çıkardı.
+ar: استخرج شخص واحد وأداة ذكاء اصطناعي ({tool}) بيانات الدراسات (العدد: {n})، كلٌّ في ملف مستقل.
+
+en: The data were extracted by {p} people, each in a file of their own; {n} studies by at least two of them.
+tr: Verileri {p} kişi, her biri kendi dosyasına çıkardı; {n} çalışmayı en az ikisi çıkardı.
+ar: استخرج البيانات أشخاص عددهم {p}، كلٌّ في ملفه؛ وعدد الدراسات التي استخرجها اثنان منهم على الأقل {n}.
+
+en: Two people extracted the data of {n} studies, each in a file of their own.
+tr: İki kişi, {n} çalışmanın verilerini her biri kendi dosyasına çıkardı.
+ar: استخرج شخصان بيانات الدراسات (العدد: {n})، كلٌّ في ملفه.
+
+en: Before any difference was settled, the person and the AI tool had the same value in {k} of {n} places that both had filled in ({p}).
+tr: Farklar karara bağlanmadan önce, ikisinin de doldurduğu {n} yerin {k} tanesinde kişi ile yapay zekâ aracı aynı değeri yazmıştı ({p}).
+ar: قبل حسم أي اختلاف، اتفق الشخص والأداة على القيمة في {k} من {n} من المواضع التي ملآها كلاهما ({p}).
+
+en: Before any difference was settled, {k} of {n} values filled in by at least two people were the same for all of them ({p}).
+tr: Farklar karara bağlanmadan önce, en az iki kişinin doldurduğu {n} değerin {k} tanesi hepsinde aynıydı ({p}).
+ar: قبل حسم أي اختلاف، كانت {k} من {n} من القيم التي ملأها شخصان على الأقل متطابقة لديهم جميعًا ({p}).
+
+en: Before any difference was settled, {k} of {n} values that both had filled in were the same ({p}).
+tr: Farklar karara bağlanmadan önce, ikisinin de doldurduğu {n} değerin {k} tanesi aynıydı ({p}).
+ar: قبل حسم أي اختلاف، كانت {k} من {n} من القيم التي ملأها كلاهما متطابقة ({p}).
+
+en: Values filled in by only one of them: {n}.
+tr: Yalnızca birinin doldurduğu değerler: {n}.
+ar: القيم التي ملأها واحد منهم فقط: {n}.
+
+en: Of the numbers, {k} of {n} were identical ({p}).
+tr: Sayıların {n} tanesinden {k} tanesi birebir aynıydı ({p}).
+ar: ومن الأرقام، تطابق {k} من {n} تمامًا ({p}).
+
+en: Krippendorff’s alpha for ordered levels {k}, 95% CI {a} to {b}
+tr: sıralı düzeyler için Krippendorff alfası {k}, %95 GA {a} – {b}
+ar: ألفا كريبندورف للمستويات المرتّبة {k}، فترة الثقة 95% من {a} إلى {b}
+
+en: Krippendorff’s alpha {k}, 95% CI {a} to {b}
+tr: Krippendorff alfası {k}, %95 GA {a} – {b}
+ar: ألفا كريبندورف {k}، فترة الثقة 95% من {a} إلى {b}
+
+en: Cohen’s kappa {k}, 95% CI {a} to {b}
+tr: Cohen kappası {k}, %95 GA {a} – {b}
+ar: كابا كوهين {k}، فترة الثقة 95% من {a} إلى {b}
+
+en: linearly weighted kappa {k}, 95% CI {a} to {b}
+tr: doğrusal ağırlıklı kappa {k}, %95 GA {a} – {b}
+ar: كابا الموزونة خطيًّا {k}، فترة الثقة 95% من {a} إلى {b}
+
+en: quadratically weighted kappa {k}, 95% CI {a} to {b}
+tr: karesel ağırlıklı kappa {k}, %95 GA {a} – {b}
+ar: كابا الموزونة تربيعيًّا {k}، فترة الثقة 95% من {a} إلى {b}
+
+en: {column}: {s} of {n} the same ({p}); {kappa}.
+tr: {column}: {n} değerin {s} tanesi aynı ({p}); {kappa}.
+ar: {column}: {s} من {n} متطابقة ({p})؛ {kappa}.
+
+en: The intervals of alpha are based on the Wilson score interval.
+tr: Alfanın güven aralıkları Wilson skor aralığına dayanır.
+ar: بُنيت فترات الثقة لألفا على فترة ويلسون.
+
+en: The intervals of kappa are based on the Wilson score interval.
+tr: Kappanın güven aralıkları Wilson skor aralığına dayanır.
+ar: بُنيت فترات الثقة لكابا على فترة ويلسون.
+
+en: Every difference was settled before the analysis ({n} in all).
+tr: Bütün farklar analizden önce karara bağlandı (toplam {n}).
+ar: حُسمت كل الاختلافات قبل التحليل (وعددها {n}).
+
+en: {a} to {b}
+tr: {a} – {b}
+ar: من {a} إلى {b}
+
+en: Krippendorff’s alpha
+tr: Krippendorff alfası
+ar: ألفا كريبندورف
+
+en: Cohen’s kappa
+tr: Cohen kappası
+ar: كابا كوهين
+
+en: Kappa, linear weights
+tr: Kappa, doğrusal ağırlıklı
+ar: كابا بأوزان خطية
+
+en: Kappa, quadratic weights
+tr: Kappa, karesel ağırlıklı
+ar: كابا بأوزان تربيعية
+
+en: Everyone gave the same one answer, so chance cannot be taken out.
+tr: Herkes aynı tek yanıtı vermiş, bu yüzden şansın payı çıkarılamaz.
+ar: أعطى الجميع الإجابة نفسها، فلا يمكن استبعاد أثر المصادفة.
+
+en: Largest difference
+tr: En büyük fark
+ar: أكبر فرق
+
+en: No difference
+tr: Fark yok
+ar: لا فرق
+
+en: Rows: what A wrote. Columns: what B wrote.
+tr: Satırlar: A ne yazdı. Sütunlar: B ne yazdı.
+ar: الصفوف: ما كتبه A. الأعمدة: ما كتبه B.
+
+en: Every two people
+tr: İkişer ikişer
+ar: كل شخصين معًا
+
+en: Both filled in
+tr: İkisi de doldurmuş
+ar: ملأها كلاهما
+
+en: Words for the same level, such as “{a}” and “{b}”, count as the same here.
+tr: “{a}” ve “{b}” gibi aynı düzeyi anlatan sözcükler burada aynı sayılır.
+ar: الكلمات الدالة على المستوى نفسه، مثل «{a}» و«{b}»، تُعد متطابقة هنا.
+
+en: Only {n} values: a wide interval is normal, so read the whole interval and not only the number.
+tr: Yalnızca {n} değer var: aralığın geniş olması olağandır, yalnız sayıya değil bütün aralığa bakın.
+ar: عدد القيم {n} فقط: من الطبيعي أن تكون الفترة واسعة، فاقرأ الفترة كلها لا الرقم وحده.
+
+en: Nearly all answers are “{x}”. Then kappa can be low although people agree almost always, so report the percentage beside it.
+tr: Yanıtların neredeyse hepsi “{x}”. Bu durumda kişiler neredeyse hep aynı yanıtı verse de kappa düşük çıkabilir; yanında yüzdeyi de bildirin.
+ar: تكاد كل الإجابات تكون «{x}». وعندئذ قد تنخفض كابا مع أن الاتفاق شبه دائم، فاذكر النسبة المئوية إلى جانبها.
+
+en: Some studies have several rows here. Rows of one study are alike, so the true interval is somewhat wider.
+tr: Bazı çalışmaların burada birden çok satırı var. Bir çalışmanın satırları birbirine benzer, bu yüzden gerçek aralık biraz daha geniştir.
+ar: لبعض الدراسات عدة صفوف هنا. وصفوف الدراسة الواحدة متشابهة، فالفترة الحقيقية أوسع قليلًا.
+
+en: Low values are common for risk of bias. In one study, the kappa for the overall RoB 2 judgement was only 0.16 (Minozzi 2020).
+tr: Yanlılık riskinde düşük değerler sık görülür. Bir çalışmada genel RoB 2 değerlendirmesinin kappası yalnızca 0.16 idi (Minozzi 2020).
+ar: القيم المنخفضة شائعة في تقييم خطر التحيز. ففي إحدى الدراسات لم تتجاوز كابا للحكم العام في RoB 2 القيمة 0.16 (Minozzi 2020).
+
+en: Not counted, because one answer is not one of the levels: {n}.
+tr: Yanıtlardan biri düzeylerden biri olmadığı için sayılmayan: {n}.
+ar: لم تُحتسب لأن إحدى الإجابات ليست من المستويات: {n}.
+
+en: The same or one step apart: {k} of {n}.
+tr: Aynı ya da bir basamak farklı: {n} değerin {k} tanesi.
+ar: متطابقة أو بفارق درجة واحدة: {k} من {n}.
+
+en: Gwet’s AC1, another way to take chance out, which one frequent answer lowers less: {x}.
+tr: Gwet AC1, şansın payını çıkarmanın başka bir yolu; sık verilen tek bir yanıt onu daha az düşürür: {x}.
+ar: معامل Gwet AC1، طريقة أخرى لاستبعاد المصادفة، ولا تخفضه كثرة إجابة واحدة بالقدر نفسه: {x}.
+
+en: The largest difference is in {study}: {l}.
+tr: En büyük fark {study} çalışmasında: {l}.
+ar: أكبر فرق في {study}: {l}.
+
+en: A minus B, on average: {x}.
+tr: A eksi B, ortalama: {x}.
+ar: متوسط A ناقص B: {x}.
+
+en: Differ only by rounding: {n}.
+tr: Yalnızca yuvarlama farkı olanlar: {n}.
+ar: تختلف بالتقريب فقط: {n}.
+
+en: Intraclass correlation, ICC(2,1): {x}, {w}.
+tr: Sınıf içi korelasyon, ICC(2,1): {x}, {w}.
+ar: معامل الارتباط داخل الفئة ICC(2,1): {x}، {w}.
+
+en: It is high whenever the studies differ much from each other, also when several numbers are wrong. So lead with the percentage and the largest difference.
+tr: Çalışmalar birbirinden çok farklıysa, birkaç sayı yanlış olsa bile yüksek çıkar. Bu yüzden önce yüzdeyi ve en büyük farkı bildirin.
+ar: يرتفع كلما تباعدت الدراسات بعضها عن بعض، حتى لو أخطأت عدة أرقام. فابدأ بالنسبة المئوية وأكبر فرق.
+
+en: A disagreement of two steps counts
+tr: İki basamaklık bir fark ne kadar sayılsın
+ar: الاختلاف بدرجتين يُحسب
+
+en: twice as much as one step (linear)
+tr: bir basamağın iki katı (doğrusal)
+ar: ضعف الاختلاف بدرجة واحدة (خطي)
+
+en: four times as much (quadratic, gives higher values)
+tr: dört katı (karesel, daha yüksek değer verir)
+ar: أربعة أضعافه (تربيعي، يعطي قيمًا أعلى)
+
+en: Order of the levels
+tr: Düzeylerin sırası
+ar: ترتيب المستويات
+
+en: Move {x} up
+tr: {x}: yukarı taşı
+ar: انقل {x} إلى أعلى
+
+en: Move {x} down
+tr: {x}: aşağı taşı
+ar: انقل {x} إلى أسفل
+
+en: Not a level
+tr: Düzey değil
+ar: ليس مستوى
+
+en: Kind of column: {x}
+tr: Sütunun türü: {x}
+ar: نوع العمود: {x}
+
+en: {k} of {n} the same
+tr: {n} değerin {k} tanesi aynı
+ar: {k} من {n} متطابقة
+
+en: These look like your first {n} studies. You agree in fewer than 80% of the values, so talk about the differences and make the instructions clearer before you extract the rest.
+tr: Bunlar ilk {n} çalışmanız gibi görünüyor. Değerlerin %80 kadarında bile aynı sonuca varmamışsınız; kalanını çıkarmadan önce farkları konuşun ve yönergeyi netleştirin.
+ar: يبدو أن هذه أولى دراساتكم (العدد: {n}). اتفقتم في أقل من 80% من القيم، فناقشوا الاختلافات ووضّحوا التعليمات قبل استخراج الباقي.
+
+en: These look like your first {n} studies. You agree in at least 80% of the values. Settle what differs, write down how, and extract the rest the same way.
+tr: Bunlar ilk {n} çalışmanız gibi görünüyor. Değerlerin en az %80 kadarında aynı sonuca varmışsınız. Farkları karara bağlayın, nasıl yaptığınızı yazın ve kalanını aynı yolla çıkarın.
+ar: يبدو أن هذه أولى دراساتكم (العدد: {n}). اتفقتم في 80% من القيم على الأقل. احسموا ما اختلف، ودوّنوا كيف حسمتموه، واستخرجوا الباقي بالطريقة نفسها.
+
+en: Agreement for each column
+tr: Her sütun için uyum
+ar: الاتفاق في كل عمود
+
+en: Counted from the files as you opened them, so settling a difference does not change it. The 95% confidence interval is in brackets.
+tr: Dosyaların açtığınız hâlinden sayılır; bir farkı karara bağlamak bunu değiştirmez. %95 güven aralığı ayraç içindedir.
+ar: تُحسب من الملفات كما فتحتها، فلا يغيّرها حسم الاختلافات. وفترة الثقة 95% بين القوسين.
+
+en: Kind
+tr: Tür
+ar: النوع
+
+en: Filled in by two or more
+tr: İki ya da daha çok kişi doldurmuş
+ar: ملأها اثنان أو أكثر
+
+en: Filled in by one only
+tr: Yalnızca biri doldurmuş
+ar: ملأها واحد فقط
+
+en: One left it empty
+tr: Biri boş bırakmış
+ar: تركها أحدهما فارغة
+
+en: Beyond chance, or largest difference
+tr: Şansın ötesinde uyum ya da en büyük fark
+ar: ما يتجاوز المصادفة، أو أكبر فرق
+
+en: Categories and text
+tr: Kategoriler ve metin
+ar: الفئات والنصوص
+
+en: What these numbers mean
+tr: Bu sayılar ne anlatıyor
+ar: ماذا تعني هذه الأرقام
+
+en: Kappa is the agreement that is left after taking out what chance alone would give: 0 is no better than chance, 1 is full agreement. For ordered levels, a near miss counts as partly right.
+tr: Kappa, yalnızca şansla oluşacak uyum çıkarıldıktan sonra kalan uyumdur: 0 şanstan iyi değil, 1 tam uyum demektir. Sıralı düzeylerde yakın yanıtlar kısmen doğru sayılır.
+ar: كابا هي الاتفاق الباقي بعد طرح ما تعطيه المصادفة وحدها: 0 لا يزيد على المصادفة، و1 اتفاق تام. وفي المستويات المرتّبة يُحسب الاختلاف القريب صوابًا جزئيًّا.
+
+en: The words (slight, fair, moderate, substantial, almost perfect) are those of Landis and Koch 1977, and they are given for both ends of the interval. Numbers get no kappa, because 18.0 and 18.1 are not two categories.
+tr: Sözcükler (önemsiz, düşük, orta, önemli, neredeyse tam) Landis ve Koch 1977’nindir ve aralığın iki ucu için verilir. Sayılara kappa hesaplanmaz, çünkü 18.0 ile 18.1 iki ayrı kategori değildir.
+ar: الأوصاف (طفيف، مقبول، متوسط، كبير، شبه تام) مأخوذة من Landis وKoch 1977، وتُذكر لطرفي الفترة. ولا تُحسب كابا للأرقام، لأن 18.0 و18.1 ليسا فئتين.
+
+en: AMSTAR 2 accepts one person extracting the rest when two people first agreed in at least 80% on a sample of the studies. Neither PRISMA 2020 nor the Cochrane Handbook asks for a kappa.
+tr: AMSTAR 2, iki kişi önce çalışmaların bir örnekleminde en az %80 uyum sağladıysa kalanını tek kişinin çıkarmasını kabul eder. Ne PRISMA 2020 ne de Cochrane El Kitabı kappa ister.
+ar: يقبل AMSTAR 2 أن يستخرج شخص واحد بقية الدراسات إذا اتفق شخصان أولًا بنسبة 80% على الأقل في عينة منها. ولا يطلب PRISMA 2020 ولا دليل كوكرين حساب كابا.
+
+en: For your article
+tr: Makaleniz için
+ar: لمقالتك
+
+en: Reliability
+tr: Güvenilirlik
+ar: الموثوقية
+
+en: Measure
+tr: Ölçü
+ar: المقياس
+
+en: In words
+tr: Sözle
+ar: بالكلمات
+
+en: A minus B, on average
+tr: A eksi B, ortalama
+ar: متوسط A ناقص B
+
+en: Notes
+tr: Notlar
+ar: ملاحظات
+
+en: Correct
+tr: Doğru
+ar: صحيحة
+
+en: Wrong
+tr: Yanlış
+ar: خاطئة
+
+en: I can’t tell
+tr: Karar veremiyorum
+ar: لا أستطيع الجزم
+
+en: A random {p}% of the values that both people agreed on were checked against the articles.
+tr: İki kişinin aynı yazdığı değerlerin rastgele seçilen yüzde {p} kadarı makalelerle karşılaştırıldı.
+ar: قورنت بالمقالات عينة عشوائية ({p}%) من القيم التي اتفق عليها الشخصان.
+
+en: An AI tool extracted the data, and one person checked them against the articles for a random sample of {k} of {n} studies.
+tr: Verileri bir yapay zekâ aracı çıkardı; bir kişi, {n} çalışmadan rastgele seçilen {k} tanesinde bunları makalelerle karşılaştırdı.
+ar: استخرجت البيانات أداة ذكاء اصطناعي، وقارنها شخص بالمقالات في عينة عشوائية من {k} من {n} من الدراسات.
+
+en: One person extracted the data, and another checked them against the articles for a random sample of {k} of {n} studies.
+tr: Verileri bir kişi çıkardı; başka biri, {n} çalışmadan rastgele seçilen {k} tanesinde bunları makalelerle karşılaştırdı.
+ar: استخرج البيانات شخص، وقارنها آخر بالمقالات في عينة عشوائية من {k} من {n} من الدراسات.
+
+en: {w} of {m} values were wrong ({x}, 95% CI {a} to {b}).
+tr: {m} değerin {w} tanesi yanlıştı ({x}, %95 GA {a} – {b}).
+ar: أخطأت {w} من {m} من القيم ({x}، فترة الثقة 95% من {a} إلى {b}).
+
+en: {n} values could not be checked.
+tr: Karşılaştırılamayan değer sayısı: {n}.
+ar: قيم تعذّر التحقق منها: {n}.
+
+en: What to check
+tr: Ne denetlensin
+ar: ما الذي يُراجَع
+
+en: How much
+tr: Ne kadarı
+ar: المقدار
+
+en: All of it
+tr: Hepsi
+ar: كله
+
+en: Draw a new sample
+tr: Yeni bir örneklem seç
+ar: اسحب عينة جديدة
+
+en: Draw a sample
+tr: Örneklem seç
+ar: اسحب عينة
+
+en: Correct value (optional)
+tr: Doğru değer (isteğe bağlı)
+ar: القيمة الصحيحة (اختياري)
+
+en: Correct value
+tr: Doğru değer
+ar: القيمة الصحيحة
+
+en: Check a sample against the articles
+tr: Bir örneklemi makalelerle denetle
+ar: راجِع عينة على المقالات
+
+en: For one person who checks another, or an AI tool: Pooled draws studies at random, and you say for each value whether the article has it. For values both people agree on too, because both can make the same mistake.
+tr: Bir kişinin başka birini ya da bir yapay zekâ aracını denetlemesi için: Pooled rastgele çalışma seçer, siz her değerin makalede olup olmadığını söylersiniz. İki kişinin aynı yazdığı değerler için de kullanılır, çünkü ikisi de aynı hatayı yapabilir.
+ar: لمن يراجع عمل شخص آخر أو أداة ذكاء اصطناعي: يسحب Pooled دراسات عشوائيًّا، وتحدد أنت لكل قيمة هل هي في المقالة. ويصلح أيضًا للقيم التي اتفق عليها الشخصان، فقد يقعان في الخطأ نفسه.
+
+en: Next study
+tr: Sonraki çalışma
+ar: الدراسة التالية
+
+en: Download the corrected file
+tr: Düzeltilmiş dosyayı indir
+ar: نزّل الملف المصحَّح
+
+en: Download the check
+tr: Denetimi indir
+ar: نزّل المراجعة
+
+en: {k} of {n} values checked.
+tr: {n} değerin {k} tanesi denetlendi.
+ar: رُوجعت {k} من {n} من القيم.
+
+en: Wrong: {w} of {m} ({x}).
+tr: Yanlış: {m} değerin {w} tanesi ({x}).
+ar: الخاطئة: {w} من {m} ({x}).
+
+en: Nothing wrong in {m} values.
+tr: {m} değerde yanlış yok.
+ar: لا خطأ في القيم التي رُوجعت ({m}).
+
+en: In all the values, between {a} and {b} may be wrong.
+tr: Bütün değerlerde yanlış oranı {a} ile {b} arasında olabilir.
+ar: قد تكون نسبة الخطأ في كل القيم بين {a} و{b}.
+
+en: In all the values, up to {b} may still be wrong.
+tr: Bütün değerlerde yanlış oranı yine de {b} kadar olabilir.
+ar: ومع ذلك قد تصل نسبة الخطأ في كل القيم إلى {b}.
+
+en: Sample check
+tr: Örneklem denetimi
+ar: مراجعة العينة
+
+en: Somebody left it empty
+tr: Biri boş bırakmış
+ar: تركها أحدهم فارغة
+
+en: Most say the same
+tr: Çoğunluk aynı yazmış
+ar: الأغلبية كتبت القيمة نفسها
+
+en: No majority
+tr: Çoğunluk yok
+ar: لا أغلبية
+
+en: {k} of {n} people have {v}. That is no proof, so look at the paper.
+tr: {n} kişiden {k} tanesi {v} yazmış. Bu bir kanıt değildir, makaleye bakın.
+ar: كتب {k} من {n} القيمة {v}. وليس هذا دليلًا، فانظر في المقالة.
+
+en: who settled
+tr: karara bağlayan
+ar: من حسم الاختلافات
+
+en: What went wrong (optional)
+tr: Hata neydi (isteğe bağlı)
+ar: ما الخطأ (اختياري)
+
+en: What went wrong
+tr: Hata neydi
+ar: ما الخطأ
+
+en: Not said
+tr: Belirtilmedi
+ar: لم يُحدَّد
+
+en: By {l}
+tr: Çıkaran: {l}
+ar: استخرجها: {l}
+
+en: These names have no exact match in {x}. Choose what each one is there.
+tr: Bu adların {x} içinde tam karşılığı yok. Her birinin oradaki karşılığını seçin.
+ar: ليس لهذه الأسماء مطابق تام في {x}. اختر ما يقابل كلًّا منها هناك.
+
+en: Names that are not in {x}: {n}
+tr: {x} içinde olmayan adlar: {n}
+ar: أسماء غير موجودة في {x}: {n}
+
+en: {k} of {n} values filled in by two people or more are the same for all of them ({p}).
+tr: İki ya da daha çok kişinin doldurduğu {n} değerin {k} tanesi hepsinde aynı ({p}).
+ar: {k} من {n} من القيم التي ملأها شخصان أو أكثر متطابقة لديهم جميعًا ({p}).
+
+en: No value was filled in by two people.
+tr: İki kişinin birden doldurduğu değer yok.
+ar: لا توجد قيمة ملأها شخصان.
+
+en: Most say the same: {n}.
+tr: Çoğunluk aynı yazmış: {n}.
+ar: الأغلبية كتبت القيمة نفسها: {n}.
+
+en: No majority: {n}.
+tr: Çoğunluk yok: {n}.
+ar: لا أغلبية: {n}.
+
+en: Somebody left it empty: {n}.
+tr: Biri boş bırakmış: {n}.
+ar: تركها أحدهم فارغة: {n}.
+
+en: Rows by one person only, not compared: {n}.
+tr: Tek kişinin çıkardığı, karşılaştırılmayan satırlar: {n}.
+ar: صفوف استخرجها شخص واحد فلم تُقارن: {n}.
+
+en: Take the value where nobody disagrees ({n})
+tr: Kimsenin farklı yazmadığı yerlerde değeri al ({n})
+ar: خذ القيمة حيث لا يخالف أحد ({n})
+
+en: The first {k} of {n} differences are shown.
+tr: {n} farkın ilk {k} tanesi gösteriliyor.
+ar: تُعرض أول {k} من {n} من الاختلافات.
+
+en: How it differs
+tr: Nasıl farklı
+ar: وجه الاختلاف
+
+en: not extracted
+tr: çıkarılmamış
+ar: لم تُستخرج
+
+en: Values filled in by two people or more
+tr: İki ya da daha çok kişinin doldurduğu değerler
+ar: قيم ملأها شخصان أو أكثر
+
+en: The same for all of them
+tr: Hepsinde aynı
+ar: متطابقة لديهم جميعًا
+
+en: Person {x}
+tr: Kişi {x}
+ar: الشخص {x}
+
+en: An AI tool filled in this file
+tr: Bu dosyayı bir yapay zekâ aracı doldurdu
+ar: ملأت هذا الملف أداة ذكاء اصطناعي
+
+en: Tool
+tr: Araç
+ar: الأداة
+
+en: Version
+tr: Sürüm
+ar: الإصدار
+
+en: Dates of use
+tr: Kullanım tarihleri
+ar: تواريخ الاستخدام
+
+en: Journals ask for these. The text for your article then speaks of agreement with an AI tool, not of two people.
+tr: Dergiler bunları ister. Makaleniz için verilen metin de iki kişiden değil, bir yapay zekâ aracıyla uyumdan söz eder.
+ar: تطلب المجلات هذه المعلومات. وعندئذ يتحدث نص المقالة عن الاتفاق مع أداة ذكاء اصطناعي لا عن شخصين.
+
+en: Copy the cells in Excel or Google Sheets, headings too, and paste them here
+tr: Excel ya da Google E-Tablolar’da hücreleri başlıklarıyla kopyalayıp buraya yapıştırın
+ar: انسخ الخلايا مع العناوين من Excel أو جداول بيانات Google والصقها هنا
+
+en: Paste a table
+tr: Tablo yapıştır
+ar: الصق جدولًا
+
+en: Match columns by hand: {n} only in A
+tr: Sütunları elle eşleştir: yalnızca A içinde {n}
+ar: طابِق الأعمدة يدويًّا: في A فقط {n}
+
+en: Comment on the cell
+tr: Hücredeki açıklama
+ar: تعليق على الخلية
+
+en: Settle it beside the article
+tr: Makalenin yanında karara bağla
+ar: احسمه بجانب المقالة
+
+en: Keys: 1 for A, 2 for B, 3 another value, 4 leave it out, N next, Esc close.
+tr: Tuşlar: 1 A, 2 B, 3 başka bir değer, 4 dışarıda bırak, N sonraki, Esc kapat.
+ar: المفاتيح: 1 لـ A، 2 لـ B، 3 لقيمة أخرى، 4 للاستبعاد، N للتالي، Esc للإغلاق.
+
+en: Studies settled: {k} of {n}
+tr: Karara bağlanan çalışmalar: {k} / {n}
+ar: الدراسات المحسومة: {k} من {n}
+
+en: Studies with differences
+tr: Fark olan çalışmalar
+ar: دراسات فيها اختلافات
+
+en: {k} of {n} left
+tr: kalan {k} / {n}
+ar: بقي {k} من {n}
+
+en: All differences
+tr: Bütün farklar
+ar: كل الاختلافات
+
+en: Not settled yet
+tr: Henüz karara bağlanmamış
+ar: لم تُحسم بعد
+
+en: Words
+tr: Sözcükler
+ar: الكلمات
+
+en: Only rounding
+tr: Yalnızca yuvarlama
+ar: التقريب فقط
+
+en: What counts as the same
+tr: Ne aynı sayılır
+ar: ما الذي يُعد متطابقًا
+
+en: Always the same: capitals and spaces, 18 and 18.0, 50% and 0.5. An empty cell and a dash are both empty.
+tr: Her zaman aynı: büyük harfler ve boşluklar, 18 ile 18.0, 50% ile 0.5. Boş hücre ve tire, ikisi de boş sayılır.
+ar: متطابق دائمًا: الأحرف الكبيرة والمسافات، و18 و18.0، و50% و0.5. والخلية الفارغة والشرطة كلتاهما فارغة.
+
+en: “NR”, “N/A” and an empty cell are the same
+tr: “NR”, “N/A” ve boş hücre aynı sayılsın
+ar: «NR» و«N/A» والخلية الفارغة سواء
+
+en: A number is the same as its rounded form, such as 3.14 and 3.1 (never for numbers of people)
+tr: Bir sayı yuvarlanmış hâliyle aynı sayılsın, 3.14 ile 3.1 gibi (kişi sayılarında asla)
+ar: الرقم وصورته المقرّبة سواء، مثل 3.14 و3.1 (ولا يشمل أعداد الأشخاص)
+
+en: Columns that tell the rows of one study apart
+tr: Bir çalışmanın satırlarını birbirinden ayıran sütunlar
+ar: الأعمدة التي تميّز صفوف الدراسة الواحدة
+
+en: {x} has {study} on rows {l}, and no word tells them apart. Is it there twice?
+tr: {x} dosyasında {study}, {l} satırlarında var ve onları ayıran bir sözcük yok. İki kez mi yazılmış?
+ar: في {x} تظهر {study} في الصفوف {l}، ولا كلمة تميّز بينها. هل كُتبت مرتين؟
+
+en: Both say there is nothing, not counted: {n}.
+tr: İkisi de veri yok diyor, sayılmadı: {n}.
+ar: كلاهما يقول لا يوجد شيء، فلم تُحتسب: {n}.
+
+en: Both say there is nothing, not counted
+tr: İkisi de veri yok diyor, sayılmadı
+ar: كلاهما يقول لا يوجد شيء، فلم تُحتسب
+
+en: Hide the names of the files
+tr: Dosya adlarını gizle
+ar: أخفِ أسماء الملفات
+
+en: Order
+tr: Sıra
+ar: الترتيب
+
+en: Largest effect on the result first
+tr: Sonucu en çok etkileyen önce
+ar: الأكثر تأثيرًا في النتيجة أولًا
+
+en: No difference of this kind.
+tr: Bu türden fark yok.
+ar: لا اختلاف من هذا النوع.
+
+en: as opened
+tr: açıldığı gibi
+ar: كما فُتح
+
+en: With the value of B here, the pooled {sm} hardly changes.
+tr: Burada B değeriyle havuzlanmış {sm} neredeyse değişmiyor.
+ar: بقيمة B هنا لا يكاد {sm} المجمّع يتغيّر.
+
+en: With the value of B here, the pooled {sm} of “{o}” goes from {a} to {b}.
+tr: Burada B değeriyle “{o}” için havuzlanmış {sm} {a} değerinden {b} değerine gidiyor.
+ar: بقيمة B هنا يتغيّر {sm} المجمّع لـ«{o}» من {a} إلى {b}.
+
+en: Working out whether the differences change the pooled result…
+tr: Farkların havuzlanmış sonucu değiştirip değiştirmediği hesaplanıyor…
+ar: يجري حساب هل تغيّر الاختلافات النتيجة المجمّعة…
+
+en: Do the differences change the result?
+tr: Farklar sonucu değiştiriyor mu?
+ar: هل تغيّر الاختلافات النتيجة؟
+
+en: Pooled as
+tr: Havuzlanan ölçü
+ar: المقياس المجمّع
+
+en: With the numbers of A
+tr: A sayılarıyla
+ar: بأرقام A
+
+en: With the numbers of B
+tr: B sayılarıyla
+ar: بأرقام B
+
+en: “{o}”: one interval includes no effect and the other does not, so settle these differences first.
+tr: “{o}”: aralıklardan biri etki yokluğunu içeriyor, öteki içermiyor; önce bu farkları karara bağlayın.
+ar: «{o}»: إحدى الفترتين تشمل انعدام التأثير والأخرى لا تشمله، فاحسم هذه الاختلافات أولًا.
+
+en: Differences that move it most
+tr: Sonucu en çok değiştiren farklar
+ar: الاختلافات الأكثر تغييرًا للنتيجة
+
+en: Settle it
+tr: Karara bağla
+ar: احسمه
+
+en: No difference moves a pooled result.
+tr: Hiçbir fark havuzlanmış sonucu değiştirmiyor.
+ar: لا اختلاف يغيّر نتيجة مجمّعة.
+
+en: Not worked out one by one, because there are many: {n}.
+tr: Çok oldukları için tek tek hesaplanmayan: {n}.
+ar: لم تُحسب واحدًا واحدًا لكثرتها: {n}.
+
+en: A quick calculation with the settings Analyze starts with (random effects), only to show what matters. Take the results you report from Analyze.
+tr: Analiz sayfasının başlangıç ayarlarıyla (rastgele etkiler) yapılmış hızlı bir hesap; yalnızca neyin önemli olduğunu göstermek için. Bildireceğiniz sonuçları Analiz sayfasından alın.
+ar: حساب سريع بالإعدادات التي يبدأ بها التحليل (التأثيرات العشوائية)، لإظهار المهم فقط. وخذ النتائج التي تنشرها من صفحة التحليل.
+
+en: Values both agree on
+tr: İkisinin de aynı yazdığı değerler
+ar: القيم التي اتفق عليها كلاهما
+
+en: Add the articles below, and Pooled shows where each value is printed.
+tr: Aşağıdan makaleleri ekleyin; Pooled her değerin nerede yazılı olduğunu gösterir.
+ar: أضف المقالات أدناه، فيُظهر Pooled موضع كل قيمة مطبوعة.
+
+en: Corrected
+tr: Düzeltilmiş
+ar: المصحَّح
+
+en: The agreed file has the columns of file A, a list of every decision with its reason, how often you agreed in each column, and both files as you opened them.
+tr: Üzerinde anlaşılan dosyada A dosyasının sütunları, gerekçesiyle her kararın listesi, her sütunda ne sıklıkla aynı yazdığınız ve iki dosyanın açtığınız hâli bulunur.
+ar: يضم الملف المتفق عليه أعمدة الملف A، وقائمة بكل قرار مع سببه، ومدى اتفاقكما في كل عمود، والملفين كما فتحتهما.
+
+en: More people
+tr: Daha çok kişi
+ar: أشخاص آخرون
+
+en: Add another person’s file
+tr: Başka birinin dosyasını ekle
+ar: أضف ملف شخص آخر
+
+en: Did one of them settle the differences?
+tr: Farkları içlerinden biri mi karara bağladı?
+ar: هل حسم أحدهم الاختلافات؟
+
+en: No, everyone extracted
+tr: Hayır, hepsi veri çıkardı
+ar: لا، الجميع استخرجوا البيانات
+
+en: Their value is then the agreed one, and it does not count as agreement.
+tr: O zaman onun değeri kabul edilir ve uyum hesabına katılmaz.
+ar: عندئذ تُعتمد قيمته، ولا تدخل في حساب الاتفاق.
+
+en: Up to five people, also when each study was extracted by only two of them.
+tr: En çok beş kişi; her çalışmayı yalnızca ikisi çıkarmış olsa da olur.
+ar: حتى خمسة أشخاص، ولو استخرج كلَّ دراسة اثنان منهم فقط.
+
+en: It has a column for each person, what was agreed, how often you agreed in each column, and every file as you opened it.
+tr: İçinde her kişi için bir sütun, üzerinde anlaşılan değerler, her sütunda ne sıklıkla aynı yazdığınız ve her dosyanın açtığınız hâli bulunur.
+ar: يضم عمودًا لكل شخص، وما اتُّفق عليه، ومدى اتفاقكم في كل عمود، وكل ملف كما فتحته.
+
+en: Paste at least a row of headings and one study.
+tr: En az bir başlık satırı ve bir çalışma yapıştırın.
+ar: الصق صف عناوين ودراسة واحدة على الأقل.
+
+en: Pasted table
+tr: Yapıştırılan tablo
+ar: جدول ملصوق

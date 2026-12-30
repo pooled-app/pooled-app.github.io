@@ -1,0 +1,271 @@
+en: Names you matched: {n}
+tr: Eşleştirdiğiniz adlar: {n}
+ar: الأسماء التي طابقتها: {n}
+
+en: Settle differences
+tr: Farkları karara bağla
+ar: حسم الاختلافات
+
+en: Keys: 1 for A, 2 for B, 3 another value, 4 leave it out, Enter next, Esc close.
+tr: Tuşlar: A için 1, B için 2, başka bir değer için 3, dışarıda bırakmak için 4, sonraki için Enter, kapatmak için Esc.
+ar: المفاتيح: 1 لـ A، و2 لـ B، و3 لقيمة أخرى، و4 لاستبعاده، وEnter للتالي، وEsc للإغلاق.
+
+en: Differences that change your pooled result: {n}. This one most:
+tr: Havuzlanmış sonucunuzu değiştiren farklar: {n}. En çok değiştiren:
+ar: اختلافات تغيّر نتيجتك المجمّعة: {n}. وأكثرها تأثيرًا:
+
+en: One difference changes your pooled result:
+tr: Bir fark havuzlanmış sonucunuzu değiştiriyor:
+ar: اختلاف واحد يغيّر نتيجتك المجمّعة:
+
+en: Pooled {sm}: {a} with A, {b} with B.
+tr: Havuzlanmış {sm}: A ile {a}, B ile {b}.
+ar: النتيجة المجمّعة ({sm}): {a} مع A، و{b} مع B.
+
+en: Settle it first
+tr: Önce bunu karara bağla
+ar: احسمه أولًا
+
+en: Open each file above and check the first row with a study and the column with the study names.
+tr: Yukarıdaki her dosyayı açın; çalışma içeren ilk satırı ve çalışma adlarının bulunduğu sütunu kontrol edin.
+ar: افتح كل ملف في الأعلى وتحقق من أول صف فيه دراسة ومن العمود الذي فيه أسماء الدراسات.
+
+en: Verify in articles
+tr: Makalelerde doğrula
+ar: التحقق في المقالات
+
+en: Reliability and report
+tr: Güvenilirlik ve rapor
+ar: الموثوقية والتقرير
+
+en: Impact and export
+tr: Etki ve dışa aktarma
+ar: الأثر والتصدير
+
+en: Download agreed Excel
+tr: Üzerinde anlaşılan Excel’i indir
+ar: تنزيل ملف Excel المتفق عليه
+
+en: Rounding ignored
+tr: Yuvarlama sayılmıyor
+ar: التقريب لا يُحسب
+
+en: Names hidden
+tr: Adlar gizli
+ar: الأسماء مخفية
+
+en: AI tool
+tr: Yapay zekâ aracı
+ar: أداة ذكاء اصطناعي
+
+en: Files and settings
+tr: Dosyalar ve ayarlar
+ar: الملفات والإعدادات
+
+en: Add a person
+tr: Kişi ekle
+ar: إضافة شخص
+
+en: Settings
+tr: Ayarlar
+ar: الإعدادات
+
+en: the same ({k} of {n})
+tr: aynı ({k} / {n})
+ar: متطابقة ({k} من {n})
+
+en: Parts of the comparison
+tr: Karşılaştırmanın bölümleri
+ar: أجزاء المقارنة
+
+en: Check every value
+tr: Her değeri kontrol et
+ar: تحقق من كل القيم
+
+en: Check a random sample
+tr: Rastgele bir örneği kontrol et
+ar: تحقق من عيّنة عشوائية
+
+en: Filled in by one only: {n}
+tr: Yalnızca birinin doldurduğu: {n}
+ar: ملأه شخص واحد فقط: {n}
+
+en: One left it empty: {n}
+tr: Birinin boş bıraktığı: {n}
+ar: تركه أحدهما فارغًا: {n}
+
+en: Reliability (95% CI)
+tr: Güvenilirlik (%95 GA)
+ar: الموثوقية (فاصل الثقة 95%)
+
+en: Counted from the files as you opened them, so settling a difference does not change it.
+tr: Dosyaların açtığınız hâlinden hesaplanır; bir farkı karara bağlamak bunu değiştirmez.
+ar: يُحسب من الملفات كما فتحتها، لذلك لا يتغيّر عند حسم أي اختلاف.
+
+en: ICC is high whenever the studies differ much from each other, also when several numbers are wrong. So lead with the percentage and the largest difference.
+tr: Çalışmalar birbirinden çok farklıysa ICC, birkaç sayı yanlış olsa bile yüksek çıkar. Bu yüzden önce yüzdeyi ve en büyük farkı verin.
+ar: يكون ICC مرتفعًا كلما اختلفت الدراسات كثيرًا فيما بينها، حتى لو كانت عدة أرقام خاطئة. لذلك ابدأ بالنسبة المئوية وبأكبر فرق.
+
+en: When nearly all answers are the same, kappa can be low although people agree almost always. So report the percentage beside it.
+tr: Yanıtların neredeyse hepsi aynıysa, kişiler hemen her zaman uyuşsa bile kappa düşük çıkabilir. Bu yüzden yanında yüzdeyi de verin.
+ar: عندما تكون الإجابات كلها تقريبًا متشابهة قد تنخفض كابا مع أن الأشخاص يتفقون دائمًا تقريبًا. لذلك اذكر النسبة المئوية بجانبها.
+
+en: The article prints {x}, and {e} of {n} is {p}%.
+tr: Makalede {x} yazıyor; {n} içinde {e} ise %{p} eder.
+ar: تطبع المقالة {x}، و{e} من {n} تساوي {p}%.
+
+en: It stands here: {place}. Your sheet has it under “{group}”.
+tr: Yeri şurası: {place}. Sayfanızda “{group}” altında duruyor.
+ar: مكانه هنا: {place}. وفي ورقتك يقع تحت «{group}».
+
+en: For “{group}” the table prints {x}.
+tr: “{group}” için tabloda {x} yazıyor.
+ar: يطبع الجدول {x} لـ«{group}».
+
+en: The table prints {x} here: {place}.
+tr: Tabloda burada {x} yazıyor: {place}.
+ar: يطبع الجدول {x} هنا: {place}.
+
+en: The table prints {x} in that place: {place}.
+tr: Tabloda o yerde {x} yazıyor: {place}.
+ar: يطبع الجدول {x} في ذلك المكان: {place}.
+
+en: Printed under another group
+tr: Başka bir grubun altında yazıyor
+ar: مطبوع تحت مجموعة أخرى
+
+en: Mean and SD may have changed places
+tr: Ortalama ile SS yer değiştirmiş olabilir
+ar: ربما تبادل المتوسط والانحراف المعياري مكانيهما
+
+en: Printed elsewhere, but its own row has another number
+tr: Başka yerde yazıyor, ama kendi satırında başka bir sayı var
+ar: مطبوع في مكان آخر، لكن في صفه رقم مختلف
+
+en: Printed, but not in the part you marked
+tr: Makalede yazıyor, ama işaretlediğiniz bölümde değil
+ar: مطبوع، لكن ليس في الجزء الذي حدّدته
+
+en: Some pages were read from their pictures, so a digit there may be misread.
+tr: Bazı sayfalar resimlerinden okundu; oradaki bir rakam yanlış okunmuş olabilir.
+ar: قُرئت بعض الصفحات من صورها، لذلك قد يكون رقم فيها قُرئ خطأً.
+
+en: Did Pooled look in the wrong place?
+tr: Pooled yanlış yere mi baktı?
+ar: هل بحث Pooled في المكان الخطأ؟
+
+en: Pooled looks only in the part you marked on {p}.
+tr: Pooled yalnızca işaretlediğiniz bölüme bakıyor: {p}.
+ar: يبحث Pooled فقط في الجزء الذي حدّدته في {p}.
+
+en: Look everywhere again
+tr: Yeniden her yere bak
+ar: ابحث في كل مكان من جديد
+
+en: Mark the right table in the article
+tr: Doğru tabloyu makalede işaretle
+ar: حدّد الجدول الصحيح في المقالة
+
+en: Mark the right table
+tr: Doğru tabloyu işaretle
+ar: حدّد الجدول الصحيح
+
+en: Press a table with a dashed frame, or drag a box around the right one.
+tr: Kesik çizgili çerçevesi olan bir tabloya basın ya da doğru tablonun çevresine bir kutu çizin.
+ar: اضغط على جدول له إطار متقطّع، أو ارسم مربعًا حول الجدول الصحيح.
+
+en: Look only here
+tr: Yalnızca burada ara
+ar: ابحث هنا فقط
+
+en: Read from their pictures, so check these pages by eye: {l}.
+tr: Resimlerinden okundu; bu sayfaları gözünüzle kontrol edin: {l}.
+ar: قُرئت من صورها، لذلك تحقق من هذه الصفحات بعينك: {l}.
+
+en: Read these pages from their pictures
+tr: Bu sayfaları resimlerinden oku
+ar: اقرأ هذه الصفحات من صورها
+
+en: This takes some seconds a page. The pages stay on your computer.
+tr: Sayfa başına birkaç saniye sürer. Sayfalar bilgisayarınızda kalır.
+ar: يستغرق ذلك بضع ثوانٍ لكل صفحة، وتبقى الصفحات على جهازك.
+
+en: Reading page {k} of {n} from its picture…
+tr: {n} sayfadan {k}. sayfa resminden okunuyor…
+ar: تجري قراءة الصفحة {k} من {n} من صورتها…
+
+en: Add the articles, and Pooled looks in them for every number of your sheets and shows where each one is printed. It reads the tables too, and says when a number stands under another group or its row has another number. Tables are sometimes read wrongly, so open the place and look.
+tr: Makaleleri ekleyin; Pooled sayfalarınızdaki her sayıyı onlarda arar ve nerede yazdığını gösterir. Tabloları da okur; bir sayı başka bir grubun altındaysa ya da satırında başka bir sayı varsa bunu söyler. Tablolar bazen yanlış okunur, bu yüzden yerini açıp bakın.
+ar: أضف المقالات، فيبحث Pooled فيها عن كل رقم في أوراقك ويعرض مكان طباعته. ويقرأ الجداول أيضًا، ويخبرك إن كان الرقم تحت مجموعة أخرى أو كان في صفه رقم مختلف. قد تُقرأ الجداول خطأً أحيانًا، لذلك افتح المكان وانظر.
+
+en: Press “Show it in the article” beside a value, and its page opens here.
+tr: Bir değerin yanındaki “Makalede göster” düğmesine basın; sayfası burada açılır.
+ar: اضغط «أظهره في المقالة» بجانب أي قيمة، فتُفتح صفحتها هنا.
+
+en: Get its exact tables from Europe PMC
+tr: Asıl tablolarını Europe PMC’den al
+ar: اجلب جداولها الأصلية من Europe PMC
+
+en: Get the exact tables of all {n} articles
+tr: {n} makalenin hepsinin asıl tablolarını al
+ar: اجلب الجداول الأصلية لكل المقالات ({n})
+
+en: Only their DOIs are sent to Europe PMC.
+tr: Europe PMC’ye yalnızca DOI’leri gönderilir.
+ar: لا يُرسل إلى Europe PMC سوى أرقام DOI الخاصة بها.
+
+en: Only its DOI is sent: {doi}. It works for open-access articles.
+tr: Yalnızca DOI’si gönderilir: {doi}. Açık erişimli makalelerde çalışır.
+ar: لا يُرسل سوى رقم DOI الخاص بها: {doi}. يعمل ذلك مع المقالات المفتوحة الوصول.
+
+en: Only the DOI is sent. It works for open-access articles.
+tr: Yalnızca DOI gönderilir. Açık erişimli makalelerde çalışır.
+ar: لا يُرسل سوى رقم DOI. يعمل ذلك مع المقالات المفتوحة الوصول.
+
+en: DOI of the article
+tr: Makalenin DOI’si
+ar: رقم DOI للمقالة
+
+en: Asking Europe PMC, article {k} of {n}…
+tr: Europe PMC’ye soruluyor: {n} makalenin {k}. makalesi…
+ar: يجري سؤال Europe PMC، المقالة {k} من {n}…
+
+en: 1 table from Europe PMC is used too.
+tr: Europe PMC’den alınan 1 tablo da kullanılıyor.
+ar: يُستخدم أيضًا جدول واحد من Europe PMC.
+
+en: {n} tables from Europe PMC are used too.
+tr: Europe PMC’den alınan {n} tablo da kullanılıyor.
+ar: تُستخدم أيضًا جداول من Europe PMC، وعددها {n}.
+
+en: Europe PMC has no open copy of this article with tables. The tables of your file are used.
+tr: Europe PMC’de bu makalenin tabloları olan açık bir kopyası yok. Dosyanızdaki tablolar kullanılıyor.
+ar: لا توجد في Europe PMC نسخة مفتوحة من هذه المقالة فيها جداول. تُستخدم جداول ملفك.
+
+en: In Europe PMC this DOI is another article. Type the right one.
+tr: Bu DOI, Europe PMC’de başka bir makaleye ait. Doğrusunu yazın.
+ar: رقم DOI هذا يخص مقالة أخرى في Europe PMC. اكتب الرقم الصحيح.
+
+en: Europe PMC did not answer. Check your connection, or try again later. Until then the tables of your file are used.
+tr: Europe PMC yanıt vermedi. Bağlantınızı kontrol edin ya da daha sonra yeniden deneyin. O zamana kadar dosyanızdaki tablolar kullanılır.
+ar: لم يستجب Europe PMC. تحقق من اتصالك أو حاول لاحقًا. وحتى ذلك الحين تُستخدم جداول ملفك.
+
+en: Add the articles above, and Pooled shows where each value is printed.
+tr: Makaleleri yukarıdan ekleyin; Pooled her değerin nerede yazdığını gösterir.
+ar: أضف المقالات في الأعلى، فيعرض Pooled مكان طباعة كل قيمة.
+
+en: Two people extract the same studies, each in their own file. Open both, and see here how often they agree. In this example, two numbers were changed on purpose.
+tr: İki kişi aynı çalışmaların verilerini ayrı dosyalara çıkarır. İkisini de açın; ne sıklıkta uyuştuklarını burada görün. Bu örnekte iki sayı bilerek değiştirildi.
+ar: يستخرج شخصان بيانات الدراسات نفسها، كلٌّ في ملفه. افتح الملفين لترى هنا نسبة اتفاقهما. في هذا المثال غُيّر رقمان عمدًا.
+
+en: Every value that differs is in this list. Press one, look at the paper together, and choose the right value. Here a decimal point is in the wrong place.
+tr: Farklı olan her değer bu listededir. Birine basın, makaleye birlikte bakın ve doğru değeri seçin. Burada ondalık noktası yanlış yerde.
+ar: كل قيمة مختلفة موجودة في هذه القائمة. اضغط على إحداها، وانظرا معًا في المقالة، ثم اختر القيمة الصحيحة. هنا الفاصلة العشرية في غير مكانها.
+
+en: Add the articles here, and Pooled looks for every number of your sheets in them and shows the place. The articles stay on your computer.
+tr: Makaleleri buraya ekleyin; Pooled sayfalarınızdaki her sayıyı onlarda arar ve yerini gösterir. Makaleler bilgisayarınızda kalır.
+ar: أضف المقالات هنا، فيبحث Pooled فيها عن كل رقم في أوراقك ويعرض مكانه. تبقى المقالات على جهازك.
+
+en: A paragraph for your article, and how often you agree in each column. Categories such as risk of bias get a kappa, numbers an ICC and their largest difference.
+tr: Makaleniz için bir paragraf ve her sütunda ne sıklıkta uyuştuğunuz. Yanlılık riski gibi kategoriler için kappa, sayılar için ICC ve en büyük fark verilir.
+ar: فقرة لمقالتك، ونسبة اتفاقكما في كل عمود. تُعطى الفئات مثل خطر التحيّز قيمة كابا، وتُعطى الأرقام ICC مع أكبر فرق بينها.

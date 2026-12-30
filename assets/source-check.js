@@ -16,10 +16,11 @@ export function numbersOf(cell) {
 }
 
 // pages: what read() of pdf-text.js gives for each page. → the article, ready to be searched.
-export function index(pages) {
+// skip(hit): numbers to leave out, such as the years and pages of a list of references.
+export function index(pages, skip) {
   const at = new Map(), put = (v, hit) => { const k = Math.abs(v), l = at.get(k); if (l) l.push(hit); else at.set(k, [hit]); };
   pages.forEach((page, p) => page.numbers.forEach((n, i) => {
-    const s = page.runs[n.run].str, base = { page: p, n, x: n.x + n.w / 2, y: n.y, h: n.h }; for (const v of values(n.v)) put(v, { ...base, minus: v < 0, unclear: false });
+    if (skip?.({ page: p, n })) return; const s = page.runs[n.run].str, base = { page: p, n, x: n.x + n.w / 2, y: n.y, h: n.h }; for (const v of values(n.v)) put(v, { ...base, minus: v < 0, unclear: false });
     // "12 345" is one number in some journals, and "28 0" one that lost its point in an old file.
     const q = page.numbers[i + 1]; if (q && q.run === n.run && q.from === n.to + 1 && /\s/.test(s[n.to]) && /^-?\d+$/.test(n.v) && /^\d+$/.test(q.v)) {
       const both = { ...base, n: { ...n, to: q.to, w: q.x + q.w - n.x }, minus: n.v[0] === '-' }; if (/^\d{3}$/.test(q.v) && /^-?\d{1,3}$/.test(n.v)) put(Number(n.v + q.v), { ...both, n: { ...both.n, odd: false }, unclear: false }); put(Number(`${n.v}.${q.v}`), { ...both, unclear: true });

@@ -8,6 +8,7 @@ import { read } from './pdf-text.js';
 import { mend } from './pdf-glyph.js';
 import { aboutPaper } from './pdf-about.js';
 import { parts, xml } from './xlsx.js';
+import { reader } from './at-risk.js';
 
 const stop = why => Object.assign(new Error(why), { why }), MOST = 300, SIZE = 1e8;
 export const WHY = {
@@ -36,6 +37,26 @@ async function pdf(file) {
     }
     const info = (await doc.getMetadata().catch(() => null))?.info || {}; return { pages, info, scan: !!scan, cut: doc.numPages > n, pdf: true };
   } finally { doc.loadingTask.destroy(); }
+}
+
+// Pages that are only a picture, read with Tesseract. Like everything here it stays in the browser.
+// which: page numbers from 1. put(number, page): a page as read() gives it, with ocr: true. on(): false to stop.
+export async function readPictures(file, which, put, on = () => true) {
+  const { doc } = await openPdf(file); let worker = null;
+  try {
+    worker = await reader().catch(() => { throw stop('library'); }); await worker.setParameters({ tessedit_pageseg_mode: LAYOUT });
+    for (const i of which) { if (!on()) return; const p = await doc.getPage(i); if (!on()) return; put(i, await pictureText(worker, p)); }
+  } finally { worker?.terminate(); doc.loadingTask.destroy(); }
+}
+const LAYOUT = '11';   // words wherever they stand: it finds the most numbers in tables
+export async function pictureText(worker, p) {
+  const v = viewOf(p), k = Math.min(300 / 72, 3600 / Math.max(v.width, v.height)), c = document.createElement('canvas'); c.width = Math.round(v.width * k); c.height = Math.round(v.height * k);
+  await p.render({ canvas: c, viewport: viewOf(p, 0, k) }).promise; const { data } = await worker.recognize(c, {}, { blocks: true }), items = [];
+  for (const l of (data.blocks || []).flatMap(b => b.paragraphs).flatMap(q => q.lines)) {
+    const tall = [...l.words.map(w => w.bbox.y1 - w.bbox.y0)].sort((a, b) => a - b), h = 1.35 * (tall[tall.length >> 1] || 0) / k, b = l.baseline; if (!h) continue;
+    for (const w of l.words) if (w.text.trim()) { const mid = (w.bbox.x0 + w.bbox.x1) / 2, y = b && b.x1 > b.x0 ? b.y0 + (b.y1 - b.y0) * (mid - b.x0) / (b.x1 - b.x0) : w.bbox.y1; items.push({ str: w.text.replace(/^\+$|(?<=\d)\+(?=\d)/g, '±'), transform: [h, 0, 0, h, w.bbox.x0 / k, -y / k], width: (w.bbox.x1 - w.bbox.x0) / k }); }
+  }
+  c.width = c.height = 0; return { ...read({ items }, { transform: [1, 0, 0, -1, 0, 0], width: v.width, height: v.height }), ocr: true };
 }
 
 // Letters of the Symbol font, which Word keeps apart from the text.

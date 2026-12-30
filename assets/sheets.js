@@ -4,10 +4,14 @@
 // A sheet is { rows, merges, body, who }: rows and merges as xlsx.js reads them; body and who only when a person corrected them.
 // layout(sheet) → { top, body, cols: [{ id, name, leaf }], who, year, items: [{ id, study, cells }] }
 //   top: the first heading row. body: the first row of data. who and year: the columns that name the study. An item is a row of data.
-// compareSheets(a, b, links) → { questions, units, others, counts, cols, lines, only }: questions, units and counts as in compare.js, and
+// compareSheets(a, b, links, rules) → { questions, units, others, counts, cols, lines, only, twins, tells, told }: questions, units and counts as in compare.js, and
 //   units: { type: 'cell', study, arm: what tells the row apart, key: the column, a, b, is, line, col } for a cell, or
 //     { type: 'row', … } for a row that one sheet has and the other does not. A column that only one has is no difference: it is in only.
+//     gap: both say that there is nothing, which counts as no agreement. round: one number is the other with fewer decimals.
 //   lines: the rows to show, [item of a, item of b]. cols: the columns to show, [column of a, column of b].
+//   twins: [{ side, study, rows }], rows of one study with no word that tells them apart. tells: the columns of a that do; told: chosen by hand.
+//   links: { question: answer }, and links[TELLS_BY] = the columns of a that tell the rows of a study apart, when a person chose them.
+//   rules: { blanks: NR, N/A, a dash and an empty cell are the same, round: so is a number with fewer decimals }.
 // pairBooks(a, b, said) → [[sheet of a, sheet of b]]. bookTable({ book, on }, …) → the sheets of a file as one Pooled table.
 // agreedSheet(a, b, links, choices) → { rows, heads, merges, body, who }, a sheet of its own. differences(r, choices, …) → the list of them, as rows.
 import { same, studyKey, readSheet, merge, empty } from './extract.js';
@@ -68,10 +72,22 @@ export function dataSheet(cols, rows, t) {
 }
 
 // ---- when two cells say the same
-const NOTHING = /^(?:nr|n\/r|na|n\/a|n\.a\.|not reported|not available|not applicable|none reported|unclear or nr|[-–—.])$/i;
-const plain = new Map(), text = s => { let k = plain.get(s); if (k === undefined) { if (plain.size > 50000) plain.clear(); k = NOTHING.test(s.trim()) ? '\0' : s.normalize('NFKC').toLowerCase().replace(/[‐-―−]/g, '-').replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').replace(/ ?([^\p{L}\p{N}\p{M} ]) ?/gu, '$1').trim(); plain.set(s, k); } return k; };
-const num = s => { const p = /%\s*$/.test(s), x = readNumber(p ? s.replace(/%\s*$/, '') : s); return typeof x === 'number' && Number.isFinite(x) ? (p ? Number((x / 100).toPrecision(12)) : x) : null; };
+// Words for "there is nothing here". Not reported and not applicable are not the same thing. A dash says no more than an empty cell.
+const NR = /^(?:nr|n\/r|n\.r\.|not reported|not available|not stated|not given|none reported|unclear or nr|bildirilmemiş|belirtilmemiş|غير مذكور|لم يُذكر|لم يذكر)$/i, NA = /^(?:na|n\/a|n\.a\.|not applicable|uygulanamaz|geçerli değil|لا ينطبق)$/i;
+export const gapOf = s => { const x = String(s ?? '').trim(); return !x || /^[-–—.]$/.test(x) ? 'empty' : NR.test(x) ? 'nr' : NA.test(x) ? 'na' : null; };
+const plain = new Map(), text = s => { let k = plain.get(s); if (k === undefined) { if (plain.size > 50000) plain.clear(); const gap = gapOf(s); k = gap ? `\0${gap}` : s.normalize('NFKC').toLowerCase().replace(/[‐-―−]/g, '-').replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').replace(/ ?([^\p{L}\p{N}\p{M} ]) ?/gu, '$1').trim(); plain.set(s, k); } return k; };
+export { text as wordOf };
+export const num = s => { const p = /%\s*$/.test(s), x = readNumber(p ? s.replace(/%\s*$/, '') : s); return typeof x === 'number' && Number.isFinite(x) ? (p ? Number((x / 100).toPrecision(12)) : x) : null; };
 export function equal(a, b) { if (a === b || text(a) === text(b)) return true; const x = num(a), y = num(b); return x !== null && x === y; }
+// One number is the other, rounded to fewer decimals: 3.14 and 3.1. A half may go either way.
+const places = s => (/[.,٫]([\d٠-٩]+)\s*%?\s*$/.exec(s)?.[1] || '').length;
+export function rounded(a, b) {
+  const x = num(a), y = num(b), p = places(a), q = places(b); if (x === null || y === null || p === q || /%/.test(a) !== /%/.test(b)) return false;
+  const k = /%/.test(a) ? 100 : 1; return x !== y && Math.abs(x - y) * k <= 0.5 * 10 ** -Math.min(p, q) + 1e-9;
+}
+// Numbers of people and events are counted, never rounded.
+export const isCount = name => COUNT.test(` ${same(name)} `);
+const COUNT = /(?:^| )(?:n|no|number|total|totals|events?|cases|sample size|participants|patients|randomi[sz]ed|sayı|sayısı|sayi|sayisi|toplam|olay|olaylar|العدد|عدد|المجموع|الأحداث|الاحداث)(?: |$)/;
 
 // ---- matching names. The same words are the same name; what only looks alike is asked, never guessed.
 function pairUp(kind, la, lb, keys, like, links, questions, where = '') {
@@ -92,6 +108,7 @@ function likeColumn(x, y) {
   return near(same(x.name), same(y.name)) || both * 2 >= new Set([...a, ...b]).size || (!!x.leaf && x.leaf !== x.name && y.leaf !== y.name && wordsOf(x.leaf).join() === wordsOf(y.leaf).join());
 }
 const bareStudy = s => s.replace(/\bet\.?\s*al\b\.?|\band\b|\bve ark\b\.?|\bve\b|وآخرون/giu, ' '), start = s => same(bareStudy(s)).split(' ').find(w => !/^\d+$/.test(w)) || same(s);
+export const TELLS_BY = '#tells', NOTES = /(?:^| )(?:notes?|comments?|remarks?|not|notlar|yorum|yorumlar|açıklama|aciklama|ملاحظات|ملاحظة|تعليق|تعليقات)(?: |$)/;
 const TELLS = /(?:^| )(?:arms?|groups?|treatments?|trt|interventions?|conditions?|allocation|comparisons?|comparators?|outcomes?|indicators?|indicates|measures?|scales?|instruments?|tools?|subgroups?|dose|time|times|timepoints?|weeks?|days?|months?|hours?|visit|follow|followup|kol|grup|tedavi|sonuc|olcek|zaman|hafta|gun|ay|المجموعة|الذراع|العلاج|النتيجة|المقياس|الوقت|الزمن|المتابعة)(?: |$)/;
 
 function match(a, b, links) {
@@ -104,6 +121,7 @@ function match(a, b, links) {
   const varies = (l, c) => l.some(s => new Set(s.rows.map(r => text(r.cells[c]))).size > 1), many = pairs.some(p => p[0].rows.length > 1 || p[1].rows.length > 1);
   const agree = ([x, y]) => { let n = 0, k = 0; for (const [p, q] of pairs) for (const v of new Set(p.rows.map(r => r.cells[x.id]))) if (v) { n++; if (q.rows.some(r => equal(r.cells[y.id], v))) k++; } return n ? k / n : 0; };
   let tells = many ? cols.filter(([x, y]) => (TELLS.test(` ${same(x.leaf)} `) || TELLS.test(` ${same(x.name)} `)) && (varies(pairs.map(p => p[0]), x.id) || varies(pairs.map(p => p[1]), y.id))) : []; const good = tells.filter(c => agree(c) >= 0.4); tells = good.length ? good : tells.sort((p, q) => agree(q) - agree(p)).slice(0, 1);
+  const chosen = links[TELLS_BY] && JSON.parse(links[TELLS_BY]); if (chosen) tells = cols.filter(([x]) => chosen.includes(x.id));
   const label = (r, i) => tells.map(c => r.cells[c[i].id]).filter(Boolean).join(' · '), lines = [];
   for (const [p, q] of pairs) {
     const all = [], done = new Set(), own = cols.filter(([x, y]) => p.rows.length < 2 && q.rows.length < 2 ? true : new Set(p.rows.map(r => text(r.cells[x.id]))).size > 1 || new Set(q.rows.map(r => text(r.cells[y.id]))).size > 1);
@@ -120,31 +138,41 @@ function match(a, b, links) {
   // In the order of the first sheet. A row only the second has goes after the last row of its study there, or to the end.
   const last = new Map(); for (const [p, q] of pairs) last.set(q.name, Math.max(...p.rows.map(r => r.id))); const place = ([x, y]) => (x ? [x.id, 0] : [last.get(y.study) ?? Infinity, 1 + y.id]); lines.sort((m, n) => { const [p, i] = place(m), [q, j] = place(n); return p === q ? i - j : p - q; });
   const both = new Map(cols), shown = [...(whoA && whoB ? [[whoA, whoB]] : []), ...colA.map(c => [c, both.get(c) || null]), ...colB.filter(c => !cols.some(p => p[1] === c)).map(c => [null, c])];
-  return { A, B, questions, cols: shown, lines, label };
+  // Rows of one study that no word tells apart: probably the same study twice.
+  const twins = [sa, sb].flatMap((l, side) => {
+    const L = side ? B : A, wordy = L.cols.filter(c => (chosen ? tells.some(p => p[side] === c) : c.id !== L.who && c.id !== L.year && !NOTES.test(` ${same(c.name)} `))), telling = c => chosen || TELLS.test(` ${same(c.leaf)} `) || TELLS.test(` ${same(c.name)} `);
+    return l.flatMap(s => { const by = new Map(); if (s.name && s.rows.length > 1) for (const r of s.rows) { const k = JSON.stringify(wordy.map(c => (telling(c) || num(r.cells[c.id]) === null ? text(r.cells[c.id]) : ''))); by.set(k, [...(by.get(k) || []), r.id + 1]); } return [...by.values()].filter(x => x.length > 1).map(rows => ({ side, study: s.name, rows })); });
+  });
+  return { A, B, questions, cols: shown, lines, label, twins, tells: tells.map(c => c[0].id), told: !!chosen, several: many };
 }
 
-export function compareSheets(a, b, links = {}) {
+export function compareSheets(a, b, links = {}, rules = {}) {
+  const none = v => { const g = gapOf(v); return g === 'empty' || (!!rules.blanks && !!g); };
   const m = match(a, b, links), units = [], pairs = m.cols.slice(m.cols[0]?.[0]?.id === m.A.who ? 1 : 0).filter(([x, y]) => x && y);
   m.lines.forEach(([x, y], line) => {
     const study = (x || y).study, arm = m.label(x || y, x ? 0 : 1);
     if (!x || !y) { const r = x || y, L = x ? m.A : m.B, said = L.cols.filter(c => c.id !== L.who && c.id !== L.year && r.cells[c.id]).slice(0, 4).map(c => r.cells[c.id]).join(', ') || study; units.push({ id: JSON.stringify(['row', x?.id ?? null, y?.id ?? null]), type: 'row', study, outcome: '', time: '', arm, key: '', a: x ? said : '', b: y ? said : '', is: x ? 'a' : 'b', line }); return; }
-    for (const [p, q] of pairs) { const va = x.cells[p.id], vb = y.cells[q.id]; if (!va && !vb) continue; units.push({ id: JSON.stringify([x.id, y.id, p.id, q.id]), type: 'cell', study, outcome: '', time: '', arm, key: p.bare ? '' : p.name, at: p.id, a: va, b: vb, is: va && vb ? (equal(va, vb) ? 'same' : 'differ') : va ? 'a' : 'b', line, col: p.id }); }
+    for (const [p, q] of pairs) { const va = x.cells[p.id], vb = y.cells[q.id]; if (none(va) && none(vb)) continue; const round = !none(va) && !none(vb) && !isCount(p.leaf || p.name) && rounded(va, vb), is = none(vb) ? 'a' : none(va) ? 'b' : equal(va, vb) || (round && rules.round) ? 'same' : 'differ'; units.push({ id: JSON.stringify([x.id, y.id, p.id, q.id]), type: 'cell', study, outcome: '', time: '', arm, key: p.bare ? '' : p.name, at: p.id, a: va, b: vb, is, line, col: p.id, colB: q.id, ...(round ? { round } : {}), ...(is === 'same' && gapOf(va) ? { gap: true } : {}) }); }
   });
-  const n = (is, type = 'cell') => units.filter(u => u.type === type && u.is === is).length, only = { a: m.cols.filter(c => !c[1]).map(c => c[0]), b: m.cols.filter(c => !c[0]).map(c => c[1]) };
-  return { questions: m.questions, units, others: [], cols: m.cols, lines: m.lines, only, counts: { both: n('same') + n('differ'), same: n('same'), differ: n('differ'), a: n('a'), b: n('b'), rowsA: n('a', 'row'), rowsB: n('b', 'row') } };
+  const n = (is, type = 'cell') => units.filter(u => u.type === type && u.is === is && !u.gap).length, only = { a: m.cols.filter(c => !c[1]).map(c => c[0]), b: m.cols.filter(c => !c[0]).map(c => c[1]) };
+  return { questions: m.questions, units, others: [], cols: m.cols, lines: m.lines, only, counts: { both: n('same') + n('differ'), same: n('same'), differ: n('differ'), a: n('a'), b: n('b'), rowsA: n('a', 'row'), rowsB: n('b', 'row'), gaps: units.filter(u => u.gap).length }, twins: m.twins, tells: m.tells, told: m.told, several: m.several };
 }
 
 // The agreed sheet looks like the first one: its headings, its columns, its rows. What only the second has comes after.
-export function agreedSheet(a, b, links, choices) {
-  const r = compareSheets(a, b, links), A = layout(a), extra = r.only.b, order = [...A.cols.map(c => c.id)], width = Math.max(0, ...order) + 1, units = new Map(r.units.map(u => [`${u.line}/${u.col ?? 'row'}`, u]));
+export function agreedSheet(a, b, links, choices, rules = {}, r = compareSheets(a, b, links, rules)) {
+  const A = layout(a), extra = r.only.b, order = [...A.cols.map(c => c.id)], width = Math.max(0, ...order) + 1, units = new Map(r.units.map(u => [`${u.line}/${u.col ?? 'row'}`, u]));
   const rows = a.rows.slice(0, A.body).map(x => Array.from({ length: width + extra.length }, (_, c) => x[c] || '')); extra.forEach((c, i) => { if (rows.length) rows.at(-1)[width + i] = c.bare ? '' : c.name; });
   r.lines.forEach(([x, y], line) => {
     if (!x || !y) { const u = units.get(`${line}/row`); if (choices[u.id]?.pick === 'none') return; }
-    const out = Array(width + extra.length).fill(''); for (const [p, q] of r.cols) { const u = p && q && units.get(`${line}/${p.id}`), v = u ? value(u, choices[u.id] || {}) : (p && x ? x.cells[p.id] : '') || (q && y ? y.cells[q.id] : ''); out[p ? p.id : width + extra.indexOf(q)] = v; } rows.push(out);
+    const out = Array(width + extra.length).fill(''); for (const [p, q] of r.cols) { const u = p && q && units.get(`${line}/${p.id}`), v = u ? valueOf(u, choices[u.id] || {}) : (p && x ? x.cells[p.id] : '') || (q && y ? y.cells[q.id] : ''); out[p ? p.id : width + extra.indexOf(q)] = v; } rows.push(out);
   });
   return { rows, heads: A.body, body: A.body, ...(A.who === null ? {} : { who: A.who }), merges: (a.merges || []).filter(m => m[2] < A.body) };
 }
-export const differences = (r, choices, { row = 'Row', left = '' } = {}) => r.units.filter(u => u.is !== 'same').map(u => { const c = choices[u.id] || {}, done = c.pick === 'a' ? u.a : c.pick === 'b' ? u.b : c.pick === 'own' ? tidy(c.v) : c.pick === 'none' ? left : ''; return [u.study, u.arm, u.type === 'row' ? row : u.key || letter(u.at), u.a, u.b, done, tidy(c.why)]; });
+// An agreed value that turned out wrong in the article is corrected like a difference. Of a number and its rounded form, the longer one is kept.
+export const corrected = (u, c) => u.is === 'same' && c?.pick === 'own' && !!tidy(c.v);
+export const valueOf = (u, c) => (corrected(u, c) ? tidy(c.v) : u.is === 'same' && u.round && places(u.b) > places(u.a) ? u.b : value(u, c));
+// kinds: the words for the short reasons.
+export const differences = (r, choices, { row = 'Row', left = '', kinds = {} } = {}) => r.units.filter(u => u.is !== 'same' || corrected(u, choices[u.id])).map(u => { const c = choices[u.id] || {}, done = c.pick === 'a' ? u.a : c.pick === 'b' ? u.b : c.pick === 'own' ? tidy(c.v) : c.pick === 'none' ? left : ''; return [u.study, u.arm, u.type === 'row' ? row : u.key || letter(u.at), u.a, u.b, done, kinds[c.kind] || '', tidy(c.why)]; });
 // As text for the reader of pasted sheets (readSheet), so that a sheet can become a Pooled table. That reader takes what stands
 // between the study and its results for a time point when there are two heading rows, so other columns go to the end.
 export function asText(s) {

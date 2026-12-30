@@ -254,9 +254,9 @@ en: Add the articles above, and Pooled shows where each value is printed.
 tr: Makaleleri yukarıdan ekleyin; Pooled her değerin nerede yazdığını gösterir.
 ar: أضف المقالات في الأعلى، فيعرض Pooled مكان طباعة كل قيمة.
 
-en: Two people extract the same studies, each in a file of their own. Open both, and see here how often they agree. In this example, two numbers of the second file were changed on purpose.
-tr: İki kişi aynı çalışmaların verilerini ayrı dosyalara çıkarır. İkisini de açın; ne sıklıkta uyuştuklarını burada görün. Bu örnekte ikinci dosyadaki iki sayı bilerek değiştirildi.
-ar: يستخرج شخصان بيانات الدراسات نفسها، كلٌّ في ملفه. افتح الملفين لترى هنا نسبة اتفاقهما. في هذا المثال غُيّر رقمان في الملف الثاني عمدًا.
+en: Two people extract the same studies, each in their own file. Open both, and see here how often they agree. In this example, two numbers were changed on purpose.
+tr: İki kişi aynı çalışmaların verilerini ayrı dosyalara çıkarır. İkisini de açın; ne sıklıkta uyuştuklarını burada görün. Bu örnekte iki sayı bilerek değiştirildi.
+ar: يستخرج شخصان بيانات الدراسات نفسها، كلٌّ في ملفه. افتح الملفين لترى هنا نسبة اتفاقهما. في هذا المثال غُيّر رقمان عمدًا.
 
 en: Every value that differs is in this list. Press one, look at the paper together, and choose the right value. Here a decimal point is in the wrong place.
 tr: Farklı olan her değer bu listededir. Birine basın, makaleye birlikte bakın ve doğru değeri seçin. Burada ondalık noktası yanlış yerde.

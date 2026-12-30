@@ -77,7 +77,7 @@ export function checkRows(rows, articlesOf, namesFor = () => [], pinOf = () => n
       if (turn) each = turn.forms.map(f => ({ state: turn.is, hit: { page: f.page, n: f.n }, article: turn.article }));
       const blind = arts.flatMap(a => a.blind.map(p => p.page)), is = turn ? turn.is : worst.state === 'missing' && blind.length ? 'unread' : worst.state, seen = each.find(x => x.hit) || null;
       const old = out.get(key); if (old) { if (!old.sides.includes(r.side)) old.sides.push(r.side); continue; }
-      out.set(key, { key, study: r.study, sheet: r.sheet, row, col: c.name, v: c.v, sides: [r.side], is, lost: each.filter(x => !x.hit).map(x => x.text), sign: each.some(x => x.sign), unclear: each.some(x => x.unclear), each, seen, arts, turn, blind: [...new Set(blind)] });
+      out.set(key, { key, study: r.study, sheet: r.sheet, row, col: c.name, v: c.v, sides: [r.side], is, lost: each.filter(x => !x.hit && x.state !== 'found').map(x => x.text), sign: each.some(x => x.sign), unclear: each.some(x => x.unclear), each, seen, arts, turn, blind: [...new Set(blind)] });
     }
   }
   return { got: [...out.values()], spots, pairs };

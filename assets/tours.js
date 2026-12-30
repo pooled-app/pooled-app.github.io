@@ -274,7 +274,7 @@ const CONVERT = {
   },
   compare: {
     title: 'Comparing two files', tool: 'compare', at: 'compare', source: ASTHMA, steps: [
-      { el: part('.cp-top'), wait: part('.cp-top'), cap: 'Two people extract the same studies, each in a file of their own. Open both, and see here how often they agree. In this example, two numbers of the second file were changed on purpose.' },
+      { el: part('.cp-top'), wait: part('.cp-top'), cap: 'Two people extract the same studies, each in their own file. Open both, and see here how often they agree. In this example, two numbers were changed on purpose.' },
       { el: part('.cp-work'), wait: part('.cp-work'), do: () => { cpTab('settle')(); $$('.cp-item').at(-1)?.click(); }, cap: 'Every value that differs is in this list. Press one, look at the paper together, and choose the right value. Here a decimal point is in the wrong place.' },
       { el: part('.cp-arts'), wait: part('.cp-arts'), do: cpTab('verify'), cap: 'Add the articles here, and Pooled looks for every number of your sheets in them and shows the place. The articles stay on your computer.' },
       { el: part('.cp-rel'), wait: part('.cp-rel'), do: cpTab('rel'), cap: 'A paragraph for your article, and how often you agree in each column. Categories such as risk of bias get a kappa, numbers an ICC and their largest difference.' },

@@ -3894,6 +3894,7 @@ export default {
  "Studies settled: {k} of {n}": "الدراسات المحسومة: {k} من {n}",
  "Studies with differences": "دراسات فيها اختلافات",
  "{k} of {n} left": "بقي {k} من {n}",
+ "All differences": "كل الاختلافات",
  "Not settled yet": "لم تُحسم بعد",
  "Words": "الكلمات",
  "Only rounding": "التقريب فقط",

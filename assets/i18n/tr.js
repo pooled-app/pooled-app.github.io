@@ -3874,6 +3874,7 @@ export default {
  "Studies settled: {k} of {n}": "Karara bağlanan çalışmalar: {k} / {n}",
  "Studies with differences": "Fark olan çalışmalar",
  "{k} of {n} left": "kalan {k} / {n}",
+ "All differences": "Bütün farklar",
  "Not settled yet": "Henüz karara bağlanmamış",
  "Words": "Sözcükler",
  "Only rounding": "Yalnızca yuvarlama",

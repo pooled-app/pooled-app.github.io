@@ -162,6 +162,14 @@ for (x in Q) { i <- lapply(x[["in"]], unlist); o <- x$out
     b <- uniroot(slope, c(-5, 5), tol = 1e-12)$root; near(paste(x$id, "ln(HR)"), o$lnhr, b, 1e-7); near(paste(x$id, "SE"), o$se, 1 / sqrt((slope(b - 1e-4) - slope(b + 1e-4)) / 2e-4), 1e-5)
   } else for (k in 1:0) { s <- i[[paste0("s", k)]]; r <- i[[paste0("r", k)]]; ok(paste(x$id, "curve and numbers at risk only fall, group", k), !is.unsorted(rev(s)) && !is.unsorted(rev(r)) && s[1] == 1 && all(diff(i[[paste0("t", k)]]) > 0)) } }
 
+# ---- cluster and cross-over trials, by the Cochrane Handbook's formulas (23.1.4, 23.1.5 and 23.2.7)
+G <- cases("designs"); has(G, c("cluster_events", "cluster_means", "cluster_se", "cross_sds", "cross_sd", "cross_t", "cross_p", "cross_ci", "cross_ci_z"), "designs")
+for (x in G) { i <- x[["in"]]; o <- x$out
+  if (grepl("^cluster", x$kind)) { de <- 1 + (i$m - 1) * i$icc; near(paste(x$id, "design effect"), o$de, de)
+    if (x$kind == "cluster_se") near(paste(x$id, "SE"), o$se, i$se * sqrt(de)) else for (k in setdiff(names(o), "de")) near(paste(x$id, k), o[[k]], i[[k]] / de)
+  } else near(paste(x$id, "SE"), o$se, switch(x$kind, cross_sds = sqrt((i$sd1^2 + i$sd2^2 - 2 * i$r * i$sd1 * i$sd2) / i$n), cross_sd = i$sd / sqrt(i$n), cross_t = abs(i$md / i$t), cross_p = abs(i$md / qt(i$p / i$tails, i$n - 1)),
+    cross_ci = (i$upper - i$lower) / 2 / qt((1 + i$level) / 2, i$n - 1), cross_ci_z = (i$upper - i$lower) / 2 / qnorm((1 + i$level) / 2)), 1e-7) }
+
 # ---- Wan's printed tables at every sample size, and the t and normal quantiles
 L <- cases("lookup"); has(L, c("wan_iqr", "wan_range", "t", "z"), "lookup")
 for (x in L) { i <- x[["in"]]; o <- x$out; v <- unlist(o)

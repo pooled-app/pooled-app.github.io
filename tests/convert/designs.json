@@ -1,0 +1,1070 @@
+{
+  "about": "Cluster trials corrected for their design, and the standard error of a cross-over trial",
+  "seed": 1,
+  "cases": [
+    {
+      "id": "clusters of 20, ICC 0.02 events",
+      "kind": "cluster_events",
+      "in": {
+        "m": 20,
+        "icc": 0.02,
+        "events1": 31,
+        "n1": 200,
+        "events2": 52,
+        "n2": 240
+      },
+      "out": {
+        "de": 1.38,
+        "events1": 22.463768115942,
+        "n1": 144.927536231884,
+        "events2": 37.6811594202899,
+        "n2": 173.913043478261
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 20, ICC 0.02 means",
+      "kind": "cluster_means",
+      "in": {
+        "m": 20,
+        "icc": 0.02,
+        "n1": 200,
+        "n2": 240
+      },
+      "out": {
+        "de": 1.38,
+        "n1": 144.927536231884,
+        "n2": 173.913043478261
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 20, ICC 0.02 SE",
+      "kind": "cluster_se",
+      "in": {
+        "m": 20,
+        "icc": 0.02,
+        "se": 0.239356776939085
+      },
+      "out": {
+        "de": 1.38,
+        "se": 0.28118054698005
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 30, ICC 0.05 events",
+      "kind": "cluster_events",
+      "in": {
+        "m": 30,
+        "icc": 0.05,
+        "events1": 118,
+        "n1": 600,
+        "events2": 150,
+        "n2": 570
+      },
+      "out": {
+        "de": 2.45,
+        "events1": 48.1632653061224,
+        "n1": 244.897959183673,
+        "events2": 61.2244897959184,
+        "n2": 232.65306122449
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 30, ICC 0.05 means",
+      "kind": "cluster_means",
+      "in": {
+        "m": 30,
+        "icc": 0.05,
+        "n1": 600,
+        "n2": 570
+      },
+      "out": {
+        "de": 2.45,
+        "n1": 244.897959183673,
+        "n2": 232.65306122449
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 30, ICC 0.05 SE",
+      "kind": "cluster_se",
+      "in": {
+        "m": 30,
+        "icc": 0.05,
+        "se": 0.1462244129664
+      },
+      "out": {
+        "de": 2.45,
+        "se": 0.228877409154011
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 5, ICC 0.3 events",
+      "kind": "cluster_events",
+      "in": {
+        "m": 5,
+        "icc": 0.3,
+        "events1": 9,
+        "n1": 45,
+        "events2": 17,
+        "n2": 50
+      },
+      "out": {
+        "de": 2.2,
+        "events1": 4.09090909090909,
+        "n1": 20.4545454545455,
+        "events2": 7.72727272727273,
+        "n2": 22.7272727272727
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 5, ICC 0.3 means",
+      "kind": "cluster_means",
+      "in": {
+        "m": 5,
+        "icc": 0.3,
+        "n1": 45,
+        "n2": 50
+      },
+      "out": {
+        "de": 2.2,
+        "n1": 20.4545454545455,
+        "n2": 22.7272727272727
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 5, ICC 0.3 SE",
+      "kind": "cluster_se",
+      "in": {
+        "m": 5,
+        "icc": 0.3,
+        "se": 0.513701166914081
+      },
+      "out": {
+        "de": 2.2,
+        "se": 0.761941963377497
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 100, ICC 0.001 events",
+      "kind": "cluster_events",
+      "in": {
+        "m": 100,
+        "icc": 0.001,
+        "events1": 4,
+        "n1": 1000,
+        "events2": 11,
+        "n2": 900
+      },
+      "out": {
+        "de": 1.099,
+        "events1": 3.63967242948135,
+        "n1": 909.918107370337,
+        "events2": 10.0090991810737,
+        "n2": 818.926296633303
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 100, ICC 0.001 means",
+      "kind": "cluster_means",
+      "in": {
+        "m": 100,
+        "icc": 0.001,
+        "n1": 1000,
+        "n2": 900
+      },
+      "out": {
+        "de": 1.099,
+        "n1": 909.918107370337,
+        "n2": 818.926296633303
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 100, ICC 0.001 SE",
+      "kind": "cluster_se",
+      "in": {
+        "m": 100,
+        "icc": 0.001,
+        "se": 0.114867072934085
+      },
+      "out": {
+        "de": 1.099,
+        "se": 0.120418829277005
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 1, ICC 0.4 events",
+      "kind": "cluster_events",
+      "in": {
+        "m": 1,
+        "icc": 0.4,
+        "events1": 20,
+        "n1": 80,
+        "events2": 30,
+        "n2": 70
+      },
+      "out": {
+        "de": 1,
+        "events1": 20,
+        "n1": 80,
+        "events2": 30,
+        "n2": 70
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 1, ICC 0.4 means",
+      "kind": "cluster_means",
+      "in": {
+        "m": 1,
+        "icc": 0.4,
+        "n1": 80,
+        "n2": 70
+      },
+      "out": {
+        "de": 1,
+        "n1": 80,
+        "n2": 70
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 1, ICC 0.4 SE",
+      "kind": "cluster_se",
+      "in": {
+        "m": 1,
+        "icc": 0.4,
+        "se": 0.409158544192486
+      },
+      "out": {
+        "de": 1,
+        "se": 0.409158544192486
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 12, ICC 0 events",
+      "kind": "cluster_events",
+      "in": {
+        "m": 12,
+        "icc": 0,
+        "events1": 0,
+        "n1": 120,
+        "events2": 144,
+        "n2": 144
+      },
+      "out": {
+        "de": 1,
+        "events1": 0,
+        "n1": 120,
+        "events2": 144,
+        "n2": 144
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 12, ICC 0 means",
+      "kind": "cluster_means",
+      "in": {
+        "m": 12,
+        "icc": 0,
+        "n1": 120,
+        "n2": 144
+      },
+      "out": {
+        "de": 1,
+        "n1": 120,
+        "n2": 144
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 12, ICC 0 SE",
+      "kind": "cluster_se",
+      "in": {
+        "m": 12,
+        "icc": 0,
+        "se": 0.309008270295653
+      },
+      "out": {
+        "de": 1,
+        "se": 0.309008270295653
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 8, ICC 1 events",
+      "kind": "cluster_events",
+      "in": {
+        "m": 8,
+        "icc": 1,
+        "events1": 16,
+        "n1": 80,
+        "events2": 33,
+        "n2": 88
+      },
+      "out": {
+        "de": 8,
+        "events1": 2,
+        "n1": 10,
+        "events2": 4.125,
+        "n2": 11
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 8, ICC 1 means",
+      "kind": "cluster_means",
+      "in": {
+        "m": 8,
+        "icc": 1,
+        "n1": 80,
+        "n2": 88
+      },
+      "out": {
+        "de": 8,
+        "n1": 10,
+        "n2": 11
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "clusters of 8, ICC 1 SE",
+      "kind": "cluster_se",
+      "in": {
+        "m": 8,
+        "icc": 1,
+        "se": 0.386196487908328
+      },
+      "out": {
+        "de": 8,
+        "se": 1.09232862188163
+      },
+      "source": "covariance matrix of the clusters"
+    },
+    {
+      "id": "cross-over, n 10, r 0.68 means and SDs",
+      "kind": "cross_sds",
+      "in": {
+        "mean1": 7,
+        "sd1": 2.38,
+        "mean2": 6.5,
+        "sd2": 2.21,
+        "r": 0.68,
+        "n": 10
+      },
+      "out": {
+        "md": 0.5,
+        "se": 0.582681044826413
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 10, r 0.68 SD of the differences",
+      "kind": "cross_sd",
+      "in": {
+        "md": 0.5,
+        "sd": 1.84259925105813,
+        "n": 10
+      },
+      "out": {
+        "md": 0.5,
+        "se": 0.582681044826413
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 10, r 0.68 t",
+      "kind": "cross_t",
+      "in": {
+        "md": 0.5,
+        "t": 0.858102394851296
+      },
+      "out": {
+        "md": 0.5,
+        "se": 0.582681044826413
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 10, r 0.68 p",
+      "kind": "cross_p",
+      "in": {
+        "md": 0.5,
+        "p": 0.413104099401805,
+        "tails": 2,
+        "n": 10
+      },
+      "out": {
+        "md": 0.5,
+        "se": 0.582681044826413
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 10, r 0.68 one-tailed p",
+      "kind": "cross_p",
+      "in": {
+        "md": 0.5,
+        "p": 0.206552049700903,
+        "tails": 1,
+        "n": 10
+      },
+      "out": {
+        "md": 0.5,
+        "se": 0.582681044826413
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 10, r 0.68 95% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": -0.818116099180811,
+        "upper": 1.81811609918081,
+        "level": 0.95,
+        "n": 10
+      },
+      "out": {
+        "md": 0.5,
+        "se": 0.582681044826413
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 10, r 0.68 90% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": -0.568120158884945,
+        "upper": 1.56812015888495,
+        "level": 0.9,
+        "n": 10
+      },
+      "out": {
+        "md": 0.5,
+        "se": 0.582681044826413
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 10, r 0.68 95% CI by z",
+      "kind": "cross_ci_z",
+      "in": {
+        "lower": -0.642033862333937,
+        "upper": 1.64203386233394,
+        "level": 0.95,
+        "n": 10
+      },
+      "out": {
+        "md": 0.5,
+        "se": 0.582681044826413
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 24, r 0.6 means and SDs",
+      "kind": "cross_sds",
+      "in": {
+        "mean1": 5.8,
+        "sd1": 1.9,
+        "mean2": 5.1,
+        "sd2": 2,
+        "r": 0.6,
+        "n": 24
+      },
+      "out": {
+        "md": 0.7,
+        "se": 0.356487493936791
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 24, r 0.6 SD of the differences",
+      "kind": "cross_sd",
+      "in": {
+        "md": 0.7,
+        "sd": 1.7464249196573,
+        "n": 24
+      },
+      "out": {
+        "md": 0.7,
+        "se": 0.356487493936791
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 24, r 0.6 t",
+      "kind": "cross_t",
+      "in": {
+        "md": 0.7,
+        "t": 1.96360324529118
+      },
+      "out": {
+        "md": 0.7,
+        "se": 0.356487493936791
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 24, r 0.6 p",
+      "kind": "cross_p",
+      "in": {
+        "md": 0.7,
+        "p": 0.0617768397282479,
+        "tails": 2,
+        "n": 24
+      },
+      "out": {
+        "md": 0.7,
+        "se": 0.356487493936791
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 24, r 0.6 one-tailed p",
+      "kind": "cross_p",
+      "in": {
+        "md": 0.7,
+        "p": 0.030888419864124,
+        "tails": 1,
+        "n": 24
+      },
+      "out": {
+        "md": 0.7,
+        "se": 0.356487493936791
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 24, r 0.6 95% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": -0.037450567351556,
+        "upper": 1.43745056735156,
+        "level": 0.95,
+        "n": 24
+      },
+      "out": {
+        "md": 0.7,
+        "se": 0.356487493936791
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 24, r 0.6 90% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": 0.0890262341438365,
+        "upper": 1.31097376585616,
+        "level": 0.9,
+        "n": 24
+      },
+      "out": {
+        "md": 0.7,
+        "se": 0.356487493936791
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 24, r 0.6 95% CI by z",
+      "kind": "cross_ci_z",
+      "in": {
+        "lower": 0.00129735094494976,
+        "upper": 1.39870264905505,
+        "level": 0.95,
+        "n": 24
+      },
+      "out": {
+        "md": 0.7,
+        "se": 0.356487493936791
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 16, r 0.5 means and SDs",
+      "kind": "cross_sds",
+      "in": {
+        "mean1": 5.2,
+        "sd1": 2.5,
+        "mean2": 6.4,
+        "sd2": 2.2,
+        "r": 0.5,
+        "n": 16
+      },
+      "out": {
+        "md": -1.2,
+        "se": 0.591079520876844
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 16, r 0.5 SD of the differences",
+      "kind": "cross_sd",
+      "in": {
+        "md": -1.2,
+        "sd": 2.36431808350738,
+        "n": 16
+      },
+      "out": {
+        "md": -1.2,
+        "se": 0.591079520876844
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 16, r 0.5 t",
+      "kind": "cross_t",
+      "in": {
+        "md": -1.2,
+        "t": -2.0301836853015
+      },
+      "out": {
+        "md": -1.2,
+        "se": 0.591079520876844
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 16, r 0.5 p",
+      "kind": "cross_p",
+      "in": {
+        "md": -1.2,
+        "p": 0.0604603741369331,
+        "tails": 2,
+        "n": 16
+      },
+      "out": {
+        "md": -1.2,
+        "se": 0.591079520876844
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 16, r 0.5 one-tailed p",
+      "kind": "cross_p",
+      "in": {
+        "md": -1.2,
+        "p": 0.0302301870684666,
+        "tails": 1,
+        "n": 16
+      },
+      "out": {
+        "md": -1.2,
+        "se": 0.591079520876844
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 16, r 0.5 95% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": -2.45985617616264,
+        "upper": 0.0598561761626398,
+        "level": 0.95,
+        "n": 16
+      },
+      "out": {
+        "md": -1.2,
+        "se": 0.591079520876844
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 16, r 0.5 90% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": -2.23619216431575,
+        "upper": -0.163807835684252,
+        "level": 0.9,
+        "n": 16
+      },
+      "out": {
+        "md": -1.2,
+        "se": 0.591079520876844
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 16, r 0.5 95% CI by z",
+      "kind": "cross_ci_z",
+      "in": {
+        "lower": -2.35849457291781,
+        "upper": -0.0415054270821942,
+        "level": 0.95,
+        "n": 16
+      },
+      "out": {
+        "md": -1.2,
+        "se": 0.591079520876844
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 40, r -0.2 means and SDs",
+      "kind": "cross_sds",
+      "in": {
+        "mean1": 120,
+        "sd1": 14,
+        "mean2": 126,
+        "sd2": 11,
+        "r": -0.2,
+        "n": 40
+      },
+      "out": {
+        "md": -6,
+        "se": 3.07652401258303
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 40, r -0.2 SD of the differences",
+      "kind": "cross_sd",
+      "in": {
+        "md": -6,
+        "sd": 19.4576463119258,
+        "n": 40
+      },
+      "out": {
+        "md": -6,
+        "se": 3.07652401258303
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 40, r -0.2 t",
+      "kind": "cross_t",
+      "in": {
+        "md": -6,
+        "t": -1.95025293983077
+      },
+      "out": {
+        "md": -6,
+        "se": 3.07652401258303
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 40, r -0.2 p",
+      "kind": "cross_p",
+      "in": {
+        "md": -6,
+        "p": 0.0583598591715148,
+        "tails": 2,
+        "n": 40
+      },
+      "out": {
+        "md": -6,
+        "se": 3.07652401258303
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 40, r -0.2 one-tailed p",
+      "kind": "cross_p",
+      "in": {
+        "md": -6,
+        "p": 0.0291799295857574,
+        "tails": 1,
+        "n": 40
+      },
+      "out": {
+        "md": -6,
+        "se": 3.07652401258303
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 40, r -0.2 95% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": -12.2228571855268,
+        "upper": 0.222857185526759,
+        "level": 0.95,
+        "n": 40
+      },
+      "out": {
+        "md": -6,
+        "se": 3.07652401258303
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 40, r -0.2 90% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": -11.1835587701483,
+        "upper": -0.816441229851658,
+        "level": 0.9,
+        "n": 40
+      },
+      "out": {
+        "md": -6,
+        "se": 3.07652401258303
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 40, r -0.2 95% CI by z",
+      "kind": "cross_ci_z",
+      "in": {
+        "lower": -12.0298762622354,
+        "upper": 0.0298762622353932,
+        "level": 0.95,
+        "n": 40
+      },
+      "out": {
+        "md": -6,
+        "se": 3.07652401258303
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 3, r 0 means and SDs",
+      "kind": "cross_sds",
+      "in": {
+        "mean1": 2,
+        "sd1": 1,
+        "mean2": 1,
+        "sd2": 1.5,
+        "r": -5.9572734586374e-17,
+        "n": 3
+      },
+      "out": {
+        "md": 1,
+        "se": 1.04083299973307
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 3, r 0 SD of the differences",
+      "kind": "cross_sd",
+      "in": {
+        "md": 1,
+        "sd": 1.80277563773199,
+        "n": 3
+      },
+      "out": {
+        "md": 1,
+        "se": 1.04083299973307
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 3, r 0 t",
+      "kind": "cross_t",
+      "in": {
+        "md": 1,
+        "t": 0.960768922830523
+      },
+      "out": {
+        "md": 1,
+        "se": 1.04083299973307
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 3, r 0 p",
+      "kind": "cross_p",
+      "in": {
+        "md": 1,
+        "p": 0.438048513050984,
+        "tails": 2,
+        "n": 3
+      },
+      "out": {
+        "md": 1,
+        "se": 1.04083299973307
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 3, r 0 one-tailed p",
+      "kind": "cross_p",
+      "in": {
+        "md": 1,
+        "p": 0.219024256525492,
+        "tails": 1,
+        "n": 3
+      },
+      "out": {
+        "md": 1,
+        "se": 1.04083299973307
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 3, r 0 95% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": -3.4783429475148,
+        "upper": 5.4783429475148,
+        "level": 0.95,
+        "n": 3
+      },
+      "out": {
+        "md": 1,
+        "se": 1.04083299973307
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 3, r 0 90% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": -2.03921735077686,
+        "upper": 4.03921735077687,
+        "level": 0.9,
+        "n": 3
+      },
+      "out": {
+        "md": 1,
+        "se": 1.04083299973307
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 3, r 0 95% CI by z",
+      "kind": "cross_ci_z",
+      "in": {
+        "lower": -1.0399951933976,
+        "upper": 3.0399951933976,
+        "level": 0.95,
+        "n": 3
+      },
+      "out": {
+        "md": 1,
+        "se": 1.04083299973307
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 200, r 0.95 means and SDs",
+      "kind": "cross_sds",
+      "in": {
+        "mean1": 71.2,
+        "sd1": 9,
+        "mean2": 70.1,
+        "sd2": 9.4,
+        "r": 0.95,
+        "n": 200
+      },
+      "out": {
+        "md": 1.10000000000001,
+        "se": 0.207605394920267
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 200, r 0.95 SD of the differences",
+      "kind": "cross_sd",
+      "in": {
+        "md": 1.10000000000001,
+        "sd": 2.93598365118064,
+        "n": 200
+      },
+      "out": {
+        "md": 1.10000000000001,
+        "se": 0.207605394920267
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 200, r 0.95 t",
+      "kind": "cross_t",
+      "in": {
+        "md": 1.10000000000001,
+        "t": 5.29851355945001
+      },
+      "out": {
+        "md": 1.10000000000001,
+        "se": 0.207605394920267
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 200, r 0.95 p",
+      "kind": "cross_p",
+      "in": {
+        "md": 1.10000000000001,
+        "p": 3.08254323452068e-07,
+        "tails": 2,
+        "n": 200
+      },
+      "out": {
+        "md": 1.10000000000001,
+        "se": 0.207605394920267
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 200, r 0.95 one-tailed p",
+      "kind": "cross_p",
+      "in": {
+        "md": 1.10000000000001,
+        "p": 1.54127161726034e-07,
+        "tails": 1,
+        "n": 200
+      },
+      "out": {
+        "md": 1.10000000000001,
+        "se": 0.207605394920267
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 200, r 0.95 95% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": 0.690611182865019,
+        "upper": 1.509388817135,
+        "level": 0.95,
+        "n": 200
+      },
+      "out": {
+        "md": 1.10000000000001,
+        "se": 0.207605394920267
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 200, r 0.95 90% CI",
+      "kind": "cross_ci",
+      "in": {
+        "lower": 0.756922380137897,
+        "upper": 1.44307761986212,
+        "level": 0.9,
+        "n": 200
+      },
+      "out": {
+        "md": 1.10000000000001,
+        "se": 0.207605394920267
+      },
+      "source": "raw data, paired t.test"
+    },
+    {
+      "id": "cross-over, n 200, r 0.95 95% CI by z",
+      "kind": "cross_ci_z",
+      "in": {
+        "lower": 0.693100902960071,
+        "upper": 1.50689909703995,
+        "level": 0.95,
+        "n": 200
+      },
+      "out": {
+        "md": 1.10000000000001,
+        "se": 0.207605394920267
+      },
+      "source": "raw data, paired t.test"
+    }
+  ]
+}

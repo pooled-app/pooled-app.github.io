@@ -8,11 +8,11 @@ export const MAX = 500;                      // rows a table holds. A smaller nu
 const START = 5, DASH = /[‐‑‒–—−―]/g;
 
 // ---- the columns of a card. Each knows what it measures (m) and whose number it is (g), so a pasted table can be matched to it.
-const SAME = { or: ['events', '1'], oc: ['events', '2'], nr: ['n', '1'], nc: ['n', '2'], er: ['expected', '1'], ec: ['expected', '2'], n_dis: ['n', '1'], n_nondis: ['n', '2'], base: ['mean', ''], hr: ['est', ''], pct_lower: ['lower', ''], pct_upper: ['upper', ''] };
+const SAME = { or: ['events', '1'], oc: ['events', '2'], nr: ['n', '1'], nc: ['n', '2'], er: ['expected', '1'], ec: ['expected', '2'], n_dis: ['n', '1'], n_nondis: ['n', '2'], base: ['mean', ''], hr: ['est', ''], pct_lower: ['lower', ''], pct_upper: ['upper', ''], sd_diff: ['sd', ''] };
 function measure(k) {
   if (SAME[k]) return SAME[k];
   const x = /^(.+)_(base|final|change|\d+)$/.exec(k); if (x) return [x[1], /\d/.test(x[2]) ? String(+x[2] + 1) : x[2]];
-  const y = /^(n|mean|sd)([12])$/.exec(k); return y ? [y[1], y[2]] : [k, ''];
+  const y = /^(n|mean|sd|events)([12])$/.exec(k); return y ? [y[1], y[2]] : [k, ''];
 }
 // Choices that differ from study to study are columns; every other choice counts for the whole table.
 export const isSetting = b => (b[2] === 'select' && b[0] !== 'direction') || b[2] === 'tick';
@@ -54,6 +54,7 @@ export function example(cols) {
 
 // ---- matching a pasted table's columns
 const SAYS = [   // in this order: "number of events" is events, not a number of people
+  ['m', 'm|cluster sizes?|average clusters?|mean clusters?|people per cluster'], ['icc', 'icc|intra ?cluster|intra ?class'], ['t', 't|t values?|t statistic|paired t'],
   ['q1', 'q ?1|p ?25|25th|1st quartile|first quartile|lower quartile|25 ?%'], ['q3', 'q ?3|p ?75|75th|3rd quartile|third quartile|upper quartile|75 ?%'],
   ['expected', 'expected|exp events'], ['oe', 'o e|observed minus expected'], ['acr', 'control risk|baseline risk|acr|cer'], ['events', 'events?|cases'],
   ['sens', 'sens|sensitivity'], ['spec', 'spec|specificity'], ['lower', 'lower|lcl|lci|ll|ci low|low'], ['upper', 'upper|ucl|uci|ul|ci high|high'],
@@ -144,6 +145,7 @@ export const EXAMPLES = {
   g: ['d n1 n2', [[0.62, 20, 22], [0.35, 45, 47], [0.81, 15, 14]]], absolute: ['est acr', [[0.4, 20], [0.4, 35], [0.75, 10]]], fisher: ['r n', [[0.5, 30], [0.32, 85], [-0.15, 54]]],
   hr: ['hr lower upper or oc', [[0.72, 0.55, 0.94, 90, 122], [0.81, 0.6, 1.09, 80, 95], [0.65, '', '', 34, 48]]],
   combine: ['mean_0 sd_0 n_0 mean_1 sd_1 n_1', [[5.1, 1.2, 18, 6.4, 1.9, 25], [4.8, 1.5, 30, 5.9, 1.7, 28], [5.5, 1.1, 22, 5.2, 1.4, 24]]], list: ['values', [['3 5 4 8 6 5 7'], ['4 6 5 9 7 3'], ['2 5 6 4 8 7 5 6']]],
+  cluster: ['events1 n1 events2 n2 m icc', [[63, 295, 84, 330, 29.8, 0.02], [41, 180, 52, 176, 14.8, 0.03], [118, 610, 150, 588, 49.9, 0.01]]], crossover: ['mean1 sd1 mean2 sd2 r n', [[7, 2.38, 6.5, 2.21, 0.68, 10], [5.8, 1.9, 5.1, 2, 0.6, 24], [6.4, 2.2, 5.2, 2.5, '', 16]]],
   events: ['pct n', [[30, 40], [12.5, 64], [41.7, 120]]], diagnostic: ['sens spec n_dis n_nondis', [[85, 90, 100, 200], [78, 94, 50, 150], [91, 82, 78, 61]]],
 };
 export function exampleRows(id, t = s => s) {

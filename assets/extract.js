@@ -144,7 +144,7 @@ const ARM_WORDS = [['intervention', 'treatment', 'experimental', 'müdahale', '�
 const ARM_HEADS = ['arm', 'arms', 'study arm', 'trial arm', 'group', 'groups', 'study group', 'treatment group', 'treatment', 'treatments', 'treatment arm', 'intervention', 'condition', 'allocation', 'allocated to', 'kol', 'grup', 'tedavi', 'tedavi grubu', 'المجموعة', 'الذراع', 'العلاج'].map(s => s.normalize('NFKD').replace(/\p{M}/gu, ''));
 const VERSUS = /(?:^| )(?:wait ?list(?:ed)?|waiting list|wlc?|e?tau|treatment as usual|(?:enhanced |standard |routine )?usual (?:care|treatment)|(?:standard|routine) (?:care|treatment)|no (?:treatment|intervention)|untreated|vehicle|saline|bekleme listesi|olagan bakım|olagan bakim)(?: |$)/;
 const DUMMY = /(?:^| )(?:controls?|comparator|placebo|plasebo|sham|kontrol|الضابطة)(?: |$)/;
-const isVersus = name => DUMMY.test(` ${same(name)} `) || String(name).split(/[+&]|\b(?:plus|and|with)\b/i).every(x => VERSUS.test(` ${same(x)} `));
+export const isVersus = name => DUMMY.test(` ${same(name)} `) || String(name).split(/[+&]|\b(?:plus|and|with)\b/i).every(x => VERSUS.test(` ${same(x)} `));
 const TIME_HEAD = /(?:^| )(?:time|times|timepoint|week|weeks|day|days|month|months|hour|hours|visit|follow|followup|zaman|hafta|gun|ay|الوقت|الزمن|المتابعة)(?: |$)/;
 const PLACEBO = ['placebo', 'plasebo', 'sham'];
 const LINKS = /(?:\s|^)(?:for|in|of|with|the|için|[-–—:|/(,])$/i;

@@ -100,10 +100,22 @@ await step('going from page to page', async () => {
   W.location.hash = ''; await until(() => shown()[0] === 'home'); check('the home plot does not draw itself again', [...new Set($$('.hero-plot *').map(e => W.getComputedStyle(e).animationName))], ['none']);
   for (const l of ['en', 'tr', 'ar']) {
     await open('#about', l); const { t } = await W.eval(`import('${new URL('../assets/i18n.js', location)}')`), left = () => $('.mast nav').getBoundingClientRect().left, at = left();
-    const moves = ['Starting R', 'Installing meta', 'Loading meta', 'R ready', 'R failed'].filter(w => { $('#eng-pill-text').textContent = `${t(w)}${/ing /.test(w) ? '…' : ''}`; return Math.abs(left() - at) > .5; });
+    const moves = ['Starting R', 'Installing meta', 'Loading meta', 'R is running', 'R not running', 'R failed'].filter(w => { $('#eng-pill').dataset.phase = { 'R is running': 'ready', 'R not running': 'idle', 'R failed': 'error' }[w] || 'loading'; $('#eng-pill-text').textContent = `${t(w)}${/ing /.test(w) ? '…' : ''}`; return Math.abs(left() - at) > .5; });
     check(`the menu keeps its place while R starts (${l})`, moves, []);
   }
   await open('#learn'); W.location.hash = 'learn/funnel'; await wait(200); check('from note to note nothing fades', fades(), 'none');
+});
+await step('R starts by itself', async () => {
+  const { mayStart, fastLine } = await import('../assets/auto-start.js'), pc = { hardwareConcurrency: 8, deviceMemory: 8 }, asked = [];
+  const may = (nav, touch, kept, fast = true) => mayStart({ nav: { ...pc, ...nav }, touch, kept: async () => kept, fast: async () => { asked.push(1); return fast; } });
+  check('a computer, a slow line, a weak computer, little memory', [await may({}, false, false), await may({}, false, false, false), await may({ hardwareConcurrency: 2 }, false, true), await may({ deviceMemory: 2 }, false, true)], [true, false, false, false]);
+  asked.length = 0; check('a phone waits until R is kept, and saving data does too', [await may({}, true, false), await may({}, true, true), await may({ connection: { saveData: true } }, false, false), await may({ connection: { effectiveType: '3g' } }, false, false)], [false, true, false, false]); check('and nothing was downloaded to find out', asked.length, 0);
+  check('a browser that does not tell is not held back', await mayStart({ nav: {}, touch: false, kept: async () => false, fast: async () => true }), true);
+  const line = async (pieces, ms) => { sessionStorage.removeItem('pooled.line'); let i = 0; return fastLine(async (u, { signal }) => new Response(new ReadableStream({ start(c) { signal.addEventListener('abort', () => { try { c.error(new Error('stopped')); } catch { /* closed */ } }); }, async pull(c) { await wait(ms); if (i++ < pieces) c.enqueue(new Uint8Array(1e5)); else c.close(); } }))); };
+  check('a fast line and a slow one', [await line(12, 5), await line(12, 100)], [true, false]); check('a slow one is not asked twice', await fastLine(() => { throw new Error('asked'); }), false); sessionStorage.removeItem('pooled.line');
+  await open('#about'); const { t } = await W.eval(`import('${new URL('../assets/i18n.js', location)}')`), E = await W.eval(`import('${new URL('../assets/engine.js', location)}')`);
+  await wait(400); check('never in a page inside another one', [E.engineState().phase, $('#eng-pill-text').textContent, $('#eng-pill').title], ['idle', 'R not running', 'R not running\nPress to start R.']);
+  const seen = new Set(); E.onEngine(s => seen.add(s.phase)); $('#eng-pill').click(); await wait(100); check('the button starts R and stays on the page', [shown(), W.location.hash, seen.has('loading')], [['about'], '#about', true]);
 });
 await step('Back and Forward', async () => {
   for (const [lang, width] of [['en', 1280], ['tr', 390], ['ar', 390]]) {

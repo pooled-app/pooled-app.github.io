@@ -38,6 +38,14 @@ if (new URLSearchParams(location.search).has('old')) {
     const mine = await ranks('get("rankMatrix", asNamespace("metafor"))'); check('Matrix is still not loaded', await loaded('Matrix'), false);
     check('the rank of a matrix', mine, await ranks('Matrix::rankMatrix'));
   });
+  await step('R started afresh', async () => {
+    const ends = p => p.then(() => 'answered', e => e.message), busy = ends(R('{ Sys.sleep(30); 1 }')), behind = ends(R('kept <<- 1'));
+    await new Promise(r => setTimeout(r, 300)); const t = performance.now(); await N.restartEngine('restarted');
+    check('what was running or waiting is told, and nothing waits for it', [await busy, await behind, performance.now() - t < 25000], ['restarted', 'restarted', true]);
+    check('nothing is left of the old one', await R('exists("m") || exists("kept")'), false); check('and it works', (await R(`{ ${FIT}; m$k }`)), 5);
+    await N.ensurePackages(['netmeta']); check('packages are fetched again', await loaded('netmeta'), true);
+    const two = [N.restartEngine('a'), N.restartEngine('b')]; check('pressed twice, it starts once', two[0] === two[1], true); await two[0];
+  });
   await step('every package fetched later', async () => { for (const p of Object.keys(PACKAGES.later)) { await R(`{ getOption("pooled.need")("${p}"); loadNamespace("${p}"); 1 }`); check(`${p}: from our file`, await R(`as.character(packageVersion("${p}"))`), PACKAGES.versions[p].replace(/-/g, '.')); } });
   // NAMESPACE still says what the original imports. readr and xml2 read files Pooled never gives meta; they come from the webR server if asked for.
   for (const pkg of ['meta', 'metafor', 'netmeta']) await step(pkg, async () => {

@@ -10,7 +10,7 @@ export default {
  "Plot labels have their own language, in the Labels card.": "لتسميات المخططات لغة مستقلة تُختار من بطاقة التسميات.",
  "Colour mode: match device": "وضع الألوان: مطابق للجهاز",
  "R engine status": "حالة محرك R",
- "R not started": "لم يبدأ R",
+ "R not running": "R لا يعمل",
  "Do your <span class=\"nb\">meta-analysis</span> in the browser. <span class=\"nb\">No R, no code.</span>": "أجرِ <span class=\"nb\">تحليلك التلوي</span> في المتصفح. <span class=\"nb\">بلا R وبلا أكواد.</span>",
  "Paste your studies and get the pooled result, a forest plot and an explanation in plain words. R’s meta package computes every final number, and you get the script that reproduces it.": "الصق دراساتك لتحصل على النتيجة المجمّعة ومخطط الغابة وشرح بلغة واضحة. تحسب حزمة meta في R كل رقم نهائي، وتحصل على النص الذي يعيد إنتاجه.",
  "Start an analysis": "ابدأ تحليلًا",

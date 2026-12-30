@@ -52,8 +52,12 @@ code,pre,kbd{font-family:var(--mono);font-size:.92em}
 .mast nav a:hover{color:var(--ink);background:var(--sheet)}
 .mast nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc);border-radius:0}
 .eng{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:transparent;color:var(--mute);font:500 13px/1 var(--sans);padding:8px 11px;border-radius:99px;cursor:pointer;min-height:36px}
-@media(min-width:641px){.eng{min-width:148px;justify-content:center}}   /* one width for every state, or the menu slides sideways while R starts */
+@media(min-width:641px){.eng{min-width:156px;justify-content:center}}   /* one width for every state, or the menu slides sideways while R starts */
 .eng i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.eng svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.eng:hover:not([data-phase=loading]){color:var(--ink);background:var(--sheet)}
+.eng[data-phase=loading]{cursor:default}
+.eng[data-phase=loading] svg,.eng[data-phase=idle] svg{display:none}
 .mode{display:inline-grid;place-items:center;width:40px;height:40px;margin-inline-end:-6px;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer;transition:color .15s,background .15s}
 .mode:hover{color:var(--ink);background:var(--sheet)}
 .mode svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;display:none}
@@ -63,7 +67,7 @@ code,pre,kbd{font-family:var(--mono);font-size:.92em}
 .eng[data-phase=ready] i{background:var(--ok)}
 .eng[data-phase=error] i{background:var(--acc)}
 @keyframes pulse{50%{opacity:.35}}
-@media(max-width:640px){.eng span{display:none}.eng{padding:8px 10px}}
+@media(max-width:640px){.eng span{display:none}.eng::after{content:'R'}.eng svg{display:none}.eng{padding:8px 10px;gap:6px}}
 @media(max-width:420px){.mast-in{gap:6px;padding:0 12px}.brand{flex-shrink:0;gap:7px;font-size:20px}.brand svg{width:15px;height:15px}}
 
 /* buttons and fields */
@@ -885,8 +889,7 @@ dialog.auth::backdrop{background:color-mix(in srgb,#14120f 52%,transparent);back
   .lib-title{font-size:19px}
   .lib-account dl div{grid-template-columns:90px minmax(0,1fr)}
 }
-/* Phones: with the account button the header has one item too many; the R status still shows on the Analyze page itself. */
-@media(max-width:420px){.accounts .eng{display:none}.accounts .acct-btn{padding:0 6px}}
+@media(max-width:420px){.accounts .eng{border:0;padding:8px 4px;min-width:32px;justify-content:center}.accounts .acct-btn{padding:0 6px}}
 
 /* ---------------------------------------------------------------- extra columns, more analyses, networks */
 .col-tools{display:inline-flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}

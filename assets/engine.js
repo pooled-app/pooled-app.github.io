@@ -30,6 +30,8 @@ const FONT_FILES = [...FONTS, '/etc/fonts/fonts.conf', '/var/cache/fontconfig/38
 const getFile = url => fetch(url).then(r => (r.ok ? r.arrayBuffer() : null), () => null);
 
 const R_FILES = new URL('./r/', import.meta.url).href;
+// The two big files of a start (auto-start.js looks whether they are kept).
+export const START_FILE = `${R_FILES}${PACKAGES.start}.data.gz`, R_FILE = `${CDN}R.wasm`;
 // The packages every analysis needs, unpacked by the browser while R itself is still loading. Null if that is not possible.
 async function startFile() {
   try {
@@ -63,6 +65,7 @@ export const onEngine = fn => { listeners.add(fn); fn(state); return () => liste
 const emit = patch => { state = { ...state, ...patch }; listeners.forEach(f => f(state)); };
 
 let webR = null, ready = null, versions = null, queue = Promise.resolve();
+let stop, stopped; const untilStop = () => { stopped = new Promise((_, no) => { stop = no; }); stopped.catch(() => {}); }; untilStop();
 export const engineVersions = () => versions;
 
 export function startEngine() {
@@ -93,9 +96,9 @@ export function startEngine() {
     }
     await webR.evalRVoid(NEED(!!start));
     let n = 0;
-    void (async () => {
+    void (async (R = webR) => {
       for (;;) {
-        const out = await webR.read();
+        const out = await R.read();
         if (out.type === 'stdout' || out.type === 'stderr') {
           const m = /Downloading webR package: (\S+)/.exec(out.data);
           if (m && state.phase === 'loading') { n++; emit({ detail: `Package ${n} of about 62: ${m[1]}` }); }
@@ -126,11 +129,21 @@ export function startEngine() {
   return ready;
 }
 
+// Ends R, also in the middle of a calculation, and starts it afresh. R that has been ended never answers, so whatever still waits
+// for it is told why. What R had worked out is gone: the caller works it out again.
+export function restartEngine(why) {
+  if (state.phase === 'loading') return ready;
+  const old = webR; webR = ready = versions = panels = null; queue = Promise.resolve(); extra.clear();
+  stop(Object.assign(new Error(why), { name: 'Restarted' })); untilStop();
+  try { old?.close(); } catch { /* it had ended */ }
+  return startEngine();
+}
+
 // Run R code serially; resolves with the parsed JSON from pooled_json().
 function serial(fn) {
-  const p = queue.then(fn, fn);
+  const mine = stopped, go = () => (mine === stopped ? fn() : mine), p = queue.then(go, go);
   queue = p.catch(() => {});
-  return p;
+  return Promise.race([p, mine]);
 }
 
 const rq = s => JSON.stringify(String(s));

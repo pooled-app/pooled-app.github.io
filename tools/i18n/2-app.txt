@@ -1237,9 +1237,25 @@ en: Starting R
 tr: R başlatılıyor
 ar: يجري تشغيل R
 
-en: R ready
-tr: R hazır
-ar: R جاهز
+en: R is running
+tr: R çalışıyor
+ar: R يعمل
+
+en: Press to start R.
+tr: R’ı başlatmak için basın.
+ar: اضغط لتشغيل R.
+
+en: Press to restart R.
+tr: R’ı yeniden başlatmak için basın.
+ar: اضغط لإعادة تشغيل R.
+
+en: Press to try again.
+tr: Yeniden denemek için basın.
+ar: اضغط للمحاولة مرة أخرى.
+
+en: R was restarted. Try again.
+tr: R yeniden başlatıldı. Yeniden deneyin.
+ar: أُعيد تشغيل R. حاول مرة أخرى.
 
 en: R failed
 tr: R başarısız oldu

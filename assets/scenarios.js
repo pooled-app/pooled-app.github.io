@@ -470,6 +470,7 @@ export const PLOT_DEFAULTS = {
   dta_stacked: false, dta_counts: true, dta_estimates: true, dta_sort: 'entered', dta_percent: false,
   dta_col_square: '#1e293b', dta_col_study: '#1e293b', dta_col_pooled: '#8c1c24', dta_col_curve: '#1e293b',
   dta_curve: true, dta_conf: true, dta_pred: 'auto', dta_names: false, dta_by_size: true, dta_chance: true, dta_reversed: false, dta_width: 13,
+  dta_deeks_names: false, dta_deeks_line: true, dta_deeks_width: 13, dta_pre: '',
 };
 
 // Settings whose meta default depends on another setting. The sliders show these values, and a value
@@ -1380,17 +1381,19 @@ export function prevalences(text) {
 export const dtaCode = st => `fit <- dta_fit(dat${['full', 'separate'].includes(st.method) ? `, model = "${st.method}"` : ''}${levelOf(st) === 95 ? '' : `, level = ${levelOf(st) / 100}`})`;
 export const dtaPeopleCode = st => { const p = prevalences(st.prev); return `dta_people(fit${p?.length ? `, prevalence = c(${p.map(x => +(x / 100).toFixed(6)).join(', ')})` : ''})`; };
 const DTA_WORDS = {
-  tr: { study: 'Çalışma', sens: 'Duyarlılık', spec: 'Özgüllük', ci: '%{n} GA', summary: 'Özet', fpr: '1 − özgüllük', each: 'Her daire bir çalışmadır', point: 'Özet nokta', curve: 'Özet ROC eğrisi', conf: '%{n} güven bölgesi', pred: '%{n} tahmin bölgesi' },
-  ar: { study: 'الدراسة', sens: 'الحساسية', spec: 'النوعية', ci: '\u202bفترة الثقة \u200e{n}%', summary: 'الملخص', fpr: '\u202b1 − النوعية', each: 'كل دائرة تمثل دراسة', point: 'نقطة الملخص', curve: '\u202bمنحنى ROC الملخِّص', conf: '\u202bمنطقة الثقة \u200e{n}%', pred: '\u202bمنطقة التنبؤ \u200e{n}%' },
+  tr: { study: 'Çalışma', sens: 'Duyarlılık', spec: 'Özgüllük', ci: '%{n} GA', summary: 'Özet', fpr: '1 − özgüllük', each: 'Her daire bir çalışmadır', point: 'Özet nokta', curve: 'Özet ROC eğrisi', conf: '%{n} güven bölgesi', pred: '%{n} tahmin bölgesi',
+    dor: 'Tanısal odds oranı', ess: '1 / √ etkin örneklem büyüklüğü', line: 'Regresyon doğrusu (Deeks)', before: 'Test öncesi olasılık', lr: 'Olabilirlik oranı', after: 'Test sonrası olasılık', pos: 'Pozitif sonuç', neg: 'Negatif sonuç' },
+  ar: { study: 'الدراسة', sens: 'الحساسية', spec: 'النوعية', ci: '\u202bفترة الثقة \u200e{n}%', summary: 'الملخص', fpr: '\u202b1 − النوعية', each: 'كل دائرة تمثل دراسة', point: 'نقطة الملخص', curve: '\u202bمنحنى ROC الملخِّص', conf: '\u202bمنطقة الثقة \u200e{n}%', pred: '\u202bمنطقة التنبؤ \u200e{n}%',
+    dor: 'نسبة الأرجحية التشخيصية', ess: '\u202b1 / √ حجم العينة الفعّال', line: 'خط الانحدار (ديكس)', before: 'الاحتمال قبل الاختبار', lr: 'نسبة الإمكان', after: 'الاحتمال بعد الاختبار', pos: 'نتيجة إيجابية', neg: 'نتيجة سلبية' },
 };
 // What both plots take from the settings: only what differs from the functions' own start is written.
 function dtaLook(fn, st, args) {
   const pg = pageOf(st.plot), p = onTheme(st.plot, pg), W = DTA_WORDS[p.plot_lang], a = ['fit', ...args, `size = ${+p.fontsize}`];
   if (p.font !== 'sans') a.push(`font = ${rStr(p.font)}`);
-  if (+p.squaresize !== 0.8) a.push(`square = ${+p.squaresize}`);
+  if (fn !== 'dta_fagan' && +p.squaresize !== 0.8) a.push(`square = ${+p.squaresize}`);
   if (+p.lwd !== 1) a.push(`line = ${+p.lwd}`);
-  if (p.dta_percent) a.push('percent = TRUE');
-  for (const k of ['study', 'pooled', ...(fn === 'dta_roc' ? ['curve'] : ['square'])]) if (p[`dta_col_${k}`] !== PLOT_DEFAULTS[`dta_col_${k}`]) a.push(`col_${k} = ${rStr(p[`dta_col_${k}`])}`);
+  if (p.dta_percent && ['dta_roc', 'dta_forest'].includes(fn)) a.push('percent = TRUE');
+  for (const k of ['study', 'pooled', ...({ dta_roc: ['curve'], dta_forest: ['square'] }[fn] || [])]) if (p[`dta_col_${k}`] !== PLOT_DEFAULTS[`dta_col_${k}`]) a.push(`col_${k} = ${rStr(p[`dta_col_${k}`])}`);
   if (pg) a.push(`paper = ${rStr(pg.paper)}, ink = ${rStr(pg.ink)}, mute = ${rStr(pg.mute)}`);
   if (W) a.push(`words = list(${Object.entries(W).map(([k, v]) => `${k} = ${rStr(v.replace('{n}', levelOf(st)))}`).join(', ')})`.replace(/[\u202b\u200e]/g, m => `\\u${m.charCodeAt(0).toString(16)}`));
   return `${fn}(${a.join(', ')})`;
@@ -1414,10 +1417,20 @@ export function dtaRocCode(st) {
   if (+p.dta_width !== 13) a.push(`width = ${+p.dta_width}`);
   return dtaLook('dta_roc', st, a);
 }
+export function dtaDeeksCode(st) {
+  const p = st.plot, a = [];
+  if (p.dta_deeks_names) a.push('names = TRUE');
+  if (!p.dta_deeks_line) a.push('line_deeks = FALSE');
+  if (+p.dta_deeks_width !== 13) a.push(`width = ${+p.dta_deeks_width}`);
+  return dtaLook('dta_deeks_plot', st, a);
+}
+// The probability before the test, from 0 to 1: typed beside the nomogram, else the first one under Model. null: the median of the studies.
+export const dtaBefore = st => { const p = (prevalences(String(st.plot.dta_pre ?? '').replace(',', '.'))?.[0] ?? prevalences(st.prev)?.[0]); return p ? +(p / 100).toFixed(6) : null; };
+export const dtaFaganCode = st => { const p = dtaBefore(st); return dtaLook('dta_fagan', st, p ? [`before = ${p}`] : []); };
 const DTA_TXT = {
-  en: ['Diagnostic accuracy meta-analysis script written by Pooled on {date}', 'Sensitivity and specificity of a test: glmer() from the lme4 package{ver}', 'Run it in R or RStudio to get the same results and plots.', 'once', 'The functions first: the model, what it means for people, and the two plots', 'TP: has the condition and tests positive. FP: does not have it but tests positive. FN: has it but tests negative. TN: does not have it and tests negative', 'Sensitivity and specificity pooled together', 'Of 1,000 people tested, by how common the condition is', 'Forest plot (to save it, open pdf("forest.pdf", width = 14, height = 8) first and run dev.off() after it)', 'ROC plot'],
-  tr: ['Pooled tarafından {date} tarihinde yazılan tanı doğruluğu meta-analizi betiği', 'Bir testin duyarlılığı ve özgüllüğü: lme4 paketinden glmer(){ver}', 'Aynı sonuçları ve grafikleri almak için R veya RStudio’da çalıştırın.', 'bir kez', 'Önce fonksiyonlar: model, insanlar için anlamı ve iki grafik', 'TP: hastalığı var, test pozitif. FP: hastalığı yok, test pozitif. FN: hastalığı var, test negatif. TN: hastalığı yok, test negatif', 'Duyarlılık ve özgüllük birlikte birleştirilir', 'Test edilen 1.000 kişide, hastalığın görülme sıklığına göre', 'Orman grafiği (kaydetmek için önce pdf("forest.pdf", width = 14, height = 8) açın, ardından dev.off() çalıştırın)', 'ROC grafiği'],
-  ar: ['نص تحليل تلوي لدقة التشخيص كتبه Pooled بتاريخ {date}', 'حساسية اختبار ونوعيته: الدالة glmer() من حزمة lme4{ver}', 'شغّله في R أو RStudio للحصول على النتائج والرسوم نفسها.', 'مرة واحدة', 'الدوال أولًا: النموذج، وما يعنيه للناس، والرسمان', 'TP: لديه الحالة والاختبار إيجابي. FP: ليست لديه والاختبار إيجابي. FN: لديه الحالة والاختبار سلبي. TN: ليست لديه والاختبار سلبي', 'جمع الحساسية والنوعية معًا', 'من كل 1000 شخص يُختبرون، حسب شيوع الحالة', 'مخطط الغابة (لحفظه افتح pdf("forest.pdf", width = 14, height = 8) أولًا ثم شغّل dev.off() بعده)', 'مخطط ROC'],
+  en: ['Diagnostic accuracy meta-analysis script written by Pooled on {date}', 'Sensitivity and specificity of a test: glmer() from the lme4 package{ver}', 'Run it in R or RStudio to get the same results and plots.', 'once', 'The functions first: the model, what it means for people, and the two plots', 'TP: has the condition and tests positive. FP: does not have it but tests positive. FN: has it but tests negative. TN: does not have it and tests negative', 'Sensitivity and specificity pooled together', 'Of 1,000 people tested, by how common the condition is', 'Forest plot (to save it, open pdf("forest.pdf", width = 14, height = 8) first and run dev.off() after it)', 'ROC plot', 'Subgroups compared: likelihood ratio tests', 'Deeks’ test and its funnel plot', 'Fagan nomogram: from the probability before the test to the probability after it'],
+  tr: ['Pooled tarafından {date} tarihinde yazılan tanı doğruluğu meta-analizi betiği', 'Bir testin duyarlılığı ve özgüllüğü: lme4 paketinden glmer(){ver}', 'Aynı sonuçları ve grafikleri almak için R veya RStudio’da çalıştırın.', 'bir kez', 'Önce fonksiyonlar: model, insanlar için anlamı ve iki grafik', 'TP: hastalığı var, test pozitif. FP: hastalığı yok, test pozitif. FN: hastalığı var, test negatif. TN: hastalığı yok, test negatif', 'Duyarlılık ve özgüllük birlikte birleştirilir', 'Test edilen 1.000 kişide, hastalığın görülme sıklığına göre', 'Orman grafiği (kaydetmek için önce pdf("forest.pdf", width = 14, height = 8) açın, ardından dev.off() çalıştırın)', 'ROC grafiği', 'Alt grupların karşılaştırılması: olabilirlik oranı testleri', 'Deeks testi ve huni grafiği', 'Fagan nomogramı: test öncesi olasılıktan test sonrası olasılığa'],
+  ar: ['نص تحليل تلوي لدقة التشخيص كتبه Pooled بتاريخ {date}', 'حساسية اختبار ونوعيته: الدالة glmer() من حزمة lme4{ver}', 'شغّله في R أو RStudio للحصول على النتائج والرسوم نفسها.', 'مرة واحدة', 'الدوال أولًا: النموذج، وما يعنيه للناس، والرسمان', 'TP: لديه الحالة والاختبار إيجابي. FP: ليست لديه والاختبار إيجابي. FN: لديه الحالة والاختبار سلبي. TN: ليست لديه والاختبار سلبي', 'جمع الحساسية والنوعية معًا', 'من كل 1000 شخص يُختبرون، حسب شيوع الحالة', 'مخطط الغابة (لحفظه افتح pdf("forest.pdf", width = 14, height = 8) أولًا ثم شغّل dev.off() بعده)', 'مخطط ROC', 'مقارنة المجموعات الفرعية: اختبارات نسبة الإمكان', 'اختبار ديكس ومخطط القمع', 'مخطط فاغان: من الاحتمال قبل الاختبار إلى الاحتمال بعده'],
 };
 function dtaScript(rows, st, versions) {
   const L = DTA_TXT[st.plot?.plot_lang] || DTA_TXT.en, today = new Date();
@@ -1432,6 +1445,9 @@ function dtaScript(rows, st, versions) {
     c(7), dtaPeopleCode(st), '',
     c(8), dtaForestCode(st), '',
     c(9), dtaRocCode(st), '',
+    ...(st.use_sub ? [c(10), 'dta_compare(fit)', ''] : []),
+    c(11), ...(rows.length >= 10 ? ["dta_deeks(fit)[c('k', 'bias', 'se_bias', 't', 'df', 'p')]"] : []), dtaDeeksCode(st), '',
+    c(12), dtaFaganCode(st), '',
   ].join('\n');
 }
 

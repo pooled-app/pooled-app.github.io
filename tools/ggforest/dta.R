@@ -1,19 +1,21 @@
+# bobyqa: with lme4's usual optimiser the intervals can come out far too narrow.
+dta_glmm <- function(formula, d) suppressMessages(suppressWarnings(lme4::glmer(formula, d, family = stats::binomial, control = lme4::glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 1e5)))))
+# lme4 does not always say that a model failed, so the size of the errors, the spread and the gradient are looked at.
+dta_broken <- function(m) inherits(m, "try-error") || !all(is.finite(as.matrix(stats::vcov(m)))) || max(diag(as.matrix(stats::vcov(m)))) > 6.25 || max(vapply(lme4::VarCorr(m), function(v) max(diag(v)), 0)) > 25 || max(0, abs(as.numeric(m@optinfo$derivs$gradient))) > 0.1
+
 # Diagnostic accuracy: sensitivity and specificity pooled together with the bivariate model on the exact counts (lme4), and
-# its two plots. dat has one row per study: studlab, tp, fp, fn, tn, and subgroup if the studies are in groups.
+# its plots. dat has one row per study: studlab, tp, fp, fn, tn, and subgroup if the studies are in groups.
 #   model: "auto" takes a simpler model when the full one cannot be estimated, "full" never does, "separate" pools
 #   sensitivity and specificity each on its own. why says what was wrong with the full model.
 dta_fit <- function(dat, model = "auto", level = 0.95) {
   n <- nrow(dat); z <- stats::qnorm(1 - (1 - level) / 2); b <- c(sens = NA_real_, spec = NA_real_); V <- S <- matrix(0, 2, 2, dimnames = list(names(b), names(b)))
   yes <- list(sens = dat$tp, spec = dat$tn); no <- list(sens = dat$fn, spec = dat$fp); why <- ""; kind <- ""; exact <- list()
-  # bobyqa: with lme4's usual optimiser the intervals can come out far too narrow.
-  glmm <- function(formula, d) suppressMessages(suppressWarnings(lme4::glmer(formula, d, family = stats::binomial, control = lme4::glmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 1e5)))))
-  broken <- function(m) inherits(m, "try-error") || !all(is.finite(as.matrix(stats::vcov(m)))) || max(diag(as.matrix(stats::vcov(m)))) > 6.25 || max(vapply(lme4::VarCorr(m), function(v) max(diag(v)), 0)) > 25 || max(0, abs(as.numeric(m@optinfo$derivs$gradient))) > 0.1
   one_value <- vapply(names(b), function(s) !sum(yes[[s]]) || !sum(no[[s]]), NA)   # everyone, or no one: nothing for a model to fit
   if (model != "separate") {
     d <- data.frame(id = factor(rep(seq_len(n), 2)), yes = unlist(yes, use.names = FALSE), no = unlist(no, use.names = FALSE), sens = rep(1:0, each = n), spec = rep(0:1, each = n))
     d <- d[d$yes + d$no > 0, ]
-    m <- if (any(one_value)) structure("", class = "try-error") else try(glmm(cbind(yes, no) ~ 0 + sens + spec + (0 + sens + spec | id), d), silent = TRUE)
-    v <- if (!broken(m)) matrix(as.numeric(lme4::VarCorr(m)$id), 2)
+    m <- if (any(one_value)) structure("", class = "try-error") else try(dta_glmm(cbind(yes, no) ~ 0 + sens + spec + (0 + sens + spec | id), d), silent = TRUE)
+    v <- if (!dta_broken(m)) matrix(as.numeric(lme4::VarCorr(m)$id), 2)
     why <- if (is.null(v)) "failed" else if (min(diag(v)) < 1e-4) "no_spread" else if (abs(stats::cov2cor(v)[1, 2]) > 0.99) "correlation" else ""
     if (!is.null(v) && (why == "" || model == "full")) { kind <- "bivariate"; b[] <- lme4::fixef(m); V[] <- as.numeric(stats::vcov(m)); S[] <- v }
     else if (model == "full") stop("The bivariate model could not be estimated from these studies.")
@@ -23,7 +25,7 @@ dta_fit <- function(dat, model = "auto", level = 0.95) {
     for (s in names(b)) {
       d <- data.frame(id = factor(seq_len(n)), yes = yes[[s]], no = no[[s]]); d <- d[d$yes + d$no > 0, ]
       if (one_value[[s]]) { t <- stats::binom.test(sum(d$yes), sum(d$yes + d$no), conf.level = level); exact[[s]] <- c(t$estimate, t$conf.int); b[s] <- V[s, s] <- NA; next }
-      m <- try(glmm(cbind(yes, no) ~ 1 + (1 | id), d), silent = TRUE); v <- if (broken(m)) 0 else as.numeric(lme4::VarCorr(m)$id)
+      m <- try(dta_glmm(cbind(yes, no) ~ 1 + (1 | id), d), silent = TRUE); v <- if (dta_broken(m)) 0 else as.numeric(lme4::VarCorr(m)$id)
       if (v < 1e-4) { m <- stats::glm(cbind(yes, no) ~ 1, stats::binomial, d); v <- 0; b[s] <- stats::coef(m) } else b[s] <- lme4::fixef(m)
       V[s, s] <- as.numeric(stats::vcov(m)); S[s, s] <- v
     }
@@ -58,7 +60,8 @@ dta_look <- function(size, font, paper, ink, mute, words, level) {
   mix <- function(a, b, share) grDevices::rgb(t(grDevices::col2rgb(a) * (1 - share) + grDevices::col2rgb(b) * share), maxColorValue = 255); ci <- paste0(format(100 * level), "%")
   gp <- function(size, col = ink, face = "plain") grid::gpar(fontsize = size, col = col, fontface = face, fontfamily = font, lineheight = 1.05)
   say <- utils::modifyList(list(study = "Study", sens = "Sensitivity", spec = "Specificity", ci = paste(ci, "CI"), summary = "Summary", fpr = "1 \u2212 specificity", each = "Each circle is a study",
-    point = "Summary point", curve = "Summary ROC curve", conf = paste(ci, "confidence region"), pred = paste(ci, "prediction region")), as.list(words))
+    dor = "Diagnostic odds ratio", ess = "1 / \u221a effective sample size", line = "Regression line (Deeks)", before = "Probability before the test", lr = "Likelihood ratio", after = "Probability after the test",
+    pos = "Positive result", neg = "Negative result", point = "Summary point", curve = "Summary ROC curve", conf = paste(ci, "confidence region"), pred = paste(ci, "prediction region")), as.list(words))
   list(say = say, mix = mix, size = size,
     wide = function(x, size, face = "plain") max(0, vapply(x, function(s) grid::convertWidth(grid::grobWidth(grid::textGrob(s, gp = gp(size, face = face))), "inches", valueOnly = TRUE), 0)),
     text = function(s, x, y, size, col = ink, h = 0, face = "plain", rot = 0) grid::grid.text(s, grid::unit(x, "inches"), grid::unit(y, "inches"), hjust = h, vjust = 0.5, rot = rot, gp = gp(size, col, face)),
@@ -66,6 +69,14 @@ dta_look <- function(size, font, paper, ink, mute, words, level) {
     area = function(x, y, fill, col = NA, lwd = 1, lty = 1) grid::grid.polygon(grid::unit(x, "inches"), grid::unit(y, "inches"), gp = grid::gpar(fill = fill, col = col, lwd = lwd, lty = lty)),
     dot = function(x, y, r, fill, col, lwd = 1) grid::grid.circle(grid::unit(x, "inches"), grid::unit(y, "inches"), grid::unit(r, "inches"), gp = grid::gpar(fill = fill, col = col, lwd = lwd)),
     page = function(w, h) { grid::grid.newpage(); grid::grid.rect(gp = grid::gpar(fill = paper, col = NA)); grid::pushViewport(grid::viewport(width = grid::unit(w, "inches"), height = grid::unit(h, "inches"))); grid::grid.polygon(c(0, 1, 1, 0), c(0, 0, 1, 1), gp = grid::gpar(fill = NA, col = NA)) })
+}
+# Each study's name at the free place nearest to its point; one that has no room is left out. turn: which study chooses first.
+# taken: what is there already (middle, width and height). box: the edges of the plot.
+dta_names <- function(L, who, x, y, r, col, turn, taken, box) {
+  small <- L$size * 0.75; h <- small * 1.15 / 72; taken <- rbind(cbind(x, y, 2 * r, 2 * r), taken)
+  for (i in turn) { tw <- L$wide(who[i], small); spots <- do.call(rbind, lapply(c(0.03, 0.1, 0.2), function(g) { a <- r[i] + g; s <- a + tw / 2; t <- a + h / 2; cbind(x[i] + c(s, -s, 0, 0, s, s, -s, -s), y[i] + c(0, 0, t, -t, t, -t, t, -t)) }))
+    free <- apply(spots, 1, function(p) p[1] - tw / 2 > box[1] && p[1] + tw / 2 < box[2] && p[2] - h / 2 > box[3] && p[2] + h / 2 < box[4] && !any(abs(taken[, 1] - p[1]) < (taken[, 3] + tw) / 2 & abs(taken[, 2] - p[2]) < (taken[, 4] + h) / 2))
+    if (any(free)) { p <- spots[which(free)[1], ]; taken <- rbind(taken, c(p, tw, h)); L$text(who[i], p[1], p[2], small, col[i], 0.5) } }
 }
 # A proportion as text: 0.67 or 67%.
 dta_number <- function(x, digits, percent) ifelse(is.na(x), "", sprintf(if (percent) paste0("%.", max(0, digits - 2), "f%%") else paste0("%.", digits, "f"), if (percent) 100 * x else x))
@@ -132,17 +143,90 @@ dta_roc <- function(fit, curve = TRUE, conf = TRUE, pred = NA, by_size = TRUE, n
   L$line(X(c(0, 1, 1, 0, 0)), Y(c(0, 0, 1, 1, 0)), mute, 1)
   r <- u * 0.55 * square / 0.8 * (if (by_size) 0.6 + 1.5 * sqrt(n / max(n)) else rep(1, length(n))); for (i in order(-r)) L$dot(X(sx[i]), Y(sy[i]), r[i], NA, col[i], 1.3 * line)
   px <- X(1 - fit$pooled["spec", 1]); py <- Y(fit$pooled["sens", 1]); L$dot(px, py, 0.5 * u, col_pooled, paper, 1)
-  if (names && length(sx)) {   # each name at the free place nearest to its circle; one that has no room is left out
-    small <- size * 0.75; h <- small * 1.15 / 72; taken <- rbind(cbind(X(sx), Y(sy), 2 * r, 2 * r), c(px, py, u, u)); who <- as.character(d$studlab)[both]
-    for (i in order(-n)) { tw <- L$wide(who[i], small); spots <- do.call(rbind, lapply(c(0.03, 0.1, 0.2), function(g) { a <- r[i] + g; s <- a + tw / 2; t <- a + h / 2; cbind(X(sx[i]) + c(s, -s, 0, 0, s, s, -s, -s), Y(sy[i]) + c(0, 0, t, -t, t, -t, t, -t)) }))
-      free <- apply(spots, 1, function(p) p[1] - tw / 2 > X(0) && p[1] + tw / 2 < X(1) && p[2] - h / 2 > Y(0) && p[2] + h / 2 < Y(1) && !any(abs(taken[, 1] - p[1]) < (taken[, 3] + tw) / 2 & abs(taken[, 2] - p[2]) < (taken[, 4] + h) / 2))
-      if (any(free)) { p <- spots[which(free)[1], ]; taken <- rbind(taken, c(p, tw, h)); L$text(who[i], p[1], p[2], small, col[i], 0.5) } }
-  }
+  if (names && length(sx)) dta_names(L, as.character(d$studlab)[both], X(sx), Y(sy), r, col, order(-n), c(px, py, u, u), c(X(0), X(1), Y(0), Y(1)))
   L$text(if (reversed) L$say$spec else L$say$fpr, X(0.5), Y(0) - 2.4 * u, size, h = 0.5, face = "bold"); L$text(L$say$sens, 0.7 * u, Y(0.5), size, h = 0.5, face = "bold", rot = 90)
   step <- (w + left) / across
   for (i in seq_along(keys)) { q <- keys[i]; x <- (i - 1) %% across * step + 0.2 * u; y <- under - low - (i - 1) %/% across * 1.6 * u - 0.3 * u; a <- x + c(0, 2.2 * u); m <- x + 1.1 * u
     if (q == "point") L$dot(m, y, 0.5 * u, col_pooled, paper) else if (q == "curve") L$line(a, c(y, y), col_curve, 2 * line) else if (q == "conf") L$line(a, c(y, y), col_pooled, 1.3 * line) else if (q == "pred") L$line(a, c(y, y), col_pooled, 1.1 * line, "42")
     else L$dot(m, y, 0.5 * u, NA, if (q == "each") col_study else col_groups[as.integer(substring(q, 6))], 1.3 * line)
     L$text(label(q), x + 2.8 * u, y, size) }
+  grid::popViewport(); invisible(fit)
+}
+
+# Do the groups in dat$subgroup differ in sensitivity or specificity? Likelihood ratio tests between models with and without the
+# groups, which share one spread between studies. A study that stands in two groups, such as one that did both tests, counts as one study.
+dta_compare <- function(fit) {
+  d <- fit$dat; g <- factor(d$subgroup, unique(d$subgroup)); z <- stats::qnorm(1 - (1 - fit$level) / 2); enough <- function(x) all(tapply(x > 0, g, sum) >= 2)
+  if (nlevels(g) < 2) return(list(why = "one_group")); if (!enough(d$tp + d$fn) || !enough(d$fp + d$tn)) return(list(why = "small_group"))
+  id <- if (any(tapply(g, d$studlab, function(x) length(unique(x))) > 1)) d$studlab else seq_along(g)
+  long <- rbind(data.frame(id = id, g = g, yes = d$tp, no = d$fn, sens = 1, spec = 0), data.frame(id = id, g = g, yes = d$tn, no = d$fp, sens = 0, spec = 1)); long <- long[long$yes + long$no > 0, ]; long$id <- factor(long$id)
+  run <- function(fixed, spread, d) { m <- try(dta_glmm(stats::as.formula(paste("cbind(yes, no) ~ 0 +", fixed, "+", spread)), d), silent = TRUE); if (dta_broken(m)) NULL else m }
+  gain <- function(big, small) 2 * (as.numeric(stats::logLik(big)) - as.numeric(stats::logLik(small)))
+  both <- "(0 + sens + spec | id)"; full <- if (fit$model == "bivariate") run("g:sens + g:spec", both, long); model <- "bivariate"
+  v <- if (!is.null(full)) matrix(as.numeric(lme4::VarCorr(full)$id), 2)
+  if (!is.null(v) && min(diag(v)) >= 1e-4 && abs(stats::cov2cor(v)[1, 2]) <= 0.99) {
+    less <- list(run("sens + spec", both, long), run("sens + g:spec", both, long), run("g:sens + spec", both, long)); if (any(vapply(less, is.null, NA))) return(list(why = "failed"))
+    chisq <- vapply(less, function(m) gain(full, m), 0); b <- lme4::fixef(full); se <- sqrt(diag(as.matrix(stats::vcov(full))))
+  } else {   # each on its own, as dta_fit() does when the two cannot be modelled together
+    model <- "separate"; side <- lapply(c("sens", "spec"), function(s) { x <- long[long[[s]] == 1, ]; list(run("g", "(1 | id)", x), run("1", "(1 | id)", x)) })
+    if (any(vapply(unlist(side), is.null, NA))) return(list(why = "failed"))
+    one <- vapply(side, function(m) gain(m[[1]], m[[2]]), 0); chisq <- c(sum(one), one); b <- unlist(lapply(side, function(m) lme4::fixef(m[[1]]))); se <- unlist(lapply(side, function(m) sqrt(diag(as.matrix(stats::vcov(m[[1]]))))))
+  }
+  at <- list(seq_len(nlevels(g)), nlevels(g) + seq_len(nlevels(g))); p <- function(s, side) stats::plogis(b[at[[s]]] + side * z * se[at[[s]]]); chisq <- pmax(chisq, 0); df <- c(2, 1, 1) * (nlevels(g) - 1)
+  groups <- data.frame(group = levels(g), k = as.vector(table(g)), sens = p(1, 0), sens_lower = p(1, -1), sens_upper = p(1, 1), spec = p(2, 0), spec_lower = p(2, -1), spec_upper = p(2, 1), row.names = NULL)
+  list(why = "", model = model, groups = groups, tests = data.frame(test = c("both", "sensitivity", "specificity"), chisq = chisq, df = df, p = stats::pchisq(chisq, df, lower.tail = FALSE)))
+}
+
+# Deeks' test: do small studies report a better test than large ones? The log of the diagnostic odds ratio on 1 / sqrt(effective
+# sample size), weighted by that size. 0.5 is added only to studies with an empty cell.
+dta_deeks <- function(fit) {
+  d <- fit$dat; d <- d[d$tp + d$fn > 0 & d$fp + d$tn > 0, ]; n1 <- d$tp + d$fn; n2 <- d$fp + d$tn; add <- ifelse(d$tp * d$fp * d$fn * d$tn == 0, 0.5, 0); ess <- 4 * n1 * n2 / (n1 + n2)
+  out <- list(k = nrow(d), studies = data.frame(studlab = d$studlab, dor = (d$tp + add) * (d$tn + add) / ((d$fp + add) * (d$fn + add)), x = 1 / sqrt(ess), row.names = NULL))
+  if (nrow(d) < 3 || diff(range(out$studies$x)) < 1e-9) return(out)
+  s <- summary(stats::lm(log(dor) ~ x, out$studies, weights = ess))$coefficients
+  c(out, list(intercept = s[1, 1], bias = s[2, 1], se_bias = s[2, 2], t = s[2, 3], df = nrow(d) - 2, p = s[2, 4]))
+}
+# line_deeks: the regression line of the test, drawn from 10 studies on.
+dta_deeks_plot <- function(fit, names = FALSE, line_deeks = TRUE, size = 11, width = 13, square = 0.8, line = 1, font = "sans", col_study = "#1e293b", col_pooled = "#8c1c24", paper = "#ffffff", ink = "#000000", mute = "#475569", words = list()) {
+  D <- dta_deeks(fit); s <- D$studies; if (!nrow(s)) stop("No study has people both with and without the condition."); L <- dta_look(size, font, paper, ink, mute, words, fit$level); u <- size / 72; w <- width / 2.54; h <- w * 0.8; left <- size * 5.4 / 72; line_deeks <- line_deeks && !is.null(D$bias) && D$k >= 10
+  top <- max(pretty(c(0, s$x))); r <- range(log10(s$dor), 0); r <- c(floor(r[1] * 2) / 2, ceiling(r[2] * 2) / 2); if (diff(r) < 1) r <- r + c(-0.5, 0.5)
+  keys <- c("each", if (is.finite(fit$pooled["dor", 1])) "summary", if (line_deeks) "line"); key_w <- max(vapply(L$say[keys], function(k) L$wide(k, size), 0)) + 3.6 * u; across <- max(1, min(length(keys), floor((w + left) / key_w))); low <- size * 4 / 72; under <- low + ceiling(length(keys) / across) * 1.6 * u + 0.4 * u
+  L$page(left + w + size * 1.6 / 72, h + under + 0.1); X <- function(v) left + w * (v - r[1]) / diff(r); Y <- function(v) under + h * (1 - v / top); faint <- L$mix(mute, paper, 0.75)
+  ticks <- seq(ceiling(r[1]), floor(r[2])); if (length(ticks) < 2) ticks <- r; if (length(ticks) > 7) ticks <- ticks[ticks %% 2 == 0]
+  for (v in ticks) { L$line(X(c(v, v)), Y(c(0, top)), faint, 0.6); L$text(format(signif(10^v, 2), scientific = FALSE, trim = TRUE, drop0trailing = TRUE), X(v), Y(top) - 0.9 * u, size * 0.9, mute, 0.5) }
+  for (v in pretty(c(0, top))) if (v <= top) { L$line(X(r), Y(c(v, v)), faint, 0.6); L$text(format(v), X(r[1]) - 0.5 * u, Y(v), size * 0.9, mute, 1) }
+  if ("summary" %in% keys) { v <- log10(fit$pooled["dor", 1]); if (v > r[1] && v < r[2]) L$line(X(c(v, v)), Y(c(0, top)), mute, 1.1 * line, "33") }
+  if (line_deeks) {   # only as far as it stays on the plot
+    v <- seq(min(s$x), max(s$x), length.out = 200); e <- (D$intercept + D$bias * v) / log(10); on <- e >= r[1] & e <= r[2]; if (sum(on) > 1) L$line(X(e[on]), Y(v[on]), col_pooled, 1.6 * line)
+  }
+  L$line(X(r[c(1, 2, 2, 1, 1)]), Y(c(0, 0, top, top, 0)), mute, 1); rad <- 0.5 * u * square / 0.8; px <- X(log10(s$dor)); py <- Y(s$x)
+  for (i in seq_len(nrow(s))) L$dot(px[i], py[i], rad, L$mix(paper, col_study, 0.35), col_study, 1.2 * line)
+  if (names) dta_names(L, as.character(s$studlab), px, py, rep(rad, nrow(s)), rep(col_study, nrow(s)), order(s$x), NULL, c(X(r[1]), X(r[2]), Y(top), Y(0)))
+  L$text(L$say$dor, X(mean(r)), Y(top) - 2.4 * u, size, h = 0.5, face = "bold"); L$text(L$say$ess, 0.7 * u, Y(top / 2), size, h = 0.5, face = "bold", rot = 90)
+  for (i in seq_along(keys)) { x <- (i - 1) %% across * (w + left) / across + 0.2 * u; y <- under - low - (i - 1) %/% across * 1.6 * u - 0.3 * u; a <- x + c(0, 2.2 * u)
+    if (keys[i] == "each") L$dot(x + 1.1 * u, y, rad, L$mix(paper, col_study, 0.35), col_study, 1.2 * line) else if (keys[i] == "line") L$line(a, c(y, y), col_pooled, 1.6 * line) else L$line(a, c(y, y), mute, 1.1 * line, "33")
+    L$text(L$say[[keys[i]]], x + 2.8 * u, y, size) }
+  grid::popViewport(); invisible(D)
+}
+
+# The Fagan nomogram: a straight line from the probability before the test, through the likelihood ratio, to the probability after it.
+#   before: from 0 to 1; left out, the median of the studies. The bars on the right are the intervals of the likelihood ratios.
+dta_fagan <- function(fit, before = stats::median(fit$prevalence), size = 11, line = 1, font = "sans", col_study = "#1e293b", col_pooled = "#8c1c24", paper = "#ffffff", ink = "#000000", mute = "#475569", words = list()) {
+  lr <- log(fit$pooled[c("lr_pos", "lr_neg"), ]); if (!all(is.finite(lr))) { message("No nomogram: there are no likelihood ratios."); return(invisible(fit)) }
+  L <- dta_look(size, font, paper, ink, mute, words, fit$level); u <- size / 72
+  # Both outer axes are log odds, the left one upside down, so the middle of a line is half the log of the likelihood ratio.
+  o <- stats::qlogis(before); after <- o + lr; far <- min(max(6.95, abs(o), abs(after), abs(lr) / 2) + 0.05, 14); half <- 20 * u; H <- 2 * half + 9 * u; W <- 40 * u; x <- c(10, 20, 30) * u; mid <- half + 4.5 * u; Y <- function(v) mid + half * v / far
+  L$page(W, H); pc <- c(0.0001, 0.001, 0.01, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 98, 99, 99.5, 99.8, 99.9, 99.99, 99.999, 99.9999); pc <- pc[abs(stats::qlogis(pc / 100)) <= far]
+  number <- function(v) format(v, scientific = FALSE, trim = TRUE, drop0trailing = TRUE); at <- stats::qlogis(pc / 100)
+  L$line(x[c(1, 1)], Y(c(-far, far)), mute); L$line(x[c(3, 3)], Y(c(-far, far)), mute); ratios <- c(1, 2, 5) * rep(10^(-5:5), each = 3); ratios <- ratios[abs(log(ratios)) / 2 <= min(far, 3.6)]; m <- log(ratios) / 2; L$line(x[c(2, 2)], Y(range(m)), mute)
+  col <- c(col_pooled, col_study); lty <- c("solid", "42")
+  for (i in 1:2) { L$line(x[3] + (if (i == 1) 0.45 else 0.95) * c(u, u) * 0.5, Y(pmin(pmax(after[i, 2:3], -far), far)), col[i], 3 * line); L$line(x[c(1, 3)], Y(c(-o, after[i, 1])), col[i], 1.8 * line, lty[i]) }
+  for (i in seq_along(at)) { L$line(x[1] + c(-0.4 * u, 0), Y(-at[c(i, i)]), mute); L$text(number(pc[i]), x[1] - 0.7 * u, Y(-at[i]), size * 0.8, mute, 1); L$line(x[3] + c(-0.4 * u, 0), Y(at[c(i, i)]), mute); L$text(number(pc[i]), x[3] + 1 * u, Y(at[i]), size * 0.8, mute, 0) }
+  for (i in seq_along(m)) { L$line(x[2] + c(-0.2, 0.2) * u, Y(m[c(i, i)]), mute); t <- number(ratios[i]); tw <- L$wide(t, size * 0.8); L$area(x[2] + 0.5 * u + c(0, tw, tw, 0), Y(m[i]) + c(-1, -1, 1, 1) * 0.42 * u, paper); L$text(t, x[2] + 0.5 * u, Y(m[i]), size * 0.8, mute, 0) }
+  share <- function(v) paste0(if (v < 0.01) format(signif(100 * v, 2), scientific = FALSE) else format(round(100 * v, if (v < 0.095 || v > 0.905) 1 else 0)), "%"); y <- Y(after[, 1]); apart <- 1.3 * u; if (y[1] - y[2] < apart) y <- mean(y) + c(1, -1) * apart / 2
+  L$text(share(before), x[1] - 5.5 * u, Y(-o), size * 1.1, ink, 0.5, "bold"); for (i in 1:2) L$text(share(stats::plogis(after[i, 1])), x[3] + 5.8 * u, y[i], size * 1.1, col[i], 0.5, "bold")
+  title <- c(L$say$before, L$say$lr, L$say$after); fit_in <- min(1, 12.6 * u / max(vapply(title, function(s) L$wide(s, size * 0.9, "bold"), 0)))
+  for (i in 1:3) L$text(title[i], c(7, 20, 33)[i] * u, mid + half + 2 * u, size * 0.9 * fit_in, h = 0.5, face = "bold")
+  key <- c(L$say$pos, L$say$neg); kw <- vapply(key, function(k) L$wide(k, size), 0) + 2.8 * u; from <- W / 2 - (sum(kw) + 2 * u) / 2; for (i in 1:2) { L$line(from + c(0, 2.2 * u), c(1.3, 1.3) * u, col[i], 1.8 * line, lty[i]); L$text(key[i], from + 2.8 * u, 1.3 * u, size); from <- from + kw[i] + 2 * u }
   grid::popViewport(); invisible(fit)
 }

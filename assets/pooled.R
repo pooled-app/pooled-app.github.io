@@ -389,6 +389,8 @@ pooled_dta <- function(fit, people) {
   list(k = fit$k, level = fit$level, kind = fit$model, why = fit$why, pred = pred, exact = I(as.character(fit$exact)), curve = !is.null(fit$curve),
     sens = row(fit$pooled["sens", ]), spec = row(fit$pooled["spec", ]), lr_pos = row(fit$pooled["lr_pos", ]), lr_neg = row(fit$pooled["lr_neg", ]), dor = row(fit$pooled["dor", ]),
     var_sens = fit$S[1, 1], var_spec = fit$S[2, 2], cor = if (fit$model == "bivariate") stats::cov2cor(fit$S)[1, 2] else NA,
+    deeks = { D <- dta_deeks(fit); if (is.null(D$p) || D$k < 10) list(ran = FALSE, k = D$k) else list(ran = TRUE, k = D$k, stat = D$t, df = D$df, p = D$p, bias = D$bias, se_bias = D$se_bias) },
+    compare = if (!is.null(d$subgroup)) { C <- dta_compare(fit); if (nzchar(C$why)) list(why = C$why) else list(why = "", model = C$model, groups = lapply(C$groups, I), chisq = C$tests$chisq, df = C$tests$df, p = C$tests$p) },
     people = as.list(lapply(people, I)), studies = list(studlab = as.character(d$studlab), sens = side(fit$sens, d$tp + d$fn), spec = side(fit$spec, d$tn + d$fp)),
     version = as.character(utils::packageVersion("lme4")))
 }

@@ -8,7 +8,7 @@
 let pass = 0; const fails = [];
 const check = (label, got, want, ok = got === want) => { ok ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
 const data = async f => (await (await fetch(`convert/${f}.json`, { cache: 'no-store' })).json()).cases;
-const [median, spread, between, groups, ratio, effects, survival] = await Promise.all(['median', 'spread', 'between', 'groups', 'ratio', 'effects', 'survival'].map(data));
+const [median, spread, between, groups, ratio, effects, survival, designs] = await Promise.all(['median', 'spread', 'between', 'groups', 'ratio', 'effects', 'survival', 'designs'].map(data));
 const { initConvert } = await import('../assets/convert-page.js'), { readCell, matchTable, MAX, EXAMPLES } = await import('../assets/many-rows.js');
 const [tr, ar] = (await Promise.all(['tr', 'ar'].map(l => import(`../assets/i18n/${l}.js?t=${Date.now()}`)))).map(m => m.default);
 
@@ -42,10 +42,13 @@ const FORM = {
   ci_sd_t: (i, o) => ['ci_sd', { level: pct(i.level), dist: 't' }, i, wants(o, ['sd'])], ci_sd_z: (i, o) => ['ci_sd', { level: pct(i.level), dist: 'z' }, i, wants(o, ['sd'])],
   p_smd: (i, o) => ['p_smd', { tails: String(i.tails) }, { ...i, direction: i.direction > 0 ? 'Group 1' : 'Group 2' }, wants(o, ['d', 'se'])], list: (i, o) => ['list', {}, { values: i.values.join(' ') }, wants(o, ['n', 'mean', 'sd'])],
   percent_events: (i, o) => ['events', {}, { pct: i.pct.toFixed(i.decimals), n: i.n }, wants(o, ['events'])], ratio_ci: (i, o) => ['ratio', { sm: i.sm || 'HR', level: pct(i.level) }, i, wants(o, ['te', 'se'])],
+  cluster_events: (i, o) => ['cluster', { gives: 'events' }, i, { de: o.de, e1: Math.round(o.events1), t1: Math.round(o.n1), e2: Math.round(o.events2), t2: Math.round(o.n2) }], cluster_means: (i, o) => ['cluster', { gives: 'means' }, i, { de: o.de, t1: Math.round(o.n1), t2: Math.round(o.n2) }], cluster_se: (i, o) => ['cluster', { gives: 'se' }, i, { de: o.de, se_new: o.se }],
+  cross_sds: (i, o) => ['crossover', { gives: 'sds' }, i, o], cross_sd: (i, o) => ['crossover', { gives: 'sd' }, { md: i.md, sd_diff: i.sd, n: i.n }, o], cross_t: (i, o) => ['crossover', { gives: 't' }, i, o], cross_p: (i, o) => ['crossover', { gives: 'p', tails: String(i.tails) }, i, o],
+  cross_ci: (i, o) => ['crossover', { gives: 'ci', level: pct(i.level), dist: 't' }, i, o], cross_ci_z: (i, o) => ['crossover', { gives: 'ci', level: pct(i.level), dist: 'z' }, i, o],
   rom: (i, o) => ['rom', {}, i, wants(o, ['te', 'se', 'rom'])], fisher: (i, o) => ['fisher', { dir: 'z' }, i, wants(o, ['z', 'se'])], fisher_back: (i, o) => ['fisher', { dir: 'r' }, i, wants(o, ['r'])],
   absolute: (i, o) => ['absolute', { sm: i.sm }, { est: i.est, acr: 100 * i.acr }, { [i.sm === 'OR' ? 'rr' : 'or']: o[i.sm === 'OR' ? 'rr' : 'or'], risk: 100 * (i.acr + o.rd), rd: 100 * o.rd }], diagnostic: (i, o) => ['diagnostic', {}, i, wants(o, ['tp', 'fp', 'fn', 'tn'])],
 };
-for (const c of [...spread, ...between, ...groups, ...ratio, ...effects]) {
+for (const c of [...spread, ...between, ...groups, ...ratio, ...effects, ...designs]) {
   if (FORM[c.kind]) add(c.id, ...FORM[c.kind](c.in, c.out));
   if (c.kind === 'smd') { add(c.id, 'smd', { kind: 'g' }, c.in, wants(c.out, ['g', 'se_g'])); add(c.id, 'smd', { kind: 'd' }, c.in, wants(c.out, ['d', 'se_d'])); add(c.id, 'g', {}, { d: c.out.d, n1: c.in.n1, n2: c.in.n2 }, { g: c.out.g }); }
   if (/^combine/.test(c.kind)) add(c.id, 'combine', { gives: c.kind === 'combine' ? 'means' : 'events' }, Object.fromEntries(c.in.groups.flatMap((g, j) => Object.entries(g).map(([k, x]) => [`${k}_${j}`, x]))), c.kind === 'combine' ? wants(c.out, ['mean', 'sd', 'n']) : wants(c.out, ['events', 'n']));
@@ -160,7 +163,7 @@ await step('on a phone', async () => {
   const box = d.body.appendChild(d.createElement('div')); initConvert({ host: box, t, copy: () => {}, runR: async () => ({}), store: { read: () => ({ many: true }), write: () => {} } });
   for (const id of Object.keys(EXAMPLES)) { const p = box.querySelector('[data-pick]'); p.value = id; box.onchange({ target: p }); check(`${id}: only the table scrolls sideways`, d.documentElement.scrollWidth <= 375, true); } f.remove();
 });
-const SAME = new Set(['HR', 'OR', 'RR', 'V', 'O − E', 'n', 'r', 'IQR', 'Q1', 'Q3', 'SMD', 'Cohen’s d', 'Hedges’ g', 'RoM', 'TP', 'FP', 'FN', 'TN', 'NNT']);
+const SAME = new Set(['ICC', 't', 'HR', 'OR', 'RR', 'V', 'O − E', 'n', 'r', 'IQR', 'Q1', 'Q3', 'SMD', 'Cohen’s d', 'Hedges’ g', 'RoM', 'TP', 'FP', 'FN', 'TN', 'NNT']);
 for (const [l, d] of [['Turkish', tr], ['Arabic', ar]]) { const none = [...used].filter(s => d[s] == null && !SAME.has(s)); check(`${l} translations`, none, [], !none.length && used.size > 150); }
 
 window.pageResult = { pass, fails };

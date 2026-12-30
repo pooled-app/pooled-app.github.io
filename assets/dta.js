@@ -1,7 +1,8 @@
 // Diagnostic accuracy on the Analyze page: what it says about the pooled sensitivity and specificity, and the settings beside
 // its two plots. The model and the plots are R functions (tools/ggforest/dta.R); their calls are written in scenarios.js.
 // h: the page's helpers. f: the result, as pooled_dta() in pooled.R gives it.
-import { prevalences } from './scenarios.js';
+import { dtaBefore, prevalences } from './scenarios.js';
+import { biasText } from './article.js';
 
 export const DTA_COLOURS = [['dta_col_square', 'Study squares'], ['dta_col_study', 'Confidence interval lines and circles'], ['dta_col_pooled', 'Summary result'], ['dta_col_curve', 'Summary ROC curve']];
 const PAGE = [['col_paper', 'Background'], ['col_ink', 'Text'], ['col_mute', 'Axis and small print']];
@@ -14,20 +15,28 @@ export const DTA_GROUPS = [
   { id: 'dta-colours', title: 'Colours', keys: [...PAGE.map(x => x[0]), 'col_square', 'col_square_lines', 'col_study', 'col_diamond', 'col_diamond_lines', 'col_predict', ...DTA_COLOURS.map(x => x[0])] },
   { id: 'dta-shapes', title: 'Shapes and spacing', keys: ['squaresize', 'lwd', 'spacing', 'plotwidth'] },
   { id: 'dta-numbers', title: 'Numbers', keys: ['digits', 'dta_percent'] },
+  { id: 'deeks-show', title: 'What the plot shows', keys: ['dta_deeks_names', 'dta_deeks_line', 'dta_deeks_width'] },
+  { id: 'fagan-pre', title: 'Before the test', keys: ['dta_pre'] },
 ];
+// The panel moves to the funnel plot and the nomogram, with the settings that change them.
+export const dtaGroups = tab => (DTA_TABS[tab] || DTA_TABS.forest).map(id => DTA_GROUPS.find(g => g.id === id));
+const DTA_TABS = { forest: DTA_GROUPS.slice(0, 7).map(g => g.id), deeks: ['theme', 'deeks-show', 'dta-text', 'dta-colours', 'dta-shapes'], fagan: ['fagan-pre', 'theme', 'dta-text', 'dta-colours', 'dta-shapes'] };
 export const ROC_GROUPS = [
   { id: 'roc-show', title: 'What the plot shows', keys: ['dta_curve', 'dta_conf', 'dta_pred', 'dta_by_size', 'dta_names', 'dta_chance'] },
   { id: 'roc-axis', title: 'Axis and size', keys: ['dta_reversed', 'dta_width'] },
 ];
-export function dtaCustom({ chk, sel, rng, col, hint }, theme) {
+export function dtaCustom({ chk, sel, rng, col, txt, hint }, theme, tab) {
+  const own = tab === 'deeks' || tab === 'fagan';
   return {
     theme,
     'dta-data': chk('dta_counts', 'TP, FP, FN and TN') + chk('dta_estimates', 'Estimates and confidence intervals'),
     'dta-layout': chk('dta_stacked', 'Specificity under sensitivity') + sel('dta_sort', 'Study order', [['entered', 'As entered'], ['name', 'By study name'], ['sens', 'By sensitivity'], ['spec', 'By specificity']]),
     'dta-text': sel('font', 'Font', [['sans', 'Sans serif (Helvetica)'], ['serif', 'Serif (Times)'], ['mono', 'Monospace (Courier)']]) + rng('fontsize', 'Text size', 7, 20, 0.5, ' pt'),
-    'dta-colours': [...PAGE, ...DTA_COLOURS].map(([k, l]) => col(k, l)).join(''),
-    'dta-shapes': rng('squaresize', 'Marker size', 0.3, 1.5, 0.01) + rng('lwd', 'Line width', 0.5, 3, 0.25) + rng('spacing', 'Row spacing', 0.8, 2, 0.05) + rng('plotwidth', 'Plot width', 4, 16, 0.5, ' cm'),
+    'dta-colours': [...PAGE, ...(own ? [['dta_col_pooled', tab === 'deeks' ? 'Regression line' : 'Positive result'], ['dta_col_study', tab === 'deeks' ? 'Study circles' : 'Negative result']] : DTA_COLOURS)].map(([k, l]) => col(k, l)).join(''),
+    'dta-shapes': tab === 'fagan' ? rng('lwd', 'Line width', 0.5, 3, 0.25) : tab === 'deeks' ? rng('squaresize', 'Marker size', 0.3, 1.5, 0.01) + rng('lwd', 'Line width', 0.5, 3, 0.25) : rng('squaresize', 'Marker size', 0.3, 1.5, 0.01) + rng('lwd', 'Line width', 0.5, 3, 0.25) + rng('spacing', 'Row spacing', 0.8, 2, 0.05) + rng('plotwidth', 'Plot width', 4, 16, 0.5, ' cm'),
     'dta-numbers': sel('digits', 'Decimals', [2, 3, 4].map(n => [n, String(n)])) + chk('dta_percent', 'Percentages instead of decimals'),
+    'deeks-show': chk('dta_deeks_line', 'Regression line of the test') + chk('dta_deeks_names', 'Label studies') + rng('dta_deeks_width', 'Plot width', 8, 20, 0.5, ' cm'),
+    'fagan-pre': txt('dta_pre', 'Probability of the condition before the test, in %', 'auto') + hint('How likely the condition is in the person tested. Empty: as under Model, or the median of the studies.'),
     'roc-show': chk('dta_curve', 'Summary ROC curve') + chk('dta_conf', 'Confidence region') + sel('dta_pred', 'Prediction region', [['auto', 'From 10 studies on'], ['yes', 'Always'], ['no', 'Never']]) +
       chk('dta_by_size', 'Larger circles for larger studies') + chk('dta_names', 'Label studies') + chk('dta_chance', 'Line of a useless test'),
     'roc-axis': chk('dta_reversed', 'Specificity from 1 to 0 on the axis') + rng('dta_width', 'Plot width', 8, 20, 0.5, ' cm') + hint('The theme, colours, font and sizes are set beside the forest plot.'),
@@ -90,6 +99,7 @@ export function dtaSummary(f, h) {
     <h3 class="h3">${t('What this means for 1,000 people')}</h3>
     <div class="scroll"><table class="data stack dta-people"><thead><tr>${H.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${people}</tbody></table></div>
     <p class="plot-meta">${t(prevalences(f.m.prev)?.length ? 'For how common the condition is, as you typed it under Model.' : 'For how common the condition was in the studies: the lower quartile, the median and the upper quartile. You can type your own under Model.')} ${t('Sensitivity and specificity are taken to be the same in each row.')}</p>
+    ${compareHTML(f, h)}
     <h3 class="h3">${t('Interpretation')}</h3>
     <ul class="interp">${tips.map(x => `<li>${x}</li>`).join('')}</ul>
     ${copyBox('Results paragraph', dtaText(f, h))}
@@ -137,6 +147,56 @@ export function dtaMeaning(f, h) {
     few,
   ]);
 }
+// ---- subgroups: f.compare, from dta_compare()
+const LRT = (C, i, { fmt, pText }) => `χ² = ${fmt(C.chisq[i], 2)}, df = ${C.df[i]}, ${pText(C.p[i])}`;
+// Which differ: the test of both together decides if there is anything to say, the other two say where.
+const differs = C => (C.p[0] >= 0.05 ? 'none' : C.p[1] < 0.05 && C.p[2] < 0.05 ? 'both' : C.p[1] < 0.05 ? 'sens' : C.p[2] < 0.05 ? 'spec' : 'together');
+const alone = C => differs(C) === 'none' && Math.min(C.p[1], C.p[2]) < 0.05;   // one of the two seems to differ, but not both together
+function compareHTML(f, h) {
+  const { t, esc, ltr, copyBox } = h, C = f.compare, show = shows(h); if (!C) return '';
+  const head = `<h3 class="h3">${esc(t('Comparison of subgroups'))}</h3>`;
+  if (C.why) return `${head}<p class="preview-note">${t({ one_group: 'To compare groups, the subgroup column needs at least 2 different names.', small_group: 'Each group needs at least 2 studies with people who have the condition and 2 with people who do not, so the groups were not compared.' }[C.why] || 'The groups could not be compared: the model could not be estimated from these studies.')}</p>`;
+  const G = C.groups, H = ['Subgroup', 'Studies', 'Sensitivity', 'Specificity'].map(x => t(x)), stats = i => `<span class="dta-stat">${ltr(LRT(C, i, h))}</span>`, cell = (k, i) => ltr(`${show(G[k][i])} [${show(G[`${k}_lower`][i])}; ${show(G[`${k}_upper`][i])}]`);
+  return `${head}
+    <div class="scroll"><table class="data stack dta-groups"><thead><tr>${H.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${G.group.map((g, i) => `<tr><td data-l="${esc(H[0])}">${ltr(esc(g))}</td><td data-l="${esc(H[1])}">${G.k[i]}</td><td data-l="${esc(H[2])}">${cell('sens', i)}</td><td data-l="${esc(H[3])}">${cell('spec', i)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="readout">${t('<b>Likelihood ratio tests:</b> both together {a}; sensitivity {b}; specificity {c}.', { a: stats(0), b: stats(1), c: stats(2) })} ${t({ none: 'No clear evidence that sensitivity or specificity differs between the groups.', both: 'Sensitivity and specificity both differ between the groups more than chance would explain.', sens: 'Sensitivity differs between the groups more than chance would explain. For specificity there is no clear evidence.', spec: 'Specificity differs between the groups more than chance would explain. For sensitivity there is no clear evidence.', together: 'Taken together, the two differ between the groups more than chance would explain, but neither does so clearly on its own.' }[differs(C)])}${alone(C) ? ` ${t('A difference seen in one of them, but not in the test of both together, is weak evidence.')}` : ''}</p>
+    ${copyBox('Comparison of subgroups', dtaCompareText(f, h))}`;
+}
+export function dtaCompareText(f, h) {
+  const { t, show, level } = wordsOf(f, h), C = f.compare, G = C.groups, d = differs(C), name = f.m.labels.sub, one = (k, i) => t('{est} ({level}% CI {lo} to {hi})', { est: show(G[k][i]), level, lo: show(G[`${k}_lower`][i]), hi: show(G[`${k}_upper`][i]) });
+  const v = { name, both: LRT(C, 0, h), sens: LRT(C, 1, h), spec: LRT(C, 2, h) };
+  return join([
+    t({ none: 'There was no clear evidence that sensitivity or specificity differed between the subgroups (likelihood ratio test for both together: {both}).', both: 'Sensitivity ({sens}) and specificity ({spec}) both differed between the subgroups (likelihood ratio test for both together: {both}).', sens: 'Sensitivity differed between the subgroups ({sens}), with no clear evidence of a difference in specificity ({spec}; likelihood ratio test for both together: {both}).', spec: 'Specificity differed between the subgroups ({spec}), with no clear evidence of a difference in sensitivity ({sens}; likelihood ratio test for both together: {both}).', together: 'Sensitivity and specificity taken together differed between the subgroups (likelihood ratio test: {both}), but neither clearly did so on its own (sensitivity {sens}; specificity {spec}).' }[d], v),
+    alone(C) && t('Tested one at a time, the results were {sens} for sensitivity and {spec} for specificity; a difference seen only in this way is weak evidence.', v),
+    name && t('The subgroups were formed by {name}.', v),
+    t('The summary results were: {list}.', { list: G.group.map((group, i) => t(G.k[i] === 1 ? '{group}: sensitivity {a} and specificity {b} (1 study)' : '{group}: sensitivity {a} and specificity {b} ({k} studies)', { group, k: G.k[i], a: one('sens', i), b: one('spec', i) })).join(t('; ')) }),
+    t(d === 'none' ? 'This test has low power, so a real difference between the subgroups cannot be ruled out.' : 'The subgroups may contain different studies, so other differences between those studies may also explain this.'),
+    Math.min(...G.k) < 5 && t('At least one subgroup had fewer than 5 studies, so these estimates are uncertain.'),
+    t(C.model === 'bivariate' ? 'The variance between studies was assumed to be the same in every subgroup.' : 'Sensitivity and specificity were compared in separate models, with the same variance between studies in every subgroup.'),
+  ]);
+}
+
+// ---- funnel plot (Deeks' test) and nomogram
+const deeksStats = (E, { fmt, pText }) => `t = ${fmt(E.stat, 2)}, df = ${E.df}, ${pText(E.p)}`;
+export const deeksRead = (f, h) => { const E = f.deeks, { t } = h; return !E.ran ? t('This test needs at least 10 studies, and this analysis has {k}.', { k: E.k }) : t(E.p < 0.1 ? 'The plot looks uneven: {stats}. Small and large studies may give different results.' : 'No clear sign that small and large studies give different results: {stats}.', { stats: h.ltr(deeksStats(E, h)) }); };
+export const dtaDeeksText = (f, h) => biasText(f.deeks, h.t('Deeks’ test'), { t: h.t, pText: h.pText, fmt: x => h.fmt(x, 2), measure: h.t('diagnostic odds ratio') });
+// From the probability before the test to the one after it, with the interval of the likelihood ratio.
+export function dtaAfter(f, plot) {
+  const P = f.people.prevalence, p = dtaBefore({ plot, prev: f.m.prev }) ?? P[P.length >> 1], o = p / (1 - p), at = lr => (o * lr) / (1 + o * lr), one = x => ({ est: at(x.est), lower: at(x.lower), upper: at(x.upper) });
+  return { p, pos: one(f.lr_pos), neg: one(f.lr_neg) };
+}
+const chance = (h, v) => `${v < 0.01 ? +(100 * v).toPrecision(2) : h.fmt(100 * v, v < 0.095 || v > 0.905 ? 1 : 0).replace(/\.0$/, '')}%`;
+export const faganRead = (f, h) => { const A = dtaAfter(f, h.plot), c = v => h.ltr(chance(h, v)); return h.t(f.dor.lower > 1 ? 'If the condition is present in <b>{p}</b> of people like this one, a positive result raises the probability to <b>{a}</b> and a negative result lowers it to <b>{b}</b>.' : 'If the condition is present in <b>{p}</b> of people like this one, the probability is <b>{a}</b> after a positive result and <b>{b}</b> after a negative result.', { p: c(A.p), a: c(A.pos.est), b: c(A.neg.est) }); };
+export function dtaFaganText(f, h) {
+  const { t, num, one, test, condition, level } = wordsOf(f, h), A = dtaAfter(f, h.plot), ci = x => t('{est} ({level}% CI {lo} to {hi})', { est: chance(h, x.est), level, lo: chance(h, x.lower), hi: chance(h, x.upper) }), tells = f.dor.lower > 1;
+  return join([
+    t(tells ? 'At a pre-test probability of {p}, a positive result on {test} would raise the probability of {condition} to {a}, and a negative result would lower it to {b}.' : 'At a pre-test probability of {p}, the probability of {condition} would be {a} after a positive result on {test} and {b} after a negative result.', { p: chance(h, A.p), test, condition, a: ci(A.pos), b: ci(A.neg) }),
+    !tells && t('The interval of the diagnostic odds ratio, {c}, includes 1, so these data do not show that the test can tell people with the condition from people without it.', { c: one(f.dor, num) }),
+    t('These probabilities apply only to people whose pre-test probability is close to this value.'),
+    t('They were calculated from the pooled positive likelihood ratio of {p} and negative likelihood ratio of {n}; the intervals do not include uncertainty about the pre-test probability.', { p: one(f.lr_pos, num), n: one(f.lr_neg, num) }),
+  ]);
+}
+
 // How many studies have an interval that leaves out the summary value, and whether chance alone would rarely give so many.
 export function dtaApart(x, est, level) {
   const has = x.est.map((e, i) => i).filter(i => x.est[i] != null), n = has.length, out = has.filter(i => x.lower[i] > est || x.upper[i] < est).length;
@@ -183,6 +243,9 @@ export function dtaCSV(f) {
     ...S.studlab.map((s, i) => [s, S.sens.n[i], S.sens.est[i], S.sens.lower[i], S.sens.upper[i], S.spec.n[i], S.spec.est[i], S.spec.lower[i], S.spec.upper[i]]),
     [], ['summary', 'estimate', 'lower', 'upper'], ...[['sensitivity', 'sens'], ['specificity', 'spec'], ['positive likelihood ratio', 'lr_pos'], ['negative likelihood ratio', 'lr_neg'], ['diagnostic odds ratio', 'dor']].map(([n, x]) => [n, f[x].est, f[x].lower, f[x].upper]),
     ['confidence level', f.level], ['model', f.kind], ['variance of logit sensitivity', f.var_sens], ['variance of logit specificity', f.var_spec], ['correlation', f.cor],
+    ...(f.compare?.groups ? [[], ['subgroup', 'studies', 'sensitivity', 'lower', 'upper', 'specificity', 'lower', 'upper'], ...f.compare.groups.group.map((_, i) => ['group', 'k', 'sens', 'sens_lower', 'sens_upper', 'spec', 'spec_lower', 'spec_upper'].map(x => f.compare.groups[x][i])),
+      ['likelihood ratio test', 'chi-squared', 'df', 'p'], ...['both', 'sensitivity', 'specificity'].map((x, i) => [x, f.compare.chisq[i], f.compare.df[i], f.compare.p[i]])] : []),
+    ...(f.deeks.ran ? [[], ['Deeks test', 't', 'df', 'p', 'bias', 'se'], ['', f.deeks.stat, f.deeks.df, f.deeks.p, f.deeks.bias, f.deeks.se_bias]] : []),
     [], ['per 1000 people', ...k.slice(1)], ...P.prevalence.map((_, i) => k.map(x => P[x][i]))];
   return `\ufeff${out.map(r => r.map(q).join(',')).join('\n')}\n`;
 }

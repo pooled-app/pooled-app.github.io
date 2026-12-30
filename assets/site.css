@@ -348,7 +348,7 @@ table.grid{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
 /* diagnostic accuracy: two pooled numbers side by side */
 .dta-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(12px,2vw,28px)}
 .dta-key .big{font-size:clamp(48px,5.2vw,68px)}.dta-key .ci{font-size:clamp(14px,1.3vw,17px)}
-.dta-people small{color:var(--mute);white-space:nowrap}.scroll:has(>.dta-people){margin-bottom:8px}.scroll:has(>.dta-people)~.h3{margin-top:28px}
+.dta-stat{white-space:nowrap}.dta-people small{color:var(--mute);white-space:nowrap}.scroll:has(>:is(.dta-people,.dta-groups)){margin-bottom:12px}.scroll:has(>.dta-people)~.h3{margin-top:28px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:var(--r);margin-bottom:28px}
 .stat{padding:16px 18px;border-inline-start:1px solid var(--rule)}
 .stat:first-child{border-inline-start:0}
@@ -927,7 +927,7 @@ table.league td.up{color:var(--mute)}
 .data tr.warn-row td{background:var(--acc-soft)}
 .data tr.warn-row td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
 .net-only[hidden],.extra-sub[hidden],.extra-cov[hidden]{display:none}
-.result-plate:has(>#rank-host){max-width:760px}
+.result-plate:has(>#rank-host){max-width:760px}.result-plate:has(>#fagan-host){max-width:640px}
 .order{list-style:none;counter-reset:o;margin:0 0 14px;padding:0;max-width:420px}
 .order li{counter-increment:o;display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--rule)}
 .order li::before{content:counter(o);color:var(--mute);min-width:22px}

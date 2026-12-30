@@ -1,7 +1,7 @@
 // Reads a table copied from a spreadsheet, or a CSV file, into rows of cells.
 // Tabs separate if there are any, otherwise semicolons or commas. Quoted cells may hold line breaks.
-export function parseTable(text) {
-  const sep = text.includes('\t') ? '\t' : (text.split('\n')[0].split(';').length > text.split('\n')[0].split(',').length ? ';' : ',');
+// all: empty rows stay where they are. sep: what stands between two cells, when it is known.
+export function parseTable(text, { all = false, sep = text.includes('\t') ? '\t' : (text.split('\n')[0].split(';').length > text.split('\n')[0].split(',').length ? ';' : ',') } = {}) {
   const out = []; let row = [], cell = '', q = false;
   const s = text.replace(/\r\n?/g, '\n');
   for (let i = 0; i < s.length; i++) {
@@ -13,7 +13,7 @@ export function parseTable(text) {
     cell += ch;
   }
   if (cell !== '' || row.length) { row.push(cell); out.push(row); }
-  return out.map(r => r.map(c => c.trim())).filter(r => r.some(c => c !== ''));
+  return out.map(r => r.map(c => c.trim())).filter(r => all || r.some(c => c !== ''));
 }
 // A typed number, with a decimal comma turned into a point. 0,125 can only be a decimal; 1,234 could also be a thousand,
 // so it is left as it is for the page to ask about.

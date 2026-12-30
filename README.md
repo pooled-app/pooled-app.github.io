@@ -6,7 +6,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site: Home, Analyze, Convert, Graph Reader, Learn, About, My analyses, Feedback and Privacy (hash routes). |
+| `index.html` | The whole site: Home, Analyze, Convert, Graph Reader, Statistics, Learn, About, My analyses, Feedback and Privacy (hash routes). |
 | `assets/account.js` | Accounts: sign-in, sign-up, password reset, saving to the account, My analyses. Off unless `assets/config.js` names a Supabase project. |
 | `assets/vendor/` | Supabase's own sign-in library, unchanged (`dist/umd/supabase.js` of the npm package) and its licence. Kept here because it holds people's sessions. New version: replace the file, and its name in `account.js`. |
 | `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google sign-in is shown. Also the address and number of the counting service. |
@@ -25,6 +25,16 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/figure.js`, `assets/figure-page.js` | Several outcomes in one figure: what is in it and the R that draws it, and its section on the page. |
 | `assets/scenarios.js` | The twelve data types (eight pairwise, diagnostic accuracy, three network), example data, plot themes and the R code builders. |
 | `assets/dta.js`, `tools/ggforest/dta.R` | Diagnostic accuracy: its results, checks and plot settings, and the R functions for the model and its four plots. `tests/dta.html` checks them; add `?r&cdn=1` for the part in R. |
+| `assets/stats.js` | The Statistics page's tests: how a table of people is read, what stops a test, and the R of each test, plot and script. No page code. |
+| `assets/stats-models.js`, `assets/stats-models-text.js`, `assets/stats-models-form.js` | The tests with several columns at once, for the three files above and below: regressions, repeated measures, survival, ROC and partial correlation. Their R and plots, their words, and their choices. |
+| `assets/stats-agree.js`, `assets/stats-agree-text.js`, `assets/stats-agree-form.js` | The same three for kappa, ICC, Bland-Altman, questionnaires (alpha and omega) and sample size. The files above hand over to them. |
+| `assets/stats-text.js`, `assets/stats-examples.js` | What each result says in words and tables, and the published examples. |
+| `assets/stats-sheet.js` | The Statistics page's sheet: the table people type in, paste into and undo. Also the table itself (`fromRows`, `put`, `columnsOf`), without page code. |
+| `assets/stats-column.js` | The window of one column on that sheet: its name, kind, the meaning and order of its answers, and missing codes. |
+| `assets/stats-take.js` | Taking the Statistics page's results elsewhere: a study for the Analyze page, one Word file, one ZIP with the script and its tables. |
+| `assets/stats-calc.js`, `assets/stats-make.js` | Columns worked out from others, groups of values and row filters on that sheet: the arithmetic (no page code), and the windows where they are made. |
+| `assets/stats-choose.js` | One line on each test, and which tests fit the columns someone picks (*Not sure? Pick columns*). |
+| `assets/stats-page.js` | The Statistics page (`#stats`, `#stats/t2`): its two sides, the list of tests, the choices, the results as cards that update by themselves, and their downloads. |
 | `assets/more.js` | The *More analyses* tab: subgroups, meta-regression, trim-and-fill, cumulative meta-analysis, trial sequential analysis, and the Baujat, Galbraith and L’Abbé plots. |
 | `assets/article.js` | The *Interpretation for your article* texts: one short paragraph for each analysis, saying only what the numbers support. |
 | `assets/tour.js` | What runs a guided tour: the card, the highlight, the steps, waiting for R. |
@@ -100,6 +110,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `tests/paper.html` | Checks the reader on about 240 made-up examples and some 2,900 generated ways of writing a result. |
 | `tests/checks.html` | Checks each of the ten checks with made-up tables: ones it must flag, and near misses it must not. |
 | `tests/export.html` | Checks the exported files on made-up tables. Add `?r` to run the exported script in R and compare it with `meta` called by hand. |
+| `tests/stats.html` | The Statistics page: reading tables, typing on the sheet, a column's window, what stops a test, the two sides, and the plan. Add `?r&cdn=1` to run every test, plot and script in R (four minutes, or two in four at once: `&part=1/4` to `4/4`) against numbers checked with jamovi's package and published results. |
 | `tests/ggforest.html` | Checks the ggplot2 style and the several-outcome figure. Add `?r` to compare every number it draws with what `meta` reports (about two minutes; the figure needs the network for `patchwork`), and `?r&show` to see the plots. |
 | `tests/plots.html` | Draws the forest plot in every layout and data type, in Turkish and Arabic too, and checks that nothing overlaps, runs off the page or loses its axis numbers. Run it with `?cdn` as well: that loads R from the public server, as the live site does, and the local copy can hide faults there (it hid cut-short fonts once). `?show` keeps the plots on the page. |
 | `tests/patients.html` | Checks the rebuilt patients and the Cox model against trials whose patients are known. |
@@ -257,6 +268,33 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 - **Sheets of ratios** need one heading row (*Study, HR, Lower, Upper*, or *HR (95% CI)* in one column), or two with the outcomes on top.
 - **The site open in two tabs:** each tab takes over what the other saved. Undo in that tab starts again from there.
 
+## The Statistics page
+
+- **One page, one list:** a new test is one entry in `TESTS` (`stats.js`), its R in `body`, its plots in `kindsOf`, its words in `stats-text.js`, its example in `EG` (`stats-page.js`), and its line in `LEAD` and its place in `advise` (`stats-choose.js`).
+- **Two sides:** the sheet or the test's choices, and the results, which stay in sight. The line between them moves from 35% to 65%, and either side can take the whole page. Under 900 px they are three tabs: Data, Test, Results.
+- **Results are cards** (`cards` in `stats-page.js`): each keeps its own test, columns, choices and plot style. `wanted(card)` is a text of all it depends on; when that differs from the `sig` its result was made with, the card is dimmed and worked out again. A changed column is another object, so only the results that use it are touched. A column that is gone is never replaced by another: the card asks for one.
+- **When R runs** (`refresh`, `work`): 300 ms after typing, 150 ms after leaving a row out, at once after a choice. All numbers first, then the plots, the card on the left before the others; an answer that is out of date when it arrives is dropped. Above 5,000 rows, or when *Update automatically* is off, results wait for a press. The columns are sent with every run, because that is fast enough: 0.03 s for 189 people, 0.06 s for 5,000 and 0.2 s for 20,000, against half a second for a plot.
+- **Painting:** `paintCard` writes only the parts of a card that changed, so the page does not jump and what is open stays open.
+- **The sheet** (`stats-sheet.js`): a table is never changed in place. Each change makes a new one that shares the columns that stayed the same, so undo is a list of tables (50 steps) and only a changed column is read again. Only the rows in sight are drawn. A row left out (`out`) stays on the sheet and is in no test, script or file.
+- **Four kinds of columns** (`column` in `stats.js`): `number` (Continuous), `ordinal`, `group` (Nominal) and `id`. Names, dates and values that are all different become `id`, which no test offers and Table 1 leaves out. Labels, order and missing codes belong to the column and stay when a newer file has a column of the same name (`carry`). A rank test also takes an ordinal column of plain numbers, such as a pain score.
+- **Several outcomes** (`pick.ys`) run as one R call: each is the whole test of its own, and only the p values are adjusted together (Holm or Bonferroni). An outcome that cannot run says why and leaves the others alone.
+- **A column for each group** (`pick.cols`, `widen` in `stats.js`): the values are put in one column before the test, in the page and in the script alike. People in different columns are taken as different people.
+- **Worked-out columns** (`made` in `stats-calc.js`): `{calc}` is a formula, `{of, cuts, names}` groups numbers and `{of, map}` renames answers. `derive` works them out after every change, in the order they need each other. The formula is read by a small parser of its own, never by `eval`. A missing value leaves the cell empty. A new name of a column is followed into formulas and filters (`renamed`).
+- **Row filters** (`filters`) leave rows out as if by hand (`off`, beside `out`); a row without a value in that column is left out too. What was filtered, and how a column was made, stands in the result's checks and as a comment in the script; the script's data file holds only the rows used.
+- **One R body:** the page and the downloaded script run the same code, so they cannot disagree. Names go into it only through `q()`, which escapes them.
+- **People's rows** stay in memory, and so do the steps of undo, which *Remove it now* empties too: never in an account, the counting or the script. Signing out clears them (`switchOwner` in `app.js`). Only if the person ticks *Keep this table in this browser*, the table (not the tests, and not the other sheets of a file) is written to `pooled.stats.<id>` (`statsStore` in `owner.js`), until they untick it or press *Remove it now*.
+- **To Analyze** (`studies` in `stats-take.js`, `fromStats` in `app.js`): two groups with means, a 2×2 table or a row of a two-group Table 1 becomes a study, the control group second, under the person's own studies or in place of the example.
+- **All results at once:** *All to Word* writes one .docx with the parts that My Data's report uses (`wordKit` in `report.js`). *One R script* (`together` in `stats.js`) joins the scripts of all results and comes in a ZIP with the tables it reads; the tests check that it prints what each script prints alone.
+- **Long labels under an axis** wrap, and are turned when they still would not fit (`turned` in `stats.js`, an estimate from their length).
+- **Choices that differ from jamovi:** Welch is the default for the t test and ANOVA; Levene is around the median; Dunn is adjusted by Holm; the Wilcoxon tests use the classic normal approximation when there are ties, which R changed in 4.6.
+- **Models** (`stats-models.js`): a list of columns in the order they were added (`LISTS`: `x1`, `x2`, `x3` are the blocks, `zs` what is adjusted for, `ms` the visits). Each block makes a model with all columns before it, and all models use the same people, those with a value in every column, or they could not be compared. `opts.ref` holds the reference group of each column by its name.
+- **Choices of the models:** repeated measures are corrected by Greenhouse-Geisser unless told otherwise; odds and hazard ratios have Wald intervals, and models are compared with F or likelihood-ratio tests; adjusted means count each group of the other columns the same (as `emmeans`); the interval of the AUC is DeLong's, and percentages have Wilson's. The event is found by its word (`happened`) and always shown, so it can be changed. `survival` is not among Pooled's own files: it comes from repo.r-wasm.org at the first survival curve or Cox regression.
+- **Agreement** (`stats-agree.js`): with two raters Cohen's kappa, with three or more Krippendorff's alpha, which copes with missing ratings. Ordered answers start with linear weights. The interval is Wilson's, set against chance (`LIMITS`), because the usual one is too narrow for few people; the Compare page uses the same formulas, so change both together. Words such as *substantial* are read off both ends of the interval, never off the estimate alone.
+- **Questionnaires:** questions that ask the opposite are turned around in R (`opts.back`, with the lowest and highest possible answer) and marked ᵃ; the table itself is not changed. The interval of alpha is Feldt's; omega comes from one factor (`factanal`).
+- **Sample size** (`PLANS`, `plan`): no table, only numbers (`needs: {}`, `paper: 'plan'`). Each plan is one line of R for the power with n people; the search for n is shared. t tests and ANOVA are exact, percentages without continuity correction, correlation by Fisher's z, survival by Schoenfeld (not compared with another program).
+- **Licences:** jamovi is AGPL and its package `jmv` GPL. Nothing is copied from them; `jmv` was only used to compare numbers.
+- **The text for the article** (`out.article` in `stats-text.js`): the finding with its size, interval and test; then the values; then what the interval still allows for, and any assumption that failed. It never says "significant", "no difference" or a judging word without the limit it uses, and it doesn't describe the plot. In Turkish and Arabic no ending may be glued to the user's own words.
+
 ## Exporting from the extraction table
 
 - **Analyze** fills the matching data type on the Analyze page. If that table holds other studies, Pooled asks first; Undo there brings them back.
@@ -363,7 +401,7 @@ Being built; the live site is free for everyone. `PLANS` in `assets/config.js` t
 | Convert, Graph Reader; every example and guided tour, also of the paid parts | yes | yes | yes |
 | The other analyses under More analyses, subgroup and covariate columns; several outcomes in one figure; Extraction Comparison | | yes | yes |
 | PDF, SVG, TIFF, 600 dpi; many conversions at once; following a curve by its colour, rebuilt patients | | yes | yes |
-| Networks and trial sequential analysis of your own data | | | yes |
+| Networks, trial sequential analysis and the Statistics page with your own data | | | yes |
 | Saved analyses / projects | 20 / 2 | 200 / 20 | 5,000 / 50 |
 
 - **Who has what:** `paid_plan` (`student` or `researcher`) counts until `paid_until`, both in `profiles`. `plan = 'pro'` is Researcher given by hand, without an end. The website can only read them.

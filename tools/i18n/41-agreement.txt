@@ -38,38 +38,6 @@ en: Another reason
 tr: Başka bir neden
 ar: سبب آخر
 
-en: poor
-tr: zayıf
-ar: ضعيف
-
-en: slight
-tr: önemsiz
-ar: طفيف
-
-en: fair
-tr: düşük
-ar: مقبول
-
-en: moderate
-tr: orta
-ar: متوسط
-
-en: substantial
-tr: önemli
-ar: كبير
-
-en: almost perfect
-tr: neredeyse tam
-ar: شبه تام
-
-en: good
-tr: iyi
-ar: جيد
-
-en: excellent
-tr: mükemmel
-ar: ممتاز
-
 en: One says not reported, the other not applicable.
 tr: Biri bildirilmemiş, öteki uygulanamaz diyor.
 ar: يقول أحدهما «غير مذكور» والآخر «لا ينطبق».
@@ -205,18 +173,6 @@ ar: بُنيت فترات الثقة لكابا على فترة ويلسون.
 en: Every difference was settled before the analysis ({n} in all).
 tr: Bütün farklar analizden önce karara bağlandı (toplam {n}).
 ar: حُسمت كل الاختلافات قبل التحليل (وعددها {n}).
-
-en: {a} to {b}
-tr: {a} – {b}
-ar: من {a} إلى {b}
-
-en: Krippendorff’s alpha
-tr: Krippendorff alfası
-ar: ألفا كريبندورف
-
-en: Cohen’s kappa
-tr: Cohen kappası
-ar: كابا كوهين
 
 en: Kappa, linear weights
 tr: Kappa, doğrusal ağırlıklı
@@ -393,10 +349,6 @@ ar: الأوصاف (طفيف، مقبول، متوسط، كبير، شبه تا�
 en: AMSTAR 2 accepts one person extracting the rest when two people first agreed in at least 80% on a sample of the studies. Neither PRISMA 2020 nor the Cochrane Handbook asks for a kappa.
 tr: AMSTAR 2, iki kişi önce çalışmaların bir örnekleminde en az %80 uyum sağladıysa kalanını tek kişinin çıkarmasını kabul eder. Ne PRISMA 2020 ne de Cochrane El Kitabı kappa ister.
 ar: يقبل AMSTAR 2 أن يستخرج شخص واحد بقية الدراسات إذا اتفق شخصان أولًا بنسبة 80% على الأقل في عينة منها. ولا يطلب PRISMA 2020 ولا دليل كوكرين حساب كابا.
-
-en: For your article
-tr: Makaleniz için
-ar: لمقالتك
 
 en: Reliability
 tr: Güvenilirlik

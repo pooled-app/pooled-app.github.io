@@ -250,8 +250,8 @@ const drawn = () => ({ ...ran(), plot: st.plot, scn: st.scn });
 const rows = () => st.data[st.scn];
 
 // ---------------------------------------------------------------- router
-const VIEWS = ['home', 'analyze', 'convert', 'data', 'graph', 'compare', 'learn', 'about', 'library', 'profile', 'feedback', 'privacy'];
-const viewTitle = v => v === 'home' ? t('Pooled: meta-analysis in your browser') : `${t({ data: 'My Data', graph: 'Graph Reader', compare: 'Extraction Comparison', library: 'My analyses', profile: 'Profile', privacy: 'Privacy' }[v] || v[0].toUpperCase() + v.slice(1))} · Pooled`;
+const VIEWS = ['home', 'analyze', 'convert', 'data', 'graph', 'compare', 'stats', 'learn', 'about', 'library', 'profile', 'feedback', 'privacy'];
+const viewTitle = v => v === 'home' ? t('Pooled: meta-analysis in your browser') : `${t({ data: 'My Data', graph: 'Graph Reader', compare: 'Extraction Comparison', stats: 'Statistics', library: 'My analyses', profile: 'Profile', privacy: 'Privacy' }[v] || v[0].toUpperCase() + v.slice(1))} · Pooled`;
 // A Learn note has its own address, #learn/funnel, and its own title.
 const noteAt = () => { const [h, id] = location.hash.slice(1).split('/'); return h === 'learn' && id ? document.querySelector(`.doc article[id="${CSS.escape(id)}"]`) : null; };
 function pageTitle() {
@@ -284,6 +284,7 @@ function route(e) {
   if (view === 'data') showData();
   if (view === 'graph') showGraph(part);
   if (view === 'compare') showCompare();
+  if (view === 'stats') showStats(part);
   if (view === 'analyze' && SCENARIOS[part]) { history.replaceState(history.state, '', '#analyze'); openType(part, key === 'example'); }   // #analyze/netbin/example, from the pages in tools/guides
   countPage(view === 'home' ? '' : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
   if (view === 'analyze') { startEngine().catch(() => {}); if (ranWith === null && running === null) begin(); requestAnimationFrame(showActiveTab); }
@@ -316,9 +317,9 @@ function switchOwner() {
   saveNow(); owner = now; if (!was) Own.bring(owner);
   st = loadSaved(Own.analyzeStore(owner).read()) || freshState(); showState();
   extractor = comparer = null; for (const id of ['extract', 'cp-host']) $(id).replaceWith($(id).cloneNode(false));
-  restartConvert(); if (was) grapher?.then(x => x?.clear()); project?.then(x => x?.switched());
+  restartConvert(); if (was) { grapher?.then(x => x?.clear()); stats?.then(x => x?.clear()); } project?.then(x => x?.switched());
   const open = v => !document.querySelector(`[data-view=${v}]`).hidden;
-  if (open('data')) showData(); if (open('compare')) showCompare(); if (open('graph') && !was) showGraph();
+  if (open('data')) showData(); if (open('compare')) showCompare(); if (open('graph') && !was) showGraph(); if (open('stats') && was) showStats(location.hash.split('/')[1]);
 }
 // Saved projects (project-page.js): the extraction table and its figures in the account. Loaded with the table.
 let project = null;
@@ -344,6 +345,15 @@ function showGraph(key) {
   })).catch(() => { grapher = null; $('gr-host').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   grapher.then(x => x?.show(key));
 }
+// The Statistics page (stats-page.js): everyday tests on a table with one row for each person, or on a paper's numbers. The table is kept only in memory, unless the person asks to keep it (statsStore).
+let stats = null;
+function showStats(id) {
+  startEngine().catch(() => {});
+  stats ??= import('./stats-page.js').then(m => m.initStats({ host: $('st-host'), t, lang: getLang, icon: ICON, save: saveFile, copy: copyText, toast, run: runR, packages: ensurePackages, svg: plotSVG, mount: mountSVG, download: downloadPlot, engine: engineState, highlight: highlightR, allow, has, paidMark, png: svgToPNG, send: fromStats, store: () => Own.statsStore(owner) }))
+    .catch(() => { stats = null; $('st-host').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
+  stats.then(x => x?.show(id));
+}
+onLang.push(() => stats?.then(x => x?.redraw())); onPlan.push(() => stats?.then(x => x?.plan()));
 // The My Data page: the extraction table.
 function showData() {
   const out = signedOut(), gate = $('data-gate'); gate.hidden = !out; $('data-in').hidden = out; gate.innerHTML = out ? dataGate(Own.hasUnowned()) : ''; if (out) return;
@@ -763,6 +773,14 @@ $('b-clear').addEventListener('click', () => {
   cleanStart(st.scn, cur()); st.data[st.scn] = blankRows(st.scn, cur());
   renderGrid(); renderModel(); changed(); toast(t('Table cleared. Undo brings it back.'));
 });
+// A result with two groups, sent here by the Statistics page: a new study under your own ones, or in place of the example.
+function fromStats(scn, row, labels) {
+  setScenario(scn); pushHistory(); unlinkType(scn);
+  const m = cur(), example = isExample(scn); if (example) cleanStart(scn, m); const cols = colsOf(scn, m), own = example ? [] : st.data[scn].filter(r => !isBlank([r], cols));
+  if (!own.length) for (const [k, v] of Object.entries(labels)) if (!m.labels[k]) m.labels[k] = v;
+  st.data[scn] = [...own, Object.fromEntries(cols.map(c => [c.key, c.key === 'studlab' ? row.studlab || t('New study {n}', { n: own.length + 1 }) : row[c.key] ?? '']))];
+  renderGrid(); renderModel(); changed(); location.hash = 'analyze'; toast(t('1 study added from Statistics'));
+}
 // Load the example into the current table. Undo puts back what was there.
 // Rows sent here by the extraction table. Returns the number of studies already in that table, if they
 // are your own and replace is not set; then nothing changes.
@@ -2592,6 +2610,7 @@ $('export').addEventListener('click', async e => {
 // Asks before the plot is drawn.
 const mayDownload = fmt => allow(plotNeeds({ fmt, dpi: st.plot.export_dpi || 300 }));
 // Save a drawn plot as SVG, PDF (drawn again by R), PNG or TIFF.
+const svgToPNG = async (svg, w, h) => { const c = await svgToCanvas(svg, w, h), b = await new Promise(r => c.toBlob(r, 'image/png')); return new Uint8Array(await b.arrayBuffer()); };
 async function downloadPlot(P, name, fmtx, call = P.call) {
     if (!mayDownload(fmtx)) return;
     if (fmtx === 'svg') return saveFile(`${name}.svg`, P.svg, 'image/svg+xml');
@@ -2673,12 +2692,14 @@ onLang.push(() => showEngine(engineState()));
 // The button starts R, or starts it afresh, and stays on the page. R forgets everything then, so the result on Analyze is worked out
 // again (the same table never uses a second free analysis). A result of an older table goes instead: its plots could not be drawn any more.
 addEventListener('unhandledrejection', e => { if (e.reason?.name === 'Restarted') e.preventDefault(); });   // plots R was drawing just then are drawn again
-$('eng-pill').addEventListener('click', () => {
+$('eng-pill').addEventListener('click', async () => {
   if (engineState().phase === 'loading') return;
   const now = input(); again = ranWith === now || running === now ? now : '';
   runId++; ranWith = running = null;
-  restartEngine(t('R was restarted. Try again.')).catch(() => {});
+  const started = restartEngine(t('R was restarted. Try again.'));
   if (location.hash === '#analyze') begin();
+  try { await started; } catch { return; }
+  stats?.then(x => x?.again());
 });
 
 // ---------------------------------------------------------------- languages

@@ -7,12 +7,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { root, loadPlaywright, serve, filesNow, passedFile } from './shared.mjs';
 
-const quick = ['tour', 'graph', 'pages', 'results', 'projects', 'owner', 'article', 'articles', 'checks', 'compare', 'irr', 'convert', 'convert-page', 'count', 'dta', 'extract', 'feedback', 'many-rows', 'own', 'paper', 'patients', 'pdf', 'plans', 'reader', 'sheets'];   // the slow ones first, so none is left to the end
+const quick = ['tour', 'graph', 'pages', 'results', 'projects', 'owner', 'article', 'articles', 'checks', 'compare', 'irr', 'convert', 'convert-page', 'count', 'dta', 'extract', 'feedback', 'many-rows', 'own', 'paper', 'patients', 'pdf', 'plans', 'reader', 'sheets', 'stats'];   // the slow ones first, so none is left to the end
 const args = process.argv.slice(2), pages = args.length ? args : quick;
 const minutes = Number(process.env.MINUTES || 10), atOnce = Number(process.env.AT_ONCE || 4), showFails = 10;
 
 const { base, close } = await serve();
-const cut = s => String(s).replace(/\s+/g, ' ').slice(0, 200);
+const cut = s => String(s).replace(/\s+/g, ' ').slice(0, +process.env.CUT || 200);
 let bad = 0;
 const before = args.length ? '' : filesNow();
 

@@ -76,6 +76,7 @@ translateHome();
       <a href="#convert" data-nav="convert">التحويل</a>
       <a href="#graph" data-nav="graph"><span class="nav-l">قارئ الرسوم</span><span class="nav-s">الرسوم</span></a>
       <a href="#compare" data-nav="compare">المقارنة</a>
+      <a href="#stats" data-nav="stats"><span class="nav-l">الإحصاء</span><span class="nav-s">إحصاء</span></a>
       <a href="#learn" data-nav="learn">تعلّم</a>
       <a href="#about" data-nav="about">حول</a>
     </nav>
@@ -148,7 +149,7 @@ translateHome();
       <p class="lede">من أرقام البحث إلى مخطط غابة جاهز.</p>
       <div class="film-win">
         <div class="film-bar" aria-hidden="true" data-no-i18n><i></i><i></i><i></i><b>pooled-app.github.io</b></div>
-        <video id="film" muted loop playsinline controls preload="none" aria-label="فيلم بلا صوت: تحويل الأرقام الواردة في الأبحاث، وقراءة الرسوم، ومقارنة جدولي مراجعَين، ودمج الدراسات، والمخططات، ونص R"></video>
+        <video id="film" muted loop playsinline controls preload="لا شيء" aria-label="فيلم بلا صوت: تحويل الأرقام الواردة في الأبحاث، وقراءة الرسوم، ومقارنة جدولي مراجعَين، ودمج الدراسات، والمخططات، ونص R"></video>
       </div>
     </div>
   </div>
@@ -549,6 +550,14 @@ translateHome();
     <p class="lede">Two people extract the same studies, each in their own file. Open both files, and Pooled shows every value that differs.</p>
     <p class="cv-tours" id="tours-compare" data-no-i18n></p>
     <div id="cp-host"></div>
+  </div>
+</section>
+
+<section class="view" data-view="stats" aria-labelledby="stats-h" hidden>
+  <div class="ws-page">
+    <h1 id="stats-h">Statistics</h1>
+    <p class="sr">The everyday tests for a study of your own: pick a test, and Pooled gives the result, a plot, a sentence for your article and the R script.</p>
+    <div id="st-host"></div>
   </div>
 </section>
 
@@ -1008,6 +1017,7 @@ translateHome();
 
       <h2>Without an account</h2>
       <p>The analysis runs in R inside your browser. Your table, settings and plots are not sent to any server. A draft is kept on this device so a reload does not lose your work; clearing your browser’s site data removes it. Papers you open on the Convert page also stay on this device, until you remove them there. So do figures, unless you save a project to your account.</p>
+      <p>The table of people you open on the Statistics page is never sent anywhere, and it is gone when you close or reload the page. Only if you tick “Keep this table in this browser” does it stay on this device, until you remove it.</p>
 
       <h2>With an account</h2>
       <p>We store your email address, your password in hashed form (never readable, even by us), the analyses and projects you choose to save to your account, and your plan. What you do not save stays only in your browser, where each account has its own My Data, Analyze page and calculators.</p>
@@ -1038,7 +1048,7 @@ translateHome();
   <div class="foot-in">
     <span class="brand small"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</span>
     <p>الإحصاءات بحزمة meta للغة R. وR في المتصفح بواسطة webR.</p>
-    <nav aria-label="تذييل الصفحة"><a href="#analyze">التحليل</a><a href="#convert">التحويل</a><a href="#data" data-for="in">بياناتي</a><a href="#graph">قارئ الرسوم</a><a href="#compare">مقارنة استخراج البيانات</a><a href="#learn">تعلّم</a><a href="#about">حول</a><a href="#feedback" data-for="in">الملاحظات</a><a href="#privacy">الخصوصية</a></nav>
+    <nav aria-label="تذييل الصفحة"><a href="#analyze">التحليل</a><a href="#convert">التحويل</a><a href="#data" data-for="in">بياناتي</a><a href="#graph">قارئ الرسوم</a><a href="#compare">مقارنة استخراج البيانات</a><a href="#stats">الإحصاء</a><a href="#learn">تعلّم</a><a href="#about">حول</a><a href="#feedback" data-for="in">الملاحظات</a><a href="#privacy">الخصوصية</a></nav>
     <nav class="foot-guides" id="foot-guides" aria-label="أدلة"><a href="/ar/hazard-ratio-from-kaplan-meier-curve/">نسبة المخاطر من منحنى البقاء</a><a href="/ar/median-iqr-to-mean-sd/">من الوسيط إلى المتوسط والانحراف المعياري</a><a href="/ar/forest-plot-maker/">رسم مخطط الغابة</a><a href="/ar/network-meta-analysis/">التحليل التلوي الشبكي عبر الإنترنت</a><a href="/ar/graph-digitizer/">استخراج الأرقام من الرسوم البيانية</a><a href="/ar/trial-sequential-analysis/">تحليل التجارب المتتابعة</a></nav>
   </div>
 </footer>

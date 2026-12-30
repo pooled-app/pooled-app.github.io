@@ -2672,14 +2672,12 @@ onLang.push(() => showEngine(engineState()));
 // The button starts R, or starts it afresh, and stays on the page. R forgets everything then, so the result on Analyze is worked out
 // again (the same table never uses a second free analysis). A result of an older table goes instead: its plots could not be drawn any more.
 addEventListener('unhandledrejection', e => { if (e.reason?.name === 'Restarted') e.preventDefault(); });   // plots R was drawing just then are drawn again
-$('eng-pill').addEventListener('click', async () => {
+$('eng-pill').addEventListener('click', () => {
   if (engineState().phase === 'loading') return;
   const now = input(); again = ranWith === now || running === now ? now : '';
   runId++; ranWith = running = null;
-  const started = restartEngine(t('R was restarted. Try again.'));
+  restartEngine(t('R was restarted. Try again.')).catch(() => {});
   if (location.hash === '#analyze') begin();
-  try { await started; } catch { return; }
-  stats?.then(x => x?.again());
 });
 
 // ---------------------------------------------------------------- languages

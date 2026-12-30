@@ -1,6 +1,6 @@
 // May R start by itself, before anyone asks for it? Only where nobody notices: R is a 23 MB download and takes about 200 MB of
 // memory. On a weak computer pages would move half as fast while it starts, and on a slow line the film and other files would wait.
-// Everyone else starts it by going to Analyze, Statistics or a start button. On a phone it waits for that the first time; after
+// Everyone else starts it by going to Analyze or a start button. On a phone it waits for that the first time; after
 // that R is kept in the browser (sw.js), and nothing is downloaded any more.
 import { START_FILE, R_FILE } from './engine.js';
 

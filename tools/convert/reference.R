@@ -279,6 +279,32 @@ read_off("rebuild: big, survival read to the nearest 1%", ds$big, seq(0, 36, 6),
 read_off("rebuild: colon, at risk only at the start", ds$colon, 0, TRUE)
 save_cases("patients", "Patients rebuilt from survival curves, and a Cox model on a list of patients", S)
 
+# ---------------------------------------------------------------- cluster and cross-over trials
+# cluster: the variance of a mean of people who resemble each other within clusters, added up from the covariance matrix of
+# one cluster (all of size m), gives the number of separate people that would be as informative. No design effect is used.
+# cross: raw data with known means, SDs and correlation, through a paired t test.
+S <- list(); PAIR <- "raw data, paired t.test"; MATRIX <- "covariance matrix of the clusters"
+separate <- function(n, m, icc) { V <- matrix(icc, m, m); diag(V) <- 1; n^2 / (n / m * sum(V)) }
+for (k in list(c(20, 0.02, 200, 31, 240, 52), c(30, 0.05, 600, 118, 570, 150), c(5, 0.3, 45, 9, 50, 17), c(100, 0.001, 1000, 4, 900, 11), c(1, 0.4, 80, 20, 70, 30), c(12, 0, 120, 0, 144, 144), c(8, 1, 80, 16, 88, 33))) {
+  m <- k[1]; icc <- k[2]; n1 <- separate(k[3], m, icc); n2 <- separate(k[5], m, icc); id <- sprintf("clusters of %g, ICC %g", m, icc); de <- k[3] / n1
+  add(paste(id, "events"), "cluster_events", list(m = m, icc = icc, events1 = k[4], n1 = k[3], events2 = k[6], n2 = k[5]), list(de = de, events1 = k[4] / k[3] * n1, n1 = n1, events2 = k[6] / k[5] * n2, n2 = n2), MATRIX)
+  add(paste(id, "means"), "cluster_means", list(m = m, icc = icc, n1 = k[3], n2 = k[5]), list(de = de, n1 = n1, n2 = n2), MATRIX)
+  add(paste(id, "SE"), "cluster_se", list(m = m, icc = icc, se = 2.5 * sqrt(1 / k[3] + 1 / k[5])), list(de = de, se = 2.5 * sqrt(1 / n1 + 1 / n2)), MATRIX)
+}
+for (k in list(c(10, 7, 2.38, 6.5, 2.21, 0.68), c(24, 5.8, 1.9, 5.1, 2, 0.6), c(16, 5.2, 2.5, 6.4, 2.2, 0.5), c(40, 120, 14, 126, 11, -0.2), c(3, 2, 1, 1, 1.5, 0), c(200, 71.2, 9, 70.1, 9.4, 0.95))) {
+  p <- exact_pair(k[1], k[4], k[5], k[2], k[3], k[6]); y1 <- p$final; y2 <- p$base; n <- k[1]; id <- sprintf("n %g, r %g", n, k[6]); a <- t.test(y1, y2, paired = TRUE); b <- t.test(y1, y2, paired = TRUE, conf.level = 0.9)
+  one <- t.test(y1, y2, paired = TRUE, alternative = if (k[2] > k[4]) "greater" else "less"); md <- mean(y1 - y2); want <- list(md = md, se = a$stderr); z <- md + c(-1, 1) * qnorm(0.975) * a$stderr
+  add(paste("cross-over,", id, "means and SDs"), "cross_sds", list(mean1 = mean(y1), sd1 = sd(y1), mean2 = mean(y2), sd2 = sd(y2), r = cor(y1, y2), n = n), want, PAIR)
+  add(paste("cross-over,", id, "SD of the differences"), "cross_sd", list(md = md, sd = sd(y1 - y2), n = n), want, PAIR)
+  add(paste("cross-over,", id, "t"), "cross_t", list(md = md, t = unname(a$statistic)), want, PAIR)
+  add(paste("cross-over,", id, "p"), "cross_p", list(md = md, p = a$p.value, tails = 2, n = n), want, PAIR)
+  add(paste("cross-over,", id, "one-tailed p"), "cross_p", list(md = md, p = one$p.value, tails = 1, n = n), want, PAIR)
+  add(paste("cross-over,", id, "95% CI"), "cross_ci", list(lower = a$conf.int[1], upper = a$conf.int[2], level = 0.95, n = n), want, PAIR)
+  add(paste("cross-over,", id, "90% CI"), "cross_ci", list(lower = b$conf.int[1], upper = b$conf.int[2], level = 0.9, n = n), want, PAIR)
+  add(paste("cross-over,", id, "95% CI by z"), "cross_ci_z", list(lower = z[1], upper = z[2], level = 0.95, n = n), want, PAIR)
+}
+save_cases("designs", "Cluster trials corrected for their design, and the standard error of a cross-over trial", S)
+
 # ---------------------------------------------------------------- lookups
 # Wan's printed tables at every sample size they cover (and just past them), and the quantiles
 # JavaScript has no functions for. Tails are upper-tail areas, so tiny p values keep their precision.

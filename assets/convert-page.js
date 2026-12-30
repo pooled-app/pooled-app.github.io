@@ -85,6 +85,16 @@ const NO_SKEW = 'The skewness test (Shi 2023) finds no clear sign of skew.';
 const NO_DIFF = 'This p value means no difference at all, so it cannot give an SD.';
 const dec = raw => (String(raw).match(/[.,٫]([\d٠-٩۰-۹]+)/)?.[1] || '').length;
 const level = v => Number(v.level) / 100;
+function runCluster(v, raw) {                // e1, e2: events in whole people. t1, t2: totals.
+  const r = C.clusterTrial({ m: v.m, icc: v.icc, ...(raw.gives === 'se' ? { se: v.se } : { n1: v.n1, n2: v.n2, ...(raw.gives === 'events' ? { events1: v.events1, events2: v.events2 } : {}) }) });
+  return r.error || raw.gives === 'se' ? { ...r, se_new: r.se } : { ...r, e1: Math.round(r.events1), t1: Math.round(r.n1), e2: Math.round(r.events2), t2: Math.round(r.n2) };
+}
+const OWN_CLUSTER = ['info', 'If the paper’s own analysis allowed for the clusters, use its result as it is, without this correction.'];
+const PAIRED = ['info', 'This holds only if the analysis compared each person with themselves. If it treated the two treatments as separate groups, choose “Mean and SD on each treatment”.'];
+const CROSSED = [['info', 'To pool it in Analyze, choose “Ratios from papers”, “Mean difference” and “Estimate and standard error”.'], ['info', 'If the first treatment may still have been working in the second period, use the first period only, as two ordinary groups.']];
+// Whether rounding to whole people moved a group's risk by more than a tenth of itself, or lost its events or its people.
+const coarse = (r, raw) => (raw.gives !== 'se' && [1, 2].some(g => { const n = r['t' + g], e = r['e' + g], p = r['events' + g] / r['n' + g]; return n < 2 || (raw.gives === 'events' && Math.abs(e / n - p) > p / 10); })
+  ? [['warn', 'Rounding to whole people changes these small numbers a lot. If the paper gives a result with its SE, correct that instead.']] : []);
 
 const medianCard = (id, title, lead, eg) => ({
   id, group: 'Medians', title, to: 'mean and SD', lead, eg, r: id,
@@ -301,6 +311,42 @@ const CARDS = [
         m.id === r.id ? `<b tabindex="-1">${tt('In use')}</b>` : `<button class="btn sm" type="button" data-use="${m.id}" aria-label="${tt('Use: {method}', { method: [HR_WAYS[m.id][0]] })}">${tt('Use')}</button>`}</td></tr>`).join('')}</tbody></table>`,
   },
   {
+    id: 'cluster', group: 'Trial designs', title: 'Cluster trial', to: 'effective numbers', lead: 'For a trial that randomised groups of people, such as schools or practices, but counted the people as if each had been randomised.', eg: { gives: 'events', events1: '63', n1: '295', events2: '84', n2: '330', m: '29.8', icc: '0.02' },
+    boxes: raw => [{ f: [['gives', 'The paper gives', 'select', { options: [['events', 'Events and totals', 1], ['means', 'Means and SDs', 1], ['se', 'A result with its SE', 1]] }], ...(raw.gives === 'se' ? [['se', 'SE', 'pos', { hint: 'For a ratio, use the SE of its logarithm.' }]] : [])] },
+      ...(raw.gives === 'se' ? [] : [1, 2].map(g => ({ legend: 'Group {n}', n: g, f: [...(raw.gives === 'events' ? [['events' + g, 'Events', 'n0']] : []), ['n' + g, 'Total (n)', 'n1']] }))),
+      { f: [['m', 'Average cluster size', 'pos', { hint: 'All the people divided by all the clusters.' }], ['icc', 'ICC', 'num', { hint: 'From the trial itself, or from a similar one. It is usually below 0.05.' }]] }],
+    run: runCluster,
+    out: raw => [['de', 'Design effect'], ...(raw.gives === 'se' ? [['se_new', 'Corrected SE']] : raw.gives === 'means' ? [['t1', 'n, group 1'], ['t2', 'n, group 2']] : [['e1', 'Events, group 1'], ['t1', 'n, group 1'], ['e2', 'Events, group 2'], ['t2', 'n, group 2']])],
+    copy: raw => (raw.gives === 'se' ? ['se_new'] : raw.gives === 'means' ? ['t1', 't2'] : ['e1', 't1', 'e2', 't2']),
+    why: raw => ['People in one cluster resemble each other, so they tell less than the same number of separate people. Design effect = 1 + (average cluster size − 1) × ICC.', raw.gives === 'se' ? 'The SE is multiplied by the square root of the design effect. This is the Cochrane Handbook method.' : raw.gives === 'means' ? 'Each n is divided by the design effect. The means and SDs stay as they are. This is the Cochrane Handbook method.' : 'Events and totals are divided by the design effect, then rounded. This is the Cochrane Handbook method.'],
+    wrong: (v, raw) => v.icc !== null && (v.icc < 0 || v.icc > 1) ? ['icc', 'An ICC lies between 0 and 1.'] : v.m !== null && v.m < 1 ? ['m', 'A cluster has at least one person.'] : raw.gives === 'se' ? null
+      : raw.gives === 'events' && [1, 2].some(g => v['n' + g] !== null && v['events' + g] > v['n' + g]) ? ['events' + (v.n1 !== null && v.events1 > v.n1 ? 1 : 2), 'There cannot be more events than people.'] : v.n1 !== null && v.n2 !== null && v.m > v.n1 + v.n2 ? ['m', 'An average cluster cannot be larger than the whole trial.'] : null,
+    many: { notes: (r, v, raw) => [OWN_CLUSTER, ['warn', 'Unless a study reported its ICC, that ICC is an assumption. State it in your methods, and repeat the analysis with a lower and a higher one.'], ...coarse(r, raw)] },
+    notes: (r, v, raw) => [OWN_CLUSTER, ...(raw.gives === 'events' ? [['info', 'Before rounding: {a} of {b} in group 1, and {c} of {d} in group 2.', { a: r.events1.toFixed(1), b: r.n1.toFixed(1), c: r.events2.toFixed(1), d: r.n2.toFixed(1) }]] : []), ...coarse(r, raw),
+      ['warn', 'Unless the trial reported it, an ICC of {x} is an assumption. State it in your methods and repeat the analysis with the values below.', { x: show(v.icc) }]],
+    extra: (r, v, tt, raw) => {
+      const heads = raw.gives === 'se' ? ['Corrected SE'] : raw.gives === 'means' ? ['n, group 1', 'n, group 2'] : ['Group 1', 'Group 2'], at = x => { const q = runCluster({ ...v, icc: x }, raw); return raw.gives === 'se' ? [show(q.se_new)] : raw.gives === 'means' ? [q.t1, q.t2] : [`${q.e1}/${q.t1}`, `${q.e2}/${q.t2}`]; };
+      return `<table class="data cv-sens"><caption>${tt('If the ICC were different')}</caption><thead><tr>${['ICC', ...heads].map(h => `<th scope="col">${tt(h)}</th>`).join('')}</tr></thead><tbody>${[0.01, 0.02, 0.05, 0.1].map(x => `<tr><th scope="row">${x}</th>${at(x).map(y => `<td dir="ltr" data-icc="${x}">${y}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    },
+  },
+  {
+    id: 'crossover', group: 'Trial designs', title: 'Cross-over trial', to: 'difference and SE', lead: 'For a trial in which the same people took both treatments, one after the other.', eg: { gives: 'sds', mean1: '7', sd1: '2.38', mean2: '6.5', sd2: '2.21', r: '0.68', n: '10' },
+    boxes: raw => {
+      const n = ['n', 'n', 'n'], md = ['md', 'Difference in means', 'num'], gives = ['gives', 'The paper gives', 'select', { options: [['sds', 'Mean and SD on each treatment', 1], ['sd', 'SD of the differences', 1], ['t', 'A paired t test: t', 1], ['p', 'A paired t test: p value', 1], ['ci', 'A paired analysis: CI', 1]] }];
+      const own = { sd: [md, ['sd_diff', 'SD of the differences', 'pos'], n], t: [md, ['t', 't', 'num']], p: [md, ['p', 'p value', 'p', { hint: 'For “p < 0.001”, type 0.001. The SE then comes out a little too large, which is the cautious side.' }], TAILS, n], ci: [...LIMITS(), LEVEL, n] }[raw.gives];
+      return !own ? [{ f: [gives] }, ...[1, 2].map(k => ({ legend: 'Treatment {n}', n: k, f: [['mean' + k, 'Mean', 'num'], ['sd' + k, 'SD', 'sd']] })), { f: [['r', 'Correlation (r)', 'r', { value: '0.5', hint: 'Between the two measurements. Take it from a study in your review if one gives it; 0.5 is a common assumption.' }], n] }]
+        : [{ f: [gives] }, { f: own }];
+    },
+    methods: raw => raw.gives === 'ci' ? [DIST] : [], limits: raw => raw.gives === 'ci' ? [['lower', 'upper']] : [],
+    run: (v, raw) => C.crossover({ sds: () => ({ mean1: v.mean1, sd1: v.sd1, mean2: v.mean2, sd2: v.sd2, r: v.r, n: v.n }), sd: () => ({ md: v.md, sd: v.sd_diff, n: v.n }), t: () => ({ md: v.md, t: v.t }), p: () => ({ md: v.md, p: v.p, tails: Number(v.tails), n: v.n }), ci: () => ({ lower: v.lower, upper: v.upper, level: level(v), dist: v.dist, n: v.n }) }[raw.gives]()),
+    out: () => [['md', 'Difference in means'], ['se', 'SE']],
+    why: raw => ['Each person is compared with themselves, so the SE comes from the differences within people. Entering the two treatments as separate groups would make the trial look less precise than it is.', { sds: 'SD of the differences = √(SD 1² + SD 2² − 2 × r × SD 1 × SD 2), and SE = that SD / √n. This is the Cochrane Handbook formula.', sd: 'SE = SD of the differences / √n.', t: 'SE = difference / t.', p: 'The p value gives t with n − 1 degrees of freedom, and SE = difference / t.', ci: 'SE = half the width of the CI / t, with n − 1 degrees of freedom.' }[raw.gives]],
+    wrong: (v, raw) => { const k = { sds: ['sd1', C.crossover({ ...v, mean1: 1, mean2: 0, n: 2 }).error === 'zero'], sd: ['md', false], t: v.t === 0 ? ['t', true] : ['md', v.md === 0], p: v.md === 0 ? ['md', true] : ['p', v.p === 1 || (raw.tails === '1' && v.p === 0.5)], ci: ['lower', false] }[raw.gives]; return k[1] ? [k[0], raw.gives === 'sds' ? 'These numbers give an SE of 0. Check them against the paper.' : 'A result of exactly no difference cannot give an SE.'] : null; },
+    many: { about: raw => (raw.gives === 'sds' ? ['An empty r counts as 0.5, a common assumption.'] : []), notes: (r, v, raw) => [...(raw.gives === 'sds' ? [['info', 'The difference is treatment 1 minus treatment 2.'], ['warn', 'Unless a study reported its r, that r is an assumption. State it in your methods, and repeat the analysis with a lower and a higher one.']] : [PAIRED]), ...CROSSED] },
+    notes: (r, v, raw) => [...(raw.gives === 'sds' ? [['info', 'The difference is treatment 1 minus treatment 2.'], ['warn', 'Unless a study reported it, r = {r} is an assumption. State it in your methods and repeat the analysis with the SEs below.', { r: show(v.r) }]] : [PAIRED]), ...CROSSED],
+    extra: (r, v, tt, raw) => raw.gives !== 'sds' ? '' : `<table class="data cv-sens"><caption>${tt('If r were different')}</caption><thead><tr><th scope="col">r</th><th scope="col">${tt('SE')}</th></tr></thead><tbody>${[0.2, 0.5, 0.8].map(x => `<tr><th scope="row">${x}</th><td data-r="${x}">${show(C.crossover({ mean1: v.mean1, sd1: v.sd1, mean2: v.mean2, sd2: v.sd2, n: v.n, r: x }).se)}</td></tr>`).join('')}</tbody></table>`,
+  },
+  {
     id: 'combine', group: 'Other', title: 'Several subgroups', to: 'one group', lead: 'For an arm split into parts, such as two doses or men and women, that your review counts as one group.', eg: { gives: 'means', rows: '2', n_0: '18', mean_0: '5.1', sd_0: '1.2', n_1: '25', mean_1: '6.4', sd_1: '1.9' },
     boxes: raw => [{ f: [['gives', 'The paper gives', 'select', { options: [['means', 'Means and SDs', 1], ['events', 'Events and totals', 1]] }]] },
       ...Array.from({ length: rowsOf(raw) }, (_, j) => ({ legend: 'Group {n}', n: j + 1, row: j, f: raw.gives === 'events' ? [['events_' + j, 'Events', 'n0'], ['n_' + j, 'Total (n)', 'n1']] : [['n_' + j, 'n', 'n'], ['mean_' + j, 'Mean', 'num'], ['sd_' + j, 'SD', 'sd']] }))],
@@ -332,7 +378,7 @@ const CARDS = [
     notes: (r, v) => r.fits ? [['info', '{k} of {n} is {p}%, which matches.', { k: r.events, n: v.n, p: show(100 * r.events / v.n) }]] : [['warn', 'No whole number of people gives this percentage: {k} of {n} is {p}%. The paper may have used a different total.', { k: r.events, n: v.n, p: show(100 * r.events / v.n) }]],
   },
   {
-    id: 'diagnostic', group: 'Other', title: 'Sensitivity and specificity', to: '2×2 table', lead: 'For a diagnostic study that gives sensitivity, specificity and how many people had the condition, but not the 2×2 table.', eg: { sens: '85', spec: '90', n_dis: '100', n_nondis: '200' },
+    id: 'diagnostic', send: 'dta', group: 'Other', title: 'Sensitivity and specificity', to: '2×2 table', lead: 'For a diagnostic study that gives sensitivity, specificity and how many people had the condition, but not the 2×2 table.', eg: { sens: '85', spec: '90', n_dis: '100', n_nondis: '200' },
     boxes: () => [{ f: [['sens', 'Sensitivity, %', 'pct'], ['spec', 'Specificity, %', 'pct']] }, { f: [['n_dis', 'People with the condition', 'n1'], ['n_nondis', 'People without it', 'n1']] }],
     run: v => C.diagnosticTable(v), out: () => [['tp', 'TP'], ['fp', 'FP'], ['fn', 'FN'], ['tn', 'TN']],
     why: () => ['TP = sensitivity × people with the condition, and TN = specificity × people without it, rounded to whole people. FN and FP are the rest.'],
@@ -386,7 +432,7 @@ const clash = s => ({ a: String(s).trim().replace(',', '.'), b: String(s).trim()
 // host: the element to fill. t: translate. copy: put text on the clipboard. runR: run R code, as engine.js results().
 // store: { read, write } keeps what was typed for the next visit.
 // The Learn note behind each calculator.
-const NOTE = { iqr: 'medians', range: 'medians', five: 'medians', se: 'medians', ci: 'medians', change: 'baseline', corr: 'baseline', smd: 'measures', ratio: 'hazard', absolute: 'measures', hr: 'hazard', combine: 'several' };
+const NOTE = { diagnostic: 'accuracy', iqr: 'medians', range: 'medians', five: 'medians', se: 'medians', ci: 'medians', change: 'baseline', corr: 'baseline', smd: 'measures', ratio: 'hazard', absolute: 'measures', hr: 'hazard', combine: 'several' };
 
 // Whether there are numbers in what a store kept, other than a calculator's example.
 export const typed = st => CARDS.some(c => {
@@ -395,7 +441,7 @@ export const typed = st => CARDS.some(c => {
     || (Array.isArray(rows) && rows.some(r => [r?.s, ...Object.values(r?.c || {})].some(x => typeof x === 'string' && x.trim())));
 });
 // maxRows: how many rows the table for many studies holds.
-export function initConvert({ host, t, copy, runR, store, note = () => '', save: saveFile = () => {}, opened = () => {}, maxRows, manyFree = () => true, allow = () => true }) {
+export function initConvert({ host, t, copy, runR, store, note = () => '', save: saveFile = () => {}, opened = () => {}, maxRows, manyFree = () => true, allow = () => true, send = null }) {
   const isMany = () => !!st.many && manyFree();   // a table opened while it was paid for stays kept, and comes back with the plan
   const T = (s, vars) => esc(t(s, vars && Object.fromEntries(Object.entries(vars).map(([k, x]) => [k, Array.isArray(x) ? t(x[0]) : x]))));
   const $ = s => host.querySelector(s), { mark, list } = abbreviations(t); abbrTips(host, list);
@@ -406,6 +452,7 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
   const fromR = new Map(); let running = null, starting = true, offline = false; const failed = new Set();
 
   // What is typed in a card. Anything saved that no longer makes sense falls back to the default.
+  const copyOf = raw => (typeof card.copy === 'function' ? card.copy(raw) : card.copy);
   const optionsOf = b => b[3].options.map(o => o[0]);
   function rawOf(c) {
     const kept = st.v[c.id] && typeof st.v[c.id] === 'object' ? st.v[c.id] : (st.v[c.id] = {});
@@ -448,7 +495,7 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
   }
   const many = initMany({ t, esc, mark, copy, save: saveFile, store: () => save(), max: maxRows, now: () => {
     const raw = rawOf(card), outs = card.many?.out?.(raw) || card.out(raw);
-    return { card, raw, rows: listOfRows(), outs, copy: card.many?.out && !card.copy ? outs.map(o => o[0]) : card.copy || outs.map(o => o[0]), settings: allBoxes(card, raw).filter(b => b[2] === 'select' && isSetting(b)), need: card.need?.(raw), about: card.many?.about?.(raw) || [], work: workRow, starting };
+    return { card, raw, rows: listOfRows(), outs, copy: card.many?.out && !card.copy ? outs.map(o => o[0]) : copyOf(raw) || outs.map(o => o[0]), send: card.send && send && (rows => send(card.send, rows)), settings: allBoxes(card, raw).filter(b => b[2] === 'select' && isSetting(b)), need: card.need?.(raw), about: card.many?.about?.(raw) || [], work: workRow, starting };
   } });
   // The first time a table is opened, the numbers in the boxes become its first row.
   function toMany() {
@@ -521,9 +568,9 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
     const cells = card.out(raw, a.r).map(([k, label, plain]) => `<div><dt>${plain ? `<bdi dir="ltr">${esc(label)}</bdi>` : T(label)}</dt><dd data-out="${k}" dir="ltr">${a.r ? show(a.r[k]) : ''}</dd></div>`).join('');
     const say = a.wait ? `<p class="cv-wait">${T(starting ? 'Working in R… The first time takes up to a minute.' : 'Working in R…')}</p>` : a.bad ? `<p class="cv-note warn">${T(a.bad)}</p>${a.retry ? `<button class="btn sm" type="button" data-act="retry">${T('Try again')}</button>` : ''}` : a.r ? '' : `<p class="cv-wait">${T(card.need?.(raw) || 'The result appears here once the boxes are filled in.')}</p>`;
     const notes = () => (card.notes?.(a.r, v, raw) || []).map(([kind, text, vars]) => `<p class="cv-note ${kind}">${T(text, vars)}</p>`).join(''), more = () => card.extra?.(a.r, v, T, raw) || '';   // a card whose answer is a table shows it first
-    const html = mark(`<div class="cv-res${a.r ? '' : ' cv-none'}">${cells ? `<dl>${cells}</dl>` : ''}${a.r ? `<button class="btn sm" type="button" data-act="copy">${T('Copy')}</button>` : ''}</div>${say}${a.r ? (card.text ? more() + notes() : notes() + more()) : ''}`);
+    const html = mark(`<div class="cv-res${a.r ? '' : ' cv-none'}">${cells ? `<dl>${cells}</dl>` : ''}${a.r ? `<button class="btn sm" type="button" data-act="copy">${T('Copy')}</button>${card.send && send ? ` <button class="btn sm" type="button" data-act="send">${T('Add to Analyze')}</button>` : ''}` : ''}</div>${say}${a.r ? (card.text ? more() + notes() : notes() + more()) : ''}`);
     if ($('.cv-out').innerHTML !== html) $('.cv-out').innerHTML = html;
-    latest = a.r && card.text ? card.text(a.r, raw) : a.r ? (card.copy || card.out(raw, a.r).map(o => o[0])).map(k => a.r[k] ?? v[k]).filter(isNum).map(show).join('\t') : '';
+    latest = a.r && card.text ? card.text(a.r, raw) : a.r ? (copyOf(raw) || card.out(raw, a.r).map(o => o[0])).map(k => a.r[k] ?? v[k]).filter(isNum).map(show).join('\t') : '';
   }
   let latest = '';                           // what Copy copies: the numbers with tabs between, to paste into a table
 
@@ -565,6 +612,7 @@ export function initConvert({ host, t, copy, runR, store, note = () => '', save:
       raw.rows = String(n - 1); redraw('[data-act="add"]');
     }
     if (act === 'copy' && latest) copy(latest);
+    if (act === 'send') { const a = answer(raw, values(raw), {}); if (a.r) send(card.send, [Object.fromEntries(card.out(raw).map(([k]) => [k, a.r[k]]))]); }
     if (b.dataset.use) { raw.use = b.dataset.use; save(); update(); $('.cv-ways [aria-current] b')?.focus(); }
     if (act === 'retry') { failed.clear(); offline = false; update(); }
   };

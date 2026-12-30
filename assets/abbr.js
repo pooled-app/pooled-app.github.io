@@ -3,7 +3,7 @@
 // 'SS = standart sapma' in Turkish.
 const FULL = [
   'SD = standard deviation', 'SE = standard error', 'SEM = standard error of the mean', 'CI = confidence interval', 'IQR = interquartile range',
-  'Q1 = first quartile', 'Q3 = third quartile', 'n = number of people', 'r = correlation coefficient', 'p = probability of a result at least this extreme if there were no real effect',
+  'Q1 = first quartile', 'Q3 = third quartile', 'n = number of people', 'r = correlation coefficient', 'ICC = intracluster correlation coefficient', 'p = probability of a result at least this extreme if there were no real effect',
   'HR = hazard ratio', 'OR = odds ratio', 'RR = risk ratio', 'IRR = incidence rate ratio', 'GMR = geometric mean ratio', 'RoM = ratio of means',
   'SMD = standardised mean difference', 'RD = risk difference', 'NNT = number needed to treat', 'CR = control risk', 'ln = natural logarithm',
   'O − E = observed minus expected events', 'V = variance of O − E', 'TP = true positives', 'FP = false positives', 'FN = false negatives', 'TN = true negatives',

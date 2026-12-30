@@ -1,11 +1,12 @@
-import { defaultsFor, SCENARIOS, netColour, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef } from './scenarios.js';
+import { defaultsFor, SCENARIOS, netColour, netWidth, netOrder, netRankCode, netFunnelCode, netFunnelHeight, rankHeight, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode, dtaDeeksCode, dtaFaganCode } from './scenarios.js';
+import { DTA_GROUPS, ROC_GROUPS, dtaGroups, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle, deeksRead, dtaDeeksText, faganRead, dtaFaganText } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
 import { startEngine, onEngine, engineState, engineVersions, fitModel, results as runR, forestSVG, plotSVG, panelSVG, plotPDF, ensurePackages } from './engine.js';
 import { initFigure } from './figure-page.js';
 import { valid as validFigure, empty as emptyFigure, AXIS as FIG_AXIS } from './figure.js';
 import { initMore } from './more.js';
-import { biasText, netText, netgraphText, leagueText, splitText, looText } from './article.js';
+import { biasText, netText, netgraphText, netBiasText, leagueText, splitText, looText, resultText, extraPer1000 } from './article.js';
 import { initTour } from './tour.js';
 import { TOURS, TABLES, tourFor, toolTours, toursByPage } from './tours.js';
 import { initPractice } from './practice.js';
@@ -44,15 +45,18 @@ await loadLang(chosenLang());
 translateStatic();
 const onLang = [];   // redraws to run when the language changes
 
-let toastT;
+// action: { label, fn, here }, a button such as Undo. here: it is about the open page only, so the message goes when you leave it.
+let toastT, toastHere = false;
+const hideToast = () => $('toast').classList.remove('on', 'act');
 function toast(msg, action) {
   const t = $('toast'), a = $('toast-a');
   $('toast-t').textContent = msg;
   a.hidden = !action; t.classList.toggle('act', !!action);
-  a.onclick = action ? () => { t.classList.remove('on', 'act'); action.fn(); } : null;
+  a.onclick = action ? () => { hideToast(); action.fn(); } : null;
+  toastHere = !!action?.here;
   if (action) a.textContent = action.label;
   t.classList.add('on');
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on', 'act'), action ? 8000 : 2600);
+  clearTimeout(toastT); toastT = setTimeout(hideToast, action ? 8000 : 2600);
 }
 
 // downloads: the claude.ai capability when present, a normal download elsewhere
@@ -89,8 +93,8 @@ async function copyText(text) {
 }
 
 // ---------------------------------------------------------------- formatting
-const SM_NAME = { OR: 'Odds ratio', RR: 'Risk ratio', RD: 'Risk difference', MD: 'Mean difference', SMD: 'Standardised mean difference', HR: 'Hazard ratio', PLOGIT: 'Proportion', PFT: 'Proportion', PAS: 'Proportion', PLN: 'Proportion', PRAW: 'Proportion', MRAW: 'Mean', MLN: 'Mean', ZCOR: 'Correlation', COR: 'Correlation', IRLN: 'Rate', IRS: 'Rate', IR: 'Rate', IRR: 'Incidence rate ratio', IRD: 'Incidence rate difference' };
-const SM_ABBR = { OR: 'OR', RR: 'RR', RD: 'RD', MD: 'MD', SMD: 'SMD', HR: 'HR', PLOGIT: '', PFT: '', PAS: '', PLN: '', PRAW: '', MRAW: '', MLN: '', ZCOR: 'r', COR: 'r', IRLN: '', IRS: '', IR: '', IRR: 'IRR', IRD: 'IRD' };
+const SM_NAME = { OR: 'Odds ratio', RR: 'Risk ratio', RD: 'Risk difference', MD: 'Mean difference', SMD: 'Standardised mean difference', ROM: 'Ratio of means', HR: 'Hazard ratio', PLOGIT: 'Proportion', PFT: 'Proportion', PAS: 'Proportion', PLN: 'Proportion', PRAW: 'Proportion', MRAW: 'Mean', MLN: 'Mean', ZCOR: 'Correlation', COR: 'Correlation', IRLN: 'Rate', IRS: 'Rate', IR: 'Rate', IRR: 'Incidence rate ratio', IRD: 'Incidence rate difference' };
+const SM_ABBR = { OR: 'OR', RR: 'RR', RD: 'RD', MD: 'MD', SMD: 'SMD', ROM: 'RoM', HR: 'HR', PLOGIT: '', PFT: '', PAS: '', PLN: '', PRAW: '', MRAW: '', MLN: '', ZCOR: 'r', COR: 'r', IRLN: '', IRS: '', IR: '', IRR: 'IRR', IRD: 'IRD' };
 function fmt(x, d = 2) {
   if (x == null || !Number.isFinite(x)) return 'NA';
   const a = Math.abs(x);
@@ -123,7 +127,7 @@ function blankRows(scn, m) { return Array.from({ length: BLANK_ROWS }, () => Obj
 // Is the table still exactly the example? Extra columns and labels may differ.
 function isExample(k = st.scn, s = st) {
   const cols = SCENARIOS[k].cols, text = L => JSON.stringify(L.map(r => cols.map(c => String(r[c.key] ?? ''))));
-  return text(s.data[k].filter(r => !isBlank([r], cols))) === text(exampleRows(k));
+  return s.model[k]?.input !== 'se' && text(s.data[k].filter(r => !isBlank([r], cols))) === text(exampleRows(k));
 }
 // Under the example table: what it is and the paper it comes from. Gone once the table is yours.
 function drawSource() {
@@ -137,20 +141,21 @@ function applyExample(k) {
   Object.assign(m.labels, X.labels);
   if (X.ref) { m.ref = X.ref; m.small = X.small; }
   if (X.per) m.per = X.per;
+  if (m.input) m.input = 'ci';
   const ex = EXTRA_EXAMPLE[k];
-  if (ex) for (const [on, col, lab, name] of [['use_sub', 'subgroup', 'sub', 'sub'], ['use_cov', 'cov', 'cov', 'covName']]) if (m[on]) { st.data[k].forEach((r, i) => { r[col] = ex[col][i] ?? ''; }); m.labels[lab] = ex[name]; }
+  if (ex) for (const [on, col, lab, name] of [['use_sub', 'subgroup', 'sub', 'sub'], ['use_cov', 'cov', 'cov', 'covName'], ['use_cov2', 'cov2', 'cov2', 'cov2Name']]) if (m[on] && ex[col]) { st.data[k].forEach((r, i) => { r[col] = ex[col][i] ?? ''; }); m.labels[lab] = ex[name]; }
 }
 const isBlank = (R, cols) => R.every(r => cols.every(c => String(r[c.key] ?? '').trim() === ''));
 // Take a type back to a clean start: no extra columns, and no labels or reference treatment left from the example.
 function cleanStart(k, m) {
   const X = SCENARIOS[k].example;
-  m.use_sub = false; m.use_cov = false; m.labels.sub = ''; m.labels.cov = '';
+  m.use_sub = m.use_cov = m.use_cov2 = false; m.labels.sub = m.labels.cov = m.labels.cov2 = '';
   for (const [key, v] of Object.entries(X.labels || {})) if (m.labels[key] === v) m.labels[key] = '';
   if (X.ref && m.ref === X.ref) { const d = defaultsFor(k); m.ref = d.ref; m.small = d.small; }
 }
 // The columns of the current table, including any extra ones switched on.
 const COLS = () => colsOf(st.scn, cur());
-const isNet = (scn = st.scn) => Boolean(SCENARIOS[scn]?.network);
+const isNet = (scn = st.scn) => Boolean(SCENARIOS[scn]?.network), isDta = (scn = st.scn) => Boolean(SCENARIOS[scn]?.dta);
 function freshState() {
   const st = { v: 1, scn: 'binary', tab: 'summary', plot: { ...PLOT_DEFAULTS }, data: {}, model: {}, customOpen: true, looCustomOpen: true, moreCustomOpen: true, layout: 'stack', inW: 440, pv: 3, figure: emptyFigure() };
   for (const k of SKEYS) {
@@ -235,11 +240,11 @@ try { window.claude?.hot?.snapshot?.(() => ({ pooled: toKeep() })); } catch { /*
 const cur = () => st.model[st.scn];
 // The examples and the tours show every paid part to everyone. Your own table needs the plan (plan.js), so without it the extra columns are not used.
 const sample = () => Boolean(tourSaved) || isExample();
-const mine = m => (sample() || has('advanced') ? m : { ...m, use_sub: false, use_cov: false });
+const mine = m => (sample() || has('advanced') ? m : { ...m, use_sub: false, use_cov: false, use_cov2: false });
 const cfg = () => ({ ...mine(cur()), plot: st.plot, scn: st.scn });
 // The settings of the last run, which the results on the page belong to. Plots are drawn with these: R still holds that
 // run's model. The heading of the effect column and the numbers of the trial sequential analysis are asked beside the plots, so they are live.
-const ran = () => { const m = lastFit?.net ? lastFit.model : lastFit?.m; return m ? { ...m, tsa: cur().tsa, labels: { ...m.labels, smlab: cur().labels.smlab } } : cur(); };
+const ran = () => { const m = lastFit?.net ? lastFit.model : lastFit?.m; return m ? { ...m, tsa: cur().tsa, reg_sub: cur().reg_sub, bias: cur().bias, order: cur().order, labels: { ...m.labels, smlab: cur().labels.smlab } } : cur(); };
 const drawn = () => ({ ...ran(), plot: st.plot, scn: st.scn });
 const rows = () => st.data[st.scn];
 
@@ -265,6 +270,7 @@ function route(e) {
   const stay = !document.querySelector('[data-view=learn]').hidden;   // moving between notes glides; arriving jumps
   const [h, part, key] = location.hash.slice(1).split('/');
   const view = VIEWS.includes(h) ? h : 'home';
+  if (toastHere && document.querySelector(`.view[data-view=${view}]`).hidden) hideToast();
   if (e && document.querySelector(`.view[data-view=${view}]`).hidden) document.documentElement.classList.add('moved');   // from now on a page fades in (site.css); the first one does not
   document.querySelectorAll('.view').forEach(v => { v.hidden = v.dataset.view !== view; });
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -392,7 +398,7 @@ let typed = null;   // convert-page.js: are there numbers in what was kept?
 function showConvert(key) {
   const host = $('convert'), store = Own.convertStore(owner);
   converter ??= import('./convert-page.js').then(m => { typed = m.typed; return m.initConvert({
-    host, store, t, copy: copyText, save: saveFile, note: noteLink, manyFree: paid, allow, opened: id => { if (location.hash.startsWith('#convert')) countPage(`convert/${id}`); }, runR: code => ensurePackages(['estmeansd']).then(() => runR(code)),
+    host, store, t, copy: copyText, save: saveFile, note: noteLink, manyFree: paid, allow, opened: id => { if (location.hash.startsWith('#convert')) countPage(`convert/${id}`); }, runR: code => ensurePackages(['estmeansd']).then(() => runR(code)), send: fromConvert,
   }); }).catch(() => { converter = null; $('convert').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   if (key) { const eg = tryCard === key; tryCard = null; converter.then(c => c?.open(key, eg)); }   // #convert/calc/hr opens that calculator
   offerNumbers(); if (!typed) converter.then(offerNumbers);
@@ -542,8 +548,10 @@ matchMedia('(max-width: 600px)').addEventListener('change', () => drawHero());co
     cor: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M8 32L56 5" fill="none" stroke-width="1.6"/><circle cx="14" cy="24" r="2.6" stroke="none"/><circle cx="23" cy="28" r="2.6" stroke="none"/><circle cx="29" cy="15" r="2.6" stroke="none"/><circle cx="39" cy="20" r="2.6" stroke="none"/><circle cx="44" cy="7" r="2.6" stroke="none"/><circle cx="53" cy="12" r="2.6" stroke="none"/></svg>',
     rate: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M6 24h52M6 19v10M58 19v10" fill="none" stroke-width="1.6"/><path d="M18 24V10M31 24V10M49 24V10" stroke-width="1.6"/><circle cx="18" cy="9" r="3.4" stroke="none"/><circle cx="31" cy="9" r="3.4" stroke="none"/><circle cx="49" cy="9" r="3.4" stroke="none"/></svg>',
     inc: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M6 14h52M6 32h52" fill="none" stroke-width="1.6"/><path d="M20 14V7M44 14V7M14 32v-7M27 32v-7M37 32v-7M52 32v-7" stroke-width="1.4"/><circle cx="20" cy="6" r="3" stroke="none"/><circle cx="44" cy="6" r="3" stroke="none"/><circle cx="14" cy="24" r="3" stroke="none"/><circle cx="27" cy="24" r="3" stroke="none"/><circle cx="37" cy="24" r="3" stroke="none"/><circle cx="52" cy="24" r="3" stroke="none"/></svg>',
+    dta: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M14 3v30h38" fill="none" stroke-width="1.6"/><path d="M14 33C16 14 26 8 50 6" fill="none" stroke-width="1.6"/><circle cx="19" cy="15" r="2.4" stroke="none"/><circle cx="27" cy="14" r="2.4" stroke="none"/><circle cx="32" cy="6" r="2.4" stroke="none"/></svg>',
     netbin: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M14 8L50 8L32 30Z" fill="none" stroke-width="1.6"/><circle cx="14" cy="8" r="4.5" stroke="none"/><circle cx="50" cy="8" r="4.5" stroke="none"/><circle cx="32" cy="30" r="4.5" stroke="none"/></svg>',
     netcont: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M10 18L28 6L54 12L44 31L28 6M10 18L44 31" fill="none" stroke-width="1.6"/><circle cx="10" cy="18" r="4" stroke="none"/><circle cx="28" cy="6" r="4" stroke="none"/><circle cx="54" cy="12" r="4" stroke="none"/><circle cx="44" cy="31" r="4" stroke="none"/></svg>',
+    netgen: '<svg class="glyph" viewBox="0 0 64 36" aria-hidden="true"><path d="M12 9L52 9L32 29Z" fill="none" stroke-width="1.6"/><path d="M27 9h10M18 15l7 7M46 15l-7 7" stroke-width="4.5"/><circle cx="12" cy="9" r="3.6" stroke="none"/><circle cx="52" cy="9" r="3.6" stroke="none"/><circle cx="32" cy="29" r="3.6" stroke="none"/></svg>',
 };
 // The advanced analyses: name, drawing (also used by the More analyses tab) and Learn article.
 const ADVANCED = [
@@ -582,7 +590,7 @@ function highlightR(code) {
 
 // ---------------------------------------------------------------- analyze: scenario + grid
 function renderScnTabs() {
-  $('scn-tabs').innerHTML = SKEYS.map(k => `<button role="tab" type="button" data-scn="${k}" aria-selected="${k === st.scn}" tabindex="${k === st.scn ? 0 : -1}"${SCENARIOS[k].network ? paidMark('network') : ''}>${esc(t(SCENARIOS[k].name))}</button>`).join('');
+  $('scn-tabs').innerHTML = SKEYS.map(k => `<button role="tab" type="button" data-scn="${k}" aria-selected="${k === st.scn}" tabindex="${k === st.scn ? 0 : -1}"${SCENARIOS[k].network ? paidMark('network') : isDta(k) ? paidMark('dta') : ''}>${esc(t(SCENARIOS[k].name))}</button>`).join('');
   showActiveTab();
 }
 // On narrow screens the tab row scrolls: bring the active data type into view.
@@ -601,13 +609,13 @@ function setScenario(k, example = false) {
   if (!SCENARIOS[k]) return;
   st.scn = k;
   if (example) { st.model[k] = defaultsFor(k); applyExample(k); }
-  if (isNet(k)) renderNetWaiting();
+  if (isNet(k) || isDta(k)) renderWaiting();
   undoStack.length = 0; updateUndo();
   renderScnTabs(); renderGrid(); renderModel(); renderCustom(); persist(); paintCloud();
   lastFit = noPool = null; plots = {}; markDirty();
-  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host'].forEach(h => plotPlaceholder($(h), t('Drawing…')));
+  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host', 'roc-host', 'deeks-host', 'fagan-host'].forEach(h => plotPlaceholder($(h), t('Drawing…')));
   $('loo-read').textContent = ''; $('loo-table').innerHTML = ''; $('egger').textContent = ''; $('funnel-text').innerHTML = $('loo-text').innerHTML = ''; $('forest-meta').textContent = '';
-  ['netgraph-read', 'league-read', 'split-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
+  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'deeks-read', 'fagan-read', 'forest-text', 'roc-text', 'deeks-text', 'fagan-text', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
   syncTabs(); selectTab(st.tab); renderExport();
   runId++; ranWith = running = null; begin();
 }
@@ -665,7 +673,7 @@ $('b-undo').addEventListener('click', () => {
 });
 
 // A column's heading: the name you gave an extra column, else its standard label.
-const colLabel = c => (c.key === 'subgroup' && cur().labels.sub) || (c.key === 'cov' && cur().labels.cov) || t(c.label);
+const colLabel = c => (c.key === 'subgroup' && cur().labels.sub) || (['cov', 'cov2'].includes(c.key) && cur().labels[c.key]) || t(c.label);
 function renderGrid() {
   const cols = COLS(), m = cur();
   const head = `<thead><tr>${cols.map(c => `<th scope="col"${c.extra ? ` class="xcol" id="th-${c.key}"` : ''}>${esc(colLabel(c))}</th>`).join('')}<th><span class="sr" hidden>${t('Remove')}</span></th></tr></thead>`;
@@ -674,7 +682,7 @@ function renderGrid() {
     <td class="x"><button type="button" data-del="${i}" aria-label="${esc(t('Remove row {n}', { n: i + 1 }))}">${ICON.x}</button></td></tr>`).join('');
   $('grid').innerHTML = head + `<tbody>${body}</tbody>`;
   // Extra columns exist for the two-group and one-group data types only.
-  $('col-tools').hidden = isNet();
+  $('col-tools').hidden = isNet(); $('b-col-cov').hidden = isDta(); $('dta-key').hidden = !isDta();
   drawSource();
   for (const id of ['b-col-sub', 'b-col-cov']) $(id).dataset.paid = t('Paid');
   $('b-col-sub').setAttribute('aria-pressed', String(Boolean(m.use_sub)));
@@ -683,20 +691,28 @@ function renderGrid() {
   $('b-col-cov').querySelector('span').textContent = t(m.use_cov ? 'Remove covariate column' : 'Covariate column');
   validate();
 }
+// An estimate with its interval, as an estimate with its standard error (ratios on the log scale).
+const withSE = (r, sm) => { const f = RATIO.has(sm) ? Math.log : x => x, [e, lo, hi] = ['est', 'lower', 'upper'].map(k => (String(r[k] ?? '').trim() ? f(+plainNumber(r[k])) : NaN)), z = (hi - lo) / 3.919928; return { studlab: r.studlab, te: Number.isFinite(e) ? String(+e.toFixed(4)) : '', se: z > 0 && Number.isFinite(z) ? String(+z.toFixed(4)) : '' }; };
+// Papers give an estimate with a 95% CI or with a standard error. Studies already typed with an interval are worked out for the other table, where it is empty.
+$('s-input').addEventListener('change', e => {
+  const m = cur(); pushHistory(); m.input = e.target.value;
+  if (m.input === 'se') st.data[st.scn] = rows().map(r => (String(r.te ?? '').trim() || String(r.se ?? '').trim() ? r : { ...r, ...withSE(r, m.sm) }));
+  renderGrid(); renderModel(); changed();
+});
 // Switch an extra column on or off. Turned on over the example table, it fills in example values.
 function toggleExtra(which) {
-  const m = cur(), key = which === 'sub' ? 'use_sub' : 'use_cov'; if (!m[key] && !sample() && !allow('advanced')) return;
-  const col = which === 'sub' ? 'subgroup' : 'cov';
+  const m = cur(), key = `use_${which}`; if (!m[key] && !sample() && !allow('advanced')) return;
+  const col = which === 'sub' ? 'subgroup' : which;
   pushHistory();
   m[key] = !m[key];
   const ex = EXTRA_EXAMPLE[st.scn], R = rows(), E = SCENARIOS[st.scn].example.rows;
-  if (m[key] && ex && R.length === E.length && R.every((r, i) => String(r.studlab) === String(E[i][0])) && R.every(r => String(r[col] ?? '').trim() === '')) {
+  if (m[key] && ex?.[col] && R.length === E.length && R.every((r, i) => String(r.studlab) === String(E[i][0])) && R.every(r => String(r[col] ?? '').trim() === '')) {
     R.forEach((r, i) => { r[col] = ex[col][i] ?? ''; });
     if (which === 'sub' && !m.labels.sub) m.labels.sub = ex.sub;
-    if (which === 'cov' && !m.labels.cov) m.labels.cov = ex.covName;
+    if (which !== 'sub' && !m.labels[which]) m.labels[which] = ex[`${which}Name`];
   }
   renderGrid(); renderModel(); changed();
-  if (m[key]) toast(t(which === 'sub' ? 'Subgroup column added. Press Run analysis to see each subgroup and the test for subgroup differences.' : 'Covariate column added. Press Run analysis, then see More analyses for the meta-regression.'));
+  if (m[key]) toast(t(isDta() ? 'Subgroup column added. Press Run analysis, and the ROC plot gives each subgroup its own colour.' : which === 'sub' ? 'Subgroup column added. Press Run analysis to see each subgroup and the test for subgroup differences.' : 'Covariate column added. Press Run analysis, then see More analyses for the meta-regression.'));
 }
 $('b-col-sub').addEventListener('click', () => toggleExtra('sub'));
 $('b-col-cov').addEventListener('click', () => toggleExtra('cov'));
@@ -759,12 +775,22 @@ function fromStats(scn, row, labels) {
 // are your own and replace is not set; then nothing changes.
 function fromExtraction({ scn, sm, labels, sub, rows: list }, replace) {
   const was = st.data[scn] || [], cols = colsOf(scn, st.model[scn]), full = r => !isBlank([r], cols), text = l => JSON.stringify(l.map(r => SCENARIOS[scn].cols.map(c => String(r[c.key] ?? ''))));
+  if (st.model[scn].input) st.model[scn].input = 'ci';   // the extraction table gives intervals
   const mine = was.filter(full); if (mine.length && !replace && text(mine) !== text(list) && text(mine) !== text(exampleRows(scn))) return mine.length;
   setScenario(scn); pushHistory(); unlinkType(scn);
-  const m = cur(); if (sm) m.sm = sm; m.use_sub = !!sub; m.use_cov = false; Object.assign(m.labels, { left: '', right: '', smlab: '', cov: '' }, labels);
+  const m = cur(); if (sm) m.sm = sm; m.use_sub = !!sub; m.use_cov = m.use_cov2 = false; Object.assign(m.labels, { left: '', right: '', smlab: '', cov: '', cov2: '' }, labels);
   st.data[scn] = list.map(r => Object.fromEntries(colsOf(scn, m).map(c => [c.key, String(r[c.key] ?? '')])));
   renderGrid(); renderModel(); changed(); location.hash = 'analyze';
   toast(t(list.length === 1 ? '1 study added from your extraction table' : '{n} studies added from your extraction table', { n: list.length })); return 0;
+}
+// Rows sent here by a calculator on Convert. They go under your own studies, or in place of the example.
+function fromConvert(scn, list) {
+  setScenario(scn); pushHistory(); unlinkType(scn);
+  const m = cur(), cols = colsOf(scn, m), own = isExample(scn) ? [] : st.data[scn].filter(r => !isBlank([r], cols));
+  if (isExample(scn)) cleanStart(scn, m);
+  st.data[scn] = [...own, ...list.map((r, i) => Object.fromEntries(colsOf(scn, m).map(c => [c.key, String(c.key === 'studlab' ? r.studlab || t('Study {n}', { n: own.length + i + 1 }) : r[c.key] ?? '')])))];
+  renderGrid(); renderModel(); changed(); location.hash = 'analyze';
+  toast(t(list.length === 1 ? '1 study added from Convert' : '{n} studies added from Convert', { n: list.length }));
 }
 function loadExample() {
   pushHistory(); unlinkType(st.scn); applyExample(st.scn);
@@ -772,7 +798,7 @@ function loadExample() {
 }
 // The example from the home page or from a link (#analyze/binary/example) opens on its plot, the reward for trying it.
 const toResults = () => setTimeout(() => $('results').scrollIntoView(), 60);   // after route() has shown the page
-function showPlot() { selectTab(isNet() ? 'netgraph' : 'forest'); toResults(); }
+function showPlot() { selectTab(isNet() ? 'netgraph' : isDta() ? 'roc' : 'forest'); toResults(); }
 function openType(k, example) {
   if (st.scn !== k) setScenario(k);
   if (!example) return;
@@ -807,9 +833,10 @@ const ALIASES = {
   est: ['est', 'estimate', 'hr', 'or', 'rr', 'ratio', 'md', 'rd', 'effect'],
   lower: ['lower', 'lci', 'lcl', 'll', 'lowerci', 'lower95ci', 'cilb', 'lo'],
   upper: ['upper', 'hci', 'uci', 'ucl', 'ul', 'upperci', 'upper95ci', 'ciub', 'hi'],
-  treat: ['treat', 'treatment', 'intervention', 'arm', 'drug', 'group'],
+  treat: ['treat', 'treat1', 'treatment', 'treatment1', 'intervention', 'arm', 'drug', 'group'], treat2: ['treatment2', 'comparator', 'comparison', 'versus', 'vs', 'control', 'reference'],
   subgroup: ['subgroup', 'group', 'subgroups', 'category'],
-  cov: ['cov', 'covariate', 'moderator', 'year', 'age'],
+  cov: ['cov', 'covariate', 'moderator', 'year', 'age'], cov2: ['covariate2', 'moderator2'],
+  tp: ['tp', 'truepositive', 'truepositives'], fp: ['fp', 'falsepositive', 'falsepositives'], fn: ['fn', 'falsenegative', 'falsenegatives'], tn: ['tn', 'truenegative', 'truenegatives'],
   cor: ['cor', 'corr', 'r', 'ri', 'correlation', 'pearson', 'pearsonr', 'pearsonsr'],
   time: ['time', 't', 'exposure', 'followup', 'timeatrisk', 'persontime', 'personyears', 'patientyears', 'persondays', 'patientdays', 'personmonths', 'patientmonths', 'pyears', 'py'],
   'time.e': ['timee', 'timeexp', 'te', 't1', 't1i', 'personyearse', 'patientyearse'], 'time.c': ['timec', 'timectrl', 'tc', 't2', 't2i', 'personyearsc', 'patientyearsc'],
@@ -886,7 +913,7 @@ $('b-template').addEventListener('click', async () => {
   const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   const extra = (r, i) => cols.slice(S.cols.length).map(c => ex?.[c.key]?.[i] ?? '');
   const mine = rows().filter(r => !isBlank([r], cols)).map(r => cols.map(c => r[c.key] ?? ''));
-  const list = mine.length ? mine : S.example.rows.map((r, i) => [...r, ...extra(r, i)]);
+  const list = mine.length ? mine : S.example.rows.map((r, i) => [...(cur().input === 'se' ? Object.values(withSE({ studlab: r[0], est: r[1], lower: r[2], upper: r[3] }, cur().sm)) : r), ...extra(r, i)]);
   const csv = `\ufeff${[cols.map(c => c.key), ...list].map(r => r.map(q).join(',')).join('\n')}\n`;   // the mark at the start makes Excel read ş and ع correctly
   await saveFile(`pooled-${mine.length ? 'data' : 'example'}-${st.scn}.csv`, csv, 'text/csv');
   if (!mine.length) toast(t('The table is empty, so the file holds the example.'));
@@ -933,15 +960,22 @@ function readAnalysis(j) {
   const model = defaultsFor(j.type), M = j.model && typeof j.model === 'object' ? j.model : {};
   const pick = (k, list) => { if (typeof M[k] === 'string' && list.some(o => String(o[0]) === M[k])) model[k] = M[k]; };
   pick('sm', S.sm); if (S.methods) pick('method', S.methods); pick('method_tau', S.network ? NET_TAU : TAU);
-  for (const k of ['common', 'random', 'hk', 'prediction', 'use_sub', 'use_cov']) if (typeof M[k] === 'boolean') model[k] = M[k];
+  if ('zero' in model) pick('zero', ZERO); if ('smd' in model) pick('smd', SMD); if ('input' in model) pick('input', INPUT);
+  if ('acr' in model && typeof M.acr === 'string') model.acr = M.acr.slice(0, 60); if ('allstudies' in model && typeof M.allstudies === 'boolean') model.allstudies = M.allstudies;
+  for (const k of ['common', 'random', 'hk', 'prediction', 'use_sub', 'use_cov', 'use_cov2', 'reg_sub', 'tau_common']) if (typeof M[k] === 'boolean') model[k] = M[k];
   if ('per' in model && PER.includes(M.per)) model.per = M.per;
+  if (M.bias === 'Peters') model.bias = 'Peters';
   if (S.network) {
     if (typeof M.ref === 'string') model.ref = M.ref.slice(0, 300);
     pick('small', [['desirable'], ['undesirable']]);
+    if (Array.isArray(M.order)) model.order = M.order.filter(x => typeof x === 'string').slice(0, 100).map(x => x.slice(0, 300));
   }
+  if (S.dta) { if (LEVELS.includes(M.level)) model.level = M.level; if (typeof M.prev === 'string') model.prev = M.prev.slice(0, 100); }
   if (M.tsa && typeof M.tsa === 'object') for (const k of Object.keys(TSA_DEFAULTS)) {
     const v = M.tsa[k];
-    if (k === 'adj') { if (['D2', 'tau2', 'I2'].includes(v)) model.tsa.adj = v; }
+    if (k === 'futility') model.tsa.futility = ['none', 'non-binding', 'binding'].includes(v) ? v : tsaOf({ tsa: { ran: M.tsa.ran === true } }).futility;
+    else if (k === 'pc') { if (v === '' || (typeof v === 'number' && v > 0 && v < 100)) model.tsa.pc = v; }
+    else if (k === 'adj') { if (['D2', 'tau2', 'I2'].includes(v)) model.tsa.adj = v; }
     else if (k === 'ran') { if (typeof v === 'boolean') model.tsa.ran = v; }
     else if (k === 'mc') { if (v === '' || (typeof v === 'number' && Number.isFinite(v))) model.tsa.mc = v; }
     else if (typeof v === 'number' && v > 0 && v < 1) model.tsa[k] = v;
@@ -998,6 +1032,7 @@ function unlinkType(k) { if (st.cloud?.[k]) { delete st.cloud[k]; persist(); pai
 function cloudSummary() {
   const f = lastFit;
   if (!f || f.preview || f.scn !== st.scn || ranWith !== input()) return '';   // not run since the last change
+  if (f.dta) return dtaShort(f, dtaKit());
   if (f.net) return `${f.n} ${t('treatments')} · ${t('best')}: ${netBest(f)}`;
   const P = f.random ? f.pooled_random : f.pooled_common, d = st.plot.digits ?? 2;
   const isProp = SM_NAME[f.sm] === 'Proportion', show = x => isProp ? fmt(x, Math.max(d, 2)) : fmt(x, d);
@@ -1071,7 +1106,7 @@ addEventListener('keydown', e => {
 // ---- input checks
 let clean = { ok: false, rows: [] };
 function validate() {
-  const S = SCENARIOS[st.scn], m = cur(), cols = COLS(), net = isNet();
+  const S = SCENARIOS[st.scn], m = cur(), cols = COLS(), net = isNet(), dta = isDta();
   const msgs = []; const bad = new Set(); const out = [];
   const seen = new Map();
   const blank = isBlank(rows(), cols);
@@ -1094,7 +1129,8 @@ function validate() {
       if (c.type === 'int' && (v[c.key] < 0 || !Number.isInteger(v[c.key]))) { msgs.push(['err', t('{name}: “{col}” must be a whole number of 0 or more.', { name, col: t(c.label) })]); bad.add(`${i}|${c.key}`); okRow = false; }
     }
     if (!okRow) return;
-    if (!net && seen.has(name)) msgs.push(['warn', t('“{name}” appears twice. If these are different studies, give them different names (for example 2013a and 2013b).', { name })]);
+    if (dta && m.use_sub && seen.has(name) && plainNumber(rows()[seen.get(name)].subgroup) !== v.subgroup) msgs.push(['info', t('“{name}” is in two groups. Pooled takes it as one study when it compares the groups.', { name })]);
+    else if (!net && seen.has(name)) msgs.push(['warn', t('“{name}” appears twice. If these are different studies, give them different names (for example 2013a and 2013b).', { name })]);
     seen.set(name, i);
     const flag = (k, msg, sev = 'err') => { msgs.push([sev, t('{name}: {problem}', { name, problem: msg })]); if (sev === 'err') { bad.add(`${i}|${k}`); okRow = false; } };
     if (st.scn === 'binary') {
@@ -1106,9 +1142,12 @@ function validate() {
         const z1 = v['event.e'] === 0 || v['event.e'] === v['n.e'], z2 = v['event.c'] === 0 || v['event.c'] === v['n.c'];
         // What meta does with a zero cell depends on the measure: odds ratios lose studies where everyone had the event as well,
         // Peto adds nothing, and a risk difference needs 0.5 only for its standard error.
-        if (v['event.e'] === 0 && v['event.c'] === 0 && m.sm !== 'RD') msgs.push(['info', t('{name} has no events in either group. meta leaves it out of odds and risk ratio pooling.', { name })]);
+        if (v['event.e'] === 0 && v['event.c'] === 0 && m.sm !== 'RD') msgs.push(['info', t(zeroOf(m) && m.allstudies ? '{name} has no events in either group. It is included, as you chose under Model.' : '{name} has no events in either group. meta leaves it out of odds and risk ratio pooling.', { name })]);
         else if (v['event.e'] === v['n.e'] && v['event.c'] === v['n.c'] && m.sm === 'OR') msgs.push(['info', t('{name}: every patient in both groups had the event. meta leaves it out of odds ratio pooling.', { name })]);
         else if ((z1 || z2) && m.sm === 'RD') msgs.push(['info', t('{name} has a zero cell, so meta adds 0.5 to its cells for the standard error. The risk difference itself does not change.', { name })]);
+        else if ((z1 || z2) && m.method === 'GLMM') msgs.push(['info', t('{name} has a zero cell. The logistic model uses it as it is; only the study’s own row in the plots has 0.5 added.', { name })]);
+        else if ((z1 || z2) && zeroOf(m) === 'TACC') msgs.push(['info', t('{name} has a zero cell, so meta adds a small number to its cells that depends on the size of each group (treatment-arm correction).', { name })]);
+        else if ((z1 || z2) && zeroOf(m) === 'exact') msgs.push(['info', t('{name} has a zero cell. The Mantel-Haenszel common effect uses it as it is; the random effects result still needs 0.5 added to its cells.', { name })]);
         else if ((z1 || z2) && !(m.sm === 'OR' && m.method === 'Peto')) msgs.push(['info', t('{name} has a zero cell, so meta adds 0.5 to each of its cells (continuity correction).', { name })]);
       }
     }
@@ -1117,6 +1156,7 @@ function validate() {
       if (v['sd.c'] <= 0) flag('sd.c', t('the control SD must be above 0.'));
       if (v['n.e'] < 2) flag('n.e', t('needs at least 2 patients in the experimental group.'));
       if (v['n.c'] < 2) flag('n.c', t('needs at least 2 patients in the control group.'));
+      if (m.sm === 'ROM') for (const k of ['mean.e', 'mean.c']) if (v[k] <= 0) flag(k, t('a ratio of means needs means above 0.'));
     }
     if (st.scn === 'proportion') {
       if (v.n === 0) flag('n', t('the total is 0.'));
@@ -1143,7 +1183,10 @@ function validate() {
         else if (v['event.e'] === 0 || v['event.c'] === 0) msgs.push(['info', t('{name} has a group without events, so meta adds half an event to each group (continuity correction).', { name })]);
       }
     }
-    if (st.scn === 'generic') {
+    if (st.scn === 'generic' && m.input === 'se') {
+      if (v.se <= 0) flag('se', t('the standard error must be above 0.'));
+      else if (RATIO.has(m.sm) && Math.abs(v.te) > 5) flag('te', t('that is far from 0 for a logarithm. Enter ln of the ratio, not the ratio itself.'), 'warn');
+    } else if (['generic', 'netgen'].includes(st.scn)) {
       const rel = RATIO.has(m.sm);
       if (rel && (v.est <= 0 || v.lower <= 0 || v.upper <= 0)) flag('est', t('ratios must be above 0. Enter the ratio itself, not its logarithm.'));
       else if (v.lower >= v.upper) flag('lower', t('the lower limit must be below the upper limit.'));
@@ -1153,6 +1196,7 @@ function validate() {
         if (a > 0.05 && b > 0.05 && Math.max(a, b) / Math.min(a, b) > 1.35) msgs.push(['warn', t('{name}: the interval is not symmetric on the log scale. Check that the numbers are a ratio and its 95% CI.', { name })]);
       }
     }
+    if (dta) dtaRowChecks(v, name, t, flag, (k, x) => msgs.push([k, x]));
     if (st.scn === 'netbin') {
       if (v.n === 0) flag('n', t('the total is 0.'));
       if (v.event > v.n) flag('event', t('{events} events but only {n} patients.', { events: v.event, n: v.n }));
@@ -1161,6 +1205,7 @@ function validate() {
       if (v.sd <= 0) flag('sd', t('the SD must be above 0.'));
       if (v.n < 2) flag('n', t('needs at least 2 patients.'));
     }
+    if (st.scn === 'netgen' && v.treat && v.treat === v.treat2) flag('treat2', t('a treatment cannot be compared with itself.'));
     if (okRow) out.push(v);
   });
   const last = cols.filter(c => /^n(\.|$)/.test(c.key)).map(c => [c.key, c.key.replace(/^n/, 'mean')]), whole = x => Number.isInteger(+plainNumber(x)) && +plainNumber(x) >= 2;
@@ -1171,33 +1216,50 @@ function validate() {
     // A network needs every study to compare at least two different treatments, and three treatments in all.
     const by = new Map();
     out.forEach(v => { const k = v.studlab; if (!by.has(k)) by.set(k, []); by.get(k).push(v); });
-    const links = [], ratio = st.scn === 'netbin' && m.sm !== 'RD';
+    const links = [], ratio = st.scn === 'netbin' && m.sm !== 'RD', gen = st.scn === 'netgen';
     // As in two groups: where nobody (or, for odds ratios, everybody) had the event, a comparison says nothing and links nothing.
     const silent = (a, b) => ratio && ((a.event === 0 && b.event === 0) || (m.sm === 'OR' && a.event === a.n && b.event === b.n));
-    for (const [study, arms] of by) {
+    if (gen) for (const [study, list] of by) {
+      const T = netTreatments(list), pairs = new Set(list.map(v => [v.treat, v.treat2].sort().join('\n'))), need = T.length * (T.length - 1) / 2;
+      list.forEach(v => links.push([v.treat, v.treat2]));
+      if (pairs.size < list.length) msgs.push(['err', t('{name}: the same two treatments are compared twice.', { name: study })]);
+      else if (pairs.size < need) msgs.push(['err', t('{name} has {n} treatments, so it needs a row for each pair of them: {m} rows. The table has {k}.', { name: study, n: T.length, m: need, k: list.length })]);
+      else if (T.length > 2 && !fits(list, T, RATIO.has(m.sm))) msgs.push(['err', t('{name}: the results of its pairs do not fit together. Check the numbers, and that each estimate is the treatment in its row against the one it is compared with.', { name: study })]);
+    }
+    else for (const [study, arms] of by) {
       const tr = arms.map(v => v.treat);
       arms.forEach((a, i) => arms.slice(i + 1).forEach(b => { if (!silent(a, b)) links.push([a.treat, b.treat]); }));
       if (arms.length > 1 && ratio && arms.every(a => a.event === 0)) msgs.push(['info', t('{name} has no events in any group, so it is left out of odds and risk ratio networks.', { name: study })]);
       if (tr.length < 2) msgs.push(['err', t('{name}: a study needs at least two arms (one row per treatment).', { name: study })]);
       else if (new Set(tr).size < tr.length) msgs.push(['err', t('{name}: the same treatment appears twice. Combine those arms or name them differently.', { name: study })]);
     }
-    const names = out.map(v => v.treat), nT = new Set(names).size, groups = linkedGroups(names, links);
+    const names = out.flatMap(v => (gen ? [v.treat, v.treat2] : [v.treat])), nT = new Set(names).size, groups = linkedGroups(names, links);
     for (const same of sameNames(names)) msgs.push(['warn', t('{names} are counted as different treatments. If they are the same, write them the same way.', { names: new Intl.ListFormat(getLang(), { type: 'conjunction' }).format(same.map(x => `“${x}”`)) })]);
     if (by.size < 2 && !msgs.some(x => x[0] === 'err')) msgs.unshift(['err', t('A network meta-analysis needs at least 2 studies; the table has {n}.', { n: by.size })]);
     else if (nT < 3 && !msgs.some(x => x[0] === 'err')) msgs.push(['err', t('A network needs at least 3 treatments; the table has {n}. With 2, use Two groups instead.', { n: nT })]);
     else if (groups.length > 1 && !msgs.some(x => x[0] === 'err')) msgs.unshift(['err', t('These treatments are not connected to each other, so one network cannot compare them: {groups}. Add a study that links them, or analyse each group on its own.', { groups: groups.map(g => `(${g.join(', ')})`).join(', ') })]);
     const nErr = msgs.filter(x => x[0] === 'err').length;
-    if (!nErr) msgs.unshift(['ok', t('{k} studies, {a} arms and {n} treatments ready.', { k: by.size, a: out.length, n: nT })]);
+    if (!nErr) msgs.unshift(['ok', t(gen ? '{k} studies, {a} comparisons and {n} treatments ready.' : '{k} studies, {a} arms and {n} treatments ready.', { k: by.size, a: out.length, n: nT })]);
     return paintChecks(msgs, bad, out, nErr);
   }
   if (blank) return paintChecks([], bad, out, 1);
-  if (m.use_sub && out.length && new Set(out.map(v => v.subgroup)).size < 2) msgs.push(['err', t('Subgroup analysis needs at least 2 different subgroups. Fill in the subgroup column, or remove it.')]);
-  if (m.use_cov && out.length >= 2 && new Set(out.map(v => v.cov)).size < 2) msgs.push(['err', t('The covariate has the same value in every study, so meta-regression cannot use it.')]);
+  if (dta && out.length > 1 && !msgs.some(x => x[0] === 'err')) dtaTableChecks(out, m, t).forEach(x => msgs.push(['err', x]));
+  if (m.use_sub && !dta && out.length && new Set(out.map(v => v.subgroup)).size < 2) msgs.push(['err', t('Subgroup analysis needs at least 2 different subgroups. Fill in the subgroup column, or remove it.')]);
+  if (m.use_cov && out.length >= 2 && ['cov', ...(m.use_cov2 ? ['cov2'] : [])].some(c => new Set(out.map(v => v[c])).size < 2)) msgs.push(['err', t('The covariate has the same value in every study, so meta-regression cannot use it.')]);
   if (out.length < 2 && !msgs.some(x => x[0] === 'err')) msgs.unshift(['err', t('A meta-analysis needs at least 2 studies; the table has {n}.', { n: out.length })]);
   if (st.scn === 'binary' && m.method === 'Peto' && m.sm !== 'OR') msgs.push(['err', t('The Peto method works only with the odds ratio. Choose odds ratio or another method.')]);
+  if (st.scn === 'binary' && m.method === 'GLMM' && m.sm !== 'OR') msgs.push(['err', t('The logistic model works only with the odds ratio. Choose odds ratio or another method.')]);
   const nErr = msgs.filter(x => x[0] === 'err').length;
   if (!nErr) msgs.unshift(['ok', t('{n} studies ready.', { n: out.length })]);
   return paintChecks(msgs, bad, out, nErr);
+}
+// Three groups of one study: A against B and B against C add up to A against C, apart from rounding, and no variance is larger than the other two together.
+function fits(list, T, ratio) {
+  const l = x => (ratio ? Math.log(x) : x), at = new Map(list.flatMap(v => { const d = l(v.est), s = (l(v.upper) - l(v.lower)) / 3.92; return [[`${v.treat}\n${v.treat2}`, [d, s]], [`${v.treat2}\n${v.treat}`, [-d, s]]]; }));
+  return T.every((a, i) => T.slice(i + 1).every((b, j) => T.slice(i + j + 2).every(c => {
+    const [ab, bc, ac] = [[a, b], [b, c], [a, c]].map(x => at.get(x.join('\n'))), [x, y, z] = [ab[1], bc[1], ac[1]].sort((p, q) => p - q);
+    return Math.abs(ab[0] + bc[0] - ac[0]) <= z / 2 && z * z < x * x + y * y;
+  })));
 }
 function paintChecks(msgs, bad, out, nErr) {
   $('grid').querySelectorAll('input').forEach(inp => inp.classList.toggle('bad', bad.has(`${inp.dataset.r}|${inp.dataset.c}`)));
@@ -1211,13 +1273,21 @@ function paintChecks(msgs, bad, out, nErr) {
 // ---- model settings
 const opt = (pairs, v) => pairs.map(([k, l]) => `<option value="${k}"${k === v ? ' selected' : ''}>${esc(t(String(l)))}</option>`).join('');
 function renderModel() {
-  const S = SCENARIOS[st.scn], m = cur(), net = isNet();
+  const S = SCENARIOS[st.scn], m = cur(), net = isNet(), dta = isDta();
+  $('w-sm').hidden = $('w-models').hidden = dta;
   $('s-sm').innerHTML = opt(S.sm, m.sm);
   $('w-method').hidden = !S.methods;
   if (S.methods) $('s-method').innerHTML = opt(S.methods, m.method);
+  $('w-input').hidden = !('input' in m); if ('input' in m) $('s-input').innerHTML = opt(INPUT, m.input);
+  $('w-smd').hidden = $('h-smd').hidden = !('smd' in m && m.sm === 'SMD'); if ('smd' in m) $('s-smd').innerHTML = opt(SMD, m.smd);
+  const zero = st.scn === 'binary' && zeroOf(m); $('w-zero').hidden = $('w-all').hidden = !zero;
+  if (zero) { $('s-zero').innerHTML = opt(ZERO.filter(([k]) => k !== 'exact' || (m.method || 'MH') === 'MH'), zero); $('c-all').checked = !!m.allstudies; }
   if (net && !NET_TAU.some(([k]) => k === m.method_tau)) m.method_tau = 'REML';
   $('s-tau').innerHTML = opt(net ? NET_TAU : TAU, m.method_tau);
   document.querySelectorAll('.net-only').forEach(el => { el.hidden = !net; });
+  document.querySelectorAll('.dta-only').forEach(el => { el.hidden = !dta; }); document.querySelectorAll('.not-dta').forEach(el => { el.hidden = dta; });
+  if (dta) { $('s-level').innerHTML = opt(LEVELS.map(n => [n, `${n}%`]), +m.level); $('l-prev').value = m.prev || ''; $('l-cond').value = m.labels.cond || ''; }
+  $('l-xlab-t').textContent = t(dta ? 'Name of the test' : 'Outcome (axis title)'); $('l-xlab').placeholder = t(dta ? 'e.g. Lymphangiography' : 'e.g. All-cause mortality');
   document.querySelectorAll('.rate-only').forEach(el => { el.hidden = !scaled(m.sm); });
   if ('per' in m) { $('s-per').innerHTML = PER.map(n => `<option value="${n}"${n === perOf(m) ? ' selected' : ''}>${getLang() === 'en' ? n.toLocaleString('en') : n}</option>`).join(''); $('l-unit').value = m.labels.unit || ''; }
   if (net) {
@@ -1227,29 +1297,34 @@ function renderModel() {
   }
   renderDataChoices();
   document.querySelector('.extra-sub').hidden = net || !m.use_sub;
-  document.querySelector('.extra-cov').hidden = net || !m.use_cov;
-  $('l-sub').value = m.labels.sub || ''; $('l-cov').value = m.labels.cov || '';
+  document.querySelector('.extra-cov').hidden = net || !m.use_cov; document.querySelector('.extra-cov2').hidden = net || !m.use_cov || !m.use_cov2;
+  $('l-sub').value = m.labels.sub || ''; $('l-cov').value = m.labels.cov || ''; $('l-cov2').value = m.labels.cov2 || '';
   $('c-random').checked = m.random; $('c-common').checked = m.common;
   $('c-hk').checked = m.hk; $('c-pred').checked = m.prediction;
-  const glmm = st.scn === 'proportion' && m.method === 'GLMM';
-  $('w-tau').hidden = !m.random || glmm;
-  $('w-hk').hidden = !m.random || net; $('w-pred').hidden = !m.random || net;
+  const glmm = m.method === 'GLMM';
+  $('w-tau').hidden = !m.random || glmm || dta;
+  $('w-hk').hidden = $('w-pred').hidden = !m.random || net || dta;
+  $('w-tauc').hidden = !m.random || !m.use_sub || glmm || net || dta; $('c-tauc').checked = !!m.tau_common;
   document.querySelectorAll('.f.arm').forEach(el => { el.hidden = !S.arms; });
   const L = m.labels;
   $('l-e').value = L.e || ''; $('l-c').value = L.c || ''; $('l-xlab').value = L.xlab || '';
   $('l-left').value = L.left || ''; $('l-right').value = L.right || '';
   updateSums();
-  $('an-sub').textContent = t(S.network ? '{short}. {fn}() from the netmeta package.' : '{short}. {fn}() from the meta package.', { short: t(S.short), fn: S.fn });
+  $('an-sub').textContent = t(S.network ? '{short}. {fn}() from the netmeta package.' : dta ? '{short}. {fn}() from the lme4 package.' : '{short}. {fn}() from the meta package.', { short: t(S.short), fn: S.fn });
   $('s-plotlang').value = st.plot.plot_lang || 'en';
   // The leave-one-out panel depends on the model (prediction row, no-effect value).
   if ($('loo-custom').childElementCount) reopen(renderLooCustom);
   refreshAxisNotes();
 }
 const bindSel = (id, key) => $(id).addEventListener('change', e => { cur()[key] = e.target.value; renderModel(); changed(); });
-bindSel('s-sm', 'sm'); bindSel('s-method', 'method'); bindSel('s-tau', 'method_tau'); bindSel('s-ref', 'ref'); bindSel('s-small', 'small');
+bindSel('s-sm', 'sm'); bindSel('s-method', 'method'); bindSel('s-tau', 'method_tau'); bindSel('s-ref', 'ref'); bindSel('s-small', 'small'); bindSel('s-zero', 'zero'); bindSel('s-smd', 'smd');
+$('c-tauc').addEventListener('change', e => { cur().tau_common = e.target.checked; changed(); });
+$('c-all').addEventListener('change', e => { cur().allstudies = e.target.checked; changed(); });
+$('s-level').addEventListener('change', e => { cur().level = +e.target.value; updateSums(); changed(); });
+$('l-prev').addEventListener('input', e => { cur().prev = e.target.value; changed(); });
 $('s-per').addEventListener('change', e => { cur().per = +e.target.value; updateSums(); changed(); });
 // The names of the extra columns: shown in the table heading, the plots and the R script.
-[['l-sub', 'sub', 'subgroup'], ['l-cov', 'cov', 'cov']].forEach(([id, k, col]) => $(id).addEventListener('input', e => {
+[['l-sub', 'sub', 'subgroup'], ['l-cov', 'cov', 'cov'], ['l-cov2', 'cov2', 'cov2']].forEach(([id, k, col]) => $(id).addEventListener('input', e => {
   cur().labels[k] = e.target.value;
   const th = $(`th-${col}`); if (th) th.textContent = colLabel(colsOf(st.scn, cur()).find(c => c.key === col));
   changed();
@@ -1260,19 +1335,20 @@ $('s-per').addEventListener('change', e => { cur().per = +e.target.value; update
     if (!cur().random && !cur().common) { cur()[k === 'random' ? 'common' : 'random'] = true; toast(t('At least one model must be shown.')); }
     renderModel(); changed();
   }));
-[['l-e', 'e'], ['l-c', 'c'], ['l-xlab', 'xlab'], ['l-left', 'left'], ['l-right', 'right'], ['l-unit', 'unit']].forEach(([id, k]) =>
+[['l-e', 'e'], ['l-c', 'c'], ['l-cond', 'cond'], ['l-xlab', 'xlab'], ['l-left', 'left'], ['l-right', 'right'], ['l-unit', 'unit']].forEach(([id, k]) =>
   $(id).addEventListener('input', e => { cur().labels[k] = e.target.value; updateSums(); changed(); }));
 // One-line summaries shown when the Labels and Model cards are folded.
 function updateSums() {
   const m = cur(), L = m.labels, S = SCENARIOS[st.scn];
   const arms = S.arms && (L.e || L.c) ? t('{e} vs {c}', { e: L.e || t('Experimental'), c: L.c || t('control') }) : '';
   $('labels-sum').textContent = [arms, L.xlab, st.plot.plot_lang !== 'en' ? PLOT_LANGS.find(([k]) => k === st.plot.plot_lang)?.[1] : ''].filter(Boolean).join(' · ') || t('Default labels');
-  const glmm = st.scn === 'proportion' && m.method === 'GLMM';
+  const glmm = m.method === 'GLMM';
   if (isNet()) {
     const ref = netRef(rows(), m);
     $('model-sum').textContent = [SM_ABBR[m.sm] || m.sm, m.random ? m.method_tau : t('Common effect'), ref ? t('vs {ref}', { ref }) : ''].filter(Boolean).join(' · ');
     return;
   }
+  if (isDta()) { $('model-sum').textContent = `${t(S.methods.find(([k]) => k === m.method)?.[1] || '')} · ${m.level}%`; return; }
   const parts = [SM_NAME[m.sm] === 'Proportion' ? t('Proportion') : RATES.has(m.sm) || CORS.has(m.sm) ? smName(m.sm) + perWords(m) : (SM_ABBR[m.sm] || m.sm) + perWords(m)];
   if (m.random) parts.push(glmm ? 'GLMM' : m.method_tau + (m.hk ? ' + HK' : ''));
   if (m.common) parts.push(m.random ? t('+ common') : t('Common effect'));
@@ -1375,7 +1451,7 @@ $('b-run').addEventListener('click', () => schedule(0));
 
 // ---------------------------------------------------------------- running
 let lastFit = null, noPool = null, ranWith = null, running = null, runId = 0, dirty = {}, plots = {};
-const markDirty = () => { dirty = { forest: true, funnel: true, loo: true, more: true, netgraph: true, split: true }; };
+const markDirty = () => { dirty = { forest: true, funnel: true, loo: true, more: true, netgraph: true, split: true, rank: true, netfunnel: true, roc: true, deeks: true, fagan: true }; };
 markDirty();
 // The reference treatment list follows the treatments typed into a network table.
 function refreshRef() {
@@ -1391,7 +1467,7 @@ function changed() {
 }
 // What a run reads: the studies and the settings, without what ran() takes live. ranWith: what the results on the page were made
 // from. running: the same for a run that is still going.
-const input = () => { const m = cur(); return JSON.stringify([st.scn, clean.ok, clean.rows, { ...m, tsa: 0, labels: { ...m.labels, smlab: 0 } }]); };
+const input = () => { const m = cur(); return JSON.stringify([st.scn, clean.ok, clean.rows, { ...m, tsa: 0, acr: 0, reg_sub: 0, bias: 0, order: 0, labels: { ...m.labels, smlab: 0 } }]); };
 let doneFn = () => '', busyFn = doneFn;
 function compare() {
   if (running !== null && running === input()) { stale(!lastFit?.preview); setStatus(busyFn, true); return; }
@@ -1400,7 +1476,7 @@ function compare() {
   setStatus(!old ? doneFn : !clean.ok ? () => t('Fix the items marked in red to run the analysis.') : shown ? () => t('Press Run analysis to update the results.') : () => t('Press Run analysis to see the results.'));
 }
 function done(key, status) { ranWith = key; running = null; doneFn = status; compare(); }
-function blank() { clearTimeout(schedT); clearResults(); if (isNet()) warmNet(); }
+function blank() { clearTimeout(schedT); clearResults(); if (isNet()) warmNet(); else if (isDta()) ensurePackages(['lme4']).catch(() => {}); }
 // A table that has just been opened. An example shows its results at once; your own table waits for the button.
 function begin() {
   validate();
@@ -1430,9 +1506,9 @@ function clearResults() {
 // Takes away the last result's plots and tables.
 function clearPlots(plotText, moreText) {
   lastFit = noPool = null; plots = {};
-  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host'].forEach(h => plotPlaceholder($(h), plotText));
+  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host', 'roc-host', 'deeks-host', 'fagan-host'].forEach(h => plotPlaceholder($(h), plotText));
   $('loo-read').textContent = ''; $('loo-table').innerHTML = ''; $('egger').textContent = ''; $('funnel-text').innerHTML = $('loo-text').innerHTML = ''; $('forest-meta').textContent = '';
-  ['netgraph-read', 'league-read', 'split-read', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table'].forEach(id => { $(id).innerHTML = ''; });
+  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'deeks-read', 'fagan-read', 'forest-text', 'roc-text', 'deeks-text', 'fagan-text', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table'].forEach(id => { $(id).innerHTML = ''; });
   $('more').innerHTML = `<p class="ph">${esc(moreText)}</p>`;
 }
 async function run() {
@@ -1441,14 +1517,14 @@ async function run() {
   if (!v.ok && isBlank(rows(), COLS())) { blank(); return; }
   if (!v.ok) { setStatus(() => t('Fix the items marked in red to run the analysis.')); runId++; running = null; stale(!!lastFit, !!lastFit); if (!lastFit) renderEmpty(); return; }
   const own = !sample();
-  if (own && isNet() && !allow('network')) return;
+  if (own && ((isNet() && !allow('network')) || (isDta() && !allow('dta')))) return;
   if (own && !runs.may(v.rows)) { noneLeft(); return; }
   const id = ++runId, key = running = input();
   const scn = st.scn, m = clone(mine(cur()));
   stale(true);
   setStatus(() => t('Running in R…'), true);
   const t0 = performance.now();
-  if (isNet(scn)) return runNet(id, scn, m, v, t0, key);
+  if (isNet(scn) || isDta(scn)) return runNet(id, scn, m, v, t0, key);
   // While R is still loading, show an approximate answer computed in JavaScript at once.
   if (engineState().phase !== 'ready') {
     let pf = null;
@@ -1487,24 +1563,25 @@ async function run() {
 
 // An empty network table: load what the first analysis needs while the person fills it in. Matrix alone takes two seconds.
 const warmNet = () => ensurePackages(['netmeta']).then(() => runR('loadNamespace("Matrix"); TRUE')).catch(() => {});   // runNet says what went wrong
-// A network: netmeta loads the first time, then the model runs like any other.
+// A network or diagnostic accuracy: its package loads the first time, then the model runs like any other.
 async function runNet(id, scn, m, v, t0, key) {
+  const dta = isDta(scn);
   try {
-    if (!lastFit || lastFit.scn !== scn) renderNetWaiting();
+    if (!lastFit || lastFit.scn !== scn) renderWaiting();
     await startEngine();
-    setStatus(() => t('Loading the netmeta package (first time only)…'), true);
-    await ensurePackages(['netmeta']);
+    setStatus(() => t(dta ? 'Loading the lme4 package (first time only)…' : 'Loading the netmeta package (first time only)…'), true);
+    await ensurePackages([dta ? 'lme4' : 'netmeta']);
     if (id !== runId) return;
     setStatus(() => t('Running in R…'), true);
-    const code = `${dataFrameCode(scn, v.rows, m)}\npooled_once({\n${netCode(scn, m, v.rows)}\nnm <<- nm\ndat <<- dat\npooled_net(nm)\n})`;
+    const code = dta ? `${dataFrameCode(scn, v.rows, m)}\n${dtaCode(m)}\nfit <<- fit\ndat <<- dat\npooled_dta(fit, ${dtaPeopleCode(m)})` : `${dataFrameCode(scn, v.rows, m)}\npooled_once({\n${netCode(scn, m, v.rows)}\nnm <<- nm\ndat <<- dat\npooled_net(nm)\n})`;
     const fit = await runR(code);
     if (id !== runId) return;
     stale(false);
-    if (!fit.ok) { lastFit = null; renderError(fit.error, fit.notes); done(key, () => t('R stopped with an error.')); return; }
-    lastFit = { ...fit.value, notes: fit.notes, scn, model: m, rows: v.rows };
+    if (!fit.ok) { lastFit = null; renderError(dta ? t(fit.error) : fit.error, fit.notes); done(key, () => t('R stopped with an error.')); return; }
+    lastFit = { ...fit.value, notes: fit.notes, scn, ...(dta ? { dta, m } : { model: m }), rows: v.rows };
     renderSummary(); renderCode(); renderExport(); markDirty();
     const secs = ((performance.now() - t0) / 1000).toFixed(1), F = lastFit;
-    done(key, () => t('Computed by netmeta {v} in {s} s · {k} studies, {n} treatments', { v: F.version ?? '', s: secs, k: F.k, n: F.n }));
+    done(key, () => t(dta ? 'Computed by lme4 {v} in {s} s · {k} studies' : 'Computed by netmeta {v} in {s} s · {k} studies, {n} treatments', { v: F.version ?? '', s: secs, k: F.k, n: F.n }));
     await renderVisiblePlot();
   } catch (err) {
     if (id !== runId) return;
@@ -1513,8 +1590,8 @@ async function runNet(id, scn, m, v, t0, key) {
     console.error(err);
   }
 }
-function renderNetWaiting() {
-  $('p-summary').innerHTML = `<div class="empty"><h2>${t('Network meta-analysis')}</h2><p>${t('The first network analysis loads the netmeta package into R, which takes a few seconds.')}</p></div>`;
+function renderWaiting() {
+  $('p-summary').innerHTML = `<div class="empty"><h2>${t(isDta() ? 'Diagnostic accuracy' : 'Network meta-analysis')}</h2><p>${t(isDta() ? 'The first analysis loads the lme4 package into R, which takes a few seconds.' : 'The first network analysis loads the netmeta package into R, which takes a few seconds.')}</p></div>`;
 }
 
 // ---------------------------------------------------------------- summary
@@ -1537,52 +1614,71 @@ function renderError(msg, notes = []) {
 }
 // One group: a proportion, a mean or a rate, with no "no effect" to compare it with.
 const single = f => ONE_GROUP.includes(f.scn);
+// "The risk of {out}" with an outcome named "Risk of aspiration" would read "risk of risk of",
+// so drop a leading measure word that the sentence already supplies.
+const MEASURE = { RR: /^(the\s+)?risks?\s+of\s+/i, OR: /^(the\s+)?odds\s+of\s+/i, HR: /^(the\s+)?hazards?\s+of\s+/i, IRR: /^(the\s+)?(incidence\s+)?(rates?|incidence)\s+of\s+/i, IRD: /^(the\s+)?(incidence\s+)?(rates?|incidence)\s+of\s+/i };
+MEASURE.IR = MEASURE.IRLN = MEASURE.IRS = MEASURE.IRR;
+const within = s => (/^\p{Lu}(?!\p{Lu}|\d)/u.test(s) ? lower(s[0]) + s.slice(1) : s);   // a name inside a sentence: "Major bleeding" gets a small m, "HIV infection" stays
+// The names in the result: the two groups and the outcome. Each sentence is one whole string per direction, so translations can order the words freely.
+function namesOf(f) {
+  const sm = f.sm, L = lastFit.m.labels || {};
+  const outName = L.xlab ? within(L.xlab.replace(MEASURE[sm] || /^$/, '').trim() || L.xlab) : '';
+  return { e: L.e || t('the experimental group'), c: L.c || t('the control group'), out: outName || t('the outcome') };
+}
+// 1.00, or a difference of 0.00, is neither higher nor lower.
+function noChange(f) {
+  const { est } = f.random ? f.pooled_random : f.pooled_common;
+  return f.log_scale ? Math.round(Math.abs(1 - est) * 100) === 0 : +(f.sm === 'RD' ? (est * 100).toFixed(1) : est.toFixed(st.plot.digits ?? 2)) === 0;
+}
+// "The risk of death was <b>20% lower</b> with A than with B.", or '' where the measure has no such sentence.
+function findingOf(f) {
+  const P = f.random ? f.pooled_random : f.pooled_common, sm = f.sm, L = lastFit.m.labels || {}, N = namesOf(f), e = esc(N.e), c = esc(N.c), out = esc(N.out);
+  if (noChange(f) || (f.scn === 'generic' && f.log_scale)) return '';
+  const down = P.est < 1, pct = (Math.abs(1 - P.est) * 100).toFixed(0);
+  if (['OR', 'RR', 'HR'].includes(sm)) {
+    const k = { OR: ['The odds of {out} were <b>{pct}% lower</b> with {e} than with {c}.', 'The odds of {out} were <b>{pct}% higher</b> with {e} than with {c}.'],
+      RR: ['The risk of {out} was <b>{pct}% lower</b> with {e} than with {c}.', 'The risk of {out} was <b>{pct}% higher</b> with {e} than with {c}.'],
+      HR: ['The hazard of {out} was <b>{pct}% lower</b> with {e} than with {c}.', 'The hazard of {out} was <b>{pct}% higher</b> with {e} than with {c}.'] }[sm];
+    return t(k[down ? 0 : 1], { out, pct, e, c });
+  } else if (sm === 'ROM') {
+    return t(down ? '{outcome} was <b>{pct}% lower</b> on average with {e} than with {c}.' : '{outcome} was <b>{pct}% higher</b> on average with {e} than with {c}.', { outcome: esc(L.xlab || t('The outcome')), pct, e, c });
+  } else if (sm === 'IRR') {
+    return t(down ? 'The rate of {out} was <b>{pct}% lower</b> with {e} than with {c}.' : 'The rate of {out} was <b>{pct}% higher</b> with {e} than with {c}.', { out, pct, e, c });
+  } else if (sm === 'IRD') {
+    const u = perVars(lastFit.m, sm); return t(P.est < 0 ? 'The rate of {out} was <b>{d} lower per {n} {unit}</b> with {e} than with {c}.' : 'The rate of {out} was <b>{d} higher per {n} {unit}</b> with {e} than with {c}.', { out, d: fmt(Math.abs(P.est)), n: u.n, unit: esc(u.unit), e, c });
+  } else if (sm === 'RD') {
+    return t(P.est < 0 ? 'About <b>{n} fewer</b> patients per 100 had {out} with {e} than with {c}.' : 'About <b>{n} more</b> patients per 100 had {out} with {e} than with {c}.', { n: Math.abs(P.est * 100).toFixed(1), out, e, c });
+  } else if (sm === 'MD') {
+    return t(P.est < 0 ? '{outcome} was <b>{d} lower</b> on average with {e} than with {c}.' : '{outcome} was <b>{d} higher</b> on average with {e} than with {c}.', { outcome: esc(L.xlab || t('The outcome')), d: fmt(Math.abs(P.est)), e, c });
+  }
+  return '';
+}
 function interpret(f) {
   const P = f.random ? f.pooled_random : f.pooled_common;
   const sm = f.sm, L = lastFit.m.labels || {};
-  // Each sentence is one whole string per direction, so translations can order the words freely.
-  const e = esc(L.e || t('the experimental group')), c = esc(L.c || t('the control group'));
-  // "The risk of {out}" with an outcome named "Risk of aspiration" would read "risk of risk of",
-  // so drop a leading measure word that the sentence already supplies.
-  const MEASURE = { RR: /^(the\s+)?risks?\s+of\s+/i, OR: /^(the\s+)?odds\s+of\s+/i, HR: /^(the\s+)?hazards?\s+of\s+/i, IRR: /^(the\s+)?(incidence\s+)?(rates?|incidence)\s+of\s+/i, IRD: /^(the\s+)?(incidence\s+)?(rates?|incidence)\s+of\s+/i };
-  const outName = L.xlab ? lower(L.xlab).replace(MEASURE[sm] || /^$/, '').trim() || lower(L.xlab) : '';
-  const out = esc(outName || t('the outcome'));
   const sig = f.log_scale ? (P.lower > 1 || P.upper < 1) : (P.lower > 0 || P.upper < 0);
-  const down = P.est < 1, pct = (Math.abs(1 - P.est) * 100).toFixed(0);
   const p = pText(P.p);
   if (CORS.has(sm)) {
     const r = +P.est.toFixed(st.plot.digits ?? 2), size = Math.abs(r);
     const how = t(size < 0.1 ? 'A pooled correlation of {r} is <b>smaller than small</b> by Cohen’s rough guide (0.1 small, 0.3 medium, 0.5 large).' : size < 0.3 ? 'A pooled correlation of {r} is <b>small</b> by Cohen’s rough guide (0.1 small, 0.3 medium, 0.5 large).' : size < 0.5 ? 'A pooled correlation of {r} is <b>medium</b> by Cohen’s rough guide (0.1 small, 0.3 medium, 0.5 large).' : 'A pooled correlation of {r} is <b>large</b> by Cohen’s rough guide (0.1 small, 0.3 medium, 0.5 large).', { r: ltr(fmt(P.est)) });
     return [how, r === 0 ? '' : t(r > 0 ? 'Where one of the two is higher, the other tends to be higher too.' : 'Where one of the two is higher, the other tends to be lower.'), t(sig ? 'The confidence interval excludes 0 ({p}).' : 'The confidence interval includes 0, so the data are also compatible with no correlation ({p}).', { p })].filter(Boolean).join(' ');
   }
-  if (RATES.has(sm)) return t(L.xlab ? 'The pooled rate of {out} is <b>{est} per {n} {unit}</b> (95% CI {lo} to {hi}).' : 'The pooled rate is <b>{est} per {n} {unit}</b> (95% CI {lo} to {hi}).', { est: fmt(P.est), lo: fmt(P.lower), hi: fmt(P.upper), out: esc(L.xlab ? lower(L.xlab).replace(MEASURE.IRR, '') : ''), n: perVars(lastFit.m, sm).n, unit: esc(perVars(lastFit.m, sm).unit) });
-  // 1.00, or a difference of 0.00, is neither higher nor lower.
-  if (!single(f) && sm !== 'SMD' && (f.log_scale ? pct === '0' : +(sm === 'RD' ? (P.est * 100).toFixed(1) : P.est.toFixed(st.plot.digits ?? 2)) === 0))
+  if (RATES.has(sm)) return t(L.xlab ? 'The pooled rate of {out} is <b>{est} per {n} {unit}</b> (95% CI {lo} to {hi}).' : 'The pooled rate is <b>{est} per {n} {unit}</b> (95% CI {lo} to {hi}).', { est: fmt(P.est), lo: fmt(P.lower), hi: fmt(P.upper), out: esc(namesOf(f).out), n: perVars(lastFit.m, sm).n, unit: esc(perVars(lastFit.m, sm).unit) });
+  if (!single(f) && sm !== 'SMD' && noChange(f))
     return t('The pooled {measure} is {est}, which means almost no difference between the groups. The 95% CI runs from {lo} to {hi} ({p}).', { measure: esc(lower(smName(sm))), est: fmt(P.est), lo: fmt(P.lower), hi: fmt(P.upper), p });
-  let main = '';
-  if (['OR', 'RR', 'HR'].includes(sm) && f.scn === 'generic') {
+  let main = findingOf(f);
+  const down = P.est < 1, pct = (Math.abs(1 - P.est) * 100).toFixed(0), out = esc(namesOf(f).out);
+  if (main) { /* nothing to add */ } else if (['OR', 'RR', 'HR', 'IRR'].includes(sm) && f.scn === 'generic') {
     const k = { OR: ['A pooled odds ratio of {est} means <b>{pct}% lower odds</b> of {out} in the exposed or treated group.', 'A pooled odds ratio of {est} means <b>{pct}% higher odds</b> of {out} in the exposed or treated group.'],
       RR: ['A pooled risk ratio of {est} means a <b>{pct}% lower risk</b> of {out} in the exposed or treated group.', 'A pooled risk ratio of {est} means a <b>{pct}% higher risk</b> of {out} in the exposed or treated group.'],
-      HR: ['A pooled hazard ratio of {est} means a <b>{pct}% lower hazard</b> of {out} in the exposed or treated group.', 'A pooled hazard ratio of {est} means a <b>{pct}% higher hazard</b> of {out} in the exposed or treated group.'] }[sm];
+      HR: ['A pooled hazard ratio of {est} means a <b>{pct}% lower hazard</b> of {out} in the exposed or treated group.', 'A pooled hazard ratio of {est} means a <b>{pct}% higher hazard</b> of {out} in the exposed or treated group.'],
+      IRR: ['A pooled incidence rate ratio of {est} means a <b>{pct}% lower rate</b> of {out} in the exposed or treated group.', 'A pooled incidence rate ratio of {est} means a <b>{pct}% higher rate</b> of {out} in the exposed or treated group.'] }[sm];
     main = t(k[down ? 0 : 1], { est: fmt(P.est), pct, out });
-  } else if (['OR', 'RR', 'HR'].includes(sm)) {
-    const k = { OR: ['The odds of {out} were <b>{pct}% lower</b> with {e} than with {c}.', 'The odds of {out} were <b>{pct}% higher</b> with {e} than with {c}.'],
-      RR: ['The risk of {out} was <b>{pct}% lower</b> with {e} than with {c}.', 'The risk of {out} was <b>{pct}% higher</b> with {e} than with {c}.'],
-      HR: ['The hazard of {out} was <b>{pct}% lower</b> with {e} than with {c}.', 'The hazard of {out} was <b>{pct}% higher</b> with {e} than with {c}.'] }[sm];
-    main = t(k[down ? 0 : 1], { out, pct, e, c });
-  } else if (sm === 'IRR') {
-    main = t(down ? 'The rate of {out} was <b>{pct}% lower</b> with {e} than with {c}.' : 'The rate of {out} was <b>{pct}% higher</b> with {e} than with {c}.', { out, pct, e, c });
-  } else if (sm === 'IRD') {
-    const u = perVars(lastFit.m, sm); main = t(P.est < 0 ? 'The rate of {out} was <b>{d} lower per {n} {unit}</b> with {e} than with {c}.' : 'The rate of {out} was <b>{d} higher per {n} {unit}</b> with {e} than with {c}.', { out, d: fmt(Math.abs(P.est)), n: u.n, unit: esc(u.unit), e, c });
-  } else if (sm === 'RD') {
-    main = t(P.est < 0 ? 'About <b>{n} fewer</b> patients per 100 had {out} with {e} than with {c}.' : 'About <b>{n} more</b> patients per 100 had {out} with {e} than with {c}.', { n: Math.abs(P.est * 100).toFixed(1), out, e, c });
-  } else if (sm === 'MD') {
-    main = t(P.est < 0 ? '{outcome} was <b>{d} lower</b> on average with {e} than with {c}.' : '{outcome} was <b>{d} higher</b> on average with {e} than with {c}.', { outcome: esc(L.xlab || t('The outcome')), d: fmt(Math.abs(P.est)), e, c });
   } else if (sm === 'SMD') {
     const a = Math.abs(P.est);
     main = t(a < 0.2 ? 'A standardised difference of {d} is <b>smaller than small</b> by Cohen’s rough guide (0.2 small, 0.5 medium, 0.8 large).' : a < 0.5 ? 'A standardised difference of {d} is <b>small</b> by Cohen’s rough guide (0.2 small, 0.5 medium, 0.8 large).' : a < 0.8 ? 'A standardised difference of {d} is <b>medium</b> by Cohen’s rough guide (0.2 small, 0.5 medium, 0.8 large).' : 'A standardised difference of {d} is <b>large</b> by Cohen’s rough guide (0.2 small, 0.5 medium, 0.8 large).', { d: fmt(P.est) });
   } else if (SM_NAME[sm] === 'Proportion') {
-    const v = { est: (P.est * 100).toFixed(1), lo: (P.lower * 100).toFixed(1), hi: (P.upper * 100).toFixed(1), out: esc(L.xlab ? lower(L.xlab) : '') };
+    const v = { est: (P.est * 100).toFixed(1), lo: (P.lower * 100).toFixed(1), hi: (P.upper * 100).toFixed(1), out: esc(namesOf(f).out) };
     return t(L.xlab ? 'The pooled proportion is <b>{est}%</b> (95% CI {lo}% to {hi}%) for {out}.' : 'The pooled proportion is <b>{est}%</b> (95% CI {lo}% to {hi}%).', v);
   } else {
     return t('The pooled mean is <b>{est}</b> (95% CI {lo} to {hi}).', { est: fmt(P.est), lo: fmt(P.lower), hi: fmt(P.upper) });
@@ -1593,8 +1689,15 @@ function i2band(i2) {
   const p = i2 * 100;
   return t(p < 30 ? 'Might not be important' : p < 50 ? 'May be moderate' : p < 75 ? 'May be substantial' : 'Considerable');
 }
+// What dta.js needs from this page.
+const dtaKit = () => ({ t, fmt, pText, esc, ltr, plot: st.plot, copyBox, noteLink });
+function renderDtaSummary() {
+  $('p-summary').innerHTML = dtaSummary(lastFit, dtaKit());
+  $('res-chip-v').textContent = dtaShort(lastFit, dtaKit()); $('res-chip').querySelector('.go').textContent = t('See results'); updateChip();
+}
 function renderSummary() {
   if (lastFit?.net) return renderNetSummary();
+  if (lastFit?.dta) return renderDtaSummary();
   const f = lastFit; const P = f.random ? f.pooled_random : f.pooled_common;
   const d = st.plot.digits ?? 2;
   const abbr = SM_ABBR[f.sm];
@@ -1602,15 +1705,16 @@ function renderSummary() {
   const piOk = f.random && f.prediction && f.predict.lower != null && Number.isFinite(f.predict.lower);
   const nullV = f.null_effect;
   const piCross = piOk && f.predict.lower < nullV && f.predict.upper > nullV;
-  const methodLine = [modelName(f), f.random && !(f.scn === 'proportion' && f.method === 'GLMM') ? t('{m} estimate of τ²', { m: f.method_tau }) : null, f.random && f.method_random_ci === 'HK' ? t('Hartung-Knapp confidence interval') : null, `k = ${f.k}`].filter(Boolean).join(' · ');
+  const methodLine = [modelName(f), f.random && f.method !== 'GLMM' ? t('{m} estimate of τ²', { m: f.method_tau }) : null, f.random && f.method_random_ci === 'HK' ? t('Hartung-Knapp confidence interval') : null, `k = ${f.k}`].filter(Boolean).join(' · ');
   const isProp = SM_NAME[f.sm] === 'Proportion';
   const show = x => isProp ? fmt(x, Math.max(d, 2)) : fmt(x, d);
   const other = f.random && f.common ? `<p class="p">${t(Number.isFinite(f.pooled_common.p) ? 'Common effect: {est} {ci}, {p}' : 'Common effect: {est} {ci}', { est: show(f.pooled_common.est), ci: `[${show(f.pooled_common.lower)}; ${show(f.pooled_common.upper)}]`, p: pText(f.pooled_common.p) })}</p>` : '';
   const wKey = f.random ? 'w_random' : 'w_common';
   const S = f.studies; const n = S.studlab.length;
   const maxW = Math.max(...S[wKey].map(x => x || 0));
-  const H = [t('Study'), smName(f.sm), t('95% CI'), t('Weight')].map(esc);
-  const studyRows = S.studlab.map((s, i) => `<tr><td data-l="${H[0]}">${ltr(esc(s))}</td><td data-l="${H[1]}">${ltr(show(S.est[i]))}</td><td data-l="${H[2]}">${ltr(`[${show(S.lower[i])}; ${show(S.upper[i])}]`)}</td><td data-l="${H[3]}"><span class="wbar" style="width:${(S[wKey][i] / maxW * 60).toFixed(1)}px"></span>${ltr(fmt(S[wKey][i], 1) + '%')}</td></tr>`).join('');
+  const weighed = S[wKey].some(Number.isFinite);   // a logistic model has no weights
+  const H = [t('Study'), smName(f.sm), t('95% CI'), ...(weighed ? [t('Weight')] : [])].map(esc);
+  const studyRows = S.studlab.map((s, i) => `<tr><td data-l="${H[0]}">${ltr(esc(s))}</td><td data-l="${H[1]}">${ltr(show(S.est[i]))}</td><td data-l="${H[2]}">${ltr(`[${show(S.lower[i])}; ${show(S.upper[i])}]`)}</td>${weighed ? `<td data-l="${H[3]}"><span class="wbar" style="width:${(S[wKey][i] / maxW * 60).toFixed(1)}px"></span>${ltr(fmt(S[wKey][i], 1) + '%')}</td>` : ''}</tr>`).join('');
   const i2 = het.I2 ?? 0;
   $('res-chip-v').textContent = `${abbr || (isProp ? t('Proportion') : smName(f.sm))} \u2066${show(P.est)} [${show(P.lower)}; ${show(P.upper)}]\u2069${f.preview ? ' · ' + t('preview') : ''}`;
   $('res-chip').querySelector('.go').textContent = t('See results');
@@ -1641,22 +1745,57 @@ function renderSummary() {
     </div>
     ${noteLink(...(TYPE_NOTE[f.scn] ? [TYPE_NOTE[f.scn]] : []), 'models', 'het', 'pi')}
     ${f.subgroup ? subgroupHTML(f, show) : ''}
+    ${peopleHTML(f)}
     ${interpretHTML(f, show, piOk, piCross)}
     <h3 class="h3">${t('Studies')}</h3>
     <div class="scroll"><table class="data stack"><thead><tr>${H.map(h => `<th>${h}</th>`).join('')}</tr></thead>
-      <tbody>${studyRows}<tr class="pooled"><td data-l="${H[0]}">${t(f.random ? 'Random effects' : 'Common effect')}</td><td data-l="${H[1]}">${ltr(show(P.est))}</td><td data-l="${H[2]}">${ltr(`[${show(P.lower)}; ${show(P.upper)}]`)}</td><td data-l="${H[3]}">${ltr('100%')}</td></tr></tbody></table></div>
+      <tbody>${studyRows}<tr class="pooled"><td data-l="${H[0]}">${t(f.random ? 'Random effects' : 'Common effect')}</td><td data-l="${H[1]}">${ltr(show(P.est))}</td><td data-l="${H[2]}">${ltr(`[${show(P.lower)}; ${show(P.upper)}]`)}</td>${weighed ? `<td data-l="${H[3]}">${ltr('100%')}</td>` : ''}</tr></tbody></table></div>
     <p class="plot-meta" style="margin-top:10px">${esc(methodLine)}${n !== f.k ? ' · ' + esc(t(n - f.k === 1 ? '1 study not pooled' : '{n} studies not pooled', { n: n - f.k })) : ''}</p>
     ${f.notes?.length ? `<div class="notes"><p><b>${t('Notes from meta')}</b></p>${f.notes.map(x => `<p dir="ltr">${esc(x)}</p>`).join('')}</div>` : ''}`;
 }
 
+// Two groups with events: what the pooled result means for 1,000 people, at the median risk of the control groups or at risks typed here.
+const typedRisks = m => (String(m.acr ?? '').trim() ? prevalences(m.acr) : []);
+function peopleHTML(f) {
+  if (f.scn !== 'binary' || !(f.risk_c >= 0)) return '';
+  const typed = typedRisks(cur()), risks = typed?.length ? typed.map(x => x / 100) : f.risk_c > 0 && f.risk_c < 1 ? [f.risk_c] : [];
+  const N = namesOf(f), P = f.random ? f.pooled_random : f.pooled_common, dp = x => fmt(x, Math.abs(x) < 10 && x % 1 ? 1 : 0), range = (a, b) => ltr(`[${a}; ${b}]`), more = d => esc(t(d < 0 ? '{n} fewer' : '{n} more', { n: dp(Math.abs(d)) }));
+  const H = [t('Risk with {c}, per 1,000', { c: N.c }), t('Risk with {e}, per 1,000', { e: N.e }), t('Difference per 1,000'), t('Number needed to treat')].map(esc);
+  const line = r => {
+    const [d, lo, hi] = [P.est, P.lower, P.upper].map(x => extraPer1000(x, r, f.sm)), n = nnt(d, lo, hi);
+    return `<tr><td data-l="${H[0]}">${ltr(dp(1000 * r))}</td><td data-l="${H[1]}">${ltr(dp(1000 * r + d))} ${range(dp(1000 * r + lo), dp(1000 * r + hi))}</td><td data-l="${H[2]}">${more(d)} [${more(lo)}; ${more(hi)}]</td><td data-l="${H[3]}">${esc(n)}</td></tr>`;
+  };
+  return `<h3 class="h3">${t('What this means for 1,000 people')}</h3>
+    <label class="f people-risk"><span>${esc(t('Risk in the control group, in %'))}</span><input id="l-acr" type="text" inputmode="text" autocomplete="off" value="${esc(cur().acr || '')}" placeholder="${esc(f.risk_c > 0 && f.risk_c < 1 ? t('median of the studies: {x}', { x: fmt(100 * f.risk_c, 1) }) : t('e.g. 5, 20'))}"></label>
+    ${typed === null ? `<p class="err-box">${esc(t('Type percentages between 0 and 100, such as 5, 20.'))}</p>` : ''}
+    ${risks.length ? `<div class="scroll people"><table class="data stack"><thead><tr>${H.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${risks.map(line).join('')}</tbody></table></div>` : ''}
+    <p class="plot-meta">${t('95% CI in brackets. The number needed to treat is rounded up, and holds for as long as the studies followed people. The pooled {measure} is taken to be the same at every risk.', { measure: esc(lower(smName(f.sm))) })}</p>`;
+}
+// How many people to treat for one event fewer or one more. When the interval includes no effect, it runs from one of these to the other through infinity.
+function nnt(d, lo, hi) {
+  const one = x => { const n = Math.ceil(1000 / Math.abs(x) - 1e-6).toLocaleString(getLang() === 'en' ? 'en' : undefined); return t(x < 0 ? '{n} for one fewer' : '{n} for one more', { n }); };
+  if (Math.abs(d) < 1e-9) return '—';
+  if (lo < 0 && hi > 0) return t('{est} (95% CI from {a}, through no effect, to {b})', { est: one(d), a: one(lo), b: one(hi) });
+  const [near, far] = d < 0 ? [lo, hi] : [hi, lo], num = x => (Math.abs(x) < 1e-9 ? '∞' : String(Math.ceil(1000 / Math.abs(x) - 1e-6)));
+  return t('{est} (95% CI {lo} to {hi})', { est: one(d), lo: num(near), hi: num(far) });
+}
+$('p-summary').addEventListener('change', e => { if (e.target.id !== 'l-acr') return; cur().acr = e.target.value.trim().slice(0, 60); persist(); renderSummary(); $('l-acr')?.focus(); });
+
 // What article.js needs to write about the result on screen as the page does.
 // A p value that would round onto 0.05 or 0.10 keeps more decimals, so that the text never seems to contradict itself.
 const pExact = p => { const d = [0.05, 0.1].some(c => p !== c && Math.abs(p - c) < 0.005) ? (Math.abs(p - 0.05) < 0.0005 || Math.abs(p - 0.1) < 0.0005 ? 4 : 3) : 0; return d ? `p = ${fmt(p, d)}` : pText(p); };
-const wordsFor = f => ({ t, fmt, pText: pExact, lang: getLang(), single: single(f), measure: lower(smName(f.sm)) + perWords(f.m, f.sm), show: x => fmt(x, SM_NAME[f.sm] === 'Proportion' ? Math.max(st.plot.digits ?? 2, 2) : st.plot.digits ?? 2) });
+const plain = html => Object.assign(document.createElement('template'), { innerHTML: html }).content.textContent.replace(/\.\s*$/, '');
+const wordsFor = f => {
+  const show = x => fmt(x, SM_NAME[f.sm] === 'Proportion' ? Math.max(st.plot.digits ?? 2, 2) : st.plot.digits ?? 2), w = { t, fmt, pText: pExact, lang: getLang(), single: single(f), measure: lower(smName(f.sm)) + perWords(f.m, f.sm), show, nullEffect: f.null_effect, sm: f.sm };
+  if (f.net) return w;
+  const P = f.random ? f.pooled_random : f.pooled_common, L = lastFit.m.labels || {}, N = namesOf(f);
+  const finding = f.sm === 'SMD' && !noChange(f) ? t(P.est < 0 ? '{outcome} was {d} standard deviations lower on average with {e} than with {c}' : '{outcome} was {d} standard deviations higher on average with {e} than with {c}', { outcome: L.xlab || t('The outcome'), d: fmt(Math.abs(P.est)), e: N.e, c: N.c }) : plain(findingOf(f));
+  return { ...w, acr: f.scn === 'binary' ? typedRisks(cur())?.[0] : null, P, I2: f.het.I2, e: N.e, c: N.c, out: L.xlab ? N.out : '', finding };
+};
 // Text to copy into a paper, with its button. Nothing at all when there is no text.
 const copyBox = (title, text) => (text ? `<div class="rtext"><div class="rtext-h"><b>${esc(t(title))}</b><button class="btn sm" type="button" data-copy-results>${t('Copy paragraph')}</button></div><p>${esc(text)}</p></div>` : '');
 const articleBox = text => copyBox('Interpretation for your article', text);
-// Interpretation: what the whole result means in plain words, and a results paragraph to copy into a paper.
+// Interpretation: what the whole result means in plain words, and a paragraph to copy into a paper.
 function interpretHTML(f, show, piOk, piCross) {
   const i2 = (f.het.I2 ?? 0) * 100, i2s = fmt(i2, 0);
   // A low I² shows agreement only if its interval stays low too; from few studies it often reaches far up.
@@ -1674,25 +1813,7 @@ function interpretHTML(f, show, piOk, piCross) {
   pts.push(t('<b>Check the result.</b> The Leave-one-out tab shows whether one study drives it, and the Funnel plot tab looks for small-study effects.'));
   return `<h3 class="h3">${t('Interpretation')}</h3>
     <ul class="interp">${pts.map(p => `<li>${p}</li>`).join('')}</ul>
-    ${copyBox('Results paragraph', resultsText(f, show))}`;
-}
-// Plain text, so it pastes cleanly into a manuscript. In Arabic, numbers are isolated so a minus sign stays in front.
-function resultsText(f, show) {
-  const P = f.random ? f.pooled_random : f.pooled_common, het = f.het;
-  const n = s => isRTL() ? `\u2066${s}\u2069` : s;
-  const pOk = P.p != null && Number.isFinite(P.p);
-  const ci = t('95% CI {lo} to {hi}', { lo: n(show(P.lower)), hi: n(show(P.upper)) }) + (pOk ? '; ' + n(pText(P.p)) : '');
-  const v = { k: f.k, m: f.method_tau, measure: lower(smName(f.sm)), est: n(show(P.est)) + perWords(f.m, f.sm), ci };
-  const glmm = f.scn === 'proportion' && f.method === 'GLMM';
-  const out = [t(!f.random ? 'A common-effect meta-analysis of {k} studies gave a pooled {measure} of {est} ({ci}).'
-    : glmm ? 'A random-effects meta-analysis of {k} studies gave a pooled {measure} of {est} ({ci}).'
-    : f.method_random_ci === 'HK' ? 'A random-effects meta-analysis of {k} studies ({m} estimator of τ², Hartung-Knapp confidence interval) gave a pooled {measure} of {est} ({ci}).'
-    : 'A random-effects meta-analysis of {k} studies ({m} estimator of τ²) gave a pooled {measure} of {est} ({ci}).', v)];
-  const h = { i2: n(fmt((het.I2 ?? 0) * 100, 1)), lo: n(fmt((het.I2_lower ?? 0) * 100, 0)), hi: n(fmt((het.I2_upper ?? 0) * 100, 0)), tau2: n(fmt(het.tau2, 4)), q: n(fmt(het.Q, 2)), df: het.df_Q, p: n(pText(het.p_Q)) };
-  out.push(t(het.I2_lower != null ? 'Heterogeneity: I² = {i2}% (95% CI {lo}% to {hi}%), τ² = {tau2}, Q = {q} (df = {df}, {p}).' : 'Heterogeneity: I² = {i2}%, τ² = {tau2}, Q = {q} (df = {df}, {p}).', h));
-  if (f.random && f.prediction && Number.isFinite(f.predict?.lower)) out.push(t('The 95% prediction interval was {lo} to {hi}.', { lo: n(show(f.predict.lower)), hi: n(show(f.predict.upper)) }));
-  if (f.subgroup) out.push(t('The test for subgroup differences gave Q = {q} (df = {df}, {p}).', { q: n(fmt(f.subgroup.Q_b, 2)), df: f.subgroup.df_b, p: n(pText(f.subgroup.p_b)) }));
-  return out.join(' ');
+    ${articleBox(resultText(f, wordsFor(f)))}`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-copy-results]'); if (b) copyText(b.closest('.rtext').querySelector('p').textContent); });
 
@@ -1717,7 +1838,7 @@ function renderNetSummary() {
   const f = lastFit, show = netShow(f), het = f.het, abbr = SM_ABBR[f.sm];
   const ps = Object.entries(f.pscore).sort((a, b) => b[1] - a[1]);
   const best = ps[0];
-  $('res-chip-v').textContent = `${t('Best by P-score')}: ${best ? best[0] : ''}`;
+  $('res-chip-v').textContent = `${t('Best by P-score')}: ${best ? `\u2068${best[0]}\u2069` : ''}`;
   $('res-chip').querySelector('.go').textContent = t('See results');
   updateChip();
   const H = [t('Treatment'), `${smName(f.sm)} ${t('vs {ref}', { ref: f.reference })}`, t('95% CI'), 'p', t('P-score')].map(esc);
@@ -1838,8 +1959,9 @@ const tour = initTour({
     const B = TABLES.bcg, bcg = { title: B.labels.xlab, scn: 'binary', rows: clone(B.rows), model: { ...defaultsFor('binary'), labels: { ...B.labels } }, axis: {} };
     st.figure.panels = n ? [p, bcg] : []; figure.reset();
   },
-  restore: () => {
-    if (practice.on) { practice.close(); }
+  // done: the last step was reached. The example of the comparison then stays, to try things on, unless there is a comparison of your own.
+  restore: done => {
+    if (practice.on) { practice.close(); if (done && toolAt() === 'compare') comparer?.then(x => x?.example()); }
     if (!tourSaved) return;
     const { k, data, model, pick, ...own } = tourSaved; tourSaved = null;
     Object.assign(st, own); st.data[k] = data; st.model[k] = model;
@@ -1860,18 +1982,15 @@ document.addEventListener('click', e => {
 
 // ---------------------------------------------------------------- tabs
 const PAIR_TABS = ['summary', 'forest', 'funnel', 'loo', 'more', 'code', 'export'];
-const NET_TABS = ['summary', 'netgraph', 'forest', 'league', 'split', 'code', 'export'];
-const ALL_TABS = [...new Set([...PAIR_TABS, ...NET_TABS])];
-const tabList = () => (isNet() ? NET_TABS : PAIR_TABS);
+const NET_TABS = ['summary', 'netgraph', 'forest', 'league', 'split', 'netfunnel', 'code', 'export'];
+const DTA_TABS = ['summary', 'forest', 'roc', 'fagan', 'deeks', 'code', 'export'];
+const ALL_TABS = [...new Set([...PAIR_TABS, ...NET_TABS, ...DTA_TABS])];
+const tabList = () => (isNet() ? NET_TABS : isDta() ? DTA_TABS : PAIR_TABS);
 // Show the tabs this kind of analysis has, in its order.
 function syncTabs() {
   const list = tabList(), bar = $('res-tabs');
   ALL_TABS.forEach(k => { $(`t-${k}`).hidden = !list.includes(k); });
   list.forEach(k => bar.appendChild($(`t-${k}`)));
-  // A network's forest plot has no customise panel (netmeta draws it with its own settings).
-  $('b-custom').hidden = isNet();
-  $('custom').hidden = isNet();
-  $('forest-look').hidden = !isNet();
 }
 function selectTab(t) {
   if (!tabList().includes(t)) t = 'summary';
@@ -1880,7 +1999,7 @@ function selectTab(t) {
     const b = $(`t-${k}`), p = $(`p-${k}`), on = k === t;
     b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; p.hidden = !on;
   });
-  paintTourHere(); renderVisiblePlot();
+  placeCustom(); paintTourHere(); renderVisiblePlot();
 }
 $('res-tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) selectTab(b.id.slice(2)); });
 $('res-tabs').addEventListener('keydown', e => {
@@ -1929,7 +2048,7 @@ initViewer({ t });
 function plotPlaceholder(host, t) { host.innerHTML = `<p class="ph">${esc(t)}</p>`; }
 
 async function renderVisiblePlot() {
-  $('fig').hidden = isNet();
+  $('fig').hidden = isNet() || isDta();
   if (!lastFit || lastFit.preview) return;
   if (Boolean(lastFit.net) !== isNet()) return;
   const t = st.tab;
@@ -1938,7 +2057,11 @@ async function renderVisiblePlot() {
   else if (t === 'loo' && dirty.loo) await drawLoo();
   else if (t === 'more' && dirty.more) { dirty.more = false; await more.render(); }
   else if (t === 'netgraph' && dirty.netgraph) await drawNetgraph();
-  else if (t === 'league') drawLeague();
+  else if (t === 'roc' && dirty.roc) await drawRoc();
+  else if (t === 'deeks' && dirty.deeks) await drawDeeks();
+  else if (t === 'fagan' && dirty.fagan) await drawFagan();
+  else if (t === 'league') { drawLeague(); if (dirty.rank) await drawRank(); }
+  else if (t === 'netfunnel' && dirty.netfunnel) await drawNetFunnel();
   else if (t === 'split' && dirty.split) await drawSplit();
   else if (t === 'summary' && dirty.forest) { /* warm the most-used plot quietly */ drawForest(true); }
 }
@@ -1946,15 +2069,39 @@ async function drawForest(quiet = false) {
   dirty.forest = false;
   const host = $('forest-host');
   if (!quiet) host.closest('.plate').classList.add('stale');
-  const call = isNet() ? netForestCode(drawn()) : forestCode(drawn());
-  const gg = !isNet() && st.plot.layout === 'ggplot';   // drawn by ggplot2, which gives its own size
+  const call = isNet() ? netForestCode(drawn()) : isDta() ? dtaForestCode(drawn()) : forestCode(drawn());
+  const gg = !isNet() && !isDta() && st.plot.layout === 'ggplot';   // drawn by ggplot2, which gives its own size
   const r = await (gg ? panelSVG(call) : forestSVG(call));
   host.closest('.plate').classList.remove('stale');
   if (!lastFit) return;   // the result went away while R was drawing
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the forest plot: {error}', { error: r.error })); $('forest-meta').textContent = ''; plots.forest = null; return; }
   plots.forest = { svg: mountSVG(host, r.value, r.size, t('Forest plot')), size: r.size, call: r.call || call };
-  $('forest-meta').textContent = t(gg ? '{w} × {h} in, drawn with ggplot2' : isNet() && netColour(st.plot) ? '{w} × {h} in' : '{w} × {h} in, sized by meta', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) });
+  $('forest-meta').textContent = t(gg ? '{w} × {h} in, drawn with ggplot2' : isDta() || (isNet() && (netColour(st.plot) || st.plot.layout === 'ggplot')) ? '{w} × {h} in' : '{w} × {h} in, sized by meta', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) });
+  $('forest-text').innerHTML = lastFit.dta ? articleBox(dtaForestText(lastFit, dtaKit())) : '';
 }
+async function drawRoc() {
+  dirty.roc = false;
+  const host = $('roc-host'), call = dtaRocCode(drawn()); host.closest('.plate').classList.add('stale');
+  const r = await forestSVG(call);
+  host.closest('.plate').classList.remove('stale');
+  if (!lastFit?.dta) return;
+  if (!r.ok) { plotPlaceholder(host, t('R could not draw the plot: {error}', { error: r.error })); $('roc-meta').textContent = ''; plots.roc = null; return; }
+  plots.roc = { svg: mountSVG(host, r.value, r.size, t('ROC plot')), size: r.size, call };
+  $('roc-meta').textContent = t('{w} × {h} in', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) }); $('roc-read').textContent = rocText(lastFit, dtaKit());
+  $('roc-text').innerHTML = articleBox(dtaRocArticle(lastFit, dtaKit()));
+}
+// Deeks' funnel plot and the nomogram: one plot with a line above it and a text to copy under it. none: why there is no plot.
+async function drawDtaPlot(id, call, name, read, text, none) {
+  dirty[id] = false; const f = lastFit, host = $(`${id}-host`);
+  $(`${id}-read`).innerHTML = none || read(f, dtaKit()); $(`${id}-text`).innerHTML = none ? '' : articleBox(text(f, dtaKit()));
+  if (none) { plotPlaceholder(host, none); plots[id] = null; return; }
+  host.closest('.plate').classList.add('stale'); const r = await forestSVG(call); if (lastFit !== f) return;
+  host.closest('.plate').classList.remove('stale');
+  if (!r.ok) { plotPlaceholder(host, t('R could not draw the plot: {error}', { error: r.error })); plots[id] = null; return; }
+  plots[id] = { svg: mountSVG(host, r.value, r.size, name), size: r.size, call };
+}
+const drawDeeks = () => drawDtaPlot('deeks', dtaDeeksCode(drawn()), t('Funnel plot'), deeksRead, dtaDeeksText, lastFit.deeks.k ? '' : t('No study has people both with and without the condition, so there is nothing to draw.'));
+const drawFagan = () => drawDtaPlot('fagan', dtaFaganCode(drawn()), t('Nomogram'), faganRead, dtaFaganText, lastFit.lr_pos.est != null ? '' : t('The likelihood ratios could not be worked out, so there is no nomogram. The Summary tab says why.'));
 // ---- network plots and tables
 async function drawNetgraph() {
   dirty.netgraph = false;
@@ -1965,7 +2112,7 @@ async function drawNetgraph() {
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the network graph: {error}', { error: r.error })); plots.netgraph = null; return; }
   plots.netgraph = { svg: mountSVG(host, r.value, r.size, t('Network graph')), size: r.size, call };
   $('netgraph-read').innerHTML = (netColour(st.plot) ? t('Each circle is a treatment; each solid line joins two treatments compared head-to-head, and is thicker the more studies compare them. Lines to {ref}, the reference, have the colour of the other treatment; the rest are grey.', { ref: ltr(esc(f.reference)) }) +
-    ' ' + t(st.plot.net_dashes ? 'A dashed line joins two treatments that are compared only indirectly, through the rest of the network.' : 'Treatments with no line between them are compared only indirectly, through the rest of the network.') : t('Each point is a treatment; each line joins two treatments compared head-to-head, and is thicker the more studies compare them. The numbers on the lines are those study counts. Treatments with no line between them are compared only indirectly, through the rest of the network.')) +
+    ' ' + t(st.plot.net_dashes ? 'A dashed line joins two treatments that are compared only indirectly, through the rest of the network.' : 'Treatments with no line between them are compared only indirectly, through the rest of the network.') : t('Each point is a treatment; each line joins two treatments compared head-to-head, and is thicker the more studies compare them. The numbers on the lines are those study counts. Treatments with no line between them are compared only indirectly, through the rest of the network.').replace(st.plot.net_k ? '' : t('The numbers on the lines are those study counts.') + ' ', '')) +
     ' ' + t(f.d > 1 ? 'The network has {k} studies, {m} pairwise comparisons and {d} different designs.' : 'The network has {k} studies and {m} pairwise comparisons.', { k: f.k, m: f.m, d: f.d });
 }
 function drawLeague() {
@@ -1998,24 +2145,59 @@ async function drawSplit() {
   if (!r.ok) { plotPlaceholder($('split-host'), t('R could not draw the plot: {error}', { error: r.error })); plots.split = null; return; }
   plots.split = { svg: mountSVG($('split-host'), r.value, r.size, t('Direct and indirect estimates')), size: r.size, call };
 }
-const BIAS_TEST = { Egger: 'Egger’s test', Harbord: 'Harbord’s test', Pustejovsky: 'Pustejovsky’s test' };
+async function drawRank() {
+  dirty.rank = false;
+  const host = $('rank-host'), call = netRankCode(drawn(), lastFit.rows), r = await plotSVG(call, 7, rankHeight(lastFit.rows));
+  if (!lastFit?.net) return;
+  if (!r.ok) { plotPlaceholder(host, t('R could not draw the plot: {error}', { error: r.error })); plots.rank = null; return; }
+  plots.rank = { svg: mountSVG(host, r.value, r.size, t('Ranking')), size: r.size, call };
+}
+// The funnel plot of a network. It needs an order of the treatments, because small studies are expected to favour the newer of two.
+function renderOrder() {
+  const T = netOrder(lastFit.rows, drawn()), b = (i, d, l) => `<button type="button" class="btn sm" data-order="${i}" data-by="${d}" aria-label="${esc(t(l, { name: T[i] }))}"${T[i + d] === undefined ? ' disabled' : ''}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d < 0 ? 'M3.5 10L8 5.5 12.5 10' : 'M3.5 6L8 10.5 12.5 6'}"/></svg></button>`;
+  $('netfunnel-order').innerHTML = T.map((x, i) => `<li><span>${ltr(esc(x))}</span>${b(i, -1, 'Move {name} up')}${b(i, 1, 'Move {name} down')}</li>`).join('');
+}
+$('netfunnel-order').addEventListener('click', e => {
+  const b = e.target.closest('[data-order]'); if (!b || !lastFit?.net) return;
+  const T = netOrder(lastFit.rows, drawn()), i = +b.dataset.order, d = +b.dataset.by; [T[i], T[i + d]] = [T[i + d], T[i]]; cur().order = T;
+  persist(); renderCode(); renderOrder();
+  const again = $('netfunnel-order').querySelector(`[data-order="${i + d}"][data-by="${d}"]`); (again?.disabled ? again.parentElement.querySelector('button:not(:disabled)') : again)?.focus();
+  dirty.netfunnel = true; drawNetFunnel();
+});
+let funnelRun = 0;
+async function drawNetFunnel() {
+  dirty.netfunnel = false; renderOrder();
+  const f = lastFit, id = ++funnelRun, host = $('netfunnel-host'), order = netOrder(f.rows, drawn()), call = netFunnelCode(drawn(), f.rows); host.closest('.plate').classList.add('stale');
+  const [r, eg] = [await plotSVG(call, 7, netFunnelHeight(drawn(), f.rows)), await runR(`pooled_net_bias(nm, c(${order.map(x => JSON.stringify(x)).join(', ')}))`)];
+  if (id !== funnelRun || lastFit !== f) return;   // a newer order or result is on its way
+  host.closest('.plate').classList.remove('stale');
+  if (!r.ok) { plotPlaceholder(host, t('R could not draw the funnel plot: {error}', { error: r.error })); plots.netfunnel = null; }
+  else plots.netfunnel = { svg: mountSVG(host, r.value, r.size, t('Funnel plot')), size: r.size, call };
+  const E = eg.ok ? eg.value : { error: eg.error };
+  $('netfunnel-egger').innerHTML = `<h3 class="h3">${esc(t('Egger’s test'))}</h3><p class="readout">${E.error ? esc(E.error) : !E.ran ? t('This test needs at least 10 studies, and the network has {k}.', { k: E.k }) :
+    t(E.p < 0.1 ? 'The plot looks uneven: {stats}. Small and large studies may give different results.' : 'No clear sign that small and large studies give different results: {stats}.', { stats: ltr(`t = ${fmt(E.stat, 2)}, df = ${E.df}, ${pText(E.p)}`) }) + (E.alone ? ' ' + t(E.alone === 1 ? 'One pair of treatments was compared in one study only. That study always lies on the middle line and says nothing here.' : '{n} pairs of treatments were compared in one study only. Those studies always lie on the middle line and say nothing here.', { n: E.alone }) : '')}</p>`;
+  $('netfunnel-text').innerHTML = E.error ? '' : articleBox(netBiasText(E, wordsFor(f)));
+}
+const BIAS_TEST = { Egger: 'Egger’s test', Harbord: 'Harbord’s test', Peters: 'Peters’ test', Pustejovsky: 'Pustejovsky’s test' };
 async function drawFunnel() {
   dirty.funnel = false;
   const host = $('funnel-host');
-  const call = funnelCode(drawn()), sm = lastFit.sm, test = biasMethod(st.scn, sm);
+  const call = funnelCode(drawn()), sm = lastFit.sm, test = biasMethod(st.scn, sm, cur().bias);
   const [r, eg] = [await plotSVG(call, 7, 5.6), test ? await runR(`pooled_bias(m, "${test}")`) : null];
   if (!lastFit) return;
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the funnel plot: {error}', { error: r.error })); plots.funnel = null; }
   else plots.funnel = { svg: mountSVG(host, r.value, r.size, t('Funnel plot')), size: r.size, call };
   $('funnel-text').innerHTML = '';
-  if (!test) { $('egger').innerHTML = `<h3 class="h3">${esc(t('Egger’s test'))}</h3><p class="readout">${t(sm === 'COR' ? 'Pooled does not run a funnel plot test on untransformed correlations, because the standard error of a correlation depends on the correlation itself. Choose Fisher’s z as the effect measure to run it.' : 'Pooled does not run a funnel plot test on odds ratios taken from papers. Egger’s test can show asymmetry that is not real for odds ratios, and the tests made for them need the number of events in each group.')}</p>`; return; }
+  if (!test) { $('egger').innerHTML = `<h3 class="h3">${esc(t('Egger’s test'))}</h3><p class="readout">${t(sm === 'SMD' ? 'Pooled does not run a funnel plot test on standardised mean differences taken from papers. Egger’s test can show asymmetry that is not real for them, and the test made for them needs the number of people in each group.' : sm === 'COR' ? 'Pooled does not run a funnel plot test on untransformed correlations, because the standard error of a correlation depends on the correlation itself. Choose Fisher’s z as the effect measure to run it.' : 'Pooled does not run a funnel plot test on odds ratios taken from papers. Egger’s test can show asymmetry that is not real for odds ratios, and the tests made for them need the number of events in each group.')}</p>`; return; }
   const E = eg.ok ? eg.value : { error: eg.error }, name = t(BIAS_TEST[test]);
-  const why = { Harbord: 'For odds ratios Pooled uses this test, because Egger’s test can show asymmetry that is not real.', Pustejovsky: 'For standardised mean differences Pooled uses this test, because Egger’s test can show asymmetry that is not real.' }[test];
+  const other = { Harbord: 'Peters', Peters: 'Harbord' }[test];   // the two for odds ratios; to be chosen before the result is known
+  const why = { Harbord: 'For odds ratios Pooled uses this test, because Egger’s test can show asymmetry that is not real.', Peters: 'This test compares the odds ratios with the size of the studies. Like Harbord’s, it is made for odds ratios.', Pustejovsky: 'For standardised mean differences Pooled uses this test, because Egger’s test can show asymmetry that is not real.' }[test];
   $('funnel-text').innerHTML = E.error ? '' : articleBox(biasText(E, name, wordsFor(lastFit)));
   $('egger').innerHTML = `<h3 class="h3">${esc(name)}</h3><p class="readout">${E.error ? esc(t('R could not run the funnel plot test: {error}', { error: E.error })) : E.ran
     ? `${t('<b>{test}:</b> bias {bias} (SE {se}), {stats}.', { test: name, bias: fmt(E.bias), se: fmt(E.se_bias), stats: `t = ${fmt(E.stat)}, df = ${E.df}, ${pExact(E.p)}` })} ${t(E.p < 0.1 ? 'The funnel plot looks asymmetric; consider small-study effects and publication bias in your discussion.' : 'No clear evidence of funnel plot asymmetry.')}${why ? ' ' + t(why) : ''}`
-    : t('{test} is not run with {k} studies. The Cochrane Handbook advises at least 10, because with fewer the test cannot tell chance from real asymmetry.', { test: name, k: E.k })}</p>`;
+    : t('{test} is not run with {k} studies. The Cochrane Handbook advises at least 10, because with fewer the test cannot tell chance from real asymmetry.', { test: name, k: E.k })}</p>${other ? `<label class="f" style="max-width:260px"><span>${esc(t('Funnel plot test'))}</span><select id="s-bias">${['Harbord', 'Peters'].map(k => `<option value="${k}"${k === test ? ' selected' : ''}>${esc(t(BIAS_TEST[k]))}</option>`).join('')}</select></label><p class="hint">${esc(t('Choose the test before you see its result, and report only that one.'))}</p>` : ''}`;
 }
+$('egger').addEventListener('change', async e => { if (e.target.id !== 's-bias') return; cur().bias = e.target.value; persist(); renderCode(); await drawFunnel(); $('s-bias')?.focus(); });
 async function drawLoo() {
   dirty.loo = false;
   const r = await runR(`${looCode(drawn())}\nm.inf <<- m.inf\npooled_loo(m.inf, m)`);
@@ -2072,7 +2254,7 @@ const hint = s => `<p class="hint" style="margin:0">${t(s)}</p>`;
 const AXIS_NOTE = { ratio: 'A ratio is always above 0, so axis values of 0 or less are not used.', proportion: 'A proportion lies between 0 and 1, so axis values outside that are not used.', correlation: 'A correlation lies between -1 and 1, so axis values outside that are not used.', rate: 'A rate is never below 0, so axis values below 0 are not used.', order: 'Axis from must be smaller than Axis to, so R chooses the axis itself.' };
 const axisNote = pre => { const u = axisOf(st.plot, cur().sm, pre).unused; return u ? t(AXIS_NOTE[u]) : ''; };
 const axisHint = pre => `<p class="hint" id="${pre}axis-note" style="margin:0"${axisNote(pre) ? '' : ' hidden'}>${axisNote(pre)}</p>`;
-function refreshAxisNotes() { for (const pre of ['', 'loo_', 'cum_']) { const e = $(`${pre}axis-note`); if (e) { e.textContent = axisNote(pre); e.hidden = !e.textContent; } } }
+function refreshAxisNotes() { for (const pre of ['', 'loo_', 'cum_', 'net_']) { const e = $(`${pre}axis-note`); if (e) { e.textContent = axisNote(pre); e.hidden = !e.textContent; } } }
 const groupHTML = (g, i, body, reset = true) => `<details${i < 2 ? ' open' : ''} data-g="${g.id}"><summary>${t(g.title)}</summary><div class="grp">${body}${reset ? `<button type="button" class="reset" data-reset="${g.id}">${t('Reset {group}', { group: lower(t(g.title)) })}</button>` : ''}</div></details>`;
 const LOO_COLOURS = [['loo_col_bg', 'Marker fill'], ['loo_col_border', 'Marker border'], ['loo_col', 'Confidence interval lines'], ['loo_col_diamond', 'Overall diamond'], ['loo_col_diamond_lines', 'Diamond border'], ['loo_col_predict', 'Prediction interval']];
 const LOO_GROUPS = [
@@ -2090,7 +2272,7 @@ const MORE_GROUPS = {
   cum: CUM_GROUPS,
   tf: [
     { id: 'tf-points', title: 'Points', keys: ['tf_col', 'tf_col_fill', 'tf_pch', 'tf_cex', 'tf_studlab'] },
-    { id: 'tf-plot', title: 'Background and text', keys: ['tf_contour', 'tf_text'] },
+    { id: 'tf-plot', title: 'Background and text', keys: ['tf_contour', 'tf_legend', 'tf_text'] },
   ],
   reg: [
     { id: 'bub-points', title: 'Bubbles', keys: ['bub_col', 'bub_max', 'bub_studlab', 'bub_pos', 'bub_labsize'] },
@@ -2098,7 +2280,7 @@ const MORE_GROUPS = {
     { id: 'bub-axis', title: 'Axis', keys: ['bub_ylab', 'bub_xlim_lo', 'bub_xlim_hi', 'bub_ylim_lo', 'bub_ylim_hi', 'bub_text'] },
   ],
   tsa: [
-    { id: 'tsa-colours', title: 'Colours', keys: ['tsa_col_z', 'tsa_col_bound', 'tsa_col_naive'] },
+    { id: 'tsa-colours', title: 'Colours', keys: ['tsa_col_z', 'tsa_col_bound', 'tsa_col_fut', 'tsa_col_naive'] },
     { id: 'tsa-text', title: 'Lines and text', keys: ['tsa_lwd', 'tsa_text', 'tsa_head', 'tsa_note'] },
   ],
   bau: [
@@ -2145,11 +2327,11 @@ function moreCustom(kind) {
   const two = (k, l) => `<div class="two">${txt(k + '_lo', l[0], 'auto')}${txt(k + '_hi', l[1], 'auto')}</div>`;
   const body = {
     'tf-points': col('tf_col', 'Point colour') + col('tf_col_fill', 'Colour of the added studies') + sel('tf_pch', 'Point shape', SHAPES) + rng('tf_cex', 'Point size', 0.5, 3, 0.1) + chk('tf_studlab', 'Label studies'),
-    'tf-plot': chk('tf_contour', 'Contour-enhanced (90, 95, 99%)') + rng('tf_text', 'Size of the axis text', 0.6, 2, 0.1, '×'),
+    'tf-plot': chk('tf_contour', 'Contour-enhanced (90, 95, 99%)') + chk('tf_legend', 'Explain the shades (p values)') + rng('tf_text', 'Size of the axis text', 0.6, 2, 0.1, '×'),
     'bub-points': col('bub_col', 'Bubble colour') + rng('bub_max', 'Largest bubble', 2, 12, 0.5) + chk('bub_studlab', 'Label studies') + sel('bub_pos', 'Place of the labels', [[2, 'Left'], [3, 'Above'], [4, 'Right'], [1, 'Below']]) + rng('bub_labsize', 'Size of the labels', 0.4, 1.5, 0.1, '×'),
     'bub-lines': chk('bub_regline', 'Regression line') + col('bub_col_line', 'Colour of the regression line') + rng('bub_lwd', 'Line width', 0.5, 5, 0.5) + chk('bub_ref', 'No-effect line'),
     'bub-axis': txt('bub_ylab', 'Label of the vertical axis', smName(m.sm)) + two('bub_xlim', ['Horizontal axis from', 'Horizontal axis to']) + two('bub_ylim', ['Vertical axis from', 'Vertical axis to']) + rng('bub_text', 'Size of the axis text', 0.6, 2, 0.1, '×'),
-    'tsa-colours': col('tsa_col_z', 'Z-curve') + col('tsa_col_bound', 'Monitoring boundaries') + col('tsa_col_naive', 'Conventional limits'),
+    'tsa-colours': col('tsa_col_z', 'Z-curve') + col('tsa_col_bound', 'Monitoring boundaries') + (tsaOf(cur()).futility === 'none' ? '' : col('tsa_col_fut', 'Futility boundaries')) + col('tsa_col_naive', 'Conventional limits'),
     'tsa-text': rng('tsa_lwd', 'Width of the Z-curve', 0.25, 2, 0.25) + rng('tsa_text', 'Text size', 0.6, 1.6, 0.1, '×') + chk('tsa_head', 'Result above the plot') + chk('tsa_note', 'Settings below the plot'),
     'bau-points': col('bau_col', 'Point colour') + sel('bau_pch', 'Point shape', SHAPES) + rng('bau_cex', 'Point size', 0.5, 3, 0.1) + sel('bau_names', 'Label studies', [['most', 'Only those that stand out'], ['all', 'All studies'], ['none', 'No studies']]) + rng('bau_labsize', 'Size of the labels', 0.4, 1.5, 0.1, '×'),
     'bau-plot': chk('bau_grid', 'Grid lines') + rng('bau_text', 'Size of the axis text', 0.6, 2, 0.1, '×'),
@@ -2166,10 +2348,11 @@ function dataHTML() {
   return part('Columns', columns) + part('Lines under the plot', lines);
 }
 function renderDataChoices() { const e = $('data-choices'); if (e && !isNet()) e.innerHTML = dataHTML(); }
+const FONT_SEL = () => sel('font', 'Font', [['sans', 'Sans serif (Helvetica)'], ['serif', 'Serif (Times)'], ['mono', 'Monospace (Courier)']]);
 function renderCustom() {
   const p = st.plot, gg = p.layout === 'ggplot';   // ggplot2 has no use for a few of the forest() settings
-  const body = {
-    theme: `<div class="themes">${Object.entries(THEMES).map(([k, th]) => `<button type="button" data-theme-k="${k}"><i style="background:${th.plot?.col_diamond || '#808080'}${th.plot?.col_paper ? `;box-shadow:0 0 0 3px ${th.plot.col_paper},0 0 0 4px var(--mute);margin-inline:5px 4px` : ''}"></i>${esc(t(th.name))}</button>`).join('')}</div>
+  const look = isNet() && (netColour(p) ? 'colour' : Object.keys(THEMES).find(k => Object.entries(applyTheme(p, k)).every(([x, v]) => p[x] === v))), body = {
+    theme: `<div class="themes">${isNet() ? `<button type="button" data-net-look aria-pressed="${look === 'colour'}"><i style="background:linear-gradient(90deg,#1d4ed8 34%,#d97706 34% 67%,#059669 67%)"></i>${esc(t('Colourful'))}</button>` : ''}${Object.entries(THEMES).map(([k, th]) => `<button type="button" data-theme-k="${k}"${isNet() ? ` aria-pressed="${look === k}"` : ''}><i style="background:${th.plot?.col_diamond || '#808080'}${th.plot?.col_paper ? `;box-shadow:0 0 0 3px ${th.plot.col_paper},0 0 0 4px var(--mute);margin-inline:5px 4px` : ''}"></i>${esc(t(th.name))}</button>`).join('')}</div>
       <div class="two"><button class="btn sm" type="button" id="b-theme-save">${t('Save theme')}</button><label class="btn sm file">${t('Load theme')}<input type="file" id="f-theme" accept=".json,application/json"></label></div>
       ${hint('A saved theme keeps every plot in your paper looking the same.')}`,
     data: `<div id="data-choices" class="grp" style="padding:0">${dataHTML()}</div>`,
@@ -2177,7 +2360,7 @@ function renderCustom() {
       sel('sort', 'Study order', [['entered', 'As entered'], ['effect', 'By effect size'], ['weight', 'By weight'], ['se', 'By standard error'], ['name', 'By study name']]) +
       chk('show_weights', 'Size squares by weight'),
     text: `<label class="f"><span>${t(gg ? 'Axis label' : 'Summary label (column heading)')}</span><input type="text" id="p-smlab" value="${esc(cur().labels.smlab || '')}" placeholder="${esc(smName(cur().sm))}" autocomplete="off"></label>` +
-      sel('font', 'Font', [['sans', 'Sans serif (Helvetica)'], ['serif', 'Serif (Times)'], ['mono', 'Monospace (Courier)']]) +
+      FONT_SEL() +
       rng('fontsize', 'Text size', 7, 20, 0.5, ' pt') + (gg ? '' : rng('fs_heading', 'Heading size', 7, 20, 0.5, ' pt')),
     colours: COLOR_KEYS.filter(([k]) => !(gg && /_lines$/.test(k))).map(([k, l]) => `<label class="col"><span>${t(l)}</span><input type="color" id="p-${k}" data-k="${k}" value="${esc(p[k])}"></label>`).join(''),
     shapes: rng('squaresize', 'Square size', 0.3, 1.5, 0.01) + rng('lwd', 'Line width', 0.5, 3, 0.25) + rng('spacing', 'Row spacing', 0.8, 2, 0.05) + rng('plotwidth', 'Plot width', 4, 16, 0.5, ' cm') + (gg ? chk('plain', 'Plain style: thin lines, names not bold') : rng('colgap', 'Column gap', 0.1, 2, 0.1, ' cm')),
@@ -2185,25 +2368,60 @@ function renderCustom() {
     numbers: `<div class="two">${sel('digits', 'Decimals', [0, 1, 2, 3, 4].map(n => [n, String(n)]))}${sel('digits_pval', 'p value decimals', [1, 2, 3, 4, 5].map(n => [n, String(n)]))}</div>`,
     advanced: `<label class="f"><span>${t('Extra forest() arguments')}</span><textarea id="p-extra" data-k="extra" rows="3" dir="ltr" placeholder='e.g. leftcols = c("studlab", "effect", "ci")'>${esc(p.extra)}</textarea></label>${hint('Added to the forest() call as written; see the meta documentation for all 283 arguments.')}`,
   };
-  $('custom').innerHTML = GROUPS.filter(g => !(gg && g.id === 'advanced')).map((g, i) => groupHTML(g, i, body[g.id], g.keys.length > 0)).join('');
-  $('funnel-custom').innerHTML = `<details open><summary>${t('Funnel plot')}</summary><div class="grp">${chk('funnel_contour', 'Contour-enhanced (90, 95, 99%)')}${chk('funnel_studlab', 'Label studies')}<label class="col"><span>${t('Point colour')}</span><input type="color" id="p-funnel_col" data-k="funnel_col" value="${esc(p.funnel_col)}"></label>${sel('funnel_pch', 'Point shape', SHAPES)}${rng('funnel_cex', 'Point size', 0.5, 3, 0.1)}<button type="button" class="reset" data-reset="funnel">${t('Reset funnel plot')}</button></div></details>`;
-  renderLooCustom(); renderNetLook(); more.panel();
+  const kit = { chk, sel, rng, col, txt, hint }, panel = list => list.map((g, i) => groupHTML(g, i, dtaBody[g.id], g.keys.length > 0)).join(''), dtaBody = isDta() ? dtaCustom(kit, body.theme, st.tab) : {};
+  $('roc-custom').innerHTML = isDta() ? panel(ROC_GROUPS) : '';
+  $('custom').innerHTML = isNet() ? netCustom(body) : isDta() ? panel(dtaGroups(st.tab)) : GROUPS.filter(g => !(gg && g.id === 'advanced')).map((g, i) => groupHTML(g, i, body[g.id], g.keys.length > 0)).join('');
+  $('funnel-custom').innerHTML = `<details open><summary>${t('Funnel plot')}</summary><div class="grp">${chk('funnel_contour', 'Contour-enhanced (90, 95, 99%)')}${chk('funnel_legend', 'Explain the shades (p values)')}${chk('funnel_studlab', 'Label studies')}<label class="col"><span>${t('Point colour')}</span><input type="color" id="p-funnel_col" data-k="funnel_col" value="${esc(p.funnel_col)}"></label>${sel('funnel_pch', 'Point shape', SHAPES)}${rng('funnel_cex', 'Point size', 0.5, 3, 0.1)}<button type="button" class="reset" data-reset="funnel">${t('Reset funnel plot')}</button></div></details>`;
+  renderLooCustom(); more.panel();
 }
-// The network plots have two looks, chosen above any of them; what the graph shows is chosen above the graph.
-const NET_LOOKS = [['meta', 'Plain', '#8c1c24'], ['colour', 'Colourful', 'linear-gradient(90deg,#1d4ed8 34%,#d97706 34% 67%,#059669 67%)']];
-function renderNetLook() {
-  const looks = `<div class="themes" role="group" aria-label="${esc(t('Theme'))}"><span>${esc(t('Theme'))}</span>${NET_LOOKS.map(([k, l, c]) => `<button type="button" data-net-look="${k}" aria-pressed="${netColour(st.plot) === (k === 'colour')}"><i style="background:${c}"></i>${esc(t(l))}</button>`).join('')}</div>`;
-  for (const k of ['netgraph', 'forest', 'split']) $(`${k}-look`).innerHTML = looks + (k === 'netgraph' ? chk('net_n', 'People in each treatment (n)') + (netColour(st.plot) ? chk('net_dashes', 'Dashed lines for indirect comparisons') : '') : '');
+// The network plots share one panel, which moves to the plot on screen. Themes, fonts, sizes and colours are those of the ordinary
+// forest plot, so one theme fits every plot of a paper; Colourful, a colour for each treatment, is for networks alone.
+const NET_COLOURS = [['net_col_node', 'Treatments'], ['net_col_line', 'Lines'], ...COLOR_KEYS.slice(0, 3)];
+const NET_GROUPS = [
+  { id: 'net-show', title: 'What the plot shows', keys: ['net_n', 'net_k', 'net_dashes'] },
+  { id: 'net-sizes', title: 'Text and sizes', keys: ['font', 'net_text', 'net_point', 'net_line'] },
+  { id: 'net-colours', title: 'Colours', keys: NET_COLOURS.map(c => c[0]) },
+  { id: 'net-rows', title: 'Order and columns', keys: ['net_sort', 'net_col_k', 'net_pscore'] },
+  { id: 'net-layout', title: 'Layout', keys: [] },
+  { id: 'net-fun', title: 'Points and names', keys: ['font', 'net_fun_cex', 'net_fun_legend'] },
+  { id: 'net-axis', title: 'Axis', keys: ['net_xlim_lo', 'net_xlim_hi', 'net_at'] },
+];
+function netCustom(body) {
+  const p = st.plot, colour = netColour(p), modern = colour || p.layout === 'ggplot', own = k => (k === 'plotwidth' && Math.abs(p.plotwidth - AUTO.plotwidth(p)) < 0.006 && modern ? netWidth(p) : p[k]);
+  const width = rng('plotwidth', 'Plot width', 4, 24, 0.1, ' cm').replaceAll(`${p.plotwidth}`, () => own('plotwidth'));
+  const colours = COLOR_KEYS.filter(([k]) => !(k === 'col_predict' || (modern && /_lines$/.test(k)) || (colour && !NET_COLOURS.some(c => c[0] === k)) || (st.tab !== 'split' && /diamond/.test(k)))).map(([k, l]) => col(k, l === 'Study squares' ? 'Squares' : l)).join('');
+  const parts = {
+    theme: body.theme,
+    'net-fun': FONT_SEL() + rng('net_fun_cex', 'Point size', 0.5, 3, 0.1, '×') + chk('net_fun_legend', 'Names of the comparisons'),
+    'net-show': (st.scn === 'netgen' ? '' : chk('net_n', 'People in each treatment (n)')) + chk('net_k', 'Number of studies on each line') + (colour ? chk('net_dashes', 'Dashed lines for indirect comparisons') : ''),
+    'net-sizes': FONT_SEL() + rng('net_text', 'Text size', 0.6, 1.6, 0.1, '×') + rng('net_point', 'Circle size', 0.4, 2, 0.1, '×') + rng('net_line', 'Line width', 0.4, 2, 0.1, '×'),
+    'net-colours': NET_COLOURS.slice(colour ? 2 : 0).map(([k, l]) => col(k, l)).join('') + (colour ? hint('Each treatment has a colour of its own.') : ''),
+    'net-rows': sel('net_sort', 'Order of the treatments', [['best', 'Best P-score first'], ['effect', 'By effect size'], ['name', 'By name']]) + chk('net_col_k', 'Studies that compared it with the reference directly') + chk('net_pscore', 'P-score'),
+    'net-layout': sel('layout', 'Layout', [['meta', 'netmeta default'], ['RevMan5', 'RevMan 5'], ['JAMA', 'JAMA'], ['ggplot', 'Modern']]),
+    text: (st.tab === 'forest' && !(p.layout === 'JAMA' && !colour) ? `<label class="f"><span>${t('Heading over the plot')}</span><input type="text" id="p-smlab" value="${esc(cur().labels.smlab || '')}" autocomplete="off"></label>` : '') + FONT_SEL() + rng('fontsize', 'Text size', 7, 20, 0.5, ' pt') + (modern ? '' : rng('fs_heading', 'Heading size', 7, 20, 0.5, ' pt')),
+    colours: colours + (colour ? hint(st.tab === 'split' ? 'Direct, indirect and network estimates each have a colour of their own.' : 'Each treatment has a colour of its own.') : ''),
+    shapes: rng('squaresize', 'Square size', 0.3, 1.5, 0.01) + rng('lwd', 'Line width', 0.5, 3, 0.25) + rng('spacing', 'Row spacing', 0.8, 2, 0.05) + width + (modern ? '' : rng('colgap', 'Column gap', 0.1, 2, 0.1, ' cm')),
+    'net-axis': `<div class="two">${txt('net_xlim_lo', 'Axis from', 'auto')}${txt('net_xlim_hi', 'Axis to', 'auto')}</div>` + txt('net_at', 'Tick marks', RATIO.has(cur().sm) ? 'e.g. 0.25, 0.5, 1, 2' : 'e.g. -2, 0, 2') + axisHint('net_'),
+    numbers: sel('digits', 'Decimals', [0, 1, 2, 3, 4].map(n => [n, String(n)])),
+  };
+  const show = { netfunnel: ['theme', 'net-fun'], netgraph: ['theme', 'net-show', 'net-sizes', 'net-colours'], split: ['theme', 'net-layout', 'text', 'colours', 'shapes', 'net-axis', 'numbers'] }[st.tab] || ['theme', 'net-rows', 'net-layout', 'text', 'colours', 'shapes', 'net-axis', 'numbers'];
+  return show.filter(id => !(id === 'net-layout' && colour)).map((id, i) => { const g = [...GROUPS, ...NET_GROUPS].find(x => x.id === id); return groupHTML(g, i, parts[id], g.keys.length > 0); }).join('');
 }
-const replot = debounce(() => { refreshAxisNotes(); markDirty(); renderCode(); persist(); if (st.tab === 'more' && $('more-custom')) { dirty.more = false; more.restyle(); } else renderVisiblePlot(); figure.restyle(); }, 350);
+// The panel stands beside the plot it is about.
+function placeCustom() {
+  const home = $(`p-${(isNet() && ['netgraph', 'split', 'netfunnel'].includes(st.tab)) || (isDta() && ['deeks', 'fagan'].includes(st.tab)) ? st.tab : 'forest'}`).querySelector('.plot-bench');
+  if ($('custom').parentElement !== home) home.append($('custom'));
+  if (isNet() || isDta()) reopen(() => renderCustom());
+}
+const replot = debounce(() => { refreshAxisNotes(); markDirty(); renderCode(); persist(); if (st.tab === 'more' && $('more-custom')) { dirty.more = false; more.restyle(); } else renderVisiblePlot(); figure.restyle(); if (lastFit?.dta) renderDtaSummary(); }, 350);
 // Several outcomes in one figure: a copy of the analysis on screen becomes a panel.
 const figure = initFigure({
   $, t, esc, toast, persist, smName, mountSVG, ensurePackages, panelSVG, saveFile, figure: () => st.figure, plot: () => st.plot,
-  current: () => (isNet() || !lastFit || lastFit.preview ? null : { title: (ran().labels.xlab || '').trim(), scn: st.scn, rows: lastFit.rows, model: ran(), axis: Object.fromEntries(FIG_AXIS.map(k => [k, st.plot[k]])) }),
+  current: () => (isNet() || isDta() || !lastFit || lastFit.preview ? null : { title: (ran().labels.xlab || '').trim(), scn: st.scn, rows: lastFit.rows, model: ran(), axis: Object.fromEntries(FIG_AXIS.map(k => [k, st.plot[k]])) }),
   may: () => Boolean(tourSaved) || allow('figure'), downloadPlot: (...a) => downloadPlot(...a),
 });
 onLang.push(() => figure.relabel());
-const unitOf = k => (/(plotwidth|colgap)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize)$/.test(k) ? '×' : '');
+const unitOf = k => (/(plotwidth|colgap|dta_width|deeks_width)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize|point|line)$/.test(k) ? '×' : '');
 function onPlotInput(e) {
   const t = e.target;
   if (t.id === 'p-smlab') { cur().labels.smlab = t.value; replot(); return; }
@@ -2227,30 +2445,29 @@ function onPlotInput(e) {
   }
   replot();
 }
-['custom', 'funnel-custom', 'loo-custom', 'more', 'netgraph-look', 'forest-look', 'split-look'].forEach(id => {
+['custom', 'funnel-custom', 'loo-custom', 'roc-custom', 'more'].forEach(id => {
   $(id).addEventListener('input', onPlotInput);
   $(id).addEventListener('change', e => { if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') onPlotInput(e); });
   $(id).addEventListener('click', e => {
     const r = e.target.closest('[data-reset]');
     if (r) {
       const g = r.dataset.reset;
-      const keys = g === 'funnel' ? Object.keys(PLOT_DEFAULTS).filter(k => k.startsWith('funnel_')) : [...GROUPS, ...LOO_GROUPS, ...Object.values(MORE_GROUPS).flat()].find(x => x.id === g).keys;
+      const keys = g === 'funnel' ? Object.keys(PLOT_DEFAULTS).filter(k => k.startsWith('funnel_')) : [...GROUPS, ...LOO_GROUPS, ...DTA_GROUPS, ...ROC_GROUPS, ...NET_GROUPS, ...Object.values(MORE_GROUPS).flat()].find(x => x.id === g).keys;
       if (g === 'layout') st.plot = relayout(st.plot, PLOT_DEFAULTS.layout);
       // On a page of another colour these plots go back to the theme, not to black on white; without it, they follow.
-      const page = pageOf(st.plot), look = () => ({ ...Object.fromEntries(Object.entries(LOO_FROM_FOREST).map(([l, f]) => [l, st.plot[f]])), ...moreLook(st.plot) });
-      const start = { ...startOf(st.plot.layout), ...(page && g !== 'funnel' && !GROUPS.some(x => x.id === g) ? look() : {}) };
+      const themed = ['dta-colours', 'net-colours'].includes(g), page = pageOf(st.plot), look = () => ({ ...Object.fromEntries(Object.entries(LOO_FROM_FOREST).map(([l, f]) => [l, st.plot[f]])), ...moreLook(st.plot) });
+      const start = { ...startOf(st.plot.layout), ...(page && g !== 'funnel' && !themed && !GROUPS.some(x => x.id === g) ? look() : {}) };
       keys.forEach(k => { st.plot[k] = start[k]; });
-      if (page && g === 'colours') Object.assign(st.plot, look());
+      if ((page && g === 'colours') || themed) Object.assign(st.plot, look());
       [...keys, ...(g === 'layout' ? ['plotwidth'] : [])].forEach(k => { if (AUTO[k]) st.plot[k] = AUTO[k](st.plot); });
       if (r.dataset.reset === 'text') cur().labels.smlab = '';
       reopen(() => renderCustom()); replot(); return;
     }
-    const nl = e.target.closest('[data-net-look]');
-    if (nl) { st.plot.net_look = nl.dataset.netLook; renderNetLook(); $(id).querySelector(`[data-net-look="${st.plot.net_look}"]`).focus(); replot(); return; }
+    if (e.target.closest('[data-net-look]')) { st.plot.net_look = 'colour'; reopen(() => renderCustom()); $(id).querySelector('[data-net-look]').focus(); replot(); return; }
     const th = e.target.closest('[data-theme-k]');
     if (th) {
-      st.plot = applyTheme(st.plot, th.dataset.themeK);
-      reopen(() => renderCustom()); replot(); toast(t('Theme: {name}', { name: t(THEMES[th.dataset.themeK].name) }));
+      st.plot = applyTheme(st.plot, th.dataset.themeK); if (isNet()) st.plot.net_look = 'meta';
+      reopen(() => renderCustom()); $(id).querySelector(`[data-theme-k="${th.dataset.themeK}"]`)?.focus(); replot(); toast(t('Theme: {name}', { name: t(THEMES[th.dataset.themeK].name) }));
     }
     if (e.target.id === 'b-loo-match') {
       for (const [l, f] of Object.entries(LOO_FROM_FOREST)) st.plot[l] = st.plot[f];
@@ -2279,9 +2496,9 @@ function onPlotInput(e) {
   });
 });
 function reopen(fn) {
-  const open = [...document.querySelectorAll('.custom details[open]')].map(d => d.dataset.g).filter(Boolean);
+  const was = new Map([...document.querySelectorAll('.custom details[data-g]')].map(d => [d.dataset.g, d.open]));
   fn();
-  document.querySelectorAll('.custom details[data-g]').forEach(d => { d.open = open.includes(d.dataset.g); });
+  document.querySelectorAll('.custom details[data-g]').forEach(d => { d.open = was.get(d.dataset.g) ?? d.open; });   // a group that was not there keeps its own start
 }
 function syncCustomToggles() {
   for (const [btn, panel, key] of [['b-custom', 'p-forest', 'customOpen'], ['b-loo-custom', 'p-loo', 'looCustomOpen']]) {
@@ -2296,7 +2513,7 @@ $('b-loo-custom').addEventListener('click', () => { st.looCustomOpen = !st.looCu
 function currentScript() {
   const v = clean.ok ? clean.rows : [];
   const vv = engineVersions();
-  return fullScript(st.scn, v, cfg(), vv && isNet() ? { ...vv, netmeta: lastFit?.net ? lastFit.version : '' } : vv);
+  return fullScript(st.scn, v, cfg(), vv && isDta() ? { ...vv, lme4: lastFit?.dta ? lastFit.version : '' } : vv && isNet() ? { ...vv, netmeta: lastFit?.net ? lastFit.version : '' } : vv);
 }
 function renderCode() { $('code').innerHTML = highlightR(currentScript()); }
 $('b-copy').addEventListener('click', () => copyText(currentScript()));
@@ -2314,6 +2531,8 @@ function renderExport() {
       ${row('Network graph', 'Treatments and the comparisons between them, 7 × 6.2 inches.', plotBtns('netgraph'))}
       ${row('Forest plot', 'Every treatment against the reference, sized by meta; PDF is drawn by R itself.', plotBtns('forest'))}
       ${row('Direct and indirect estimates', 'Forest plot of the node-splitting results.', plotBtns('split'))}
+      ${row('Ranking', 'The P-score of each treatment as a bar chart.', plotBtns('rank'))}
+      ${row('Funnel plot', 'Each comparison around its own average.', plotBtns('netfunnel'))}
     </div>
     <div class="ex-sec"><h3>${t('Numbers and code')}</h3>
       ${row('Results table', 'Each treatment against the reference, P-scores and heterogeneity as CSV.', b('csv', 'CSV'))}
@@ -2327,11 +2546,11 @@ function renderExport() {
     <div class="ex-sec"><h3>${t('Plots')}</h3>
       ${dpiSel}
       ${row('Forest plot', 'At the size R gives it; PDF is drawn by R itself.', plotBtns('forest'))}
-      ${row('Funnel plot', '7 × 5.6 inches.', plotBtns('funnel'))}
-      ${row('Leave-one-out plot', 'Forest plot of the leave-one-out results.', plotBtns('loo'))}
+      ${isDta() ? row('ROC plot', 'The studies, the summary point, the curve and the regions.', plotBtns('roc')) + row('Nomogram', 'From the probability before the test to the one after it.', plotBtns('fagan')) + row('Funnel plot', 'The studies by effective sample size, with the line of Deeks’ test.', plotBtns('deeks')) : `${row('Funnel plot', '7 × 5.6 inches.', plotBtns('funnel'))}
+      ${row('Leave-one-out plot', 'Forest plot of the leave-one-out results.', plotBtns('loo'))}`}
     </div>
     <div class="ex-sec"><h3>${t('Numbers and code')}</h3>
-      ${row('Results table', 'Study estimates, weights, pooled results and heterogeneity as CSV.', b('csv', 'CSV'))}
+      ${row('Results table', isDta() ? 'Each study, the pooled results and the numbers per 1,000 people as CSV.' : 'Study estimates, weights, pooled results and heterogeneity as CSV.', b('csv', 'CSV'))}
       ${row('R script', 'The exact script that produced these results.', b('r', 'R script'))}
       ${row('Plot theme', 'Your plot settings, to load again for the next figure.', b('theme', 'JSON'))}
       ${row('Whole analysis', 'Data, model, labels and plot settings in one file. Import it again here, or send it to a co-author.', b('analysis', 'Download analysis'))}
@@ -2346,18 +2565,18 @@ $('export').addEventListener('click', async e => {
   const [what, fmtx] = btn.dataset.ex.split(':');
   btn.disabled = true;
   try {
-    if (what === 'csv') return saveFile('pooled-results.csv', lastFit.net ? netCSV() : resultsCSV(), 'text/csv');
+    if (what === 'csv') return saveFile('pooled-results.csv', lastFit.net ? netCSV() : lastFit.dta ? dtaCSV(lastFit) : resultsCSV(), 'text/csv');
     if (what === 'league') return saveFile('pooled-league-table.csv', leagueCSV(), 'text/csv');
     if (what === 'r') return saveFile('pooled-analysis.R', currentScript(), 'text/plain', 'pooled-analysis.R.txt');
     if (what === 'theme') return saveFile('pooled-theme.json', JSON.stringify({ pooled_theme: 1, plot: plotDiff(st.plot) }, null, 2), 'application/json');
     if (!mayDownload(fmtx)) return;
     if (dirty[what] || !plots[what]) {
       toast(t('Drawing the plot first…'));
-      const draw = { forest: () => drawForest(true), funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit }[what];
+      const draw = { forest: () => drawForest(true), funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit, rank: drawRank, netfunnel: drawNetFunnel, roc: drawRoc, deeks: drawDeeks, fagan: drawFagan }[what];
       if (draw) await draw();
     }
     const P = plots[what]; if (!P) { toast(t('That plot is not available.')); return; }
-    const name = `pooled-${{ loo: 'leave-one-out', netgraph: 'network-graph', split: 'direct-indirect' }[what] || what}`;
+    const name = `pooled-${{ loo: 'leave-one-out', netgraph: 'network-graph', split: 'direct-indirect', rank: 'ranking', netfunnel: 'funnel', deeks: 'funnel', fagan: 'nomogram' }[what] || what}`;
     await downloadPlot(P, name, fmtx, what === 'loo' ? `${looCode(drawn())}\n${looForestCode(drawn())}` : P.call);
   } finally { btn.disabled = false; }
 });

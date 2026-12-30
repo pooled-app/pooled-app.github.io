@@ -224,6 +224,14 @@ en: An outcome needs a name.
 tr: Sonlanımın bir adı olmalı.
 ar: تحتاج النتيجة إلى اسم.
 
+en: This study is already in your table.
+tr: Bu çalışma tablonuzda zaten var.
+ar: هذه الدراسة موجودة في جدولك.
+
+en: Another file already has this name.
+tr: Bu adda başka bir dosya zaten var.
+ar: يوجد ملف آخر بهذا الاسم.
+
 en: This outcome is already in your table.
 tr: Bu sonlanım tablonuzda zaten var.
 ar: هذه النتيجة موجودة في جدولك.
@@ -273,9 +281,9 @@ tr: Sayılar olduğu gibi kalır. Yalnızca okunma yönleri değişir.
 ar: تبقى الأرقام كما هي، ويتغير فقط الاتجاه الذي تُقرأ به.
 
 # The list on Your data (December 2026)
-en: Press a name to open or close it.
-tr: Açmak veya kapatmak için bir ada basın.
-ar: اضغط على اسم لفتحه أو إغلاقه.
+en: Press a name to open or close it, or its pencil to rename it.
+tr: Açmak veya kapatmak için bir ada, yeniden adlandırmak için yanındaki kaleme basın.
+ar: اضغط على اسم لفتحه أو إغلاقه، أو على القلم بجانبه لإعادة تسميته.
 
 en: Add data
 tr: Veri ekle

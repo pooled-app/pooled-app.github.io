@@ -9,7 +9,7 @@
 let pass = 0; const fails = [];
 const check = (label, got, want, ok = got === want) => { ok ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
 const data = async f => (await (await fetch(`convert/${f}.json`, { cache: 'no-store' })).json()).cases;
-const [median, spread, between, groups, ratio, effects, survival] = await Promise.all(['median', 'spread', 'between', 'groups', 'ratio', 'effects', 'survival'].map(data));
+const [median, spread, between, groups, ratio, effects, survival, designs] = await Promise.all(['median', 'spread', 'between', 'groups', 'ratio', 'effects', 'survival', 'designs'].map(data));
 const { initConvert, readNumber } = await import(`../assets/convert-page.js?t=${Date.now()}`).catch(() => ({}));
 const [tr, ar] = (await Promise.all(['tr', 'ar'].map(l => import(`../assets/i18n/${l}.js?t=${Date.now()}`)))).map(m => m.default);
 
@@ -30,7 +30,7 @@ const near = (label, got, want) => check(label, got, want, got !== null && got !
 const tick = () => new Promise(r => setTimeout(r, 0));
 const step = async (label, fn) => { try { await fn(); } catch (e) { check(label, `crashed: ${e.message}`, 'no crash'); } };
 
-const CARDS = ['iqr', 'range', 'five', 'se', 'ci', 'change', 'corr', 'pct', 'p_sd', 'ci_sd', 'p_smd', 'smd', 'rom', 'g', 'ratio', 'absolute', 'fisher', 'hr', 'combine', 'list', 'events', 'diagnostic'];
+const CARDS = ['iqr', 'range', 'five', 'se', 'ci', 'change', 'corr', 'pct', 'p_sd', 'ci_sd', 'p_smd', 'smd', 'rom', 'g', 'ratio', 'absolute', 'fisher', 'hr', 'cluster', 'crossover', 'combine', 'list', 'events', 'diagnostic'];
 await step('page starts', () => { start(); });
 await step('cards', () => {
   check('every conversion has a card', $$('button[data-card]').map(b => b.dataset.card).join(), CARDS.join());
@@ -62,11 +62,15 @@ const FORM = {
   p_smd: i => ['p_smd', i, ['d', 'se']], list: i => ['list', { values: i.values.join('\n') }, ['n', 'mean', 'sd']],
   percent_events: i => ['events', { pct: i.pct.toFixed(i.decimals), n: i.n }, ['events']],
   ratio_ci: i => ['ratio', { ...i, level: pct(i.level) }, ['te', 'se']],
+  cluster_events: i => ['cluster', { gives: 'events', ...i }, ['de']], cluster_means: i => ['cluster', { gives: 'means', ...i }, ['de']], cluster_se: i => ['cluster', { gives: 'se', ...i }, ['de']],
+  cross_sds: i => ['crossover', { gives: 'sds', ...i }, ['md', 'se']], cross_sd: i => ['crossover', { gives: 'sd', md: i.md, sd_diff: i.sd, n: i.n }, ['md', 'se']], cross_t: i => ['crossover', { gives: 't', ...i }, ['md', 'se']], cross_p: i => ['crossover', { gives: 'p', ...i }, ['md', 'se']],
+  cross_ci: i => ['crossover', { gives: 'ci', ...i, level: pct(i.level), dist: 't' }, ['md', 'se']], cross_ci_z: i => ['crossover', { gives: 'ci', ...i, level: pct(i.level), dist: 'z' }, ['md', 'se']],
   rom: i => ['rom', i, ['te', 'se', 'rom']], fisher: i => ['fisher', { dir: 'z', ...i }, ['z', 'se']], fisher_back: i => ['fisher', { dir: 'r', ...i }, ['r']],
 };
-for (const c of [...spread, ...between, ...groups, ...ratio, ...effects]) if (FORM[c.kind]) await step(c.id, () => {
+for (const c of [...spread, ...between, ...groups, ...ratio, ...effects, ...designs]) if (FORM[c.kind]) await step(c.id, () => {
   const [card, values, outs] = FORM[c.kind](c.in); pick(card); clear(); fill(values);
   for (const k of outs) near(`${c.id}: ${k}`, out(k), c.out[k]);
+  if (/^cluster/.test(c.kind)) check(`${c.id}: in whole people, ready to copy`, ($('[data-act="copy"]').click(), copied.at(-1)), c.kind === 'cluster_se' ? String(Number(c.out.se.toPrecision(6))) : (c.kind === 'cluster_means' ? ['n1', 'n2'] : ['events1', 'n1', 'events2', 'n2']).map(k => Math.round(c.out[k])).join('\t'));
   if (c.kind === 'percent_events') check(`${c.id}: says when it does not fit`, /No whole number/.test(notes()), !c.out.fits);
 });
 for (const c of between.filter(x => x.kind === 'smd')) await step(c.id, () => {
@@ -171,6 +175,8 @@ await step('messages', () => {
   fill({ n: 30, q3: '1,234' }); check('a decimal or a thousand?', /1\.234.*1234/.test(err('q3')), true);
 });
 const BAD = [
+  ['cluster', { gives: 'events', events1: 9, n1: 50, events2: 60, n2: 50, m: 10, icc: 0.02 }, 'events2', /more events than people/], ['cluster', { gives: 'events', events1: 9, n1: 50, events2: 6, n2: 50, m: 10, icc: 2 }, 'icc', /between 0 and 1/], ['cluster', { gives: 'means', n1: 50, n2: 50, m: 0.5, icc: 0.02 }, 'm', /at least one person/], ['cluster', { gives: 'means', n1: 50, n2: 50, m: 101, icc: 0.02 }, 'm', /whole trial/], ['cluster', { gives: 'se', se: 0, m: 10, icc: 0.02 }, 'se', /above 0/],
+  ['crossover', { gives: 'sds', mean1: 2, sd1: 1, mean2: 1, sd2: 1, r: 1, n: 9 }, 'sd1', /SE of 0/], ['crossover', { gives: 'sds', mean1: 2, sd1: 1, mean2: 1, sd2: 1, r: 1.2, n: 9 }, 'r', /between -1 and 1/], ['crossover', { gives: 't', md: 0, t: 2 }, 'md', /no difference/], ['crossover', { gives: 't', md: 1, t: 0 }, 't', /no difference/], ['crossover', { gives: 'p', md: 1, p: 1, n: 9 }, 'p', /no difference/], ['crossover', { gives: 'p', md: 0, p: 0.4, n: 9 }, 'md', /no difference/], ['crossover', { gives: 'ci', lower: 2, upper: 1, n: 9 }, 'upper', /larger than/],
   ['se', { se: -1, n: 9 }, 'se', /negative/], ['ci', { lower: 5, upper: 3, n: 9 }, 'upper', /larger than/], ['change', { gives: 'sd', mean_base: 1, sd_base: 1, mean_final: 1, sd_final: -1, r: 0.5 }, 'sd_final', /negative/], ['change', { gives: 'sd', mean_base: 1, sd_base: 1, mean_final: 1, sd_final: 1, r: 1.5 }, 'r', /between -1 and 1/],
   ['change', { gives: 'iqr', n: 20, q1_base: 1, med_base: 2, q3_base: 3, q1_final: 5, med_final: 4, q3_final: 6, r: 0.5 }, 'med_final', /cannot be smaller/], ['change', { gives: 'ci', n: 20, lower_base: 1, upper_base: 2, lower_final: 5, upper_final: 4, r: 0.5 }, 'upper_final', /larger than/], ['change', { gives: 'se', n: 1, mean_base: 1, se_base: 1, mean_final: 1, se_final: 1, r: 0.5 }, 'n', /whole number/],
   ['corr', { sd_base: 1, sd_final: 1, sd_change: 3 }, 'sd_change', /No correlation/], ['corr', { sd_base: 0, sd_final: 1, sd_change: 1 }, 'sd_base', /above 0/], ['pct', { base: -5, pct: 10 }, 'base', /above 0/], ['pct', { base: 5, pct: 10, pct_lower: 11, pct_upper: 12 }, 'pct', /between the two limits/],
@@ -186,6 +192,18 @@ const BAD = [
 ];
 for (const [card, v, k, re] of BAD) await step(`${card} ${k}`, () => { pick(card); clear(); fill(v); check(`${card}: ${JSON.stringify(v)} is explained at ${k}`, err(k) || `nothing at ${k}; ${$$('[data-err]').filter(e => e.textContent).map(e => e.dataset.err + ': ' + e.textContent)}`, String(re), re.test(err(k))); check(`${card} ${k}: no number is shown`, $$('[data-out]').some(e => e.textContent), false); });
 
+await step('cluster and cross-over trials', () => {
+  pick('cluster'); clear(); fill({ gives: 'events', events1: 63, n1: 295, events2: 84, n2: 330, m: 29.8, icc: 0.02 });
+  check('the Handbook’s cluster trial', ['de', 'e1', 't1', 'e2', 't2'].map(out).join(), '1.576,40,187,53,209'); check('before rounding', /40\.0 of 187\.2 in group 1, and 53\.3 of 209\.4/.test(notes()), true); check('no complaint about rounding', /changes these small numbers/.test(notes()), false);
+  check('other ICCs', $$('[data-icc="0.02"]').map(e => e.textContent).join(), '40/187,53/209'); check('and one that is five times as large', $$('[data-icc="0.1"]').map(e => e.textContent).join(), '16/76,22/85');
+  type('gives', 'means'); check('means keep n and lose the events', [$('[data-k="events1"]'), out('t1'), out('t2')].join(), ',187,209'); check('what stays as it is', /means and SDs stay/.test($('.cv-why-t').textContent), true);
+  type('gives', 'se'); fill({ se: 0.19 }); near('the SE instead', out('se_new'), 0.19 * Math.sqrt(1.576));
+  clear(); fill({ gives: 'events', events1: 1, n1: 30, events2: 4, n2: 30, m: 15, icc: 0.1 }); check('small numbers are flagged', /changes these small numbers/.test(notes()), true); clear();
+  pick('crossover'); clear(); type('gives', 'sds'); check('r starts at 0.5 here too', $('[data-k="r"]').value, '0.5'); fill({ mean1: 7, sd1: 2.38, mean2: 6.5, sd2: 2.21, r: 0.68, n: 10 });
+  check('the Handbook’s cross-over trial', [out('md'), Number(out('se')).toFixed(3)].join(), '0.5,0.583'); check('the SE at other correlations', $$('[data-r]').map(e => Number(e.textContent) > 0).join(), 'true,true,true');
+  $('[data-act="copy"]').click(); check('copies the difference and its SE', copied.at(-1), `${out('md')}\t${out('se')}`); check('r is called an assumption', /r = 0\.68 is an assumption/.test(notes()), true);
+  type('gives', 'sd'); check('a paired analysis has to be one', /each person with themselves/.test(notes()) || !out('se'), true); fill({ md: 0.5, sd_diff: 2, n: 10 }); near('from the SD of the differences', out('se'), 2 / Math.sqrt(10)); check('and says so', /each person with themselves/.test(notes()), true); clear();
+});
 await step('details', async () => {
   pick('list'); clear(); fill({ values: '3, 5; 4\t8 6' }); check('a list takes commas, semicolons, tabs and spaces', [out('n'), out('mean')].join(), '5,5.2');
   fill({ values: '3,5 4,5' }); check('or decimal commas, when spaces separate', [out('n'), out('mean')].join(), '2,4');
@@ -258,7 +276,7 @@ await step('abbreviations in Turkish and Arabic', () => {
   }
 });
 // Every text used so far has a Turkish and an Arabic translation. R's method names and symbols are the same everywhere.
-const SAME = new Set(['HR', 'V', 'O − E', 'n', 'r', 'IQR', 'Q1', 'Q3', 'SMD', 'Cohen’s d', 'Hedges’ g', 'RoM', 'TP', 'FP', 'FN', 'TN', 'NNT']);
+const SAME = new Set(['ICC', 't', 'HR', 'V', 'O − E', 'n', 'r', 'IQR', 'Q1', 'Q3', 'SMD', 'Cohen’s d', 'Hedges’ g', 'RoM', 'TP', 'FP', 'FN', 'TN', 'NNT']);
 for (const [l, d] of [['Turkish', tr], ['Arabic', ar]]) { const none = [...used].filter(s => d[s] == null && !SAME.has(s)); check(`${l} translations`, none, [], !none.length && used.size > 150); }
 
 window.pageResult = { pass, fails };

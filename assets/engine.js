@@ -6,7 +6,7 @@
 // some analyses need, fetched when it is first used. Any other package, or all of them if those files cannot be read,
 // comes from the webR project's own repository.
 import { KEEP_META8 } from './scenarios.js';
-import { ON_PAGE, NAMES_APART, NETWORK } from './ggforest.js';
+import { ON_PAGE, NAMES_APART, NETWORK, DTA } from './ggforest.js';
 import PACKAGES from './r/index.js';
 
 const local = ['localhost', '127.0.0.1'].includes(location.hostname) && !new URLSearchParams(location.search).has('cdn');
@@ -111,6 +111,7 @@ export function startEngine() {
     await webR.evalRVoid(ON_PAGE);
     await webR.evalRVoid(NAMES_APART);
     await webR.evalRVoid(NETWORK);
+    await webR.evalRVoid(DTA);
     await webR.evalRVoid(helpers);
     const v = await webR.evalRString('paste(as.character(packageVersion("meta")), R.version.string, sep = "|")');
     const [meta, R] = v.split('|');

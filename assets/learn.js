@@ -9,13 +9,13 @@ export const TRY = {
   measures: ['continuous', 'summary'], funnel: ['mean', 'funnel'], loo: ['binary', 'loo'],
   correlations: ['cor', 'forest'], rates: ['inc', 'forest'], baujat: ['continuous', 'more', 'bau'], galbraith: ['continuous', 'more', 'gal'], labbe: ['binary', 'more', 'lab'],
   subgroups: ['binary', 'more', 'sub'], metareg: ['mean', 'more', 'reg'], trimfill: ['mean', 'more', 'tf'], cumulative: ['binary', 'more', 'cum'], tsa: ['binary', 'more', 'tsa'],
-  nma: ['netbin', 'netgraph'],
+  nma: ['netbin', 'netgraph'], accuracy: ['dta', 'roc'],
   medians: ['convert', 'iqr'], baseline: ['convert', 'change'], hazard: ['convert', 'hr'], several: ['convert', 'combine'],
   'from-paper': ['page', 'data', 'My Data'], 'from-graph': ['page', 'graph', 'Graph Reader'], 'many-studies': ['convert', 'iqr'], 'survival-at': ['page', 'graph', 'Graph Reader'], 'two-people': ['page', 'compare', 'Extraction Comparison'], 'figure-data': ['binary', 'forest'],
   'risk-numbers': ['page', 'graph', 'Graph Reader'], 'in-articles': ['page', 'compare', 'Extraction Comparison'], wording: ['binary', 'summary'],
 };
 // The tour (tours.js) that shows the tool a note is about.
-const TOUR = { reading: 'forest', models: 'model', funnel: 'funnel', loo: 'loo', correlations: 'cor', rates: 'inc', baujat: 'bau', galbraith: 'gal', labbe: 'lab', subgroups: 'sub', metareg: 'reg', trimfill: 'tf', cumulative: 'cum', tsa: 'tsa', nma: 'network', medians: 'calculator', hazard: 'curves',
+const TOUR = { reading: 'forest', models: 'model', funnel: 'funnel', loo: 'loo', correlations: 'cor', rates: 'inc', baujat: 'bau', galbraith: 'gal', labbe: 'lab', subgroups: 'sub', metareg: 'reg', trimfill: 'tf', cumulative: 'cum', tsa: 'tsa', nma: 'network', accuracy: 'accuracy', medians: 'calculator', hazard: 'curves',
   'from-paper': 'extract', 'from-graph': 'graph', 'many-studies': 'calculator', 'survival-at': 'curves', 'two-people': 'compare', 'figure-data': 'figure', 'risk-numbers': 'curves' };
 // Sources: a chapter and section of the Cochrane Handbook, or a paper or package with its address.
 const HB = 'https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-';
@@ -30,6 +30,7 @@ const SOURCES = {
   cumulative: [['Lau 1992', 'https://doi.org/10.1056/NEJM199207233270406'], ['10', '10.15.1']],
   tsa: [['10', '10.15.3'], ['Wetterslev 2017', 'https://doi.org/10.1186/s12874-017-0315-7']],
   nma: [['11', '11.2.2'], ['11', '11.4.4']],
+  accuracy: [['Cochrane DTA Handbook 2023', 'https://doi.org/10.1002/9781119756194'], ['Reitsma 2005', 'https://doi.org/10.1016/j.jclinepi.2005.02.022'], ['Deeks, Altman 2004', 'https://doi.org/10.1136/bmj.329.7458.168']],
   medians: [['06', '6.5.2']], baseline: [['06', '6.5.2.8'], ['10', '10.5.2']], hazard: [['06', '6.8.2'], ['Tierney 2025', 'https://doi.org/10.1186/s13643-025-02752-z']], several: [['06', '6.2.4'], ['23', '23.3.4']],
   'from-paper': [['05', '5.5.4']], 'from-graph': [['05', '5.5.8'], ['06', '6.5.2.2']], 'many-studies': [['06', '6.5.2'], ['10', '10.14']],
   'survival-at': [['06', '6.8.1'], ['Morris 2019', 'https://doi.org/10.1136/bmjopen-2019-030215']], 'two-people': [['05', '5.5.2'], ['05', '5.5.5'], ['PRISMA 2020', 'https://doi.org/10.1136/bmj.n71']],

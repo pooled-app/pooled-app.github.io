@@ -408,6 +408,37 @@ export function fisherZ(i) {
 }
 export const fromFisherZ = i => missing(i, ['z']) ? fail('missing') : { r: Math.tanh(i.z) };
 
+// ---- cluster and cross-over trials
+// People randomised in groups but analysed one by one (Handbook 23.1.4 and 23.1.5): the design effect shrinks events and totals, or widens the SE.
+// m: average cluster size. Nothing is rounded here.
+export function clusterTrial(i) {
+  const events = i && 'events1' in i, keys = i && 'se' in i ? ['se'] : ['n1', 'n2', ...(events ? ['events1', 'events2'] : [])];
+  if (missing(i, ['m', 'icc', ...keys])) return fail('missing');
+  if (i.m < 1) return fail('n');
+  if (i.icc < 0 || i.icc > 1) return fail('r');
+  const de = 1 + (i.m - 1) * i.icc;
+  if ('se' in i) return i.se < 0 ? fail('negative') : { de, se: i.se * Math.sqrt(de) };
+  if (badN(i.n1, 1) || badN(i.n2, 1)) return fail('n');
+  if (events && [1, 2].some(g => badN(i['events' + g], 0) || i['events' + g] > i['n' + g])) return fail('events');
+  return { de, ...Object.fromEntries(keys.map(k => [k, i[k] / de])) };
+}
+// The same people took both treatments (Handbook 23.2.7): their difference with the SE of a paired analysis, from whichever of
+// these the paper gives: both means and SDs with a correlation, the SD of the differences, a paired t or p value, or a paired CI.
+export function crossover(i) {
+  const by = ['r', 'sd', 't', 'p', 'lower'].find(k => i && k in i), done = (md, se) => (se > 0 && Number.isFinite(se) ? { md, se } : fail('zero'));
+  if (!by || missing(i, { r: ['mean1', 'sd1', 'mean2', 'sd2', 'r', 'n'], sd: ['md', 'sd', 'n'], t: ['md', 't'], p: ['md', 'p', 'tails', 'n'], lower: ['lower', 'upper', 'n'] }[by])) return fail('missing');
+  if (by === 't') return done(i.md, Math.abs(i.md / i.t));
+  if (badN(i.n)) return fail('n');
+  if (by === 'r') { const c = change({ mean_base: i.mean2, sd_base: i.sd2, mean_final: i.mean1, sd_final: i.sd1, r: i.r }); return c.error ? c : done(c.mean, c.sd / Math.sqrt(i.n)); }
+  if (by === 'sd') return i.sd < 0 ? fail('negative') : done(i.md, i.sd / Math.sqrt(i.n));
+  if (by === 'p') {
+    if (i.tails !== 1 && i.tails !== 2) return fail('tails');
+    return i.p > 0 && i.p <= 1 && i.p < i.tails ? done(i.md, Math.abs(i.md / tUpper(i.p / i.tails, i.n - 1))) : fail('p');
+  }
+  const level = i.level ?? 0.95; if (badLevel(level)) return fail('level');
+  return i.lower >= i.upper ? fail('order') : done((i.lower + i.upper) / 2, (i.upper - i.lower) / 2 / reach(level, i.n - 1, i.dist));
+}
+
 // ---- diagnostic accuracy: the 2x2 table behind a sensitivity and specificity (both in %)
 // sens and spec come back as the whole numbers of people give them; fits is false when either moved by
 // more than half a point. A ratio with nothing below the line is null.

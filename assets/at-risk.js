@@ -5,10 +5,12 @@ const NPM = 'https://cdn.jsdelivr.net/npm/', FROM = { lib: `${NPM}tesseract.js@7
 // Three looks at different sizes and layouts. They seldom make the same mistake, so two that agree are trusted.
 const LOOKS = [['6', 1], ['11', 1], ['6', .7]];
 
+export async function reader() { const { default: T } = await import(FROM.lib); return T.createWorker('eng', 1, { workerPath: FROM.workerPath, corePath: FROM.corePath, langPath: FROM.langPath }); }
+
 // The words below y in the picture. → one list for each look: [{ text, x0, x1, y0, y1 }] in the picture's own pixels
 export async function readWords(pic, y) {
   const top = Math.max(0, Math.floor(y)), h = pic.height - top; if (h < 8) return [];
-  const { default: T } = await import(FROM.lib), worker = await T.createWorker('eng', 1, { workerPath: FROM.workerPath, corePath: FROM.corePath, langPath: FROM.langPath });
+  const worker = await reader();
   try {
     const out = [], full = Math.min(4, Math.max(1, 2400 / pic.width));
     for (const [layout, part] of LOOKS) {

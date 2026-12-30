@@ -406,9 +406,13 @@ en: This is how often the two files agree, counted over the values that both hav
 tr: Bu, iki dosyanın ne sıklıkla uyuştuğunu gösterir; yalnızca ikisinde de bulunan değerler sayılır.
 ar: هذا مدى اتفاق الملفين، محسوبًا على القيم الموجودة في كليهما.
 
-en: Every value that differs is marked. Press one, look at the paper together, and choose the right value below the table. Here a decimal point is in the wrong place.
-tr: Farklı olan her değer işaretlenir. Birine basın, makaleye birlikte bakın ve tablonun altında doğru değeri seçin. Burada ondalık noktası yanlış yerde.
-ar: تُعلَّم كل قيمة مختلفة. اضغط على إحداها، وراجعا البحث معًا، واختارا القيمة الصحيحة أسفل الجدول. هنا الفاصلة العشرية في غير مكانها.
+en: Every value that differs is marked. Press one, look at the paper together, and choose the right value. Here a decimal point is in the wrong place.
+tr: Farklı olan her değer işaretlenir. Birine basın, makaleye birlikte bakın ve doğru değeri seçin. Burada ondalık noktası yanlış yerde.
+ar: تُعلَّم كل قيمة مختلفة. اضغط على إحداها، وراجعا البحث معًا، واختارا القيمة الصحيحة. هنا الفاصلة العشرية في غير مكانها.
+
+en: How often you agree in each column. Categories such as risk of bias get a kappa, numbers their largest difference. Below is a paragraph for your article.
+tr: Her sütunda ne sıklıkla aynı değeri yazdığınız. Yanlılık riski gibi kategoriler için kappa, sayılar için en büyük fark verilir; altında makaleniz için bir metin vardır.
+ar: مدى اتفاقكما في كل عمود. للفئات مثل خطر التحيز تُحسب كابا، وللأرقام يُذكر أكبر فرق، وفي الأسفل نص جاهز لمقالتك.
 
 en: When every difference is settled, download the agreed file. It also lists what was decided, and why.
 tr: Her fark karara bağlandığında üzerinde anlaşılan dosyayı indirin. Dosya, neye neden karar verildiğini de listeler.

@@ -33,7 +33,7 @@ for (const tau of ['REML', 'DL', 'SJ']) for (const hk of [false, true]) cases.pu
 for (const [scn, sm, methods] of [['cor', 'ZCOR', ['']], ['cor', 'COR', ['']], ['rate', 'IRLN', ['']], ['rate', 'IRS', ['']], ['rate', 'IR', ['']], ['inc', 'IRR', ['MH', 'Inverse']], ['inc', 'IRD', ['MH', 'Inverse']]])
   for (const method of methods) for (const tau of ['REML', 'DL']) for (const hk of [false, true]) cases.push([scn, { ...base(scn), sm, method, method_tau: tau, hk }]);
 // one common-only case per pairwise type (networks are checked separately below)
-for (const scn of Object.keys(SCENARIOS).filter(k => !SCENARIOS[k].network)) cases.push([scn, { ...base(scn), random: false }]);
+for (const scn of Object.keys(SCENARIOS).filter(k => !SCENARIOS[k].network && !SCENARIOS[k].dta)) cases.push([scn, { ...base(scn), random: false }]);
 // Network meta-analysis: Pooled's netmeta call and its exported script, against pairwise() + netmeta() written by hand.
 const netCases = [];
 for (const [scn, sms] of [['netbin', ['OR', 'RR', 'RD']], ['netcont', ['MD', 'SMD']]]) for (const sm of sms) for (const tau of ['REML', 'DL']) {

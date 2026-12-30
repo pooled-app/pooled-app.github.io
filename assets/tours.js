@@ -46,18 +46,23 @@ const DATA = {
   inc: 'One row per study: the events and the time at risk, such as person-years, in each arm.',
   netbin: 'One row per arm, not per study: each study has a row for every treatment it compared, with events and totals.',
   netcont: 'One row per arm, not per study: each study has a row for every treatment it compared, with mean, SD and N.',
+  netgen: 'One row per comparison: the treatment, what it was compared with, and the ratio with its 95% confidence interval, as the paper reports them.',
+  dta: 'One row per study: people with the condition whom the test found (TP) or missed (FN), and people without it whom it alarmed (FP) or cleared (TN).',
 };
 function kindTour(k) {
-  const net = Boolean(SCENARIOS[k].network);
+  const { network: net, dta } = SCENARIOS[k];
   return {
     title: SCENARIOS[k].name, scn: k, auto: true,
     steps: [
       { el: `#scn-tabs [data-scn="${k}"]`, cap: 'Choose the kind of data your studies report. This tour uses the example for {name}.', vars: { name: SCENARIOS[k].name } },
       { el: '#inputs .table-wrap', cap: DATA[k] },
       { el: '#checks', cap: 'Pooled checks every number as you type and says exactly what to fix, row by row.' },
-      { el: '#card-model', open: true, cap: net ? 'Choose the effect measure, the reference treatment and whether smaller values are better. That sets the ranking.' : 'Choose the effect measure and the model. Every choice is written into the R script.' },
-      { el: '#p-summary', tab: 'summary', wait: true, cap: net ? 'Treatments ranked by P-score, every estimate against the reference, and heterogeneity and inconsistency in plain words.' : 'The pooled result in plain words, with heterogeneity, τ² and the prediction interval beside it.' },
-      ...(net ? [
+      { el: '#card-model', open: true, cap: dta ? 'Leave the pooling method as it is: Pooled uses the simpler model only when the full one fails. You can also type how common the condition is.' : net ? 'Choose the effect measure, the reference treatment and whether smaller values are better. That sets the ranking.' : 'Choose the effect measure and the model. Every choice is written into the R script.' },
+      { el: '#p-summary', tab: 'summary', wait: true, cap: dta ? 'Pooled sensitivity and specificity in plain words, with likelihood ratios and what the results mean for 1,000 people.' : net ? 'Treatments ranked by P-score, every estimate against the reference, and heterogeneity and inconsistency in plain words.' : 'The pooled result in plain words, with heterogeneity, τ² and the prediction interval beside it.' },
+      ...(dta ? [
+        { el: '#forest-plate', tab: 'forest', wait: drawn('forest-host'), cap: 'The forest plot shows the sensitivity and the specificity of every study. Customise colours, columns and layout beside it.' },
+        { el: '#p-roc .plate', tab: 'roc', wait: drawn('roc-host'), cap: 'The ROC plot shows each study as a circle, with the summary point and its curve.', links: ['accuracy'] },
+      ] : net ? [
         { el: '#p-netgraph .plate', tab: 'netgraph', wait: drawn('netgraph-host'), cap: 'The network graph shows which treatments were compared head-to-head, and by how many studies.' },
         { el: '#league-table', tab: 'league', wait: () => $('#league-table td'), cap: 'The league table gives every pair of treatments; Consistency checks direct against indirect evidence.', links: ['network'] },
       ] : [
@@ -196,6 +201,17 @@ const TOOLS = {
       { el: '#league-table', tab: 'league', wait: () => $('#league-table td'), cap: 'The league table compares every pair. Results from the whole network are below the diagonal, and those from direct studies only are above it.' },
       { el: '#split-read', tab: 'split', wait: () => $('#split-read')?.textContent.trim(), cap: 'Consistency compares direct with indirect evidence. If they disagree, look for the reason before you trust the ranking.' },
       { el: '#split-table', tab: 'split', wait: () => $('#split-table td'), cap: 'Each row is one pair of treatments. These tests have little power, so a high p value does not prove that the two agree.' },
+      { el: '#p-netfunnel .plate', tab: 'netfunnel', wait: drawn('netfunnel-host'), cap: 'The funnel plot asks if small studies give different results. Put the treatments in order first, from the oldest to the newest.' },
+    ],
+  },
+  accuracy: {
+    title: 'ROC plot', scn: 'dta', tab: 'roc', steps: [
+      { el: '#p-roc .plate', tab: 'roc', wait: drawn('roc-host'), cap: 'Each circle is a study. A good test lies near the top left corner. The dashed diagonal is a test that is no better than guessing.' },
+      { el: '#roc-read', tab: 'roc', wait: () => $('#roc-read')?.textContent.trim(), cap: 'The filled circle is the pooled result. This text says what the two regions around it mean.' },
+      { el: '#roc-custom', tab: 'roc', wait: () => $('#roc-custom')?.children.length, cap: 'Show or hide the curve and the regions, name the studies, or turn the axis round. The R script follows every choice.' },
+      { el: '#p-summary .dta-people', tab: 'summary', wait: () => $('#p-summary .dta-people'), cap: 'Here are the results for 1,000 people. Type how common the condition is under Model to see your own setting.' },
+      { el: '#p-fagan .plate', tab: 'fagan', wait: drawn('fagan-host'), cap: 'The nomogram shows what one result means for one person. Type the probability before the test beside it, and the lines move.' },
+      { el: '#p-deeks .plate', tab: 'deeks', wait: drawn('deeks-host'), cap: 'The funnel plot asks if small studies report other results than large ones. Deeks’ test is the one made for test accuracy.' },
     ],
   },
   export: {
@@ -229,7 +245,7 @@ const LINES = [[702.6, 184.1], [675.3, 227.4]];   // a clear place on each curve
 const OWN = ['12 24 36 48 60', '91.8 80.3 74.3 68.1 63.4', '92.4 76.1 65.3 56.4 52.6'];
 const tapLines = () => { press('[data-step="points"]'); const el = one('.gr-pic'); if (el && !one('.gr-main')) tap(el, LINES, el.width, el.height); };
 const sourceForm = show => { if (Boolean(one('.ex-src')) !== show) press(show ? '.ex-grid [data-act="source"]' : '[data-act="src-done"]'); };
-const settle = () => { for (let n = $$('.cp-cell:not(.ok)').length; n > 0; n--) { one('.cp-cell:not(.ok)').click(); press('.cp-settle input[value="a"]'); } };
+const cpTab = k => () => press(`[data-tab="${k}"][aria-selected="false"]`), settle = () => { cpTab('settle')(); for (let n = $$('.cp-item:not(.ok)').length; n > 0; n--) { one('.cp-item:not(.ok)').click(); press('.cp-settle input[value="a"]'); } cpTab('end')(); };
 const ASTHMA = ['Gibson et al., Cochrane Database Syst Rev 2002, CD001117', 'https://doi.org/10.1002/14651858.CD001117'];
 
 const CONVERT = {
@@ -274,9 +290,10 @@ const CONVERT = {
   },
   compare: {
     title: 'Comparing two files', tool: 'compare', at: 'compare', source: ASTHMA, steps: [
-      { el: part('.cp-sides'), wait: part('.cp-sides'), cap: 'Two people extract the same studies, each in their own Excel, Google Sheets or CSV file. Open both here. Here, two numbers in the second file were changed on purpose.' },
-      { el: part('.cp-sum'), wait: part('.cp-sum'), cap: 'This is how often the two files agree, counted over the values that both have.' },
-      { el: part('.cp-wrap'), wait: part('.cp-wrap'), do: () => { if (!one('.cp-cell.on')) $$('.cp-cell').at(-1)?.click(); }, cap: 'Every value that differs is marked. Press one, look at the paper together, and choose the right value below the table. Here a decimal point is in the wrong place.' },
+      { el: part('.cp-top'), wait: part('.cp-top'), cap: 'Two people extract the same studies, each in their own file. Open both, and see here how often they agree. In this example, two numbers were changed on purpose.' },
+      { el: part('.cp-work'), wait: part('.cp-work'), do: () => { cpTab('settle')(); $$('.cp-item').at(-1)?.click(); }, cap: 'Every value that differs is in this list. Press one, look at the paper together, and choose the right value. Here a decimal point is in the wrong place.' },
+      { el: part('.cp-arts'), wait: part('.cp-arts'), do: cpTab('verify'), cap: 'Add the articles here, and Pooled looks for every number of your sheets in them and shows the place. The articles stay on your computer.' },
+      { el: part('.cp-rel'), wait: part('.cp-rel'), do: cpTab('rel'), cap: 'A paragraph for your article, and how often you agree in each column. Categories such as risk of bias get a kappa, numbers an ICC and their largest difference.' },
       { el: part('.cp-end'), wait: part('.cp-end'), do: settle, cap: 'When every difference is settled, download the agreed file. It also lists what was decided, and why.' },
     ],
   },
@@ -286,6 +303,7 @@ export const TOURS = { ...Object.fromEntries(Object.keys(SCENARIOS).map(k => [k,
 // The tour that explains what is open: a results tab, the analysis chosen under More analyses, and the kind of data.
 export function tourFor(tab, scn, more) {
   if (SCENARIOS[scn].network) return { summary: scn, code: 'export', export: 'export' }[tab] || 'network';
+  if (SCENARIOS[scn].dta) return { summary: scn, code: 'export', export: 'export' }[tab] || 'accuracy';
   return { summary: scn, more: more || null, code: 'export' }[tab] ?? (tab === 'more' ? null : tab);
 }
 // The short tours for the home page, under the page each one opens, in the order of the menu.

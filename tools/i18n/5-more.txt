@@ -437,10 +437,6 @@ en: For example 0.8 for a 20% relative reduction. Leave empty to use {d}.
 tr: Örneğin %20 göreli azalma için 0,8. {d} kullanmak için boş bırakın.
 ar: مثلًا 0.8 لانخفاض نسبي قدره 20%. اتركه فارغًا لاستخدام {d}.
 
-en: As a proportion: -0.05 is 5 fewer events per 100 patients. Leave empty to use {d}.
-tr: Oran olarak: -0,05, 100 hastada 5 daha az olay demektir. {d} kullanmak için boş bırakın.
-ar: كنسبة: ‎-0.05 تعني 5 أحداث أقل لكل 100 مريض. اتركه فارغًا لاستخدام {d}.
-
 en: Required: the smallest difference that matters to patients, in the units of the outcome.
 tr: Gerekli: hastalar için önemli olan en küçük fark, sonucun biriminde.
 ar: مطلوب: أصغر فرق ذي أهمية للمرضى، بوحدات النتيجة.
@@ -453,9 +449,45 @@ en: Run trial sequential analysis
 tr: Ardışık deneme analizini çalıştır
 ar: تشغيل تحليل التجارب المتتابعة
 
-en: Trial sequential analysis needs two-group data with a risk ratio, odds ratio, risk difference or mean difference.
-tr: Ardışık deneme analizi; risk oranı, odds oranı, risk farkı veya ortalama fark ile iki gruplu veri gerektirir.
-ar: يحتاج تحليل التجارب المتتابعة إلى بيانات مجموعتين بنسبة خطر أو نسبة أرجحية أو فرق خطر أو فرق متوسطات.
+en: Trial sequential analysis needs two-group data with a risk ratio, odds ratio or mean difference.
+tr: Ardışık deneme analizi; risk oranı, odds oranı veya ortalama fark ile iki gruplu veri gerektirir.
+ar: يحتاج تحليل التجارب المتتابعة إلى بيانات مجموعتين بنسبة خطر أو نسبة أرجحية أو فرق متوسطات.
+
+en: For a risk difference, choose the risk ratio as the effect measure and run it with that.
+tr: Risk farkı için etki ölçüsü olarak risk oranını seçip analizi onunla çalıştırın.
+ar: إذا كنت تستخدم فرق الخطر، فاختر نسبة الخطر مقياسًا للتأثير وشغّل التحليل بها.
+
+en: Futility boundaries
+tr: Yararsızlık sınırları
+ar: حدود انعدام الجدوى
+
+en: Non-binding
+tr: Bağlayıcı olmayan
+ar: غير ملزمة
+
+en: Binding
+tr: Bağlayıcı
+ar: ملزمة
+
+en: Control group event rate (%)
+tr: Kontrol grubunda olay oranı (%)
+ar: معدّل الأحداث في المجموعة الضابطة (%)
+
+en: from the studies
+tr: çalışmalardan
+ar: من الدراسات
+
+en: Futility boundaries show when an effect that large has become unlikely. Non-binding ones only inform; binding ones assume the trials would have stopped there.
+tr: Yararsızlık sınırları, bu büyüklükte bir etkinin ne zaman olası olmaktan çıktığını gösterir. Bağlayıcı olmayanlar yalnızca bilgi verir; bağlayıcı olanlar denemelerin orada durdurulacağını varsayar.
+ar: تبيّن حدود انعدام الجدوى متى أصبح تأثير بهذا الحجم غير مرجّح. غير الملزمة منها للمعلومة فقط، أما الملزمة فتفترض أن التجارب كانت ستتوقف عندها.
+
+en: RTSA could not work out these futility boundaries for your studies, so this result is without them.
+tr: RTSA bu yararsızlık sınırlarını çalışmalarınız için hesaplayamadı, bu yüzden sonuç onlar olmadan verilmiştir.
+ar: تعذّر على RTSA حساب حدود انعدام الجدوى هذه لدراساتك، لذا فهذه النتيجة من دونها.
+
+en: The Z-curve is <b>between the futility boundaries</b>: an effect as large as the one you set is unlikely, although only <b>{pct}%</b> of the required information is in. A smaller effect is not ruled out.
+tr: Z-eğrisi <b>yararsızlık sınırlarının arasında</b>: gerekli bilginin yalnızca <b>%{pct}</b> kadarı toplanmış olsa da belirlediğiniz büyüklükte bir etki olası değildir. Daha küçük bir etki dışlanmış değildir.
+ar: منحنى Z <b>بين حدود انعدام الجدوى</b>: وجود تأثير بالحجم الذي حددته غير مرجّح، رغم توفر <b>{pct}%</b> فقط من المعلومات المطلوبة. ولا يُستبعد تأثير أصغر.
 
 en: Run the analysis to see the subgroups.
 tr: Alt grupları görmek için analizi çalıştırın.
@@ -639,9 +671,9 @@ ar: مخطط تحليل التجارب المتتابعة
 
 # ---- home page and tours
 
-en: Ten kinds of data, from two-arm trials to whole networks
-tr: On tür veri, iki kollu denemelerden tüm ağlara kadar
-ar: عشرة أنواع من البيانات، من التجارب ذات الذراعين إلى الشبكات الكاملة
+en: Twelve kinds of data, from two-arm trials to whole networks
+tr: On iki tür veri, iki kollu denemelerden tüm ağlara kadar
+ar: اثنا عشر نوعًا من البيانات، من التجارب ذات الذراعين إلى الشبكات الكاملة
 
 en: Subgroups, meta-regression, trim-and-fill, cumulative and trial sequential analysis
 tr: Alt gruplar, meta-regresyon, kırp-ve-doldur, kümülatif ve ardışık deneme analizi
@@ -793,9 +825,9 @@ en: Each time a new trial is added and the meta-analysis is updated, there is an
 tr: Her yeni deneme eklenip meta-analiz güncellendiğinde, yanlış pozitif için yeni bir şans doğar. Ardışık deneme analizi, kesin bir meta-analizin ihtiyaç duyduğu katılımcı sayısını (heterojenlik için düzeltilmiş gerekli bilgi büyüklüğü) hesaplar ve tekrarlı bakışları hesaba katan izleme sınırları çizer.
 ar: في كل مرة تُضاف فيها تجربة جديدة ويُحدَّث التحليل التلوي، تنشأ فرصة أخرى لنتيجة إيجابية كاذبة. يحسب تحليل التجارب المتتابعة عدد المشاركين الذي يحتاجه تحليل تلوي حاسم (حجم المعلومات المطلوب، معدّلًا لعدم التجانس)، ويرسم حدود مراقبة تراعي النظرات المتكررة.
 
-en: If the cumulative Z-curve crosses a boundary, the evidence supports an effect even after allowing for repeated looks. That does not settle risk of bias or differences between the studies. If it has not crossed, and the information size is not yet reached, there is not enough evidence yet. The answer depends heavily on the smallest effect worth detecting, so choose it from clinical reasoning before looking at the data. Pooled uses the RTSA package by Anne Lyngholm Soerensen and Markus Harboe Olsen, which implements the trial sequential analysis method of Wetterslev, Thorlund, Brok and Gluud.
-tr: Kümülatif Z-eğrisi bir sınırı geçerse, kanıt tekrarlı bakışlar hesaba katıldığında bile bir etkiyi destekler. Bu, yanlılık riskini veya çalışmalar arasındaki farkları çözmez. Eğri sınırı geçmediyse ve bilgi büyüklüğüne henüz ulaşılmadıysa, kanıt henüz yeterli değildir. Cevap büyük ölçüde saptanmaya değer en küçük etkiye bağlıdır, bu yüzden onu verilere bakmadan önce klinik akıl yürütmeyle seçin. Pooled, Wetterslev, Thorlund, Brok ve Gluud’un ardışık deneme analizi yöntemini uygulayan, Anne Lyngholm Soerensen ve Markus Harboe Olsen’in RTSA paketini kullanır.
-ar: إذا تجاوز منحنى Z التراكمي حدًّا، فالدليل يدعم وجود تأثير حتى بعد مراعاة النظرات المتكررة. لكن ذلك لا يحسم خطر التحيّز ولا الاختلافات بين الدراسات. وإن لم يتجاوزه ولم يُبلغ حجم المعلومات بعد، فالدليل لا يكفي حتى الآن. تعتمد الإجابة كثيرًا على أصغر تأثير يستحق الكشف، فاختره بالاستدلال السريري قبل النظر في البيانات. يستخدم Pooled حزمة RTSA من Anne Lyngholm Soerensen وMarkus Harboe Olsen، التي تطبّق طريقة تحليل التجارب المتتابعة لـ Wetterslev وThorlund وBrok وGluud.
+en: If the cumulative Z-curve crosses a boundary, the evidence supports an effect even after allowing for repeated looks. That does not settle risk of bias or differences between the studies. If it has not crossed, and the information size is not yet reached, there is not enough evidence yet. If it has moved between the futility boundaries, an effect as large as the one you set is unlikely, though a smaller one can remain. The answer depends heavily on the smallest effect worth detecting, so choose it from clinical reasoning before looking at the data. Pooled uses the RTSA package by Anne Lyngholm Soerensen and Markus Harboe Olsen, which implements the trial sequential analysis method of Wetterslev, Thorlund, Brok and Gluud.
+tr: Kümülatif Z-eğrisi bir sınırı geçerse, kanıt tekrarlı bakışlar hesaba katıldığında bile bir etkiyi destekler. Bu, yanlılık riskini veya çalışmalar arasındaki farkları çözmez. Eğri sınırı geçmediyse ve bilgi büyüklüğüne henüz ulaşılmadıysa, kanıt henüz yeterli değildir. Eğri yararsızlık sınırlarının arasına girdiyse, belirlediğiniz büyüklükte bir etki olası değildir, ancak daha küçük bir etki olabilir. Cevap büyük ölçüde saptanmaya değer en küçük etkiye bağlıdır, bu yüzden onu verilere bakmadan önce klinik akıl yürütmeyle seçin. Pooled, Wetterslev, Thorlund, Brok ve Gluud’un ardışık deneme analizi yöntemini uygulayan, Anne Lyngholm Soerensen ve Markus Harboe Olsen’in RTSA paketini kullanır.
+ar: إذا تجاوز منحنى Z التراكمي حدًّا، فالدليل يدعم وجود تأثير حتى بعد مراعاة النظرات المتكررة. لكن ذلك لا يحسم خطر التحيّز ولا الاختلافات بين الدراسات. وإن لم يتجاوزه ولم يُبلغ حجم المعلومات بعد، فالدليل لا يكفي حتى الآن. وإن دخل بين حدود انعدام الجدوى، فإن تأثيرًا بالحجم الذي حددته غير مرجّح، وإن بقي تأثير أصغر ممكنًا. تعتمد الإجابة كثيرًا على أصغر تأثير يستحق الكشف، فاختره بالاستدلال السريري قبل النظر في البيانات. يستخدم Pooled حزمة RTSA من Anne Lyngholm Soerensen وMarkus Harboe Olsen، التي تطبّق طريقة تحليل التجارب المتتابعة لـ Wetterslev وThorlund وBrok وGluud.
 
 en: What to do: plan it in your protocol and report it as a secondary analysis. The Cochrane Handbook discourages it in most reviews and says not to base your main conclusions on it.
 tr: Ne yapmalı: bu analizi protokolünüzde planlayın ve ikincil analiz olarak raporlayın. Cochrane El Kitabı çoğu derlemede kullanılmasını önermez ve ana sonuçlarınızı buna dayandırmamanızı söyler.
@@ -950,34 +982,6 @@ ar: فقرة النتائج
 en: Copy paragraph
 tr: Paragrafı kopyala
 ar: نسخ الفقرة
-
-en: A common-effect meta-analysis of {k} studies gave a pooled {measure} of {est} ({ci}).
-tr: {k} çalışmanın ortak etki meta-analizinde birleştirilmiş {measure} {est} bulundu ({ci}).
-ar: أعطى تحليل تلوي بنموذج الأثر المشترك لـ{k} دراسات قيمة مجمَّعة لـ{measure} قدرها {est} ({ci}).
-
-en: A random-effects meta-analysis of {k} studies gave a pooled {measure} of {est} ({ci}).
-tr: {k} çalışmanın rastgele etkiler meta-analizinde birleştirilmiş {measure} {est} bulundu ({ci}).
-ar: أعطى تحليل تلوي بنموذج الآثار العشوائية لـ{k} دراسات قيمة مجمَّعة لـ{measure} قدرها {est} ({ci}).
-
-en: A random-effects meta-analysis of {k} studies ({m} estimator of τ²) gave a pooled {measure} of {est} ({ci}).
-tr: {k} çalışmanın rastgele etkiler meta-analizinde (τ² için {m} tahmin edicisi) birleştirilmiş {measure} {est} bulundu ({ci}).
-ar: أعطى تحليل تلوي بنموذج الآثار العشوائية لـ{k} دراسات (مقدِّر {m} لـτ²) قيمة مجمَّعة لـ{measure} قدرها {est} ({ci}).
-
-en: A random-effects meta-analysis of {k} studies ({m} estimator of τ², Hartung-Knapp confidence interval) gave a pooled {measure} of {est} ({ci}).
-tr: {k} çalışmanın rastgele etkiler meta-analizinde (τ² için {m} tahmin edicisi, Hartung-Knapp güven aralığı) birleştirilmiş {measure} {est} bulundu ({ci}).
-ar: أعطى تحليل تلوي بنموذج الآثار العشوائية لـ{k} دراسات (مقدِّر {m} لـτ²، وفترة ثقة Hartung-Knapp) قيمة مجمَّعة لـ{measure} قدرها {est} ({ci}).
-
-en: Heterogeneity: I² = {i2}% (95% CI {lo}% to {hi}%), τ² = {tau2}, Q = {q} (df = {df}, {p}).
-tr: Heterojenlik: I² = %{i2} (%95 GA %{lo} – %{hi}), τ² = {tau2}, Q = {q} (sd = {df}, {p}).
-ar: عدم التجانس: ⁦I² = {i2}%⁩ (فترة الثقة 95% من {lo}% إلى {hi}%)، ⁦τ² = {tau2}⁩، ⁦Q = {q}⁩ (درجات الحرية = {df}، {p}).
-
-en: Heterogeneity: I² = {i2}%, τ² = {tau2}, Q = {q} (df = {df}, {p}).
-tr: Heterojenlik: I² = %{i2}, τ² = {tau2}, Q = {q} (sd = {df}, {p}).
-ar: عدم التجانس: ⁦I² = {i2}%⁩، ⁦τ² = {tau2}⁩، ⁦Q = {q}⁩ (درجات الحرية = {df}، {p}).
-
-en: The 95% prediction interval was {lo} to {hi}.
-tr: %95 tahmin aralığı {lo} – {hi} idi.
-ar: كانت فترة التنبؤ 95% من {lo} إلى {hi}.
 
 en: The test for subgroup differences gave Q = {q} (df = {df}, {p}).
 tr: Alt gruplar arası fark testi: Q = {q} (sd = {df}, {p}).

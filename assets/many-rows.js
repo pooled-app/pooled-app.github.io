@@ -8,11 +8,11 @@ export const MAX = 500;                      // rows a table holds. A smaller nu
 const START = 5, DASH = /[‐‑‒–—−―]/g;
 
 // ---- the columns of a card. Each knows what it measures (m) and whose number it is (g), so a pasted table can be matched to it.
-const SAME = { or: ['events', '1'], oc: ['events', '2'], nr: ['n', '1'], nc: ['n', '2'], er: ['expected', '1'], ec: ['expected', '2'], n_dis: ['n', '1'], n_nondis: ['n', '2'], base: ['mean', ''], hr: ['est', ''], pct_lower: ['lower', ''], pct_upper: ['upper', ''] };
+const SAME = { or: ['events', '1'], oc: ['events', '2'], nr: ['n', '1'], nc: ['n', '2'], er: ['expected', '1'], ec: ['expected', '2'], n_dis: ['n', '1'], n_nondis: ['n', '2'], base: ['mean', ''], hr: ['est', ''], pct_lower: ['lower', ''], pct_upper: ['upper', ''], sd_diff: ['sd', ''] };
 function measure(k) {
   if (SAME[k]) return SAME[k];
   const x = /^(.+)_(base|final|change|\d+)$/.exec(k); if (x) return [x[1], /\d/.test(x[2]) ? String(+x[2] + 1) : x[2]];
-  const y = /^(n|mean|sd)([12])$/.exec(k); return y ? [y[1], y[2]] : [k, ''];
+  const y = /^(n|mean|sd|events)([12])$/.exec(k); return y ? [y[1], y[2]] : [k, ''];
 }
 // Choices that differ from study to study are columns; every other choice counts for the whole table.
 export const isSetting = b => (b[2] === 'select' && b[0] !== 'direction') || b[2] === 'tick';
@@ -54,6 +54,7 @@ export function example(cols) {
 
 // ---- matching a pasted table's columns
 const SAYS = [   // in this order: "number of events" is events, not a number of people
+  ['m', 'm|cluster sizes?|average clusters?|mean clusters?|people per cluster'], ['icc', 'icc|intra ?cluster|intra ?class'], ['t', 't|t values?|t statistic|paired t'],
   ['q1', 'q ?1|p ?25|25th|1st quartile|first quartile|lower quartile|25 ?%'], ['q3', 'q ?3|p ?75|75th|3rd quartile|third quartile|upper quartile|75 ?%'],
   ['expected', 'expected|exp events'], ['oe', 'o e|observed minus expected'], ['acr', 'control risk|baseline risk|acr|cer'], ['events', 'events?|cases'],
   ['sens', 'sens|sensitivity'], ['spec', 'spec|specificity'], ['lower', 'lower|lcl|lci|ll|ci low|low'], ['upper', 'upper|ucl|uci|ul|ci high|high'],
@@ -144,6 +145,7 @@ export const EXAMPLES = {
   g: ['d n1 n2', [[0.62, 20, 22], [0.35, 45, 47], [0.81, 15, 14]]], absolute: ['est acr', [[0.4, 20], [0.4, 35], [0.75, 10]]], fisher: ['r n', [[0.5, 30], [0.32, 85], [-0.15, 54]]],
   hr: ['hr lower upper or oc', [[0.72, 0.55, 0.94, 90, 122], [0.81, 0.6, 1.09, 80, 95], [0.65, '', '', 34, 48]]],
   combine: ['mean_0 sd_0 n_0 mean_1 sd_1 n_1', [[5.1, 1.2, 18, 6.4, 1.9, 25], [4.8, 1.5, 30, 5.9, 1.7, 28], [5.5, 1.1, 22, 5.2, 1.4, 24]]], list: ['values', [['3 5 4 8 6 5 7'], ['4 6 5 9 7 3'], ['2 5 6 4 8 7 5 6']]],
+  cluster: ['events1 n1 events2 n2 m icc', [[63, 295, 84, 330, 29.8, 0.02], [41, 180, 52, 176, 14.8, 0.03], [118, 610, 150, 588, 49.9, 0.01]]], crossover: ['mean1 sd1 mean2 sd2 r n', [[7, 2.38, 6.5, 2.21, 0.68, 10], [5.8, 1.9, 5.1, 2, 0.6, 24], [6.4, 2.2, 5.2, 2.5, '', 16]]],
   events: ['pct n', [[30, 40], [12.5, 64], [41.7, 120]]], diagnostic: ['sens spec n_dis n_nondis', [[85, 90, 100, 200], [78, 94, 50, 150], [91, 82, 78, 61]]],
 };
 export function exampleRows(id, t = s => s) {
@@ -171,7 +173,7 @@ export function initMany({ t, esc, mark: abbr, copy, save, store, now, max = MAX
     const over = two ? `<tr><td colspan="2"></td>${top.map(g => (g.l ? `<th scope="colgroup" colspan="${g.n}">${esc(g.l)}</th>` : `<td colspan="${g.n}"></td>`)).join('')}<th scope="colgroup" class="mr-r" colspan="${outs.length}">${T('Result')}</th><td colspan="2"></td></tr>` : '';
     el.innerHTML = abbr(`<p class="hint">${T('One row per study. Type the numbers, or copy the cells in Excel, click the first cell here and paste.')}${eg ? ` ${T('A cell can also hold a result as printed, such as {x}.', { x: '\u0001' }).replace('\u0001', `<bdi dir="ltr">${eg}</bdi>`)}` : ''}</p>
       <div class="table-wrap mr-wrap"><table class="grid mr-t"><thead>${over}<tr><th scope="col" class="mr-n"><span class="sr">${T('Row')}</span></th><th scope="col">${T('Study')}</th>${cols.map(c => `<th scope="col">${T(c.label)}</th>`).join('')}${outs.map(([, label, sign]) => `<th scope="col" class="mr-r">${sign ? `<bdi dir="ltr">${esc(label)}</bdi>` : T(label)}</th>`).join('')}<th><span class="sr">${T('Check')}</span></th><th><span class="sr">${T('Remove')}</span></th></tr></thead><tbody>${x.rows.map(rowHTML).join('')}</tbody></table></div>
-      <div class="mr-foot"><p class="mr-count" role="status"></p><div class="tools"><button class="btn sm primary" type="button" data-mr="copy">${T('Copy results')}</button><button class="btn sm" type="button" data-mr="csv"><span>${T('Download CSV')}</span></button><label class="btn sm file"><span>${T('Upload CSV')}</span><input type="file" accept=".csv,.tsv,.txt,text/csv" data-mr-file></label></div></div>
+      <div class="mr-foot"><p class="mr-count" role="status"></p><div class="tools"><button class="btn sm primary" type="button" data-mr="copy">${T('Copy results')}</button>${x.send ? `<button class="btn sm" type="button" data-mr="send">${T('Add to Analyze')}</button>` : ''}<button class="btn sm" type="button" data-mr="csv"><span>${T('Download CSV')}</span></button><label class="btn sm file"><span>${T('Upload CSV')}</span><input type="file" accept=".csv,.tsv,.txt,text/csv" data-mr-file></label></div></div>
       <p class="hint mr-src" hidden></p><div class="mr-said" role="status">${said}</div><div class="mr-notes"></div>`);
     el.oninput = onInput; el.onchange = onChange; el.onkeydown = onKey; el.onclick = onClick; el.onpaste = onPaste;
     el.removeEventListener('focusin', onFocus); el.addEventListener('focusin', onFocus);
@@ -208,7 +210,7 @@ export function initMany({ t, esc, mark: abbr, copy, save, store, now, max = MAX
     const html = need + (retry ? `<button class="btn sm" type="button" data-act="retry">${T('Try again')}</button>` : '') + some.sort((a, b) => rank[a.kind] - rank[b.kind]).map(line).join('') + [...(under ? [{ kind: 'info', text: T('A p value typed as “< 0.001” is used as 0.001, which errs on the cautious side.') }] : []), ...all.map(({ kind, text }) => ({ kind, text })).sort((a, b) => rank[a.kind] - rank[b.kind]), ...x.about.map(text => ({ kind: 'info', text: T(text) }))].map(n => (ok.length ? line(n) : '')).join('');
     const named = abbr(html); if ($('.mr-notes').innerHTML !== named) $('.mr-notes').innerHTML = named;
     const count = busy ? `${t(x.starting ? 'Working in R… The first time takes up to a minute.' : 'Working in R…')} ` : ''; $('.mr-count').textContent = filled ? count + t('{n} of {m} converted', { n: ok.length, m: filled }) : '';
-    for (const b of ['copy', 'csv']) $(`[data-mr="${b}"]`).disabled = !ok.length || busy;
+    for (const b of ['copy', 'csv', ...(x.send ? ['send'] : [])]) $(`[data-mr="${b}"]`).disabled = !ok.length || busy;
     const eg = isEg(), src = $('.mr-src'); src.hidden = !eg; if (eg) src.innerHTML = eg.source ? T('Example numbers from {source}', { source: '\u0001' }).replace('\u0001', `<a href="${esc(eg.source[1])}" target="_blank" rel="noopener"><bdi>${esc(eg.source[0])}</bdi></a>`) : T('The numbers here are samples, not from a study.');
   }
   const strip = html => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent; };
@@ -263,6 +265,7 @@ export function initMany({ t, esc, mark: abbr, copy, save, store, now, max = MAX
     if (what === 'go') { const bad = cols.find(c => state[i].bad?.[c.k]) || (state[i].state === 'need' && cols.find(c => !(x.rows[i].c[c.k] || c.def))); at(i, bad ? bad.k : '').focus(); }
     if (what === 'why') $('.mr-notes').scrollIntoView({ block: 'nearest' });
     if (what === 'copy') copy(lines(false).map(l => l.join('\t')).join('\n'));
+    if (what === 'send') x.send(x.rows.flatMap((r, i) => (state[i]?.state === 'ok' ? [{ studlab: r.s.trim(), ...Object.fromEntries(x.copy.map(k => [k, state[i].out[k]])) }] : [])));
     if (what === 'csv') save(`pooled-convert-${x.card.id}.csv`, `\ufeff${lines(true).map(l => l.map(csvCell).join(',')).join('\n')}\n`, 'text/csv');
   }
   // The results as rows, in the order of the table: an unfinished row stays empty, so they line up with the sheet they came from.

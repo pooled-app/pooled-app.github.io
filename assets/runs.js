@@ -7,7 +7,7 @@ import { paid } from './plan.js';
 export const FREE = { account: 10, visitor: 3 };
 const month = () => new Date().toISOString().slice(0, 7);
 // Its numbers only, so a corrected study name changes nothing.
-const code = row => { let h = 2166136261; for (const c of JSON.stringify(Object.entries(row).filter(([k]) => !['studlab', 'subgroup', 'cov'].includes(k)))) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0).toString(36); };
+const code = row => { let h = 2166136261; for (const c of JSON.stringify(Object.entries(row).filter(([k]) => !['studlab', 'subgroup', 'cov', 'cov2'].includes(k)))) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0).toString(36); };
 
 // user: () => the person signed in, or null. client: () => Supabase. changed: called when the number has changed.
 export function initRuns({ user, client, changed }) {

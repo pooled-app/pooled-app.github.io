@@ -3,9 +3,9 @@
 // The numbers are approximate (for example, meta uses Mantel-Haenszel weights for
 // binary data and a GLMM for proportions by default); R's result replaces them.
 
-import { ONE_GROUP, perOf } from './scenarios.js';
+import { ONE_GROUP, perOf, zeroOf } from './scenarios.js';
 
-const REL = new Set(['OR', 'RR', 'HR', 'IRR']);
+const REL = new Set(['OR', 'RR', 'HR', 'IRR', 'ROM']);
 
 // ---- distributions
 function lgamma(x) {
@@ -33,7 +33,7 @@ function betacf(a, b, x) {
   }
   return h;
 }
-function betai(a, b, x) {                    // regularised incomplete beta
+export function betai(a, b, x) {                    // regularised incomplete beta
   if (x <= 0) return 0; if (x >= 1) return 1;
   const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
   return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
@@ -51,13 +51,13 @@ const Z = 1.959963984540054;
 
 // ---- per-study effect sizes on the analysis scale
 const logit = p => Math.log(p / (1 - p)), expit = x => 1 / (1 + Math.exp(-x));
-function effects(scn, rows, sm) {
+function effects(scn, rows, sm, m) {
   const out = [];
   for (const r of rows) {
     let te, v;
     if (scn === 'binary') {
       let a = r['event.e'], n1 = r['n.e'], c = r['event.c'], n2 = r['n.c'];
-      if (a === 0 && c === 0 && sm !== 'RD') { out.push({ lab: r.studlab, skip: true }); continue; }
+      if (a === 0 && c === 0 && sm !== 'RD' && !(m.allstudies && zeroOf(m))) { out.push({ lab: r.studlab, skip: true }); continue; }
       const raw = a / n1 - c / n2;            // meta keeps the uncorrected risk difference
       if (a === 0 || c === 0 || a === n1 || c === n2) { a += 0.5; c += 0.5; n1 += 1; n2 += 1; }
       const b = n1 - a, d = n2 - c;
@@ -68,9 +68,10 @@ function effects(scn, rows, sm) {
       const n1 = r['n.e'], n2 = r['n.c'], m1 = r['mean.e'], m2 = r['mean.c'], s1 = r['sd.e'], s2 = r['sd.c'];
       if (sm === 'SMD') {
         const N = n1 + n2, sp = Math.sqrt(((n1 - 1) * s1 * s1 + (n2 - 1) * s2 * s2) / (N - 2));
-        const J = 1 - 3 / (4 * N - 9), g = J * (m1 - m2) / sp;
-        te = g; v = N / (n1 * n2) + g * g / (2 * (N - 3.94));
-      } else { te = m1 - m2; v = s1 * s1 / n1 + s2 * s2 / n2; }
+        const J = m.smd && m.smd !== 'Hedges' ? 1 : 1 - 3 / (4 * N - 9), g = J * (m1 - m2) / (m.smd === 'Glass' ? s2 : sp);
+        te = g; v = N / (n1 * n2) + g * g / (2 * (m.smd === 'Glass' ? n2 - 1 : N - 3.94));
+      } else if (sm === 'ROM') { te = Math.log(m1 / m2); v = s1 * s1 / (n1 * m1 * m1) + s2 * s2 / (n2 * m2 * m2); }
+      else { te = m1 - m2; v = s1 * s1 / n1 + s2 * s2 / n2; }
     } else if (scn === 'proportion') {
       let x = r.event, n = r.n;
       if (sm === 'PRAW') { const p = x / n; te = p; v = Math.max(p * (1 - p), 0.25 / n) / n; }
@@ -90,7 +91,8 @@ function effects(scn, rows, sm) {
       if (a === 0 || c === 0) { a += 0.5; c += 0.5; }
       if (sm === 'IRR') { te = Math.log((a / t1) / (c / t2)); v = 1 / a + 1 / c; }
       else { te = raw; v = a / (t1 * t1) + c / (t2 * t2); }
-    } else {
+    } else if (m.input === 'se') { te = r.te; v = r.se * r.se; }
+    else {
       if (REL.has(sm)) { te = Math.log(r.est); const se = (Math.log(r.upper) - Math.log(r.lower)) / (2 * Z); v = se * se; }
       else { te = r.est; const se = (r.upper - r.lower) / (2 * Z); v = se * se; }
     }
@@ -129,7 +131,7 @@ function tau2Of(y, v, method) {
 
 // ---- pooling, returned in the same shape as pooled_results()
 export function previewFit(scn, rows, m) {
-  const sm = m.sm, eff = effects(scn, rows, sm);
+  const sm = m.sm, eff = effects(scn, rows, sm, m);
   const used = eff.filter(e => !e.skip && Number.isFinite(e.te) && Number.isFinite(e.v) && e.v > 0);
   const k = used.length;
   if (k < 2) return null;
@@ -137,7 +139,7 @@ export function previewFit(scn, rows, m) {
   const f = sm === 'IRS' ? Math.sqrt(perOf(m)) : sm === 'IR' || sm === 'IRD' ? perOf(m) : 1;
   for (const e of eff) if (!e.skip) { e.te *= f; e.v *= f * f; }
   const y = used.map(e => e.te), v = used.map(e => e.v);
-  const glmm = scn === 'proportion' && m.method === 'GLMM';
+  const glmm = m.method === 'GLMM';
   const tau2 = tau2Of(y, v, glmm ? 'ML' : m.method_tau);
   const wC = v.map(x => 1 / x), wR = v.map(x => 1 / (x + tau2));
   const sum = a => a.reduce((s, x) => s + x, 0);

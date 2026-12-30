@@ -24,8 +24,11 @@
   f <- .pooled_tau_scale(m)
   h$tau2 <- h$tau2 * f^2; h$tau <- h$tau * f
   if (!is.na(h$tau2_lower)) {
-    ok <- is.finite(m$TE) & is.finite(m$seTE)
-    ci <- try(suppressWarnings(stats::confint(metafor::rma.uni(yi = m$TE[ok] * f, sei = m$seTE[ok] * f, method = "DL"), type = "QP")$random), silent = TRUE)
+    ok <- is.finite(m$TE) & is.finite(m$seTE); y <- m$TE[ok] * f; se <- m$seTE[ok] * f
+    # The interval meta chose: Jackson's for DerSimonian-Laird, else the Q-profile. That one is the same for every way to estimate tau2, so DL, which needs no search, does for all.
+    ci <- try(suppressWarnings(stats::confint(
+      if (identical(m$method.tau.ci, "J")) metafor::rma.uni(yi = y, sei = se, weights = 1 / se, method = "GENQ") else metafor::rma.uni(yi = y, sei = se, method = "DL")
+    )$random), silent = TRUE)
     b <- if (inherits(ci, "try-error")) rep(NA_real_, 2) else as.numeric(ci["tau^2", c("ci.lb", "ci.ub")])
     h$tau2_lower <- b[1]; h$tau2_upper <- b[2]; h$tau_lower <- sqrt(b[1]); h$tau_upper <- sqrt(b[2])
   }
@@ -72,6 +75,7 @@ pooled_results <- function(m) {
     ))
   )
   if (!is.null(m$subgroup)) out$subgroup <- .pooled_subgroup(m)
+  if (inherits(m, "metabin")) out$risk_c <- .pooled_num(stats::median(m$event.c / m$n.c, na.rm = TRUE))
   out
 }
 
@@ -85,7 +89,7 @@ pooled_results <- function(m) {
     est = bt(if (rnd) m$TE.random.w else m$TE.common.w),
     lower = bt(if (rnd) m$lower.random.w else m$lower.common.w),
     upper = bt(if (rnd) m$upper.random.w else m$upper.common.w),
-    I2 = as.numeric(m$I2.w), tau2 = as.numeric(m$tau2.w) * .pooled_tau_scale(m)^2,
+    tau_common = isTRUE(m$tau.common), I2 = as.numeric(m$I2.w), tau2 = as.numeric(m$tau2.w) * .pooled_tau_scale(m)^2,
     Q_b = .pooled_num(if (rnd) m$Q.b.random else m$Q.b.common),
     df_b = .pooled_num(if (rnd) m$df.Q.b.random else m$df.Q.b.common),
     p_b = .pooled_num(if (rnd) m$pval.Q.b.random else m$pval.Q.b.common)
@@ -129,8 +133,9 @@ pooled_json <- function(expr) {
     warning = function(w) { notes <<- c(notes, conditionMessage(w)); invokeRestart("muffleWarning") },
     message = function(mm) { notes <<- c(notes, trimws(conditionMessage(mm))); invokeRestart("muffleMessage") }
   )
-  res <- if (inherits(value, "pooled_error")) list(ok = FALSE, error = value$msg, notes = unique(notes))
-         else list(ok = TRUE, value = value, notes = unique(notes))
+  # I(): a single note stays a list, or the page cannot read it
+  res <- if (inherits(value, "pooled_error")) list(ok = FALSE, error = value$msg, notes = I(unique(notes)))
+         else list(ok = TRUE, value = value, notes = I(unique(notes)))
   as.character(jsonlite::toJSON(res, auto_unbox = TRUE, digits = NA, na = "null", null = "null"))
 }
 
@@ -193,7 +198,7 @@ pooled_pdf <- function(call_text, w, h, path) {
   # R's standard PDF device only knows Western European letters; Turkish and Arabic
   # labels need the Cairo device, which embeds the fonts.
   # The ggplot2 figures add letters of their own (tau, dashes, arrows).
-  if (grepl("forest_(panel|figure)\\(", call_text) || any(utf8ToInt(enc2utf8(call_text)) > 255)) grDevices::cairo_pdf(path, width = w, height = h, bg = pooled_paper(call_text))
+  if (grepl("(forest_(panel|figure)|dta_(roc|forest))\\(", call_text) || any(utf8ToInt(enc2utf8(call_text)) > 255)) grDevices::cairo_pdf(path, width = w, height = h, bg = pooled_paper(call_text))
   else grDevices::pdf(path, width = w, height = h, bg = pooled_paper(call_text))
   tryCatch(eval(parse(text = call_text), envir = globalenv()), finally = grDevices::dev.off())
   path
@@ -201,15 +206,20 @@ pooled_pdf <- function(call_text, w, h, path) {
 
 # ---------------------------------------------------------------- more analyses (pairwise)
 
-# Meta-regression on one covariate (metafor through meta::metareg).
+# Meta-regression on the covariates and subgroups in the model (metafor through meta::metareg).
 pooled_metareg <- function(mr, m) {
   per <- if (m$sm %in% c("IR", "IRD")) .pooled_per(m) else 1   # rates as they are pooled go with the time they are shown for
   b <- as.numeric(mr$beta) * per
+  x <- if (length(b) == 2 && !identical(m$sm, "IRLN")) mr$X[, 2]   # one covariate; its lowest and highest value, for the text
+  g <- grep("^subgroup", rownames(mr$beta))   # the subgroups, each against the first by name
+  joint <- if (length(g) > 1) anova(mr, btt = g)
   list(
+    ends = if (length(unique(x)) > 2) range(x), ref = if (length(g)) levels(factor(m$data$subgroup))[1],
+    p_sub = if (!is.null(joint)) .pooled_num(joint$QMp), dropped = I(sub("^X", "", names(mr$coef.na)[mr$coef.na %in% TRUE])),
     k = mr$k, test = mr$test,
     term = rownames(mr$beta), est = b, se = as.numeric(mr$se) * per,
     lower = as.numeric(mr$ci.lb) * per, upper = as.numeric(mr$ci.ub) * per, p = as.numeric(mr$pval),
-    QM = .pooled_num(mr$QM), QMdf = .pooled_num(mr$QMdf[1]), QMp = .pooled_num(mr$QMp),
+    QM = .pooled_num(mr$QM), QMdf = .pooled_num(mr$QMdf[1]), QMdf2 = .pooled_num(mr$QMdf[2]), QMp = .pooled_num(mr$QMp),
     tau2 = .pooled_num(mr$tau2), I2 = .pooled_num(mr$I2), R2 = .pooled_num(mr$R2),
     log_scale = meta:::is_relative_effect(m$sm) || m$sm %in% c("IRLN", "PLN", "MLN")
   )
@@ -245,8 +255,12 @@ pooled_baujat <- function(m, pooled) {
   n <- seq_along(m$TE)
   x <- (m$TE - all)^2 / m$seTE^2
   y <- (inf$TE[n] - all)^2 / inf$seTE[n]^2
-  list(studlab = as.character(m$studlab), x = as.numeric(x), y = as.numeric(y))
+  list(studlab = as.character(m$studlab), x = as.numeric(x), y = as.numeric(y), without = pooled_loo(inf, m))
 }
+
+# How much each study pulls on the result, from influence() of metafor. marked: the ones metafor points out.
+pooled_influence <- function(inf) list(studlab = as.character(inf$inf$slab), rstudent = as.numeric(inf$inf$rstudent),
+  cook = as.numeric(inf$inf$cook.d), hat = as.numeric(inf$inf$hat), marked = inf$is.infl %in% TRUE)
 
 # The Galbraith (radial) plot: which studies lie outside its 95% lines around the common effect.
 pooled_galbraith <- function(m) {
@@ -258,7 +272,7 @@ pooled_galbraith <- function(m) {
 # The L'Abbe plot: in how many studies the first group had the lower event rate, the higher one, or the same.
 pooled_labbe <- function(m) {
   d <- m$event.e / m$n.e - m$event.c / m$n.c; d <- d[!is.na(d)]
-  list(k = length(d), lower = sum(d < 0), higher = sum(d > 0))
+  list(k = length(d), lower = sum(d < 0), higher = sum(d > 0), base = range(m$event.c / m$n.c, na.rm = TRUE))
 }
 
 # Trial sequential analysis (RTSA). Reads the numbers the page explains.
@@ -275,13 +289,16 @@ pooled_tsa <- function(x, random = TRUE) {
   # fewer of them than the estimate. Its own plot and print() then give the ordinary interval, and so does this.
   over <- isTRUE(r$seq_inf$overrun)
   if (over) { lo <- if (random) df$naiveCIrandom_lower else df$naiveCIfixed_lower; up <- if (random) df$naiveCIrandom_upper else df$naiveCIfixed_upper }
+  # Futility boundaries: where the curve is now, or, if they are binding, whether it was ever between them.
+  inside <- (abs(z) < df$fut_upper)[!is.na(z) & !is.na(df$fut_upper)]   # none without them: the column is not there
+  futile <- !crossed && isTRUE(if (identical(x$settings$futility, "binding")) any(inside) else utils::tail(inside, 1))
   list(
     ais = .pooled_num(r$AIS),
     ris = .pooled_num(if (!is.null(r$SMA_HARIS)) r$SMA_HARIS else r$SMA_RIS),
     ris_unadj = .pooled_num(r$SMA_RIS),
-    crossed = crossed, last_z = last(z),
+    crossed = crossed, futile = futile, last_z = last(z),
     est = last(est), lower = last(lo), upper = last(up), unadjusted = over,
-    D2 = .pooled_num(x$ris$settings$D2), warnings = unname(unlist(x$warnings))
+    sd = .pooled_num(x$settings$sd_mc), D2 = .pooled_num(x$ris$settings$D2), warnings = unname(unlist(x$warnings))
   )
 }
 
@@ -364,3 +381,26 @@ pooled_net <- function(nm) {
   )
 }
 
+# ---------------------------------------------------------------- diagnostic accuracy (dta.R)
+pooled_dta <- function(fit, people) {
+  row <- function(x) as.list(stats::setNames(as.numeric(x), c("est", "lower", "upper"))); side <- function(m, n) list(est = m[, 1], lower = m[, 2], upper = m[, 3], n = n); d <- fit$dat
+  # How far the prediction region of the ROC plot reaches on each axis (ring() in dta_roc()).
+  pred <- if (is.null(fit$curve) || fit$k < 3) NULL else { r <- sqrt(2 * stats::qf(fit$level, 2, fit$k - 2) * diag(fit$V + fit$S)); list(sens = I(stats::plogis(fit$coef[1] + c(-1, 1) * r[1])), spec = I(stats::plogis(fit$coef[2] + c(-1, 1) * r[2]))) }
+  list(k = fit$k, level = fit$level, kind = fit$model, why = fit$why, pred = pred, exact = I(as.character(fit$exact)), curve = !is.null(fit$curve),
+    sens = row(fit$pooled["sens", ]), spec = row(fit$pooled["spec", ]), lr_pos = row(fit$pooled["lr_pos", ]), lr_neg = row(fit$pooled["lr_neg", ]), dor = row(fit$pooled["dor", ]),
+    var_sens = fit$S[1, 1], var_spec = fit$S[2, 2], cor = if (fit$model == "bivariate") stats::cov2cor(fit$S)[1, 2] else NA,
+    deeks = { D <- dta_deeks(fit); if (is.null(D$p) || D$k < 10) list(ran = FALSE, k = D$k) else list(ran = TRUE, k = D$k, stat = D$t, df = D$df, p = D$p, bias = D$bias, se_bias = D$se_bias) },
+    compare = if (!is.null(d$subgroup)) { C <- dta_compare(fit); if (nzchar(C$why)) list(why = C$why) else list(why = "", model = C$model, groups = lapply(C$groups, I), chisq = C$tests$chisq, df = C$tests$df, p = C$tests$p) },
+    people = as.list(lapply(people, I)), studies = list(studlab = as.character(d$studlab), sens = side(fit$sens, d$tp + d$fn), spec = side(fit$spec, d$tn + d$fp)),
+    version = as.character(utils::packageVersion("lme4")))
+}
+
+# Egger's test on the comparison-adjusted funnel plot, as funnel() of netmeta does it. order: from the oldest treatment to the newest.
+pooled_net_bias <- function(nm, order) {
+  if (nm$k < 10) return(list(ran = FALSE, k = nm$k))
+  grDevices::pdf(NULL); on.exit(grDevices::dev.off())
+  f <- funnel(nm, order = order, legend = FALSE); many <- table(f$comparison)
+  b <- metabias(metagen(f$TE.adj, f$seTE, method.tau = "DL"), method.bias = "Egger")
+  list(ran = TRUE, k = nm$k, m = nrow(f), alone = sum(many == 1), stat = .pooled_num(b$statistic), p = .pooled_num(b$pval),
+       bias = .pooled_num(b$estimate[1]), se_bias = .pooled_num(b$estimate[2]), df = .pooled_num(b$df))
+}

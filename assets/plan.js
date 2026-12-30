@@ -30,11 +30,12 @@ export const plotNeeds = ({ fmt, dpi }) => (fmt !== 'png' ? 'files' : dpi > 300 
 
 // The paid parts, each with what is free instead. Those in TOP need the Researcher plan, the rest open with either plan:
 // to move a part from one plan to the other, change TOP and nothing else.
-const TOP = ['network', 'tsa', 'stats'];
+const TOP = ['network', 'dta', 'tsa', 'stats'];
 const WHY = {
   files: 'PNG files are free up to 300 dpi.',
   dpi: 'PNG files are free up to 300 dpi: choose it above the buttons.',
   network: 'Its example is open to everyone.',
+  dta: 'Its example is open to everyone.',
   tsa: 'Its example is open to everyone.',
   stats: 'Its example is open to everyone.',
   advanced: 'Its example is open to everyone.',

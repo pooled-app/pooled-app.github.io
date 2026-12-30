@@ -29,3 +29,7 @@ export const GOOGLE_SIGN_IN = LIVE;
 // Paid plans (assets/plan.js). On only for the copies on Cloudflare, and on localhost when the address has ?plans. The live
 // site stays free for everyone until sales start; then this becomes true and supabase/plans.sql is run on the live database.
 export const PLANS = !LIVE && (location.hostname.endsWith('.pooled-app.pages.dev') || new URLSearchParams(location.search).has('plans'));
+
+// The button for an article's exact tables from Europe PMC (exact-tables.js): off on the live site until it has been seen working
+// with the real service, whose full-text address was down on 2026-12-30. Then write true.
+export const EXACT_TABLES = !LIVE;

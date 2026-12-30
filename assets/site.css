@@ -1890,10 +1890,10 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .ws-bar h2{font-size:21px;margin:0}
 .ws-bar .ws-max{margin-inline-start:auto}
 .ws-switch{width:fit-content}.ws-switch button{min-height:34px;padding:7px 13px}
-.ws .ic,.sh-col .ic,.ws-tests .ic{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border:0;border-radius:var(--r);background:transparent;color:var(--mute);cursor:pointer;transition:color .15s,background .15s}
+.ws .ic,.sh-col .ic,.ws-tests .ic,.ws-make .ic{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border:0;border-radius:var(--r);background:transparent;color:var(--mute);cursor:pointer;transition:color .15s,background .15s}
 .ws .ic:hover,.sh-col .ic:hover,.ws-tests .ic:hover{color:var(--ink);background:var(--sheet)}
 .ws .ic[disabled],.sh-col .ic[disabled]{opacity:.35;cursor:default;background:none}
-.ws .ic svg,.sh-col .ic svg,.ws-tests .ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ws .ic svg,.sh-col .ic svg,.ws-tests .ic svg,.ws-make .ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ws-line{position:relative;cursor:col-resize;touch-action:none;background:linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat}
 .ws-line::after{content:"";position:absolute;inset:calc(50% - 18px) 2px auto;height:36px;border-radius:9px;background:var(--rule);transition:background .15s}
 .ws-line:hover::after,.ws-line:focus-visible::after{background:var(--acc)}
@@ -2038,6 +2038,18 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .sta-out .data+.hint,.sta-out .scroll+.hint{margin-top:8px;max-width:74ch}
 .sta-out .rtext{margin:24px 0}
 .sta-files{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sh-fx{flex:none;font:italic 500 15px/1 var(--serif);color:var(--mute)}
+.sh-row>.made{background:color-mix(in srgb,var(--sheet) 60%,transparent)}
+.sh-n .sh-sieve{justify-self:end;margin-inline-end:4px;font:700 11px/1 var(--sans);color:var(--ok)}.sh-n .sh-sieve[data-off]{color:var(--acc)}.sh-n button:is(:hover,:focus-visible) .sh-sieve{opacity:0}
+.ws-tools+.ws-tools{margin-top:6px}
+.ws-sift{display:inline-flex;align-items:center;gap:8px;max-width:100%}.ws-sift bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ws-sift:has(:checked){border-color:var(--acc);background:var(--acc-soft)}
+.ws-make{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}.ws-make form>.f,.ws-groups>.f{display:block;margin:0 0 12px}.ws-make .f>span,.ws-make .lbl{display:block;margin-bottom:4px}
+.ws-make textarea{width:100%;min-height:74px;font:15px/1.5 var(--mono);resize:vertical}
+.ws-ready,.ws-put{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}.ws-ready .lbl,.ws-put .lbl{flex:1 0 100%;margin:0}.ws-put .ws-pill{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ws-first{min-height:1.5em;margin:0 0 6px!important;color:var(--mute);font-size:14.5px;overflow-wrap:anywhere}.ws-first.bad{color:var(--acc)}
+.ws-make .sh-codes{margin:0 0 14px}.ws-make .sh-codes li{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.ws-filters{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}.ws-line-f{display:grid;grid-template-columns:auto minmax(0,1.4fr) 70px minmax(0,1fr) auto;align-items:center;gap:8px}.ws-line-f input[type=checkbox]{margin:0}
+@media(max-width:680px){.ws-line-f{grid-template-columns:auto 76px minmax(0,1fr) auto;padding:10px;border:1px solid var(--rule);border-radius:8px}.ws-line-f [data-f=col]{grid-column:2/4}.ws-line-f [data-less]{grid-row:1;grid-column:4}.ws-line-f [data-f=op]{grid-column:2}}
 .sta-vars{display:flex;flex-wrap:wrap;gap:8px;max-height:340px;overflow:auto;margin:0 -3px 12px;padding:3px}
 .sta-var{display:flex;flex-wrap:wrap;align-items:center;max-width:100%;border:1px solid var(--rule);border-radius:20px;transition:background .15s,border-color .15s}
 .sta-var .chk{position:relative;gap:8px;min-height:36px;margin:0;padding:4px 13px 4px 9px;font-size:14.5px;cursor:pointer}[dir=rtl] .sta-var .chk{padding:4px 9px 4px 13px}

@@ -9,6 +9,8 @@ import { LEAD, advise, isTimes, ordered } from './stats-choose.js';
 import { readFile, WHY } from './xlsx.js';
 import { initSheet, empty, fromRows, promote, carry, dropColumns, setColumn, cellsOf, SIGN, KINDS } from './stats-sheet.js';
 import { initColumn } from './stats-column.js';
+import { initMake } from './stats-make.js';
+import { recipe, filterText } from './stats-calc.js';
 import { readNumber } from './convert-page.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -51,7 +53,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   //   by: those the person chose. mine: the numbers for a paper are the person's own. asked: the person chose this test. done: it has had a result.
   //   sig: what the result was made from. last: the result. stop: why it cannot run. go: the person pressed Run. drawn, call: the plot, and the R that drew it.
   // left, view: what the left side shows, and what a phone shows. sample: the example's table while it stands on the sheet, untouched. auto: results update by themselves (null: by the size of the table).
-  let sheet = null, column = null, count = 0;
+  let sheet = null, column = null, maker = null, count = 0;
   const cur = () => st.cards.find(c => c.uid === st.now), of = el => st.cards.find(c => c.uid === +el.closest('[data-card]')?.dataset.card) || cur();
   const LOOK = { colours: 'colour', size: 'normal', title: '', x: '', y: '', result: true };
   const make = (id, more = {}) => ({ uid: ++count, id, pick: {}, by: new Set(), opts: {}, look: { ...LOOK, colours: cur()?.look.colours ?? LOOK.colours, size: id === 'cmat' ? 'large' : cur()?.look.size ?? LOOK.size }, at: 0, ...more });
@@ -111,9 +113,9 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     const book = s.src?.book || [], sheets = book.length > 1 ? `<label class="ws-sheet"><span>${T('Sheet')}</span><select data-sheet>${book.map((b, i) => `<option value="${i}"${i === s.src.at ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}</select></label>` : '';
     const risky = own.cols.filter(c => c.auto && (c.personal || c.type === 'id')), bad = own.cols.filter(c => c.bad.length);
     const who = risky.length ? `<p class="cv-note warn">${risky.length === 1 ? T('“{name}” may show who a person is. No test needs it.', { name: risky[0].name }) : T('{n} columns may show who a person is, and no test needs them: {list}', { n: risky.length, list: risky.slice(0, 6).map(c => c.name).join(', ') + (risky.length > 6 ? '…' : '') })} <button class="linkish" type="button" data-act="risky">${T(risky.length === 1 ? 'Remove this column' : 'Remove these columns')}</button></p>` : '';
-    return `<div class="tools ws-tools">${undo}${ic('out', 'Leave the chosen rows out, or use them again', '<circle cx="8" cy="8" r="6"/><path d="M4 12l8-8"/>')}<label class="chk"><input type="checkbox" data-head${s.named ? ' checked' : ''}> ${T('First row is column names')}</label>${sheets}<span class="ws-gap"></span>${act('paste', 'Paste')}${fileButton('Open a file')}</div>${why}${who}${bad.slice(0, 3).map(x => `<p class="cv-note warn">${T('“{name}” has values that are not numbers. They count as missing: {list}', { name: x.name, list: x.bad.slice(0, 5).join(', ') + (x.bad.length > 5 ? '…' : '') })}</p>`).join('')}`;
+    return `<div class="tools ws-tools">${undo}${ic('out', 'Leave the chosen rows out, or use them again', '<circle cx="8" cy="8" r="6"/><path d="M4 12l8-8"/>')}<label class="chk"><input type="checkbox" data-head${s.named ? ' checked' : ''}> ${T('First row is column names')}</label>${sheets}<span class="ws-gap"></span>${act('paste', 'Paste')}${fileButton('Open a file')}</div><div class="tools ws-tools">${act('calc', 'Compute a column')}${act('recode', 'Group values')}${act('filter', 'Filter rows')}${(s.filters || []).map((f, i) => `<label class="ws-pill ws-sift"><input type="checkbox" data-sift="${i}"${f.on ? ' checked' : ''}><bdi>${esc(filterText(f))}</bdi></label>`).join('')}</div>${why}${who}${s.cols.filter(c => c.fault).slice(0, 3).map(c => `<p class="cv-note warn">${T('“{name}” cannot be worked out.', { name: c.name })} ${T(...c.fault)}</p>`).join('')}${bad.slice(0, 3).map(x => `<p class="cv-note warn">${T('“{name}” has values that are not numbers. They count as missing: {list}', { name: x.name, list: x.bad.slice(0, 5).join(', ') + (x.bad.length > 5 ? '…' : '') })}</p>`).join('')}`;
   }
-  const footHTML = () => `<p class="sta-name">${st.own ? `${st.own.name ? `<b><bdi>${esc(st.own.name)}</bdi></b> · ` : ''}${T('{n} rows, {k} columns', { n: st.own.n, k: st.own.cols.length })}${st.own.out ? ` · ${T('Rows you left out: {n}', { n: st.own.out })}` : ''}<br>` : ''}<small>${T('Your data stays in this browser, and is gone when you close or reload the page.')}${st.own ? ` <button class="linkish" type="button" data-act="clear">${T('Remove it now')}</button>` : ''}</small></p><button class="btn sm${st.own ? ' primary' : ''}" type="button" data-left="test">${T(st.own && cur() ? 'Test and choices' : 'Choose a test')}</button>`;
+  const footHTML = () => `<p class="sta-name">${st.own ? `${st.own.name ? `<b><bdi>${esc(st.own.name)}</bdi></b> · ` : ''}${T('{n} rows, {k} columns', { n: st.own.n, k: st.own.cols.length })}${st.own.out ? ` · ${T('Rows you left out: {n}', { n: st.own.out })}` : ''}${st.own.off ? ` · ${T('Left out by filters: {n}', { n: st.own.off })}` : ''}<br>` : ''}<small>${T('Your data stays in this browser, and is gone when you close or reload the page.')}${st.own ? ` <button class="linkish" type="button" data-act="clear">${T('Remove it now')}</button>` : ''}</small></p><button class="btn sm${st.own ? ' primary' : ''}" type="button" data-left="test">${T(st.own && cur() ? 'Test and choices' : 'Choose a test')}</button>`;
 
   // ---- the test's card
   const choose = (label, attrs, list, now, none) => `<div class="f cv-f"><label><span>${T(label)}</span><select ${attrs}>${none === undefined ? '' : `<option value="">${esc(none)}</option>`}${list.map(([v, n]) => `<option value="${esc(v)}"${String(v) === String(now) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>`;
@@ -210,7 +212,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   const ids = new WeakMap(); let made = 0; const idOf = x => { if (!ids.has(x)) ids.set(x, ++made); return ids.get(x); };   // a column that changed is another object (stats-sheet.js), so its number tells which results it touches
   function wanted(c) {
     const p = picks(c), l = cols(c), use = [...Object.keys(testOf(c.id).needs), 'ys', 'cols'].map(k => (p[k] === undefined ? 0 : [].concat(p[k]).map(i => (l[i] ? idOf(l[i]) : 0))));
-    return JSON.stringify([c.id, options(c, p), ...(mode(c) === 'paper' ? [paper(c)] : [use, p.lost, p.gone, st.own?.out])]);
+    return JSON.stringify([c.id, options(c, p), ...(mode(c) === 'paper' ? [paper(c)] : [use, p.lost, p.gone, st.own?.out, st.own?.filters])]);
   }
   const old = c => c.sig !== wanted(c);
   function input(c) {
@@ -241,7 +243,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     if (!alive(c) || wanted(c) !== sig) return;   // taken away, or changed meanwhile: work() comes back to it
     c.stop = c.lost = null; if (!r.ok) { c.last = { error: r.error }; c.drawn = c.call = null; return end(); }
     const names = l ? (p.cols ? { y: inp.opts.measure ?? wideNames(p.cols.map(i => l[i].name)).y, g: '' } : c.id === 'corr' ? { x: l[p.x].name, y: l[p.y].name } : { y: l[p.y]?.name, g: l[p.g]?.name }) : {};
-    c.last = { id: c.id, r: r.value, b, inp, names, left: own && l ? st.own.out : 0, gone: p?.gone || [], example: !own, kinds: kindsOf(c.id, !inp.nums) };
+    c.last = { id: c.id, r: r.value, b, inp, names, left: own && l ? st.own.out : 0, sieve: own && l && st.own.off ? { n: st.own.off, list: st.own.filters } : null, made: own && l ? sheet.table.cols.filter(x => x.made && !x.fault) : [], gone: p?.gone || [], example: !own, kinds: kindsOf(c.id, !inp.nums) };
     if (own && !c.done) { c.done = true; if (p?.vars) c.pick.vars ??= p.vars.map(i => l[i].name); if (several(c)) c.wide = !!p?.cols; }
     end(); if (st.view !== 'out') $('.ws-tab[data-see="out"]').classList.add('new');
     if (c === cur()) { const w = said(c); $('#sta-say').textContent = [w.label, w.big, w.unit, w.ci, w.note].filter(Boolean).join(' ') || t('The table is ready.'); }
@@ -250,7 +252,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   // ---- the result
   const iso = s => (lang() === 'ar' ? `\u2066${s.replace(/ /g, '\u00a0')}\u2069` : s), bare = s => String(s).replace(/[\u2066-\u2069]/g, '').replace(/\u00a0/g, ' ');
   const of_ = c => { const l = c.last.b.parts; return !l ? undefined : l[c.of] && !l[c.of].stop ? c.of : l.findIndex(x => !x.stop); };   // the outcome whose details are shown
-  const said = c => { const { last } = c, h = { t, iso, rtl: lang() === 'ar', names: last.names }, w = last.b.parts ? wordsMany(last.id, last.r, last.b.parts, last.inp.opts, h, of_(c)) : words(last.id, last.r, last.b.facts, last.inp.opts, h), more = [last.left && t('Rows you left out: {n}', { n: last.left }), last.gone.length && t('Not in the table any more: {list}', { list: last.gone.join(', ') })].filter(Boolean).map(text => ({ is: 'info', text })); return { ...w, checks: [...w.checks, ...more] }; };
+  const said = c => { const { last } = c, h = { t, iso, rtl: lang() === 'ar', names: last.names }, w = last.b.parts ? wordsMany(last.id, last.r, last.b.parts, last.inp.opts, h, of_(c)) : words(last.id, last.r, last.b.facts, last.inp.opts, h), more = [last.left && t('Rows you left out: {n}', { n: last.left }), last.sieve && t('Only rows with {list}. Rows left out: {n}.', { list: last.sieve.list.join('; '), n: last.sieve.n }), last.gone.length && t('Not in the table any more: {list}', { list: last.gone.join(', ') })].filter(Boolean).map(text => ({ is: 'info', text })); return { ...w, checks: [...w.checks, ...more] }; };
   const tableHTML = x => `<h3 class="h3 sub-h">${esc(x.title)}</h3><div class="scroll"><table class="data${x.wide ? ' sta-wide' : ''}"><thead><tr>${x.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r => `<tr>${r.map((v, j) => (j ? `<td>${esc(v)}</td>` : `<th scope="row"><bdi>${esc(v)}</bdi></th>`)).join('')}</tr>`).join('')}</tbody></table></div>${x.foot ? `<p class="hint">${esc(x.foot)}</p>` : ''}`;
   const PEN = '<path d="M10.5 3l2.5 2.5L6 12.5l-3 .5.5-3z"/>', TWO = '<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-1h-8v8h1"/>', UP = '<path d="M3 10l5-5 5 5"/>', DOWN = '<path d="M3 6l5 5 5-5"/>', BIN = '<path d="M4 4l8 8M12 4l-8 8"/>';
   const nameOf = c => t(testOf(c.id).name);
@@ -356,7 +358,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       </div><dialog class="ws-tests" aria-labelledby="ws-tests-h"><div class="ws-tests-top"><h2 id="ws-tests-h">${T('Choose a test')}</h2><button class="ic" type="button" data-act="shut" aria-label="${T('Close')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><button class="btn sm ws-help" type="button" data-act="help" aria-expanded="false">${T('Not sure? Pick your columns')}</button><input type="search" id="ws-find" placeholder="${T('Search, such as paired or chi')}" aria-label="${T('Search for a test')}"></div>
         <div class="ws-advise" hidden></div><div class="ws-list cv">${listHTML()}<p class="hint" id="ws-none" hidden>${T('No test has that word.')}</p></div></dialog>
       <dialog class="ws-ask" aria-labelledby="ws-ask-h"><h2 id="ws-ask-h">${T('Keep your tests?')}</h2><p>${T('They can run again on the new table. Columns are found by their names.')}</p><div class="tools"><button class="btn primary" type="button" data-ask="keep">${T('Replace the data and run them again')}</button><button class="btn" type="button" data-ask="fresh">${T('Start fresh')}</button><button class="btn quiet" type="button" data-ask="">${T('Cancel')}</button></div></dialog>`;
-    sheet = initSheet({ box: $('.sh'), t, rtl: () => document.documentElement.dir === 'rtl', changed, fresh: () => !!st.sample, whole: rows => load({ ...sheet.table.src, name: st.own?.name, book: [{ rows }], at: 0 }), head: i => { if (st.own) column.open(i); else sheet.focus(); }, leave: () => $('.ws-foot button').focus() }); column = initColumn({ host, t, sheet: () => sheet });
+    sheet = initSheet({ box: $('.sh'), t, rtl: () => document.documentElement.dir === 'rtl', changed, fresh: () => !!st.sample, whole: rows => load({ ...sheet.table.src, name: st.own?.name, book: [{ rows }], at: 0 }), head: i => { if (st.own) column.open(i); else sheet.focus(); }, leave: () => $('.ws-foot button').focus() }); column = initColumn({ host, t, sheet: () => sheet, make: () => maker }); maker = initMake({ host, t, sheet: () => sheet, say: x => toast(x) });
     if (table) sheet.load(table); if (st.own) read(); split(st.split ?? 45); maximize(st.max); paintData(); paintForm(); paintOut(); show_(st.view);
   }
   // "Not sure? Pick your columns": the tests that fit them, each ready with those columns.
@@ -380,7 +382,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   const landing = () => { if (!st.cards.length && !st.own) st.cards = [make('t2')]; if (!cur()) st.now = st.cards.at(-1)?.uid ?? 0; };
 
   // ---- the person's table
-  const read = () => { const s = sheet.table, v = sheet.view, kept = st.own && st.cards.some(c => mode(c) === 'data'); if (s !== st.sample) st.sample = null; st.own = (v.cols.length || kept) && !st.sample ? { name: s.src?.name, cols: v.cols, n: v.n, out: v.out } : null; };
+  const read = () => { const s = sheet.table, v = sheet.view, kept = st.own && st.cards.some(c => mode(c) === 'data'); if (s !== st.sample) st.sample = null; st.own = (v.cols.length || kept) && !st.sample ? { name: s.src?.name, cols: v.cols, n: v.n, out: v.out, off: v.off, filters: (s.filters || []).filter(f => f.on && s.cols.some(c => c.name === f.col)).map(filterText) } : null; };
   // The example of this test, on the sheet. The first change to it makes it a table of the person's own.
   function sample() { const id = cur()?.id || 't2'; if (EG[id][0] === 'approval' || (st.sample && st.sample.of === EG[id][0] && sheet.table === st.sample)) return; st.sample = { ...fromRows(example(EG[id][0], t), sheet.nameOf, true), of: EG[id][0] }; sheet.load(st.sample); read(); }
   // After every edit: the cards that use what changed are worked out again (refresh).
@@ -392,7 +394,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   }
   // Another table in the place of this one. fresh: without the tests either.
   function load(src, { head, fresh = false } = {}) {
-    const was = sheet.table, had = !!st.own, cards = st.cards, now = st.now; let s = { ...fromRows(src.book[src.at].rows, sheet.nameOf, head), src }; if (fresh) { st.cards = cards.filter(c => mode(c) === 'paper' && c.mine); landing(); } else if (had) s = carry(was, s);
+    const was = sheet.table, had = !!st.own, cards = st.cards, now = st.now; let s = { ...fromRows(src.book[src.at].rows, sheet.nameOf, head), src }; if (fresh) { st.cards = cards.filter(c => mode(c) === 'paper' && c.mine); landing(); } else if (had) s = carry(was, s, sheet.nameOf);
     sheet.commit(s); if (fresh) pick(cur(), { scroll: false }); show_('data'); if (had) toast(t(fresh ? 'The new table is in place.' : 'The new table is in place. The columns kept their choices.'), { label: t('Undo'), fn: () => { if (fresh) { st.cards = cards; st.now = now; } sheet.undo(); pick(cur(), { scroll: false }); } });
   }
   const ask = () => new Promise(res => { const d = $('.ws-ask'); d.returnValue = ''; d.addEventListener('close', () => res(d.returnValue), { once: true }); d.showModal(); });
@@ -412,6 +414,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     const x = e.target, d = x.dataset, c = of(x), o = c?.opts;
     if (x.matches('[data-file]')) { const f = x.files[0]; x.value = ''; if (f) openFile(f); return; }
     if ('sheet' in d) return load({ ...sheet.table.src, at: +x.value });
+    if ('sift' in d) return sheet.commit({ ...sheet.table, filters: sheet.table.filters.map((f, i) => (i === +d.sift ? { ...f, on: x.checked } : f)) });
     if ('head' in d) return sheet.commit(promote(sheet.table, x.checked, sheet.nameOf));
     if ('auto' in d) { st.auto = x.checked; paintForm(); paintOut(); return refresh(); }
     if ('choice' in d) { if (x.checked) chosen.add(d.choice); else chosen.delete(d.choice); paintAdvice(); return $(`[data-choice="${CSS.escape(d.choice)}"]`)?.focus(); }
@@ -466,6 +469,8 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   document.addEventListener('paste', e => { if (!sheet || !host.offsetParent || st.left !== 'data' || document.querySelector('dialog[open]') || e.target.closest?.('input, textarea, select, [contenteditable]')) return; const s = e.clipboardData.getData('text/plain'); if (s && sheet.paste(s)) { e.preventDefault(); sheet.focus(); } });
   // A result of your own data belongs to the plan, as running it does.
   const mayTake = c => c.last?.b && (c.last.example || allow('stats'));
+  // The script says how the columns it reads were made and which rows were left out: data.csv already holds the result.
+  const scriptOf = c => { const { last: l } = c, use = new Set(Object.values(l.inp.pick || {}).flat().map(i => l.inp.cols?.[i]?.name)), notes = [...l.made.filter(x => use.has(x.name)).map(x => `${x.name}: ${recipe(x)}`), ...(l.sieve ? [`Only rows with ${l.sieve.list.join('; ')} (${l.sieve.n} left out)`] : [])].map(x => `# ${x.replace(/\s+/g, ' ')}\n`).join(''), s = l.b.script(nameOf(c), figure(c)), i = s.search(/^(?!#)/m); return s.slice(0, i) + notes + s.slice(i); };
   const file = c => `pooled-${testOf(c.id).name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
   const resultCSV = w => { const q = v => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v), safe = v => bare(v).replace(/^(?=[=@\t])/, "'"); return '\ufeff' + [...(w.big ? [[w.label, w.big + (w.unit ? ` ${w.unit}` : ''), w.ci, w.note], []] : []), ...w.tables.flatMap(x => [[x.title], x.head, ...x.rows, ...(x.foot ? [[x.foot]] : []), []])].map(r => r.map(v => q(safe(v))).join(',')).join('\r\n'); };
   async function copyTable(c) {
@@ -496,6 +501,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       case 'paste': return pasteFrom();
       case 'undo': case 'redo': sheet[d.act](); return ($(`[data-act="${d.act}"]:not([disabled])`) || $('.sh-in')).focus();
       case 'out': return sheet.outSelected();
+      case 'calc': case 'recode': case 'filter': sheet.keep(); return maker[d.act]();
       case 'risky': return sheet.commit(dropColumns(sheet.table, st.own.cols.filter(x => x.auto && (x.personal || x.type === 'id')).map(x => x.at), sheet.nameOf));
       case 'sample': st.sample = true; if (!c || EG[c.id][0] === 'approval') { landing(); st.now = st.cards.find(x => EG[x.id][0] !== 'approval')?.uid ?? 0; } return pick(cur(), { scroll: false });
       case 'blank': case 'clear': forget(); pick(cur(), { scroll: false }); return sheet.focus();
@@ -523,7 +529,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       case 'copy': return copy(bare(said(c).article.replace(/\u2066([^\u2066-\u2069]*)\u2069/g, '\u200e$1\u200e')));   // marks that Word knows keep a minus sign in its place
       case 'copytable': return mayTake(c) && copyTable(c);
       case 'csv': return mayTake(c) && save(`${file(c)}.csv`, resultCSV(said(c)), 'text/csv');
-      case 'script': return mayTake(c) && save(`${file(c)}.R`, c.last.b.script(nameOf(c), figure(c)), 'text/plain', `${file(c)}.R.txt`);
+      case 'script': return mayTake(c) && save(`${file(c)}.R`, scriptOf(c), 'text/plain', `${file(c)}.R.txt`);
       case 'data': return mayTake(c) && save('data.csv', dataCSV(c.last.inp.cols), 'text/csv');
     }
   });

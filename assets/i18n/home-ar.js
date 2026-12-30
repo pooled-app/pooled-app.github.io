@@ -70,6 +70,7 @@ export default {
  "Profile": "الملف الشخصي",
  "Statistics": "الإحصاء",
  "Stats": "إحصاء",
+ "none": "لا شيء",
  "Trial sequential analysis": "تحليل التجارب المتتابعة",
  "Ten kinds of data, from two-arm trials to whole networks": "عشرة أنواع من البيانات، من التجارب ذات الذراعين إلى الشبكات الكاملة",
  "Subgroups, meta-regression, trim-and-fill, cumulative and trial sequential analysis": "المجموعات الفرعية، والانحدار التلوي، والتشذيب والملء، والتحليل التراكمي، وتحليل التجارب المتتابعة",

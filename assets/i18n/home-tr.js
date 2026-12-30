@@ -70,6 +70,7 @@ export default {
  "Profile": "Profil",
  "Statistics": "İstatistik",
  "Stats": "Testler",
+ "none": "yok",
  "Trial sequential analysis": "Ardışık deneme analizi",
  "Ten kinds of data, from two-arm trials to whole networks": "On tür veri, iki kollu denemelerden tüm ağlara kadar",
  "Subgroups, meta-regression, trim-and-fill, cumulative and trial sequential analysis": "Alt gruplar, meta-regresyon, kırp-ve-doldur, kümülatif ve ardışık deneme analizi",

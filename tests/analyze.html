@@ -16,7 +16,8 @@ let pass = 0; const fails = [];
 const check = (label, got, want, ok = JSON.stringify(got) === JSON.stringify(want)) => { ok ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
 const near = (label, got, want, tol = 1e-6) => check(label, got, want, typeof got === 'number' && Math.abs(got - want) <= tol);
 const part = +new URLSearchParams(location.search).get('part'); let skip = false;
-const step = async (label, fn) => { if (skip) return; try { await fn(); } catch (e) { check(label, `crashed: ${e.message}`, 'no crash'); } };
+const only = new URLSearchParams(location.search).get('only');   // ?only=sequential runs just the steps with that word in their name
+const step = async (label, fn) => { if (skip || (only && label !== 'with R' && !label.includes(only))) return; try { await fn(); } catch (e) { check(label, `crashed: ${e.message}`, 'no crash'); } };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const until = async (fn, ms = 120000) => { for (const t0 = Date.now(); Date.now() - t0 < ms; await wait(100)) { const v = fn(); if (v) return v; } throw new Error(`waited too long for ${fn}`); };
 const kept = { ...localStorage };
@@ -222,6 +223,7 @@ await step('translations', async () => {
 
 // ---- 2. with R: the page and these checks share one R
 if (!new URLSearchParams(location.search).has('quick')) await step('with R', async () => {
+  if (!W) await open();
   const N = await W.eval(`import(${JSON.stringify(new URL('../assets/engine.js', location.href).href)})`);
   await N.startEngine();
   const fit = async (scn, rows, over) => { const st = setup(scn, over), r = await N.fitModel(S.dataFrameCode(scn, table(scn, rows), st), S.modelCode(scn, st)); if (!r.ok) throw new Error(r.error); return r.value; };
@@ -485,6 +487,13 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     await tab('more'); await until(() => $('p-cum_type')); check('a saved analysis brings its settings back', [$('p-cum_type').value, $('p-cum_digits').value], ['diamond', '3']); check('but no R code and no colour that is not one', [$('p-cum_extra').value, $('p-cum_col').value], ['', '#000000']);
   });
   // Trial sequential analysis: one estimate and one interval, the same under the title and in the plot's own heading.
+  // The sample size formula for a mean difference, 4 (1.96 + 1.28)² SD² / difference², with the SD of the patients, not the standard error of the result.
+  if (new URLSearchParams(location.search).has('net')) await step('trial sequential, mean difference', async () => {
+    await N.ensurePackages(['RTSA']);
+    const rows = [38, 42, 36, 44, 40, 40].map((n, i) => [`M${i + 1}`, 10.2 + i / 10, 5, n, 10, 5, n]), s = setup('continuous', { sm: 'MD', common: true, random: false, tsa: { mc: 1 } }), T = table('continuous', rows);
+    const v = await R(`{ ${S.dataFrameCode('continuous', T, s)}; ${S.tsaCode('continuous', s)}; P <- pooled_tsa(tsa, FALSE); list(size = tsa$results$RIS, ris = P$ris) }`);
+    near('the sample size is the formula’s', +v.size, Math.ceil(4 * 10.5074 * 25)); near('and the required size is a little above it', +v.ris / +v.size, 1.05, 0.05);
+  });
   await step('trial sequential interval', async () => {
     const made = (overrun, lo, hi) => R(`{ d <- data.frame(z_random = c(-3, -4), upper = c(5, 2), lower = c(-5, -2), outcome_random = c(0.7, 0.6), TSAadjCIrandom_lower = c(NA, ${lo}), TSAadjCIrandom_upper = c(NA, ${hi}), naiveCIrandom_lower = c(0.5, 0.45), naiveCIrandom_upper = c(0.9, 0.8)); P <- pooled_tsa(list(results = list(results_df = d, AIS = 10, SMA_RIS = 9, seq_inf = list(overrun = ${overrun}))), TRUE); list(unadjusted = P$unadjusted, ci = c(P$lower, P$upper)) }`);
     check('information still needed: the adjusted interval', await made('FALSE', 0.4, 0.85), { unadjusted: false, ci: [0.4, 0.85] });

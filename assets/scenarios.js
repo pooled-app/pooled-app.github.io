@@ -1062,8 +1062,8 @@ export function tsaCode(scn, st) {
   const mc = tsaMC(scn, st);
   const data = scn === 'binary'
     ? 'tsa_dat <- data.frame(study = dat$studlab, eI = dat$event.e, nI = dat$n.e, eC = dat$event.c, nC = dat$n.c)'
-    : 'tsa_dat <- data.frame(study = dat$studlab, mI = dat$mean.e, sdI = dat$sd.e, nI = dat$n.e, mC = dat$mean.c, sdC = dat$sd.c, nC = dat$n.c)';
-  const a = ['type = "analysis"', 'data = tsa_dat', `outcome = ${rStr(st.sm)}`, `mc = ${mc}`, 'side = 2',
+    : 'tsa_dat <- data.frame(study = dat$studlab, mI = dat$mean.e, sdI = dat$sd.e, nI = dat$n.e, mC = dat$mean.c, sdC = dat$sd.c, nC = dat$n.c)\n# The patients’ standard deviation, pooled over the studies. Left to itself, RTSA 0.2.2 puts the standard error of the pooled result here.\nsd_mc <- with(dat, sqrt(sum((n.e - 1) * sd.e^2 + (n.c - 1) * sd.c^2) / sum(n.e + n.c - 2)))';
+  const a = ['type = "analysis"', 'data = tsa_dat', `outcome = ${rStr(st.sm)}`, `mc = ${mc}`, ...(scn === 'binary' ? [] : ['sd_mc = sd_mc']), 'side = 2',
     `alpha = ${+T.alpha}`, `beta = ${+(1 - T.power).toFixed(3)}`, 'futility = "none"', 'es_alpha = "esOF"',
     `random_adj = ${rStr(T.adj)}`, `fixed = ${st.random ? 'FALSE' : 'TRUE'}`];
   return `${data}\ntsa <- RTSA(${a.join(', ')})`;

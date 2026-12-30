@@ -89,7 +89,7 @@ pooled_results <- function(m) {
     est = bt(if (rnd) m$TE.random.w else m$TE.common.w),
     lower = bt(if (rnd) m$lower.random.w else m$lower.common.w),
     upper = bt(if (rnd) m$upper.random.w else m$upper.common.w),
-    I2 = as.numeric(m$I2.w), tau2 = as.numeric(m$tau2.w) * .pooled_tau_scale(m)^2,
+    tau_common = isTRUE(m$tau.common), I2 = as.numeric(m$I2.w), tau2 = as.numeric(m$tau2.w) * .pooled_tau_scale(m)^2,
     Q_b = .pooled_num(if (rnd) m$Q.b.random else m$Q.b.common),
     df_b = .pooled_num(if (rnd) m$df.Q.b.random else m$df.Q.b.common),
     p_b = .pooled_num(if (rnd) m$pval.Q.b.random else m$pval.Q.b.common)
@@ -206,17 +206,20 @@ pooled_pdf <- function(call_text, w, h, path) {
 
 # ---------------------------------------------------------------- more analyses (pairwise)
 
-# Meta-regression on one covariate (metafor through meta::metareg).
+# Meta-regression on the covariates and subgroups in the model (metafor through meta::metareg).
 pooled_metareg <- function(mr, m) {
   per <- if (m$sm %in% c("IR", "IRD")) .pooled_per(m) else 1   # rates as they are pooled go with the time they are shown for
   b <- as.numeric(mr$beta) * per
   x <- if (length(b) == 2 && !identical(m$sm, "IRLN")) mr$X[, 2]   # one covariate; its lowest and highest value, for the text
+  g <- grep("^subgroup", rownames(mr$beta))   # the subgroups, each against the first by name
+  joint <- if (length(g) > 1) anova(mr, btt = g)
   list(
-    ends = if (length(unique(x)) > 2) range(x),
+    ends = if (length(unique(x)) > 2) range(x), ref = if (length(g)) levels(factor(m$data$subgroup))[1],
+    p_sub = if (!is.null(joint)) .pooled_num(joint$QMp), dropped = I(sub("^X", "", names(mr$coef.na)[mr$coef.na %in% TRUE])),
     k = mr$k, test = mr$test,
     term = rownames(mr$beta), est = b, se = as.numeric(mr$se) * per,
     lower = as.numeric(mr$ci.lb) * per, upper = as.numeric(mr$ci.ub) * per, p = as.numeric(mr$pval),
-    QM = .pooled_num(mr$QM), QMdf = .pooled_num(mr$QMdf[1]), QMp = .pooled_num(mr$QMp),
+    QM = .pooled_num(mr$QM), QMdf = .pooled_num(mr$QMdf[1]), QMdf2 = .pooled_num(mr$QMdf[2]), QMp = .pooled_num(mr$QMp),
     tau2 = .pooled_num(mr$tau2), I2 = .pooled_num(mr$I2), R2 = .pooled_num(mr$R2),
     log_scale = meta:::is_relative_effect(m$sm) || m$sm %in% c("IRLN", "PLN", "MLN")
   )
@@ -254,6 +257,10 @@ pooled_baujat <- function(m, pooled) {
   y <- (inf$TE[n] - all)^2 / inf$seTE[n]^2
   list(studlab = as.character(m$studlab), x = as.numeric(x), y = as.numeric(y), without = pooled_loo(inf, m))
 }
+
+# How much each study pulls on the result, from influence() of metafor. marked: the ones metafor points out.
+pooled_influence <- function(inf) list(studlab = as.character(inf$inf$slab), rstudent = as.numeric(inf$inf$rstudent),
+  cook = as.numeric(inf$inf$cook.d), hat = as.numeric(inf$inf$hat), marked = inf$is.infl %in% TRUE)
 
 # The Galbraith (radial) plot: which studies lie outside its 95% lines around the common effect.
 pooled_galbraith <- function(m) {

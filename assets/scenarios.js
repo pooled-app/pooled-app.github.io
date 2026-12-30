@@ -319,16 +319,17 @@ export const SCENARIOS = {
 export const EXTRA_COLS = {
   subgroup: { key: 'subgroup', label: 'Subgroup', type: 'text', extra: true },
   cov: { key: 'cov', label: 'Covariate', type: 'num', extra: true },
+  cov2: { key: 'cov2', label: 'Second covariate', type: 'num', extra: true },
 };
 // Example values for the extra columns, from the same papers as the example studies, or read off the studies
 // themselves (where they were done, their year, their size). Ventilation is the share of both arms together.
 export const EXTRA_EXAMPLE = {
-  binary: { subgroup: ['High dose', 'High dose', 'Low dose', 'Low dose', 'Low dose', 'Low dose', 'High dose'], cov: [100, 100, 100, 81.2, 51.7, 59.4, 57.4], sub: 'Steroid dose', covName: 'On a ventilator at the start (%)' },
+  binary: { subgroup: ['High dose', 'High dose', 'Low dose', 'Low dose', 'Low dose', 'Low dose', 'High dose'], cov: [100, 100, 100, 81.2, 51.7, 59.4, 57.4], sub: 'Steroid dose', covName: 'On a ventilator at the start (%)', cov2: [19, 256, 1007, 148, 29, 197, 47], cov2Name: 'Patients in the study' },
   continuous: { subgroup: ['UK', 'UK', 'UK', 'UK', 'Canada', 'Canada', 'UK', 'Sweden', 'Sweden'], cov: [311, 63, 146, 36, 21, 109, 67, 293, 112], sub: 'Country', covName: 'Patients in the study' },
   proportion: { subgroup: ['Europe', 'Asia', 'Asia', 'Europe', 'Europe', 'Europe', 'Europe'], cov: [2, 4, 12, 30, 44, 73, 138], sub: 'Region', covName: 'People infected' },
-  mean: { subgroup: ['1990 onward', 'Before 1990', 'Before 1990', 'Before 1990', 'Before 1990', '1990 onward', '1990 onward', 'Before 1990', '1990 onward', '1990 onward', '1990 onward', 'Before 1990'], cov: [1993, 1977, 1981, 1973, 1973, 2005, 2007, 1985, 2009, 1991, 1997, 1971], sub: 'Publication period', covName: 'Publication year' },
+  mean: { subgroup: ['1990 onward', 'Before 1990', 'Before 1990', 'Before 1990', 'Before 1990', '1990 onward', '1990 onward', 'Before 1990', '1990 onward', '1990 onward', '1990 onward', 'Before 1990'], cov: [1993, 1977, 1981, 1973, 1973, 2005, 2007, 1985, 2009, 1991, 1997, 1971], sub: 'Publication period', covName: 'Publication year', cov2: [85, 47, 17, 1020, 72, 150, 167, 95, 519, 93, 57, 40], cov2Name: 'People in the study' },
   generic: { subgroup: ['Exendin-4', 'Human GLP-1', 'Human GLP-1', 'Exendin-4', 'Human GLP-1', 'Human GLP-1', 'Human GLP-1', 'Exendin-4'], cov: [2015, 2016, 2016, 2017, 2018, 2019, 2019, 2021], sub: 'Drug structure', covName: 'Publication year' },
-  cor: { subgroup: ['Cross-sectional', 'Cross-sectional', 'Prospective', 'Cross-sectional', 'Prospective', 'Prospective', 'Cross-sectional', 'Prospective', 'Prospective', 'Prospective', 'Prospective', 'Prospective', 'Cross-sectional', 'Prospective', 'Prospective', 'Prospective'], cov: [22, 53.59, 43.36, 41.7, 46.39, 41.2, 52.3, 41, 77, 78.6, 57.2, 37.9, 39.2, 69, 46.2, 56], sub: 'Study design', covName: 'Mean age (years)' },
+  cor: { subgroup: ['Cross-sectional', 'Cross-sectional', 'Prospective', 'Cross-sectional', 'Prospective', 'Prospective', 'Cross-sectional', 'Prospective', 'Prospective', 'Prospective', 'Prospective', 'Prospective', 'Cross-sectional', 'Prospective', 'Prospective', 'Prospective'], cov: [22, 53.59, 43.36, 41.7, 46.39, 41.2, 52.3, 41, 77, 78.6, 57.2, 37.9, 39.2, 69, 46.2, 56], sub: 'Study design', covName: 'Mean age (years)', cov2: [2009, 2011, 2010, 1999, 1995, 2004, 2005, 2007, 2006, 2011, 1997, 2007, 2003, 2012, 2004, 1997], cov2Name: 'Publication year' },
   rate: { subgroup: ['2000 onward', 'Before 2000', '2000 onward', '2000 onward', '2000 onward', '2000 onward', 'Before 2000', '2000 onward', 'Before 2000'], cov: [2003, 1996, 2004, 2002, 2001, 2005, 1997, 2005, 1996], sub: 'Publication period', covName: 'Publication year' },
   inc: { subgroup: ['2000 onward', 'Before 2000', '2000 onward', '2000 onward', '2000 onward', '2000 onward', 'Before 2000', '2000 onward', 'Before 2000'], cov: [2003, 1996, 2004, 2002, 2001, 2005, 1997, 2005, 1996], sub: 'Publication period', covName: 'Publication year' },
   dta: { subgroup: ['1970s', '1970s', '1970s', '1970s', '1970s', '1970s', '1970s', '1970s', '1980s', '1980s', '1980s', '1980s', '1980s', '1980s', '1990s', '1990s', '1990s'], sub: 'Publication period' },
@@ -352,7 +353,7 @@ const seCols = sm => [{ key: 'studlab', label: 'Study', type: 'text' }, { key: '
 export function colsOf(scn, m) {
   const S = SCENARIOS[scn];
   if (S.network) return S.cols;
-  return [...(m?.input === 'se' ? seCols(m.sm) : S.cols), ...(m?.use_sub ? [EXTRA_COLS.subgroup] : []), ...(m?.use_cov && !S.dta ? [EXTRA_COLS.cov] : [])];
+  return [...(m?.input === 'se' ? seCols(m.sm) : S.cols), ...(m?.use_sub ? [EXTRA_COLS.subgroup] : []), ...(m?.use_cov && !S.dta ? [EXTRA_COLS.cov, ...(m.use_cov2 ? [EXTRA_COLS.cov2] : [])] : [])];
 }
 
 export const RATIO = new Set(['OR', 'RR', 'HR', 'IRR', 'PLN', 'MLN', 'ROM']);
@@ -403,7 +404,7 @@ export const PLOT_DEFAULTS = {
   digits: 2, digits_pval: 4, show_weights: true, show_het: true, test_overall: true,
   show_events: true, show_total: true, show_sd: true, show_effect: true, show_wcol: true, show_subtest: true,
   sort: 'entered', extra: '',
-  funnel_contour: false, funnel_studlab: false, funnel_col: '#1b1d22', funnel_pch: 21, funnel_cex: 1.2,
+  funnel_contour: false, funnel_legend: true, funnel_studlab: false, funnel_col: '#1b1d22', funnel_pch: 21, funnel_cex: 1.2,
   export_dpi: 300, export_scale: 1,
   plot_lang: 'en',
   // Leave-one-out plot. Defaults are meta's own, so nothing is written to R until changed.
@@ -422,7 +423,7 @@ export const PLOT_DEFAULTS = {
   cum_col_diamond: '#bebebe', cum_col_diamond_lines: '#000000', cum_col_predict: '#ff0000',
   cum_squaresize: 0.8, cum_lwd: 1, cum_spacing: 1, cum_plotwidth: 6,
   cum_xlim_lo: '', cum_xlim_hi: '', cum_at: '', cum_ref: '', cum_extra: '',
-  tf_contour: false, tf_studlab: false, tf_col: '#1b1d22', tf_col_fill: '#1b1d22', tf_pch: 21, tf_cex: 1.2, tf_text: 1,
+  tf_contour: false, tf_legend: true, tf_studlab: false, tf_col: '#1b1d22', tf_col_fill: '#1b1d22', tf_pch: 21, tf_cex: 1.2, tf_text: 1,
   bub_col: '#8c1c24', bub_max: 5, bub_studlab: true, bub_labsize: 0.7, bub_pos: 2, bub_regline: true, bub_col_line: '#000000', bub_lwd: 1, bub_ref: true,
   bub_ylab: '', bub_text: 1, bub_xlim_lo: '', bub_xlim_hi: '', bub_ylim_lo: '', bub_ylim_hi: '',
   bau_col: '#8c1c24', bau_pch: 21, bau_cex: 1.2, bau_names: 'most', bau_labsize: 0.8, bau_grid: true, bau_text: 1,
@@ -686,9 +687,10 @@ export function dataFrameCode(scn, rows, m) {
 export const KEEP_META8 = 'if (packageVersion("meta") >= "9.0") settings.meta("meta8")';
 // The test for funnel plot asymmetry. Egger's test is misleading for odds ratios and SMDs, whose size is tied to their own
 // standard error (Cochrane Handbook 13.3.4.4). Harbord's needs event counts and Pustejovsky's the group sizes, so ready-made odds ratios and SMDs get no test.
-export function biasMethod(scn, sm) {
+// Harbord's and Peters' both suit odds ratios from event counts; pick is the one chosen on the page.
+export function biasMethod(scn, sm, pick) {
   if (['OR', 'SMD'].includes(sm) && scn === 'generic') return null;
-  if (sm === 'OR') return 'Harbord';
+  if (sm === 'OR') return pick === 'Peters' ? 'Peters' : 'Harbord';
   if (sm === 'COR') return null;   // the standard error of a correlation depends on the correlation, unless it is transformed
   return sm === 'SMD' ? 'Pustejovsky' : 'Egger';
 }
@@ -723,6 +725,7 @@ export function modelCode(scn, st) {
     a.push(`prediction = ${st.prediction ? 'TRUE' : 'FALSE'}`);
     const glmm = st.method === 'GLMM';
     if (!glmm) a.push(`method.tau = ${rStr(st.method_tau)}`);
+    if (!glmm && st.use_sub && st.tau_common) a.push('tau.common = TRUE');
     a.push(`method.random.ci = ${rStr(st.hk ? 'HK' : 'classic')}`);
     if (st.hk && !glmm) a.push('adhoc.hakn.ci = "ci"');   // never narrower than the classic interval, in subgroups too
   }
@@ -873,7 +876,10 @@ export function forestCode(st, obj = 'm', scn = st.scn) {
 // The names of the studies on a base R plot, kept apart by names_apart() (tools/ggforest/names.R). size: of the points.
 const named = (p, at, names, size, cex = 0.8, side = 2) => { const pg = pageOf(p); return `\nnames_apart(${at}, ${names}${cex === 0.8 ? '' : `, cex = ${cex}`}, size = ${size}${side === 2 ? '' : `, side = ${side}`}${pg ? `, line = ${rStr(pg.mute)}` : ''})`; };
 const funnelLines = pg => [`col.common = ${rStr(pg.mute)}`, `col.random = ${rStr(pg.mute)}`, `col.ref = ${rStr(pg.mute)}`];
-const contours = pg => ['contour = c(0.9, 0.95, 0.99)', `col.contour = ${pg ? rVec([0.24, 0.15, 0.07].map(x => over(pg.paper, pg.mute, x))) : 'c("#d9d3c7", "#e7e2d8", "#f3f0ea")'}`];
+const contourColours = pg => (pg ? [0.24, 0.15, 0.07].map(x => over(pg.paper, pg.mute, x)) : ['#d9d3c7', '#e7e2d8', '#f3f0ea']);
+const contours = pg => ['contour = c(0.9, 0.95, 0.99)', `col.contour = ${rVec(contourColours(pg))}`];
+// What the shades mean: the p value a study there would have by itself. The middle, where p is above 0.10, has no shade.
+const contourKey = (p, pg) => `\nlegend("topright", c("p > 0.10", "0.05 to 0.10", "0.01 to 0.05", "p < 0.01"), fill = ${rVec([pg?.paper || '#ffffff', ...contourColours(pg)])}, border = ${rStr(pg?.mute || '#8d897f')}, box.col = ${rStr(pg?.mute || '#8d897f')}, bg = ${rStr(pg?.paper || '#ffffff')}, ${pg ? `text.col = ${rStr(pg.ink)}, ` : ''}cex = 0.8)`;
 function funnelWords(st) {
   const L = plotText(st.plot), scale = RATES.has(st.sm) || CORS.has(st.sm) || st.sm === 'IRD' ? L?.funnel[st.sm] || L?.sm[st.sm] || { ZCOR: 'Fisher’s z', COR: 'Correlation', IRLN: 'Log rate', IRS: 'Square root of the rate', IR: 'Rate', IRD: 'Rate difference' }[st.sm] : '';
   const x = st.labels?.xlab ? st.labels.xlab + (scale && ` (${scale})`) : scale || (L && (L.funnel[st.sm] || L.sm[st.sm]));
@@ -886,7 +892,7 @@ export function funnelCode(st) {
   a.push(...funnelWords(st));
   if (p.font !== 'sans') a.push(`family = ${rStr(p.font)}`);
   if (pg) a.push(...funnelLines(pg));
-  return basePage(p, `${p.funnel_studlab ? 'f <- ' : ''}funnel(${a.join(', ')})`) + (p.funnel_studlab ? named(p, 'f$xvals, f$yvals', 'm$studlab', +p.funnel_cex) : '');
+  return basePage(p, `${p.funnel_studlab ? 'f <- ' : ''}funnel(${a.join(', ')})`) + (p.funnel_contour && p.funnel_legend ? contourKey(p, pg) : '') + (p.funnel_studlab ? named(p, 'f$xvals, f$yvals', 'm$studlab', +p.funnel_cex) : '');
 }
 
 // meta 8.5 stops when it writes the name of a logistic model under these results, so it gets the name here. One study, or
@@ -967,7 +973,7 @@ export function fullScript(scn, rows, st, versions) {
   const S = SCENARIOS[scn], L = plotText(st.plot);
   const today = new Date();
   const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-  const k = rows.length, gg = st.plot?.layout === 'ggplot', bias = biasMethod(scn, st.sm);
+  const k = rows.length, gg = st.plot?.layout === 'ggplot', bias = biasMethod(scn, st.sm, st.bias);
   // The comments follow the plot language too.
   const c = (i, v = {}) => '# ' + (L ? L.script : SCRIPT_EN)[i].replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m);
   const script = [
@@ -1017,16 +1023,18 @@ const FINE_TXT = {
   ar: 'المعدلات لكل وحدة زمن أرقام صغيرة جدًا، لذا يُبحث عن التباين بين الدراسات (tau2) بخطوات أدق',
 };
 const LOOK_TXT = {
-  en: ['Baujat plot: which studies add most to the heterogeneity, and which move the pooled result most', 'Galbraith (radial) plot: studies outside the dashed lines are further from the common effect than chance explains', 'Names of the studies', 'L’Abbé plot: the event rate in one group against the other'],
-  tr: ['Baujat grafiği: heterojeniteye en çok katkı yapan ve birleşik sonucu en çok değiştiren çalışmalar', 'Galbraith (radyal) grafiği: kesikli çizgilerin dışındaki çalışmalar ortak etkiden şansla açıklanamayacak kadar uzaktır', 'Çalışmaların adları', 'L’Abbé grafiği: bir gruptaki olay oranına karşı diğer gruptaki olay oranı'],
-  ar: ['مخطط بوجا: الدراسات الأكثر إسهامًا في عدم التجانس والأكثر تأثيرًا في النتيجة المجمّعة', 'مخطط غالبريث (الشعاعي): الدراسات خارج الخطوط المتقطعة أبعد عن التأثير المشترك مما تفسّره الصدفة', 'أسماء الدراسات', 'مخطط لابيه: معدل الأحداث في مجموعة مقابل الأخرى'],
+  en: ['Baujat plot: which studies add most to the heterogeneity, and which move the pooled result most', 'Galbraith (radial) plot: studies outside the dashed lines are further from the common effect than chance explains', 'Names of the studies', 'L’Abbé plot: the event rate in one group against the other', 'Influence of each study (metafor): studentised residual, Cook’s distance and hat value'],
+  tr: ['Baujat grafiği: heterojeniteye en çok katkı yapan ve birleşik sonucu en çok değiştiren çalışmalar', 'Galbraith (radyal) grafiği: kesikli çizgilerin dışındaki çalışmalar ortak etkiden şansla açıklanamayacak kadar uzaktır', 'Çalışmaların adları', 'L’Abbé grafiği: bir gruptaki olay oranına karşı diğer gruptaki olay oranı', 'Her çalışmanın etkisi (metafor): öğrencileştirilmiş artık, Cook uzaklığı ve hat değeri'],
+  ar: ['مخطط بوجا: الدراسات الأكثر إسهامًا في عدم التجانس والأكثر تأثيرًا في النتيجة المجمّعة', 'مخطط غالبريث (الشعاعي): الدراسات خارج الخطوط المتقطعة أبعد عن التأثير المشترك مما تفسّره الصدفة', 'أسماء الدراسات', 'مخطط لابيه: معدل الأحداث في مجموعة مقابل الأخرى', 'تأثير كل دراسة (metafor): الباقي الاستيودنتي ومسافة كوك وقيمة الرافعة'],
 };
 // The words on their axes. In English meta's own words stay, but for the radial plot's, which are long.
 const LOOK_AXES = {
   tr: { bauX: 'Toplam heterojeniteye katkı', bauY: 'Genel sonuca etki', galX: '1 / standart hata', galY: 'Etki / standart hata (z)', rate: 'Olay oranı ({g})' },
   ar: { bauX: 'الإسهام في عدم التجانس الكلي', bauY: 'التأثير في النتيجة الكلية', galX: 'مقلوب الخطأ المعياري', galY: 'التأثير / الخطأ المعياري (z)', rate: 'معدل الأحداث ({g})' },
 };
-export function metaregCode(st) { return `mr <- metareg(m, ~ cov)`; }
+// What the meta-regression puts in the model: one or two covariates, and the subgroups if you ask for them.
+export const moderators = st => [...(st.use_cov ? ['cov', ...(st.use_cov2 ? ['cov2'] : [])] : []), ...(st.use_sub && st.reg_sub ? ['subgroup'] : [])];
+export function metaregCode(st) { return `mr <- metareg(m, ~ ${moderators(st).join(' + ')})`; }
 // Base R plots: larger or smaller words on the axes.
 const axisText = x => (+x && +x !== 1 ? [`cex.axis = ${+x}`, `cex.lab = ${+x}`] : []);
 const range2 = (p, k) => { const lo = p[k + '_lo'], hi = p[k + '_hi']; return lo !== '' && hi !== '' && Number.isFinite(+lo) && Number.isFinite(+hi) && +lo < +hi ? `c(${+lo}, ${+hi})` : null; };
@@ -1057,10 +1065,15 @@ export function trimfillFunnelCode(st) {
   a.push(...funnelWords(st));
   a.push(`pch = ifelse(tf$trimfill, ${OPEN[p.tf_pch] ?? 1}, ${+p.tf_pch})`, `bg = ${rStr(p.tf_col)}`, `col = ${p.tf_col_fill === p.tf_col ? rStr(p.tf_col) : `ifelse(tf$trimfill, ${rStr(p.tf_col_fill)}, ${rStr(p.tf_col)})`}`, `cex = ${+p.tf_cex}`, ...axisText(p.tf_text));
   if (pg) a.push(...funnelLines(pg));
-  return basePage(p, `${p.tf_studlab ? 'f <- ' : ''}funnel(${a.join(', ')})`) + (p.tf_studlab ? named(p, 'f$xvals, f$yvals', 'tf$studlab', +p.tf_cex) : '');
+  return basePage(p, `${p.tf_studlab ? 'f <- ' : ''}funnel(${a.join(', ')})`) + (p.tf_contour && p.tf_legend ? contourKey(p, pg) : '') + (p.tf_studlab ? named(p, 'f$xvals, f$yvals', 'tf$studlab', +p.tf_cex) : '');
 }
 // The model a plot of single studies compares them with: the one the page reports.
 export const pooledBy = st => (st.random ? 'random' : 'common');
+// How much each study pulls on the pooled result: metafor's case diagnostics, on the model the page reports.
+export function influenceCode(st) {
+  const tau = !st.random ? '"EE"' : st.method === 'GLMM' ? '"ML"' : rStr(st.method_tau);
+  return `inf <- influence(metafor::rma.uni(yi = m$TE, sei = m$seTE, slab = m$studlab, method = ${tau}${st.random && RAW_RATES.has(st.sm) ? ', control = m$control' : ''}))`;
+}
 export function baujatCode(st) {
   const pg = pageOf(st.plot), p = onTheme(st.plot, pg), W = LOOK_AXES[p.plot_lang], a = ['m', `pooled = "${pooledBy(st)}"`];
   if (W) a.push(`xlab = ${rStr(W.bauX)}`, `ylab = ${rStr(W.bauY)}`);
@@ -1128,11 +1141,11 @@ export function tsaCode(scn, st) {
 function moreScript(scn, st, k) {
   const L = MORE_TXT[st.plot?.plot_lang] || MORE_TXT.en, c = i => '# ' + L[i], out = [];
   if (st.use_sub) out.push(c(0), 'summary(m)', '');
-  if (st.use_cov) out.push(c(1), metaregCode(st), 'mr', c(2), bubbleCode(st), '');
+  if (moderators(st).length) out.push(c(1), metaregCode(st), 'mr', ...(st.use_cov ? [c(2), bubbleCode(st)] : []), '');
   if (k >= 3) out.push(c(3), trimfillCode(), 'tf', trimfillFunnelCode(st), '');
   out.push(c(4), cumCode(st), 'm.cum', cumForestCode(st), '');
   const N = LOOK_TXT[st.plot?.plot_lang] || LOOK_TXT.en;
-  if (k >= 3) out.push('# ' + N[0], baujatCode(st), '', '# ' + N[1], galbraithCode(st), '');
+  if (k >= 3) out.push('# ' + N[0], baujatCode(st), '', '# ' + N[4], influenceCode(st), 'inf', '', '# ' + N[1], galbraithCode(st), '');
   if (scn === 'binary') out.push('# ' + N[3], labbeCode(st), '');
   // Trial sequential analysis needs an extra package, so it is in the script only once you have run it.
   if (tsaAvailable(scn, st.sm) && st.tsa?.ran) {
@@ -1357,8 +1370,8 @@ export function defaultsFor(scn) {
   return {
     sm: S.smDefault, method: S.methodDefault || '', common: false, random: true,
     method_tau: 'REML', hk: false, prediction: true,
-    labels: { e: '', c: '', xlab: '', left: '', right: '', smlab: '', sub: '', cov: '', ...(S.sm.some(([k]) => scaled(k)) ? { unit: '' } : {}), ...(S.dta ? { cond: '' } : {}) },
-    use_sub: false, use_cov: false, tsa: { ...TSA_DEFAULTS },
+    labels: { e: '', c: '', xlab: '', left: '', right: '', smlab: '', sub: '', cov: '', cov2: '', ...(S.sm.some(([k]) => scaled(k)) ? { unit: '' } : {}), ...(S.dta ? { cond: '' } : {}) },
+    use_sub: false, use_cov: false, use_cov2: false, reg_sub: false, tau_common: false, tsa: { ...TSA_DEFAULTS },
     ...(scn === 'binary' ? { zero: 'half', allstudies: false, acr: '' } : {}), ...(scn === 'continuous' ? { smd: 'Hedges' } : {}), ...(scn === 'generic' ? { input: 'ci' } : {}),
     ...(S.sm.some(([k]) => scaled(k)) ? { per: 1000 } : {}),
     ...(S.network ? { ref: '', small: 'desirable', prediction: false } : {}),

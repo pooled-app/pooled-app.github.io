@@ -274,6 +274,25 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     near('leave-one-out: without ADOPT', L[11], (await R(`{ x <- update(m, subset = 1:11); exp(x$TE.random) }`)), 1e-6);
     const C = await R(`{ ${S.cumCode(st)}; f <- tempfile(); grDevices::pdf(f); forest(m.cum); grDevices::dev.off(); pooled_cum(m.cum, m) }`); near('cumulative: the last row is the result', C.est.at(-1), g.pooled_random.est, 1e-6); check('no row with an endless interval', C.upper.some(x => x > 1e6), false);
   });
+  await step('regression with several terms and one variance for all subgroups, against published results', async () => {
+    const lat = [44, 55, 42, 52, 13, 44, 19, 13, 27, 42, 18, 33, 33], year = [1948, 1949, 1960, 1977, 1973, 1953, 1973, 1980, 1968, 1961, 1974, 1969, 1976], alloc = ['random', 'random', 'random', 'random', 'alternate', 'alternate', 'random', 'random', 'random', 'systematic', 'systematic', 'systematic', 'systematic'];
+    const rows = BCG.map((r, i) => ({ ...table('binary', [r])[0], subgroup: alloc[i], cov: year[i], cov2: lat[i] })), st = setup('binary', { sm: 'RR', method: 'Inverse', use_sub: true, use_cov: true, use_cov2: true, reg_sub: true, tau_common: true, common: false, random: true, method_tau: 'REML' });
+    const f = await N.fitModel(S.dataFrameCode('binary', rows, st), S.modelCode('binary', st)); check('it runs', f.ok ? '' : f.error, ''); check('the columns', S.colsOf('binary', st).slice(-3).map(c => c.key), ['subgroup', 'cov', 'cov2']);
+    const M = await R(`{ ${S.metaregCode(st)}; pooled_metareg(mr, m) }`); check('the terms', [M.term, M.ref, M.dropped], [['intrcpt', 'cov', 'cov2', 'subgrouprandom', 'subgroupsystematic'], 'alternate', []]);
+    // Viechtbauer 2010 (Journal of Statistical Software 36:3), the BCG trials with allocation, year and latitude
+    [0.0075, -0.0236, -0.3421, 0.0101].forEach((x, i) => near(`published coefficient of ${M.term[i + 1]}`, M.est[i + 1], x, 6e-5)); near('published test of allocation, p', M.p_sub, 0.5050, 6e-5);
+    const two = { ...st, reg_sub: false }, T = await R(`{ ${S.metaregCode(two)}; pooled_metareg(mr, m) }`); near('latitude and year: published R²', T.R2, 64.63, 0.01); near('and p', T.QMp, 0.0022, 6e-5);
+    // One variance: the subgroup test is then the meta-regression on the subgroups.
+    const G = f.value.subgroup, Q = await R('{ r <- metafor::rma.uni(yi = m$TE, sei = m$seTE, mods = ~ m$data$subgroup, method = "REML"); c(r$QM, r$QMp, r$tau2) }'); check('it says so', G.tau_common, true); near('Q', G.Q_b, Q[0], 1e-4); near('p', G.p_b, Q[1], 1e-5); G.tau2.forEach(x => near('the same τ² in each', x, Q[2], 1e-5));
+    // Influence, by hand from the fits without each study
+    const V = await R(`{ ${S.influenceCode(st)}; pooled_influence(inf) }`), H = await R('{ f <- function(i) metafor::rma.uni(yi = m$TE[-i], sei = m$seTE[-i], method = "REML"); a <- metafor::rma.uni(yi = m$TE, sei = m$seTE, method = "REML"); n <- seq_along(m$TE); list(r = sapply(n, function(i) { x <- f(i); (m$TE[i] - x$beta[1]) / sqrt(m$seTE[i]^2 + x$tau2 + x$se^2) }), d = sapply(n, function(i) (a$beta[1] - f(i)$beta[1])^2 / a$se^2), h = (1 / (m$seTE^2 + a$tau2)) / sum(1 / (m$seTE^2 + a$tau2))) }');
+    V.rstudent.forEach((x, i) => near(`residual ${i + 1}`, x, H.r[i], 1e-4)); V.cook.forEach((x, i) => near(`Cook ${i + 1}`, x, H.d[i], 1e-4)); V.hat.forEach((x, i) => near(`hat ${i + 1}`, x, H.h[i], 1e-6));
+    // Peters 2006: the log odds ratio on 1 / total, weighted by the inverse of 1/events + 1/non-events
+    const o = setup('binary', { sm: 'OR', bias: 'Peters' }); await N.fitModel(S.dataFrameCode('binary', rows, o), S.modelCode('binary', o));
+    const P = await R(`pooled_bias(m, "${S.biasMethod('binary', 'OR', 'Peters')}")`), hand = await R('{ n <- m$n.e + m$n.c; e <- m$event.e + m$event.c; w <- 1 / (1 / e + 1 / (n - e)); x <- summary(lm(m$TE ~ I(1 / n), weights = w))$coefficients; x[2, 3:4] }'); near('Peters: t', P.stat, hand[0], 1e-5); near('p', P.p, hand[1], 1e-5);
+    check('the test for each measure', ['Peters', undefined].flatMap(p => [S.biasMethod('binary', 'OR', p), S.biasMethod('binary', 'RR', p), S.biasMethod('generic', 'OR', p)]), ['Peters', 'Egger', null, 'Harbord', 'Egger', null]);
+    const all = await N.results(`{ d <- tempfile(); dir.create(d); grDevices::cairo_pdf(file.path(d, "%02d.pdf"), onefile = FALSE); utils::capture.output(eval(parse(text = ${JSON.stringify(S.fullScript('binary', rows, { ...st, bias: 'Peters', sm: 'OR', plot: { ...st.plot, funnel_contour: true, tf_contour: true } }, null))}), envir = new.env(parent = globalenv()))); grDevices::dev.off(); 1 }`); check('the exported script runs with all of it', all.ok ? '' : all.error, '');
+  });
   await step('kinds of difference between means, against metafor', async () => {
     const v = k => `c(${table('continuous', MEANS).map(r => r[k])})`, args = `m1i = ${v('mean.e')}, sd1i = ${v('sd.e')}, n1i = ${v('n.e')}, m2i = ${v('mean.c')}, sd2i = ${v('sd.c')}, n2i = ${v('n.c')}`;
     for (const [name, over, code, tol] of [['ratio of means', { sm: 'ROM' }, `metafor::escalc(measure = "ROM", ${args}, correct = FALSE)`, 1e-8], ['Cohen’s d', { sm: 'SMD', smd: 'Cohen' }, `metafor::escalc(measure = "SMD", ${args}, correct = FALSE)`, 1e-8], ['Hedges’ g', { sm: 'SMD' }, `metafor::escalc(measure = "SMD", ${args})`, 1e-6]]) {
@@ -373,6 +392,20 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     pick('s-input', 'ci'); check('and back to the interval', grid()[0][1], '0.8');
     await choose('continuous', 'ROM'); await show(MEANS); check('ratio of means in words', /% (higher|lower)<?\/?b?>? on average/.test($('p-summary').textContent), true);
     await choose('binary', 'RR');
+  });
+  await step('second covariate, subgroups in the regression, influence and Peters on the screen', async () => {
+    await tab('summary'); await choose('binary', 'OR'); $('b-example').click(); await settled(); await until(() => D.querySelector('#p-summary .people-risk'));
+    $('b-col-sub').click(); $('b-col-cov').click(); await wait(700); await settled(); check('one τ² is offered with subgroups', $('w-tauc').hidden, false);
+    await tab('more'); (await until(() => D.querySelector('[data-pick="reg"]'))).click(); await until(() => D.querySelector('#more-bubble-host svg')); check('one covariate: no list', D.querySelectorAll('#more-reg-body li').length, 0);
+    D.querySelector('[data-act="add-cov2"]').click(); check('a second column', [!!D.querySelector('#grid input[data-c="cov2"]'), D.querySelector('.extra-cov2').hidden, $('l-cov2').value], [true, false, 'Patients in the study']);
+    await until(() => D.querySelectorAll('#more-reg-body li').length === 2); $('reg-sub').click(); await until(() => D.querySelectorAll('#more-reg-body li').length === 3); check('subgroups join them', /Low dose \(compared with High dose\)/.test($('more-reg-body').textContent), true);
+    check('the text names all three', /One model included .*, .*and Steroid dose/.test(await until(() => $('more-text').textContent)), true); await tab('code'); check('and so does the script', /~ cov \+ cov2 \+ subgroup/.test($('p-code').textContent), true); await tab('more');
+    D.querySelector('[data-act="add-cov2"]').click(); await until(() => D.querySelectorAll('#more-reg-body li').length === 2); check('the column can go again', !!D.querySelector('#grid input[data-c="cov2"]'), false);
+    tick('c-tauc', true); await wait(700); await settled(); D.querySelector('[data-pick="sub"]').click(); check('one variance is in the text', /One between-study variance/.test(await until(() => $('more-text')?.textContent)), true);
+    D.querySelector('[data-pick="bau"]').click(); await until(() => $('more-bau-inf')?.querySelector('table')); check('influence: a row for each study', $('more-bau-inf').querySelectorAll('tbody tr').length, 7);
+    $('b-col-sub').click(); $('b-col-cov').click(); await wait(300); check('one τ² goes with the subgroups', $('w-tauc').hidden, true);
+    await choose('binary', 'OR'); await show(BCG); await tab('funnel'); const s = await until(() => $('s-bias')); check('Harbord first', [s.value, $('egger').querySelector('h3').textContent], ['Harbord', 'Harbord’s test']);
+    s.value = 'Peters'; s.dispatchEvent(new W.Event('change', { bubbles: true })); await until(() => /^Peters/.test($('egger').querySelector('h3').textContent)); check('Peters in the text', /Peters’ test, 13 studies/.test($('funnel-text').textContent), true); await tab('code'); check('and in the script', /method\.bias = "Peters"/.test($('p-code').textContent), true); await choose('binary', 'RR');
   });
   await step('one-group data on the screen', async () => {
     const PROP = [['A 2020', 2, 20], ['B 2020', 30, 300], ['C 2020', 1, 45], ['D 2020', 30, 90]], MEAN = [['A 2020', 5.1, 1, 30], ['B 2020', 6.2, 1.1, 40], ['C 2020', 5.6, 0.9, 35]], bad = /no effect|significant|(either|same) side/;
@@ -487,7 +520,7 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
   // More analyses: every setting changes the plot, and none stops R.
   const TRY_MORE = {
     cum: { cum_type: 'diamond', cum_prediction: false, cum_smlab: 'Over time', cum_show_pval: false, cum_show_tau2: false, cum_show_tau: false, cum_show_I2: false, cum_font: 'serif', cum_fontsize: 9, cum_digits: 3, cum_col_bg: '#224466', cum_col_border: '#224466', cum_col: '#224466', cum_col_diamond: '#224466', cum_col_diamond_lines: '#224466', cum_col_predict: '#224466', cum_squaresize: 0.5, cum_lwd: 2, cum_spacing: 1.4, cum_plotwidth: 9, cum_at: '0.25, 0.5, 1', cum_ref: '0.8', cum_extra: 'leftlabs = "Trial"', plot_lang: 'tr' },
-    tf: { tf_contour: true, tf_studlab: true, tf_col: '#224466', tf_col_fill: '#224466', tf_pch: 22, tf_cex: 2, tf_text: 1.4, plot_lang: 'tr' },
+    tf: { tf_contour: true, tf_legend: false, tf_studlab: true, tf_col: '#224466', tf_col_fill: '#224466', tf_pch: 22, tf_cex: 2, tf_text: 1.4, plot_lang: 'tr' },
     bub: { bub_col: '#224466', bub_col_line: '#224466', bub_lwd: 3, bub_regline: false, bub_ref: false, bub_max: 8, bub_studlab: false, bub_labsize: 1.1, bub_pos: 4, bub_text: 1.4, bub_ylab: 'Effect', bub_xlim_lo: '0', bub_ylim_lo: '0.1' },
     bau: { bau_col: '#224466', bau_pch: 22, bau_cex: 2, bau_names: 'all', bau_labsize: 1.2, bau_grid: false, bau_text: 1.4, plot_lang: 'tr' },
     gal: { gal_col: '#224466', gal_pch: 22, gal_cex: 2, gal_names: 'none', gal_labsize: 1.2, gal_band: false, gal_text: 1.4, plot_lang: 'tr' },
@@ -502,7 +535,7 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     for (const [k, all] of Object.entries(TRY_MORE)) {
       check(`${k}: every setting is tried`, Object.keys(S.PLOT_DEFAULTS).filter(x => x.startsWith(k + '_') && !/_(sort|xlim_\w\w|ylim_\w\w)$/.test(x) && !(x in all)), []);
       const before = (await draw[k](st())).value;
-      for (const [key, v] of Object.entries(all)) { const r = await draw[k](st({ [key]: v })); check(`${key}: drawn`, r.ok ? '' : r.error, ''); check(`${key}: changes the plot`, r.ok && r.value !== before, true); }
+      for (const [key, v] of Object.entries(all)) { const keyed = key === 'tf_legend' ? { tf_contour: true } : {}, r = await draw[k](st({ ...keyed, [key]: v })); check(`${key}: drawn`, r.ok ? '' : r.error, ''); check(`${key}: changes the plot`, r.ok && r.value !== (key === 'tf_legend' ? (await draw[k](st(keyed))).value : before), true); }
       const r = await draw[k](st(all)); check(`${k}: all of them at once`, r.ok ? '' : r.error, '');
     }
     for (const sort of ['precision', 'cov']) { const c = await R(`{ ${S.cumCode(st({ cum_sort: sort }))}; m.cum$studlab[1:2] }`); check(`cumulative order, ${sort}`, c.map(x => x.replace(/^Adding | \(k=.*$/g, '')), sort === 'cov' ? ['Frimodt-Moller 1973', 'TPT Madras 1980'] : await R('m$studlab[order(m$seTE)][1:2]')); }

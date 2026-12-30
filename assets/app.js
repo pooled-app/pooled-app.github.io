@@ -143,13 +143,13 @@ function applyExample(k) {
   if (X.per) m.per = X.per;
   if (m.input) m.input = 'ci';
   const ex = EXTRA_EXAMPLE[k];
-  if (ex) for (const [on, col, lab, name] of [['use_sub', 'subgroup', 'sub', 'sub'], ['use_cov', 'cov', 'cov', 'covName']]) if (m[on]) { st.data[k].forEach((r, i) => { r[col] = ex[col][i] ?? ''; }); m.labels[lab] = ex[name]; }
+  if (ex) for (const [on, col, lab, name] of [['use_sub', 'subgroup', 'sub', 'sub'], ['use_cov', 'cov', 'cov', 'covName'], ['use_cov2', 'cov2', 'cov2', 'cov2Name']]) if (m[on] && ex[col]) { st.data[k].forEach((r, i) => { r[col] = ex[col][i] ?? ''; }); m.labels[lab] = ex[name]; }
 }
 const isBlank = (R, cols) => R.every(r => cols.every(c => String(r[c.key] ?? '').trim() === ''));
 // Take a type back to a clean start: no extra columns, and no labels or reference treatment left from the example.
 function cleanStart(k, m) {
   const X = SCENARIOS[k].example;
-  m.use_sub = false; m.use_cov = false; m.labels.sub = ''; m.labels.cov = '';
+  m.use_sub = m.use_cov = m.use_cov2 = false; m.labels.sub = m.labels.cov = m.labels.cov2 = '';
   for (const [key, v] of Object.entries(X.labels || {})) if (m.labels[key] === v) m.labels[key] = '';
   if (X.ref && m.ref === X.ref) { const d = defaultsFor(k); m.ref = d.ref; m.small = d.small; }
 }
@@ -240,11 +240,11 @@ try { window.claude?.hot?.snapshot?.(() => ({ pooled: toKeep() })); } catch { /*
 const cur = () => st.model[st.scn];
 // The examples and the tours show every paid part to everyone. Your own table needs the plan (plan.js), so without it the extra columns are not used.
 const sample = () => Boolean(tourSaved) || isExample();
-const mine = m => (sample() || has('advanced') ? m : { ...m, use_sub: false, use_cov: false });
+const mine = m => (sample() || has('advanced') ? m : { ...m, use_sub: false, use_cov: false, use_cov2: false });
 const cfg = () => ({ ...mine(cur()), plot: st.plot, scn: st.scn });
 // The settings of the last run, which the results on the page belong to. Plots are drawn with these: R still holds that
 // run's model. The heading of the effect column and the numbers of the trial sequential analysis are asked beside the plots, so they are live.
-const ran = () => { const m = lastFit?.net ? lastFit.model : lastFit?.m; return m ? { ...m, tsa: cur().tsa, labels: { ...m.labels, smlab: cur().labels.smlab } } : cur(); };
+const ran = () => { const m = lastFit?.net ? lastFit.model : lastFit?.m; return m ? { ...m, tsa: cur().tsa, reg_sub: cur().reg_sub, bias: cur().bias, labels: { ...m.labels, smlab: cur().labels.smlab } } : cur(); };
 const drawn = () => ({ ...ran(), plot: st.plot, scn: st.scn });
 const rows = () => st.data[st.scn];
 
@@ -672,7 +672,7 @@ $('b-undo').addEventListener('click', () => {
 });
 
 // A column's heading: the name you gave an extra column, else its standard label.
-const colLabel = c => (c.key === 'subgroup' && cur().labels.sub) || (c.key === 'cov' && cur().labels.cov) || t(c.label);
+const colLabel = c => (c.key === 'subgroup' && cur().labels.sub) || (['cov', 'cov2'].includes(c.key) && cur().labels[c.key]) || t(c.label);
 function renderGrid() {
   const cols = COLS(), m = cur();
   const head = `<thead><tr>${cols.map(c => `<th scope="col"${c.extra ? ` class="xcol" id="th-${c.key}"` : ''}>${esc(colLabel(c))}</th>`).join('')}<th><span class="sr" hidden>${t('Remove')}</span></th></tr></thead>`;
@@ -700,15 +700,15 @@ $('s-input').addEventListener('change', e => {
 });
 // Switch an extra column on or off. Turned on over the example table, it fills in example values.
 function toggleExtra(which) {
-  const m = cur(), key = which === 'sub' ? 'use_sub' : 'use_cov'; if (!m[key] && !sample() && !allow('advanced')) return;
-  const col = which === 'sub' ? 'subgroup' : 'cov';
+  const m = cur(), key = `use_${which}`; if (!m[key] && !sample() && !allow('advanced')) return;
+  const col = which === 'sub' ? 'subgroup' : which;
   pushHistory();
   m[key] = !m[key];
   const ex = EXTRA_EXAMPLE[st.scn], R = rows(), E = SCENARIOS[st.scn].example.rows;
-  if (m[key] && ex && R.length === E.length && R.every((r, i) => String(r.studlab) === String(E[i][0])) && R.every(r => String(r[col] ?? '').trim() === '')) {
+  if (m[key] && ex?.[col] && R.length === E.length && R.every((r, i) => String(r.studlab) === String(E[i][0])) && R.every(r => String(r[col] ?? '').trim() === '')) {
     R.forEach((r, i) => { r[col] = ex[col][i] ?? ''; });
     if (which === 'sub' && !m.labels.sub) m.labels.sub = ex.sub;
-    if (which === 'cov' && !m.labels.cov) m.labels.cov = ex.covName;
+    if (which !== 'sub' && !m.labels[which]) m.labels[which] = ex[`${which}Name`];
   }
   renderGrid(); renderModel(); changed();
   if (m[key]) toast(t(isDta() ? 'Subgroup column added. Press Run analysis, and the ROC plot gives each subgroup its own colour.' : which === 'sub' ? 'Subgroup column added. Press Run analysis to see each subgroup and the test for subgroup differences.' : 'Covariate column added. Press Run analysis, then see More analyses for the meta-regression.'));
@@ -777,7 +777,7 @@ function fromExtraction({ scn, sm, labels, sub, rows: list }, replace) {
   if (st.model[scn].input) st.model[scn].input = 'ci';   // the extraction table gives intervals
   const mine = was.filter(full); if (mine.length && !replace && text(mine) !== text(list) && text(mine) !== text(exampleRows(scn))) return mine.length;
   setScenario(scn); pushHistory(); unlinkType(scn);
-  const m = cur(); if (sm) m.sm = sm; m.use_sub = !!sub; m.use_cov = false; Object.assign(m.labels, { left: '', right: '', smlab: '', cov: '' }, labels);
+  const m = cur(); if (sm) m.sm = sm; m.use_sub = !!sub; m.use_cov = m.use_cov2 = false; Object.assign(m.labels, { left: '', right: '', smlab: '', cov: '', cov2: '' }, labels);
   st.data[scn] = list.map(r => Object.fromEntries(colsOf(scn, m).map(c => [c.key, String(r[c.key] ?? '')])));
   renderGrid(); renderModel(); changed(); location.hash = 'analyze';
   toast(t(list.length === 1 ? '1 study added from your extraction table' : '{n} studies added from your extraction table', { n: list.length })); return 0;
@@ -834,7 +834,7 @@ const ALIASES = {
   upper: ['upper', 'hci', 'uci', 'ucl', 'ul', 'upperci', 'upper95ci', 'ciub', 'hi'],
   treat: ['treat', 'treatment', 'intervention', 'arm', 'drug', 'group'],
   subgroup: ['subgroup', 'group', 'subgroups', 'category'],
-  cov: ['cov', 'covariate', 'moderator', 'year', 'age'],
+  cov: ['cov', 'covariate', 'moderator', 'year', 'age'], cov2: ['covariate2', 'moderator2'],
   tp: ['tp', 'truepositive', 'truepositives'], fp: ['fp', 'falsepositive', 'falsepositives'], fn: ['fn', 'falsenegative', 'falsenegatives'], tn: ['tn', 'truenegative', 'truenegatives'],
   cor: ['cor', 'corr', 'r', 'ri', 'correlation', 'pearson', 'pearsonr', 'pearsonsr'],
   time: ['time', 't', 'exposure', 'followup', 'timeatrisk', 'persontime', 'personyears', 'patientyears', 'persondays', 'patientdays', 'personmonths', 'patientmonths', 'pyears', 'py'],
@@ -961,8 +961,9 @@ function readAnalysis(j) {
   pick('sm', S.sm); if (S.methods) pick('method', S.methods); pick('method_tau', S.network ? NET_TAU : TAU);
   if ('zero' in model) pick('zero', ZERO); if ('smd' in model) pick('smd', SMD); if ('input' in model) pick('input', INPUT);
   if ('acr' in model && typeof M.acr === 'string') model.acr = M.acr.slice(0, 60); if ('allstudies' in model && typeof M.allstudies === 'boolean') model.allstudies = M.allstudies;
-  for (const k of ['common', 'random', 'hk', 'prediction', 'use_sub', 'use_cov']) if (typeof M[k] === 'boolean') model[k] = M[k];
+  for (const k of ['common', 'random', 'hk', 'prediction', 'use_sub', 'use_cov', 'use_cov2', 'reg_sub', 'tau_common']) if (typeof M[k] === 'boolean') model[k] = M[k];
   if ('per' in model && PER.includes(M.per)) model.per = M.per;
+  if (M.bias === 'Peters') model.bias = 'Peters';
   if (S.network) {
     if (typeof M.ref === 'string') model.ref = M.ref.slice(0, 300);
     pick('small', [['desirable'], ['undesirable']]);
@@ -1234,7 +1235,7 @@ function validate() {
   if (blank) return paintChecks([], bad, out, 1);
   if (dta && out.length > 1 && !msgs.some(x => x[0] === 'err')) dtaTableChecks(out, m, t).forEach(x => msgs.push(['err', x]));
   if (m.use_sub && !dta && out.length && new Set(out.map(v => v.subgroup)).size < 2) msgs.push(['err', t('Subgroup analysis needs at least 2 different subgroups. Fill in the subgroup column, or remove it.')]);
-  if (m.use_cov && out.length >= 2 && new Set(out.map(v => v.cov)).size < 2) msgs.push(['err', t('The covariate has the same value in every study, so meta-regression cannot use it.')]);
+  if (m.use_cov && out.length >= 2 && ['cov', ...(m.use_cov2 ? ['cov2'] : [])].some(c => new Set(out.map(v => v[c])).size < 2)) msgs.push(['err', t('The covariate has the same value in every study, so meta-regression cannot use it.')]);
   if (out.length < 2 && !msgs.some(x => x[0] === 'err')) msgs.unshift(['err', t('A meta-analysis needs at least 2 studies; the table has {n}.', { n: out.length })]);
   if (st.scn === 'binary' && m.method === 'Peto' && m.sm !== 'OR') msgs.push(['err', t('The Peto method works only with the odds ratio. Choose odds ratio or another method.')]);
   if (st.scn === 'binary' && m.method === 'GLMM' && m.sm !== 'OR') msgs.push(['err', t('The logistic model works only with the odds ratio. Choose odds ratio or another method.')]);
@@ -1278,13 +1279,14 @@ function renderModel() {
   }
   renderDataChoices();
   document.querySelector('.extra-sub').hidden = net || !m.use_sub;
-  document.querySelector('.extra-cov').hidden = net || !m.use_cov;
-  $('l-sub').value = m.labels.sub || ''; $('l-cov').value = m.labels.cov || '';
+  document.querySelector('.extra-cov').hidden = net || !m.use_cov; document.querySelector('.extra-cov2').hidden = net || !m.use_cov || !m.use_cov2;
+  $('l-sub').value = m.labels.sub || ''; $('l-cov').value = m.labels.cov || ''; $('l-cov2').value = m.labels.cov2 || '';
   $('c-random').checked = m.random; $('c-common').checked = m.common;
   $('c-hk').checked = m.hk; $('c-pred').checked = m.prediction;
   const glmm = m.method === 'GLMM';
   $('w-tau').hidden = !m.random || glmm || dta;
   $('w-hk').hidden = $('w-pred').hidden = !m.random || net || dta;
+  $('w-tauc').hidden = !m.random || !m.use_sub || glmm || net || dta; $('c-tauc').checked = !!m.tau_common;
   document.querySelectorAll('.f.arm').forEach(el => { el.hidden = !S.arms; });
   const L = m.labels;
   $('l-e').value = L.e || ''; $('l-c').value = L.c || ''; $('l-xlab').value = L.xlab || '';
@@ -1298,12 +1300,13 @@ function renderModel() {
 }
 const bindSel = (id, key) => $(id).addEventListener('change', e => { cur()[key] = e.target.value; renderModel(); changed(); });
 bindSel('s-sm', 'sm'); bindSel('s-method', 'method'); bindSel('s-tau', 'method_tau'); bindSel('s-ref', 'ref'); bindSel('s-small', 'small'); bindSel('s-zero', 'zero'); bindSel('s-smd', 'smd');
+$('c-tauc').addEventListener('change', e => { cur().tau_common = e.target.checked; changed(); });
 $('c-all').addEventListener('change', e => { cur().allstudies = e.target.checked; changed(); });
 $('s-level').addEventListener('change', e => { cur().level = +e.target.value; updateSums(); changed(); });
 $('l-prev').addEventListener('input', e => { cur().prev = e.target.value; changed(); });
 $('s-per').addEventListener('change', e => { cur().per = +e.target.value; updateSums(); changed(); });
 // The names of the extra columns: shown in the table heading, the plots and the R script.
-[['l-sub', 'sub', 'subgroup'], ['l-cov', 'cov', 'cov']].forEach(([id, k, col]) => $(id).addEventListener('input', e => {
+[['l-sub', 'sub', 'subgroup'], ['l-cov', 'cov', 'cov'], ['l-cov2', 'cov2', 'cov2']].forEach(([id, k, col]) => $(id).addEventListener('input', e => {
   cur().labels[k] = e.target.value;
   const th = $(`th-${col}`); if (th) th.textContent = colLabel(colsOf(st.scn, cur()).find(c => c.key === col));
   changed();
@@ -1446,7 +1449,7 @@ function changed() {
 }
 // What a run reads: the studies and the settings, without what ran() takes live. ranWith: what the results on the page were made
 // from. running: the same for a run that is still going.
-const input = () => { const m = cur(); return JSON.stringify([st.scn, clean.ok, clean.rows, { ...m, tsa: 0, acr: 0, labels: { ...m.labels, smlab: 0 } }]); };
+const input = () => { const m = cur(); return JSON.stringify([st.scn, clean.ok, clean.rows, { ...m, tsa: 0, acr: 0, reg_sub: 0, bias: 0, labels: { ...m.labels, smlab: 0 } }]); };
 let doneFn = () => '', busyFn = doneFn;
 function compare() {
   if (running !== null && running === input()) { stale(!lastFit?.preview); setStatus(busyFn, true); return; }
@@ -2109,11 +2112,11 @@ async function drawSplit() {
   if (!r.ok) { plotPlaceholder($('split-host'), t('R could not draw the plot: {error}', { error: r.error })); plots.split = null; return; }
   plots.split = { svg: mountSVG($('split-host'), r.value, r.size, t('Direct and indirect estimates')), size: r.size, call };
 }
-const BIAS_TEST = { Egger: 'Egger’s test', Harbord: 'Harbord’s test', Pustejovsky: 'Pustejovsky’s test' };
+const BIAS_TEST = { Egger: 'Egger’s test', Harbord: 'Harbord’s test', Peters: 'Peters’ test', Pustejovsky: 'Pustejovsky’s test' };
 async function drawFunnel() {
   dirty.funnel = false;
   const host = $('funnel-host');
-  const call = funnelCode(drawn()), sm = lastFit.sm, test = biasMethod(st.scn, sm);
+  const call = funnelCode(drawn()), sm = lastFit.sm, test = biasMethod(st.scn, sm, cur().bias);
   const [r, eg] = [await plotSVG(call, 7, 5.6), test ? await runR(`pooled_bias(m, "${test}")`) : null];
   if (!lastFit) return;
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the funnel plot: {error}', { error: r.error })); plots.funnel = null; }
@@ -2121,12 +2124,14 @@ async function drawFunnel() {
   $('funnel-text').innerHTML = '';
   if (!test) { $('egger').innerHTML = `<h3 class="h3">${esc(t('Egger’s test'))}</h3><p class="readout">${t(sm === 'SMD' ? 'Pooled does not run a funnel plot test on standardised mean differences taken from papers. Egger’s test can show asymmetry that is not real for them, and the test made for them needs the number of people in each group.' : sm === 'COR' ? 'Pooled does not run a funnel plot test on untransformed correlations, because the standard error of a correlation depends on the correlation itself. Choose Fisher’s z as the effect measure to run it.' : 'Pooled does not run a funnel plot test on odds ratios taken from papers. Egger’s test can show asymmetry that is not real for odds ratios, and the tests made for them need the number of events in each group.')}</p>`; return; }
   const E = eg.ok ? eg.value : { error: eg.error }, name = t(BIAS_TEST[test]);
-  const why = { Harbord: 'For odds ratios Pooled uses this test, because Egger’s test can show asymmetry that is not real.', Pustejovsky: 'For standardised mean differences Pooled uses this test, because Egger’s test can show asymmetry that is not real.' }[test];
+  const other = { Harbord: 'Peters', Peters: 'Harbord' }[test];   // the two for odds ratios; to be chosen before the result is known
+  const why = { Harbord: 'For odds ratios Pooled uses this test, because Egger’s test can show asymmetry that is not real.', Peters: 'This test compares the odds ratios with the size of the studies. Like Harbord’s, it is made for odds ratios.', Pustejovsky: 'For standardised mean differences Pooled uses this test, because Egger’s test can show asymmetry that is not real.' }[test];
   $('funnel-text').innerHTML = E.error ? '' : articleBox(biasText(E, name, wordsFor(lastFit)));
   $('egger').innerHTML = `<h3 class="h3">${esc(name)}</h3><p class="readout">${E.error ? esc(t('R could not run the funnel plot test: {error}', { error: E.error })) : E.ran
     ? `${t('<b>{test}:</b> bias {bias} (SE {se}), {stats}.', { test: name, bias: fmt(E.bias), se: fmt(E.se_bias), stats: `t = ${fmt(E.stat)}, df = ${E.df}, ${pExact(E.p)}` })} ${t(E.p < 0.1 ? 'The funnel plot looks asymmetric; consider small-study effects and publication bias in your discussion.' : 'No clear evidence of funnel plot asymmetry.')}${why ? ' ' + t(why) : ''}`
-    : t('{test} is not run with {k} studies. The Cochrane Handbook advises at least 10, because with fewer the test cannot tell chance from real asymmetry.', { test: name, k: E.k })}</p>`;
+    : t('{test} is not run with {k} studies. The Cochrane Handbook advises at least 10, because with fewer the test cannot tell chance from real asymmetry.', { test: name, k: E.k })}</p>${other ? `<label class="f" style="max-width:260px"><span>${esc(t('Funnel plot test'))}</span><select id="s-bias">${['Harbord', 'Peters'].map(k => `<option value="${k}"${k === test ? ' selected' : ''}>${esc(t(BIAS_TEST[k]))}</option>`).join('')}</select></label><p class="hint">${esc(t('Choose the test before you see its result, and report only that one.'))}</p>` : ''}`;
 }
+$('egger').addEventListener('change', async e => { if (e.target.id !== 's-bias') return; cur().bias = e.target.value; persist(); renderCode(); await drawFunnel(); $('s-bias')?.focus(); });
 async function drawLoo() {
   dirty.loo = false;
   const r = await runR(`${looCode(drawn())}\nm.inf <<- m.inf\npooled_loo(m.inf, m)`);
@@ -2201,7 +2206,7 @@ const MORE_GROUPS = {
   cum: CUM_GROUPS,
   tf: [
     { id: 'tf-points', title: 'Points', keys: ['tf_col', 'tf_col_fill', 'tf_pch', 'tf_cex', 'tf_studlab'] },
-    { id: 'tf-plot', title: 'Background and text', keys: ['tf_contour', 'tf_text'] },
+    { id: 'tf-plot', title: 'Background and text', keys: ['tf_contour', 'tf_legend', 'tf_text'] },
   ],
   reg: [
     { id: 'bub-points', title: 'Bubbles', keys: ['bub_col', 'bub_max', 'bub_studlab', 'bub_pos', 'bub_labsize'] },
@@ -2256,7 +2261,7 @@ function moreCustom(kind) {
   const two = (k, l) => `<div class="two">${txt(k + '_lo', l[0], 'auto')}${txt(k + '_hi', l[1], 'auto')}</div>`;
   const body = {
     'tf-points': col('tf_col', 'Point colour') + col('tf_col_fill', 'Colour of the added studies') + sel('tf_pch', 'Point shape', SHAPES) + rng('tf_cex', 'Point size', 0.5, 3, 0.1) + chk('tf_studlab', 'Label studies'),
-    'tf-plot': chk('tf_contour', 'Contour-enhanced (90, 95, 99%)') + rng('tf_text', 'Size of the axis text', 0.6, 2, 0.1, '×'),
+    'tf-plot': chk('tf_contour', 'Contour-enhanced (90, 95, 99%)') + chk('tf_legend', 'Explain the shades (p values)') + rng('tf_text', 'Size of the axis text', 0.6, 2, 0.1, '×'),
     'bub-points': col('bub_col', 'Bubble colour') + rng('bub_max', 'Largest bubble', 2, 12, 0.5) + chk('bub_studlab', 'Label studies') + sel('bub_pos', 'Place of the labels', [[2, 'Left'], [3, 'Above'], [4, 'Right'], [1, 'Below']]) + rng('bub_labsize', 'Size of the labels', 0.4, 1.5, 0.1, '×'),
     'bub-lines': chk('bub_regline', 'Regression line') + col('bub_col_line', 'Colour of the regression line') + rng('bub_lwd', 'Line width', 0.5, 5, 0.5) + chk('bub_ref', 'No-effect line'),
     'bub-axis': txt('bub_ylab', 'Label of the vertical axis', smName(m.sm)) + two('bub_xlim', ['Horizontal axis from', 'Horizontal axis to']) + two('bub_ylim', ['Vertical axis from', 'Vertical axis to']) + rng('bub_text', 'Size of the axis text', 0.6, 2, 0.1, '×'),
@@ -2300,7 +2305,7 @@ function renderCustom() {
   const kit = { chk, sel, rng, col, hint }, panel = list => list.map((g, i) => groupHTML(g, i, dtaBody[g.id], g.keys.length > 0)).join(''), dtaBody = isDta() ? dtaCustom(kit, body.theme) : {};
   $('roc-custom').innerHTML = isDta() ? panel(ROC_GROUPS) : '';
   $('custom').innerHTML = isNet() ? netCustom(body) : isDta() ? panel(DTA_GROUPS) : GROUPS.filter(g => !(gg && g.id === 'advanced')).map((g, i) => groupHTML(g, i, body[g.id], g.keys.length > 0)).join('');
-  $('funnel-custom').innerHTML = `<details open><summary>${t('Funnel plot')}</summary><div class="grp">${chk('funnel_contour', 'Contour-enhanced (90, 95, 99%)')}${chk('funnel_studlab', 'Label studies')}<label class="col"><span>${t('Point colour')}</span><input type="color" id="p-funnel_col" data-k="funnel_col" value="${esc(p.funnel_col)}"></label>${sel('funnel_pch', 'Point shape', SHAPES)}${rng('funnel_cex', 'Point size', 0.5, 3, 0.1)}<button type="button" class="reset" data-reset="funnel">${t('Reset funnel plot')}</button></div></details>`;
+  $('funnel-custom').innerHTML = `<details open><summary>${t('Funnel plot')}</summary><div class="grp">${chk('funnel_contour', 'Contour-enhanced (90, 95, 99%)')}${chk('funnel_legend', 'Explain the shades (p values)')}${chk('funnel_studlab', 'Label studies')}<label class="col"><span>${t('Point colour')}</span><input type="color" id="p-funnel_col" data-k="funnel_col" value="${esc(p.funnel_col)}"></label>${sel('funnel_pch', 'Point shape', SHAPES)}${rng('funnel_cex', 'Point size', 0.5, 3, 0.1)}<button type="button" class="reset" data-reset="funnel">${t('Reset funnel plot')}</button></div></details>`;
   renderLooCustom(); more.panel();
 }
 // The network plots share one panel, which moves to the plot on screen. Themes, fonts, sizes and colours are those of the ordinary

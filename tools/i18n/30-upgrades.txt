@@ -269,3 +269,176 @@ ar: مثلًا: ‎-2, 0, 2
 en: e.g. 0.25, 0.5, 1, 2
 tr: örn. 0.25, 0.5, 1, 2
 ar: مثلًا: 0.25, 0.5, 1, 2
+
+# Analyze: one variance for all subgroups, two covariates, influence, Peters' test, the key of the shades
+en: Share one τ² across subgroups (recommended when a subgroup has fewer than 5 studies)
+tr: Alt gruplarda ortak bir τ² kullan (bir alt grupta 5’ten az çalışma varsa önerilir)
+ar: استخدام τ² واحدة لكل المجموعات الفرعية (يُنصح به إذا كان في إحداها أقل من 5 دراسات)
+
+en: One between-study variance (τ²) was assumed for all subgroups.
+tr: Tüm alt gruplar için tek bir çalışmalar arası varyans (τ²) varsayıldı.
+ar: افتُرض تباين واحد بين الدراسات (τ²) لكل المجموعات الفرعية.
+
+en: Second covariate
+tr: İkinci ortak değişken
+ar: المتغيّر المصاحب الثاني
+
+en: Second covariate name
+tr: İkinci ortak değişkenin adı
+ar: اسم المتغيّر المصاحب الثاني
+
+en: e.g. Mean age
+tr: örn. Ortalama yaş
+ar: مثلًا: متوسط العمر
+
+en: Add a second covariate
+tr: İkinci bir ortak değişken ekle
+ar: إضافة متغيّر مصاحب ثانٍ
+
+en: Remove the second covariate
+tr: İkinci ortak değişkeni kaldır
+ar: إزالة المتغيّر المصاحب الثاني
+
+en: Include the subgroups ({name})
+tr: Alt grupları kat ({name})
+ar: إدراج المجموعات الفرعية ({name})
+
+en: the second covariate
+tr: ikinci ortak değişken
+ar: المتغيّر المصاحب الثاني
+
+en: the subgroup
+tr: alt grup
+ar: المجموعة الفرعية
+
+en: Compared with {ref}, {level} multiplies the {measure} by <b>{x}</b> (95% CI {lo} to {hi}), {p}.
+tr: {ref} ile karşılaştırıldığında {level}, {measure} değerini <b>{x}</b> ile çarpar (%95 GA {lo} ile {hi} arası), {p}.
+ar: مقارنةً بـ {ref}، تُضرب {measure} مع {level} في <b>{x}</b> (فترة الثقة 95%: من {lo} إلى {hi})، {p}.
+
+en: Compared with {ref}, {level} changes the {measure} by <b>{x}</b> (95% CI {lo} to {hi}), {p}.
+tr: {ref} ile karşılaştırıldığında {level}, {measure} değerini <b>{x}</b> kadar değiştirir (%95 GA {lo} ile {hi} arası), {p}.
+ar: مقارنةً بـ {ref}، تتغيّر {measure} مع {level} بمقدار <b>{x}</b> (فترة الثقة 95%: من {lo} إلى {hi})، {p}.
+
+en: Compared with {ref}, {level} changes the {measure} by <b>{x}</b> (95% CI {lo} to {hi}) on the {scale} scale, {p}.
+tr: {ref} ile karşılaştırıldığında {level}, {measure} değerini {scale} ölçeğinde <b>{x}</b> kadar değiştirir (%95 GA {lo} ile {hi} arası), {p}.
+ar: مقارنةً بـ {ref}، تتغيّر {measure} مع {level} بمقدار <b>{x}</b> على مقياس {scale} (فترة الثقة 95%: من {lo} إلى {hi})، {p}.
+
+en: {level} (compared with {ref})
+tr: {level} ({ref} ile karşılaştırma)
+ar: {level} (مقارنةً بـ {ref})
+
+en: All of these are in one model, so each result allows for the others.
+tr: Bunların hepsi tek bir modeldedir; bu yüzden her sonuç diğerlerini hesaba katar.
+ar: كلها في نموذج واحد، لذا تراعي كل نتيجة أثر البقية.
+
+en: Together they explain about {r2}% of the between-study variance (R²); τ² left over is {tau2}.
+tr: Birlikte çalışmalar arası varyansın yaklaşık %{r2} kadarını açıklarlar (R²); geriye kalan τ² {tau2}.
+ar: تفسّر معًا نحو {r2}% من التباين بين الدراسات (R²)، والمتبقي من τ² هو {tau2}.
+
+en: With {k} studies for {n} covariates, meta-regression has little power; the Cochrane Handbook suggests at least 10 studies for each.
+tr: {n} ortak değişken için {k} çalışmayla meta-regresyonun gücü düşüktür; Cochrane El Kitabı her biri için en az 10 çalışma önerir.
+ar: قوة الانحدار التلوي ضعيفة مع {n} من المتغيّرات المصاحبة و{k} من الدراسات؛ ويقترح دليل كوكرين 10 دراسات على الأقل لكل متغيّر.
+
+en: R left out a term because the other terms already say the same: {terms}. Remove one of the covariates.
+tr: R bir terimi çıkardı, çünkü diğer terimler zaten aynı şeyi söylüyor: {terms}. Ortak değişkenlerden birini kaldırın.
+ar: استبعد R حدًّا لأن بقية الحدود تحمل المعلومة نفسها: {terms}. أزل أحد المتغيّرات المصاحبة.
+
+en: Test of all terms together: {test} = {v}, {p}.
+tr: Tüm terimlerin birlikte testi: {test} = {v}, {p}.
+ar: اختبار كل الحدود معًا: {test} = {v}، {p}.
+
+en: The plot shows {cov} alone. It has no line, because the model has other terms too.
+tr: Grafik yalnızca {cov} değişkenini gösterir. Modelde başka terimler de olduğu için çizgi yoktur.
+ar: يعرض الرسم {cov} وحده. ولا خط فيه لأن في النموذج حدودًا أخرى أيضًا.
+
+en: One model included {covs}, so each result allows for the others.
+tr: {covs} tek bir modele alındı; bu yüzden her sonuç diğerlerini hesaba katar.
+ar: ضمّ نموذج واحد {covs}، لذا تراعي كل نتيجة أثر البقية.
+
+en: For each 1-unit increase in {cov}, it was multiplied by {x} (95% CI {lo} to {hi}; {p}).
+tr: {cov} değerindeki her 1 birimlik artışta {x} ile çarpıldı (%95 GA {lo} ile {hi} arası; {p}).
+ar: مع كل زيادة بمقدار وحدة واحدة في {cov}، ضُربت في {x} (فترة الثقة 95%: من {lo} إلى {hi}؛ {p}).
+
+en: For each 1-unit increase in {cov}, it changed by {x} (95% CI {lo} to {hi}; {p}).
+tr: {cov} değerindeki her 1 birimlik artışta {x} kadar değişti (%95 GA {lo} ile {hi} arası; {p}).
+ar: مع كل زيادة بمقدار وحدة واحدة في {cov}، تغيّرت بمقدار {x} (فترة الثقة 95%: من {lo} إلى {hi}؛ {p}).
+
+en: For each 1-unit increase in {cov}, it changed by {x} on the {scale} scale (95% CI {lo} to {hi}; {p}).
+tr: {cov} değerindeki her 1 birimlik artışta {scale} ölçeğinde {x} kadar değişti (%95 GA {lo} ile {hi} arası; {p}).
+ar: مع كل زيادة بمقدار وحدة واحدة في {cov}، تغيّرت بمقدار {x} على مقياس {scale} (فترة الثقة 95%: من {lo} إلى {hi}؛ {p}).
+
+en: Compared with {ref}, it was multiplied by {x} in {level} (95% CI {lo} to {hi}; {p}).
+tr: {ref} ile karşılaştırıldığında {level} grubunda {x} ile çarpıldı (%95 GA {lo} ile {hi} arası; {p}).
+ar: مقارنةً بـ {ref}، ضُربت في {x} في مجموعة {level} (فترة الثقة 95%: من {lo} إلى {hi}؛ {p}).
+
+en: Compared with {ref}, it differed by {x} in {level} (95% CI {lo} to {hi}; {p}).
+tr: {ref} ile karşılaştırıldığında {level} grubunda {x} kadar farklıydı (%95 GA {lo} ile {hi} arası; {p}).
+ar: مقارنةً بـ {ref}، اختلفت بمقدار {x} في مجموعة {level} (فترة الثقة 95%: من {lo} إلى {hi}؛ {p}).
+
+en: Compared with {ref}, it differed by {x} on the {scale} scale in {level} (95% CI {lo} to {hi}; {p}).
+tr: {ref} ile karşılaştırıldığında {level} grubunda {scale} ölçeğinde {x} kadar farklıydı (%95 GA {lo} ile {hi} arası; {p}).
+ar: مقارنةً بـ {ref}، اختلفت بمقدار {x} على مقياس {scale} في مجموعة {level} (فترة الثقة 95%: من {lo} إلى {hi}؛ {p}).
+
+en: The test of all levels of {cov} together gave {p}.
+tr: {cov} değişkeninin tüm düzeylerinin birlikte testi {p} verdi.
+ar: أعطى اختبار كل مستويات {cov} معًا {p}.
+
+en: With fewer than 10 studies for each covariate, the analysis had little power.
+tr: Her ortak değişken için 10’dan az çalışma olduğundan analizin gücü düşüktü.
+ar: كانت قوة التحليل ضعيفة لأن عدد الدراسات أقل من 10 لكل متغيّر مصاحب.
+
+en: Peters’ test
+tr: Peters testi
+ar: اختبار Peters
+
+en: Funnel plot test
+tr: Huni grafiği testi
+ar: اختبار مخطط القمع
+
+en: This test compares the odds ratios with the size of the studies. Like Harbord’s, it is made for odds ratios.
+tr: Bu test odds oranlarını çalışmaların büyüklüğüyle karşılaştırır. Harbord testi gibi odds oranları için geliştirilmiştir.
+ar: يقارن هذا الاختبار نسب الأرجحية بحجم الدراسات. وهو مصمم لنسب الأرجحية مثل اختبار Harbord.
+
+en: Choose the test before you see its result, and report only that one.
+tr: Testi sonucunu görmeden önce seçin ve yalnızca onu raporlayın.
+ar: اختر الاختبار قبل أن ترى نتيجته، واذكره وحده في بحثك.
+
+en: Explain the shades (p values)
+tr: Gölgeleri açıkla (p değerleri)
+ar: شرح الظلال (قيم p)
+
+en: Influence of each study
+tr: Her çalışmanın etkisi
+ar: تأثير كل دراسة
+
+en: Studentised residual
+tr: Öğrencileştirilmiş artık
+ar: الباقي الاستيودنتي
+
+en: Cook’s distance
+tr: Cook uzaklığı
+ar: مسافة كوك
+
+en: Hat value
+tr: Hat değeri
+ar: قيمة الرافعة
+
+en: I² without it
+tr: O olmadan I²
+ar: I² من دونها
+
+en: Look again
+tr: Yeniden bakın
+ar: راجِعها
+
+en: Worth a second look: {names}. The mark means check its data and methods, not leave it out.
+tr: Yeniden bakmaya değer: {names}. İşaret, çalışmayı çıkarın değil, verilerini ve yöntemlerini kontrol edin anlamına gelir.
+ar: تستحق نظرة ثانية: {names}. والعلامة تعني مراجعة بياناتها ومنهجها، لا استبعادها.
+
+en: No study stands out by these measures.
+tr: Bu ölçülere göre öne çıkan bir çalışma yok.
+ar: لا تبرز أي دراسة بهذه المقاييس.
+
+en: A residual beyond ±2 is a result far from what the other studies predict. Cook’s distance is how much the pooled result moves without the study, and the hat value is its weight in the result. The marks follow the rules of the metafor package.
+tr: ±2’nin ötesindeki bir artık, diğer çalışmaların öngördüğünden uzak bir sonuçtur. Cook uzaklığı, çalışma olmadan birleşik sonucun ne kadar değiştiğini, hat değeri ise çalışmanın sonuçtaki ağırlığını gösterir. İşaretler metafor paketinin kurallarına göredir.
+ar: الباقي الذي يتجاوز ‎±2 نتيجة بعيدة عما تتوقعه الدراسات الأخرى. وتبيّن مسافة كوك مقدار تغيّر النتيجة المجمّعة من دون الدراسة، أما قيمة الرافعة فهي وزنها في النتيجة. وتتبع العلامات قواعد حزمة metafor.

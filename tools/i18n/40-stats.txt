@@ -3207,3 +3207,1275 @@ ar: لا تفعّل هذا على جهاز مشترك، مثل أجهزة الم
 en: This browser has no room to keep the table. It stays until you close or reload the page.
 tr: Bu tarayıcıda tabloyu saklayacak yer yok. Tablo, sayfayı kapatana veya yenileyene kadar kalır.
 ar: لا توجد مساحة في هذا المتصفح لحفظ الجدول. سيبقى إلى أن تغلق الصفحة أو تعيد تحميلها.
+
+# Statistics, step 2: the new tests and their choices
+en: Partial correlation
+tr: Kısmi korelasyon
+ar: الارتباط الجزئي
+
+en: a relation, adjusted for others
+tr: başkalarına göre düzeltilmiş bir ilişki
+ar: علاقة معدّلة وفق قياسات أخرى
+
+en: ROC curve
+tr: ROC eğrisi
+ar: منحنى ROC
+
+en: how well a measurement tells two groups apart
+tr: bir ölçüm iki grubu ne kadar iyi ayırıyor
+ar: مدى تمييز قياس ما بين مجموعتين
+
+en: Linear regression
+tr: Doğrusal regresyon
+ar: الانحدار الخطي
+
+en: the outcome is a number
+tr: sonuç bir sayı
+ar: النتيجة رقم
+
+en: Logistic regression
+tr: Lojistik regresyon
+ar: الانحدار اللوجستي
+
+en: the outcome is yes or no
+tr: sonuç evet ya da hayır
+ar: النتيجة نعم أو لا
+
+en: Cox regression
+tr: Cox regresyonu
+ar: انحدار كوكس
+
+en: the outcome is the time to an event
+tr: sonuç bir olaya kadar geçen süre
+ar: النتيجة هي المدة حتى وقوع حدث
+
+en: Kaplan-Meier and the log-rank test
+tr: Kaplan-Meier ve log-rank testi
+ar: كابلان-ماير واختبار log-rank
+
+en: Repeated-measures ANOVA
+tr: Tekrarlı ölçümler ANOVA’sı
+ar: تحليل التباين للقياسات المتكررة
+
+en: the same people three times or more
+tr: aynı kişiler, üç veya daha fazla kez
+ar: الأشخاص أنفسهم ثلاث مرات أو أكثر
+
+en: Several predictors together
+tr: Birkaç yordayıcı birlikte
+ar: عدة عوامل متنبئة معًا
+
+en: Time to an event
+tr: Bir olaya kadar geçen süre
+ar: المدة حتى وقوع حدث
+
+en: Compares three or more measurements of the same people, such as at several visits, also between groups.
+tr: Aynı kişilerin üç veya daha fazla ölçümünü karşılaştırır (örneğin birkaç vizitte), istenirse gruplar arasında da.
+ar: يقارن ثلاثة قياسات أو أكثر للأشخاص أنفسهم، كما في عدة زيارات، وبين المجموعات أيضًا.
+
+en: Shows whether two measurements rise and fall together once others, such as age, are taken into account.
+tr: Yaş gibi başka ölçümler hesaba katıldığında iki ölçümün birlikte artıp azalmadığını gösterir.
+ar: يبيّن هل يرتفع قياسان وينخفضان معًا بعد أخذ قياسات أخرى، كالعمر، في الحسبان.
+
+en: Shows how well a measurement or a score tells people with a condition from people without it, and finds a cut-off.
+tr: Bir ölçümün veya puanın, bir durumu olan kişileri olmayanlardan ne kadar iyi ayırdığını gösterir ve bir kesim noktası bulur.
+ar: يبيّن مدى تمييز قياس أو درجة بين من لديهم حالة ما ومن ليست لديهم، ويجد حدًا فاصلًا.
+
+en: Shows how several predictors together relate to an outcome that is a number, each adjusted for the others.
+tr: Birkaç yordayıcının, her biri diğerlerine göre düzeltilmiş olarak, sayısal bir sonuçla ilişkisini gösterir.
+ar: يبيّن علاقة عدة عوامل متنبئة معًا بنتيجة رقمية، وكل منها معدّل وفق البقية.
+
+en: Shows how several predictors together relate to a yes or no outcome, as adjusted odds ratios.
+tr: Birkaç yordayıcının evet ya da hayır biçimindeki bir sonuçla ilişkisini düzeltilmiş odds oranlarıyla gösterir.
+ar: يبيّن علاقة عدة عوامل متنبئة معًا بنتيجة من نوع نعم أو لا، في صورة نسب أرجحية معدّلة.
+
+en: Shows how several predictors together relate to the time until an event, as adjusted hazard ratios.
+tr: Birkaç yordayıcının bir olaya kadar geçen süreyle ilişkisini düzeltilmiş hazard oranlarıyla gösterir.
+ar: يبيّن علاقة عدة عوامل متنبئة معًا بالمدة حتى وقوع حدث، في صورة نسب مخاطر معدّلة.
+
+en: Shows how long people stay free of an event, such as death or relapse, and compares groups.
+tr: Kişilerin ölüm veya nüks gibi bir olay olmadan ne kadar süre kaldığını gösterir ve grupları karşılaştırır.
+ar: يبيّن المدة التي يبقى فيها الأشخاص دون وقوع حدث، كالوفاة أو الانتكاس، ويقارن المجموعات.
+
+en: A time and whether the event happened: draw the survival curves.
+tr: Bir süre ve olayın gerçekleşip gerçekleşmediği: sağkalım eğrilerini çizin.
+ar: مدة ومعرفة هل وقع الحدث: ارسم منحنيات البقاء.
+
+en: To see several columns together, each adjusted for the others.
+tr: Birkaç sütunu, her birini diğerlerine göre düzelterek birlikte görmek için.
+ar: لرؤية عدة أعمدة معًا، كل منها معدّل وفق البقية.
+
+en: If the outcome is the number, with the other columns as predictors.
+tr: Sonuç sayıysa ve diğer sütunlar yordayıcıysa.
+ar: إن كانت النتيجة هي الرقم، والأعمدة الأخرى عوامل متنبئة.
+
+en: If the outcome is the yes or no answer, with the other columns as predictors.
+tr: Sonuç evet ya da hayır yanıtıysa ve diğer sütunlar yordayıcıysa.
+ar: إن كانت النتيجة هي إجابة نعم أو لا، والأعمدة الأخرى عوامل متنبئة.
+
+en: To see how well the number tells the two groups apart.
+tr: Sayının iki grubu ne kadar iyi ayırdığını görmek için.
+ar: لمعرفة مدى تمييز الرقم بين المجموعتين.
+
+en: The same people measured three times or more: compare the means.
+tr: Aynı kişiler üç veya daha fazla kez ölçülmüş: ortalamaları karşılaştırın.
+ar: الأشخاص أنفسهم قيسوا ثلاث مرات أو أكثر: قارن المتوسطات.
+
+en: To see whether two of them go together once the third is taken into account.
+tr: Üçüncüsü hesaba katıldığında diğer ikisinin birlikte değişip değişmediğini görmek için.
+ar: لمعرفة هل يتغير اثنان منها معًا بعد أخذ الثالث في الحسبان.
+
+# example data
+en: 228 people with advanced lung cancer, followed until they died or the study ended (Loprinzi and others, Journal of Clinical Oncology, 1994).
+tr: İleri evre akciğer kanseri olan 228 kişi, ölene veya çalışma bitene kadar izlendi (Loprinzi ve ark., Journal of Clinical Oncology, 1994).
+ar: ‏228 شخصًا مصابًا بسرطان الرئة المتقدم، جرت متابعتهم حتى الوفاة أو انتهاء الدراسة (Loprinzi وآخرون، Journal of Clinical Oncology، 1994).
+
+en: A distance in the face of 27 children, measured on X-rays at 8, 10, 12 and 14 years (Potthoff and Roy, Biometrika, 1964).
+tr: 27 çocuğun yüzünde, 8, 10, 12 ve 14 yaşlarında röntgen üzerinde ölçülen bir uzaklık (Potthoff ve Roy, Biometrika, 1964).
+ar: مسافة في وجه 27 طفلًا، قيست على صور الأشعة في عمر 8 و10 و12 و14 سنة (Potthoff وRoy، Biometrika، 1964).
+
+en: Follow-up (days)
+tr: Takip (gün)
+ar: المتابعة (يوم)
+
+en: Age (years)
+tr: Yaş (yıl)
+ar: العمر (سنة)
+
+en: Sex
+tr: Cinsiyet
+ar: الجنس
+
+en: Performance status
+tr: Performans durumu
+ar: حالة الأداء
+
+en: Child
+tr: Çocuk
+ar: الطفل
+
+en: Age 8
+tr: 8 yaş
+ar: عمر 8
+
+en: Age 10
+tr: 10 yaş
+ar: عمر 10
+
+en: Age 12
+tr: 12 yaş
+ar: عمر 12
+
+en: Age 14
+tr: 14 yaş
+ar: عمر 14
+
+en: Jaw distance (mm)
+tr: Çene uzaklığı (mm)
+ar: مسافة الفك (مم)
+
+# the choices
+en: Outcome (two answers)
+tr: Sonuç (iki yanıt)
+ar: النتيجة (إجابتان)
+
+en: Time until the event, or until the last visit
+tr: Olaya veya son vizite kadar geçen süre
+ar: المدة حتى الحدث، أو حتى آخر زيارة
+
+en: What happened by then
+tr: O ana kadar ne oldu
+ar: ما الذي حدث حتى ذلك الوقت
+
+en: Compare the groups of
+tr: Şunun gruplarını karşılaştır
+ar: قارن مجموعات
+
+en: Measurement or score
+tr: Ölçüm veya puan
+ar: القياس أو الدرجة
+
+en: What is really true (two answers)
+tr: Gerçek durum (iki yanıt)
+ar: الحقيقة الفعلية (إجابتان)
+
+en: compared with
+tr: referans
+ar: مقارنةً بـ
+
+en: Reference group of “{name}”
+tr: Referans grup: “{name}”
+ar: المجموعة المرجعية لعمود «{name}»
+
+en: The same measurement, one column for each time
+tr: Aynı ölçüm, her zaman için bir sütun
+ar: القياس نفسه، عمود لكل وقت
+
+en: The times run in the order of the columns in your table.
+tr: Zamanlar, tablonuzdaki sütunların sırasını izler.
+ar: تتبع الأوقات ترتيب الأعمدة في جدولك.
+
+en: Correction for unequal spread of the changes
+tr: Değişimlerin eşit olmayan yayılımı için düzeltme
+ar: تصحيح عدم تساوي تشتت التغيّرات
+
+en: No correction
+tr: Düzeltme yok
+ar: بلا تصحيح
+
+en: no correction
+tr: düzeltme yok
+ar: بلا تصحيح
+
+en: Comparing every two times
+tr: Zamanların ikişerli karşılaştırması
+ar: مقارنة كل وقتين
+
+en: Answer that means the event happened
+tr: Olayın gerçekleştiğini gösteren yanıt
+ar: الإجابة التي تعني وقوع الحدث
+
+en: Answer the test should find
+tr: Testin bulması gereken yanıt
+ar: الإجابة التي ينبغي أن يكشفها الاختبار
+
+en: Answer to predict
+tr: Tahmin edilecek yanıt
+ar: الإجابة المراد التنبؤ بها
+
+en: Adjust for
+tr: Şunlara göre düzelt
+ar: عدّل وفق
+
+en: Pearson (a straight line)
+tr: Pearson (doğrusal)
+ar: بيرسون (خط مستقيم)
+
+en: Spearman (ranks)
+tr: Spearman (sıralar)
+ar: سبيرمان (رتب)
+
+en: Predictors
+tr: Yordayıcılar
+ar: العوامل المتنبئة
+
+en: Model 1: predictors
+tr: Model 1: yordayıcılar
+ar: النموذج 1: العوامل المتنبئة
+
+en: Model 2: the same, and also
+tr: Model 2: aynıları ve ayrıca
+ar: النموذج 2: ما سبق، وأيضًا
+
+en: Model 3: the same, and also
+tr: Model 3: aynıları ve ayrıca
+ar: النموذج 3: ما سبق، وأيضًا
+
+en: Add a predictor
+tr: Yordayıcı ekle
+ar: أضف عاملًا متنبئًا
+
+en: Optional. A second model shows what changes when more columns are added, such as age and sex first and then the rest.
+tr: İsteğe bağlı. İkinci bir model, daha fazla sütun eklendiğinde nelerin değiştiğini gösterir; örneğin önce yaş ve cinsiyet, sonra diğerleri.
+ar: اختياري. يبيّن نموذج ثانٍ ما الذي يتغير عند إضافة أعمدة أخرى، كالبدء بالعمر والجنس ثم إضافة البقية.
+
+en: Show each predictor alone too (unadjusted)
+tr: Her yordayıcıyı tek başına da göster (düzeltilmemiş)
+ar: أظهر كل عامل متنبئ وحده أيضًا (دون تعديل)
+
+en: Cut-off for the predictions
+tr: Tahminler için kesim noktası
+ar: الحد الفاصل للتنبؤات
+
+en: Cut-off (empty: the best one here)
+tr: Kesim noktası (boşsa: buradaki en iyisi)
+ar: الحد الفاصل (إن تُرك فارغًا: الأفضل هنا)
+
+en: Which values point to that answer?
+tr: Hangi değerler bu yanıta işaret ediyor?
+ar: أي القيم تشير إلى تلك الإجابة؟
+
+en: Let the data say
+tr: Verilere bırak
+ar: دع البيانات تحدد
+
+en: High values
+tr: Yüksek değerler
+ar: القيم العالية
+
+en: Low values
+tr: Düşük değerler
+ar: القيم المنخفضة
+
+en: Times to give the percentages for, such as 12, 24
+tr: Yüzdelerin verileceği zamanlar, örneğin 12, 24
+ar: الأوقات التي تُعطى لها النسب، مثل 12، 24
+
+en: Run the model
+tr: Modeli çalıştır
+ar: شغّل النموذج
+
+# what stops it
+en: A time is a number above 0: “{x}” is not.
+tr: Zaman, 0’dan büyük bir sayı olmalıdır: “{x}” değil.
+ar: الوقت رقم أكبر من 0: و«{x}» ليس كذلك.
+
+en: A time cannot be below 0.
+tr: Süre 0’ın altında olamaz.
+ar: لا يمكن أن تكون المدة أقل من 0.
+
+en: A column can stand in the model only once.
+tr: Bir sütun modelde yalnızca bir kez yer alabilir.
+ar: لا يمكن أن يظهر العمود في النموذج إلا مرة واحدة.
+
+en: Add at least one column to adjust for.
+tr: Düzeltme için en az bir sütun ekleyin.
+ar: أضف عمودًا واحدًا على الأقل للتعديل وفقه.
+
+en: Add at least one predictor.
+tr: En az bir yordayıcı ekleyin.
+ar: أضف عاملًا متنبئًا واحدًا على الأقل.
+
+en: Tick at least three columns: the same measurement at different times.
+tr: En az üç sütun işaretleyin: farklı zamanlardaki aynı ölçüm.
+ar: حدّد ثلاثة أعمدة على الأقل: القياس نفسه في أوقات مختلفة.
+
+en: Each of the two answers needs at least 2 people.
+tr: İki yanıtın her birinde en az 2 kişi olmalıdır.
+ar: تحتاج كل من الإجابتين إلى شخصين على الأقل.
+
+en: Every value of “{name}” is the same among the people used, so it cannot be in the model.
+tr: “{name}” sütunundaki tüm değerler kullanılan kişilerde aynı; bu yüzden modelde yer alamaz.
+ar: كل قيم «{name}» متساوية لدى الأشخاص المستخدمين، فلا يمكن إدخاله في النموذج.
+
+en: Fewer than 4 people have a value in all these columns.
+tr: Bu sütunların tümünde değeri olan 4 kişiden az.
+ar: أقل من 4 أشخاص لديهم قيمة في كل هذه الأعمدة.
+
+en: Nobody had the event, so there is nothing to estimate.
+tr: Olay kimsede gerçekleşmedi; bu yüzden tahmin edilecek bir şey yok.
+ar: لم يقع الحدث لأحد، فلا يوجد ما يمكن تقديره.
+
+en: The outcome needs exactly two answers. “{name}” has {n}.
+tr: Sonuçta tam olarak iki yanıt olmalıdır. “{name}” sütunundaki yanıt sayısı: {n}.
+ar: تحتاج النتيجة إلى إجابتين بالضبط. وعدد الإجابات في «{name}» هو {n}.
+
+en: There are too few people for this many columns: {n} people and {k} estimates.
+tr: Bu kadar sütun için kişi sayısı çok az: {n} kişi ve {k} tahmin.
+ar: عدد الأشخاص قليل جدًا لهذا العدد من الأعمدة: الأشخاص {n} والتقديرات {k}.
+
+en: There are too few people with every value for this many columns.
+tr: Bu kadar sütun için, tüm değerleri tam olan kişi sayısı çok az.
+ar: عدد الأشخاص ذوي القيم الكاملة قليل جدًا لهذا العدد من الأعمدة.
+
+# plots
+en: Points after the adjustment
+tr: Düzeltmeden sonraki noktalar
+ar: النقاط بعد التعديل
+
+en: The values of both groups
+tr: Her iki grubun değerleri
+ar: قيم المجموعتين
+
+en: Adjusted for the other columns
+tr: Diğer sütunlara göre düzeltilmiş
+ar: بعد التعديل وفق الأعمدة الأخرى
+
+en: Residuals and fitted values
+tr: Artıklar ve tahmin edilen değerler
+ar: البواقي والقيم المقدّرة
+
+en: Q-Q plot of the residuals
+tr: Artıkların Q-Q grafiği
+ar: مخطط Q-Q للبواقي
+
+en: Cook’s distance
+tr: Cook uzaklığı
+ar: مسافة كوك
+
+en: Ratios with 95% CI
+tr: %95 GA ile oranlar
+ar: النسب مع فترة ثقة 95%
+
+en: Ratios over time
+tr: Zaman içinde oranlar
+ar: النسب عبر الزمن
+
+en: Curves of those who had the event
+tr: Olayı yaşayanların eğrileri
+ar: منحنيات من وقع لهم الحدث
+
+en: {x}, adjusted
+tr: {x}, düzeltilmiş
+ar: {x}، بعد التعديل
+
+en: {y}, adjusted mean
+tr: {y}, düzeltilmiş ortalama
+ar: {y}، المتوسط المعدّل
+
+en: Chance of “{e}”, %
+tr: “{e}” olasılığı, %
+ar: احتمال «{e}»، %
+
+en: Fitted value
+tr: Tahmin edilen değer
+ar: القيمة المقدّرة
+
+en: Residual
+tr: Artık
+ar: الباقي
+
+en: Residual, in SDs
+tr: Artık, SD cinsinden
+ar: الباقي بوحدات الانحراف المعياري
+
+en: Row of the table
+tr: Tablo satırı
+ar: صف الجدول
+
+en: Hazard ratio (95% CI)
+tr: Hazard oranı (%95 GA)
+ar: نسبة المخاطر (95% CI)
+
+en: 100 − specificity, %
+tr: 100 − özgüllük, %
+ar: ‏100 − النوعية، %
+
+en: Log hazard ratio
+tr: Log hazard oranı
+ar: لوغاريتم نسبة المخاطر
+
+en: Still free of the event
+tr: Olay görülmeyenler
+ar: من لم يقع لهم الحدث
+
+en: AUC
+tr: AUC
+ar: AUC
+
+# Statistics, step 2: headlines and tables
+en: Accuracy
+tr: Doğruluk
+ar: الدقة
+
+en: Sensitivity
+tr: Duyarlılık
+ar: الحساسية
+
+en: Specificity
+tr: Özgüllük
+ar: النوعية
+
+en: Positive predictive value
+tr: Pozitif öngörü değeri
+ar: القيمة التنبؤية الإيجابية
+
+en: Negative predictive value
+tr: Negatif öngörü değeri
+ar: القيمة التنبؤية السلبية
+
+en: People
+tr: Kişi
+ar: الأشخاص
+
+en: Everyone
+tr: Herkes
+ar: الجميع
+
+en: Constant
+tr: Sabit
+ar: الثابت
+
+en: Concordance
+tr: Uyum (C)
+ar: التوافق (C)
+
+en: Concordance of the model (C)
+tr: Modelin uyumu (C)
+ar: توافق النموذج (C)
+
+en: Adjusted (95% CI)
+tr: Düzeltilmiş (%95 GA)
+ar: بعد التعديل (95% CI)
+
+en: Unadjusted
+tr: Düzeltilmemiş
+ar: دون تعديل
+
+en: Unadjusted and adjusted
+tr: Düzeltilmemiş ve düzeltilmiş
+ar: دون تعديل وبعد التعديل
+
+en: Alone (unadjusted)
+tr: Tek başına (düzeltilmemiş)
+ar: وحده (دون تعديل)
+
+en: Together (adjusted)
+tr: Birlikte (düzeltilmiş)
+ar: معًا (بعد التعديل)
+
+en: Before and after the adjustment
+tr: Düzeltmeden önce ve sonra
+ar: قبل التعديل وبعده
+
+en: Adjusted R²
+tr: Düzeltilmiş R²
+ar: ‏R² المعدّل
+
+en: adjusted R²
+tr: düzeltilmiş R²
+ar: ‏R² المعدّل
+
+en: Change in R²
+tr: R² değişimi
+ar: التغيّر في R²
+
+en: change in R²
+tr: R² değişimi
+ar: التغيّر في R²
+
+en: F of the change
+tr: Değişimin F değeri
+ar: قيمة F للتغيّر
+
+en: Standardised β
+tr: Standartlaştırılmış β
+ar: ‏β المعيارية
+
+en: Estimate (95% CI)
+tr: Tahmin (%95 GA)
+ar: التقدير (95% CI)
+
+en: Adjusted mean (95% CI)
+tr: Düzeltilmiş ortalama (%95 GA)
+ar: المتوسط المعدّل (95% CI)
+
+en: Adjusted means: {x}
+tr: Düzeltilmiş ortalamalar: {x}
+ar: المتوسطات المعدّلة: {x}
+
+en: Adjusted chance (95% CI)
+tr: Düzeltilmiş olasılık (%95 GA)
+ar: الاحتمال المعدّل (95% CI)
+
+en: Adjusted chance of “{e}”: {x}
+tr: Düzeltilmiş “{e}” olasılığı: {x}
+ar: الاحتمال المعدّل لـ «{e}»: {x}
+
+en: Estimated marginal means: numbers at their mean, and each group of the other columns counted the same.
+tr: Tahmini marjinal ortalamalar: sayılar ortalamalarında tutulur, diğer sütunların her grubu eşit sayılır.
+ar: المتوسطات الهامشية المقدّرة: تُثبَّت الأرقام عند متوسطها، وتُحسب كل مجموعة من الأعمدة الأخرى بالوزن نفسه.
+
+en: Adjusted for {list}: the correlation of what these columns leave unexplained in both measurements.
+tr: Düzeltme: {list}. Bu sütunların her iki ölçümde açıklamadan bıraktığı kısımların korelasyonu.
+ar: معدّل وفق {list}: ارتباط ما تتركه هذه الأعمدة دون تفسير في كلا القياسين.
+
+en: All columns use the same {n} people, so they can be compared.
+tr: Tüm sütunlar aynı {n} kişiyi kullanır; bu yüzden karşılaştırılabilir.
+ar: تستخدم كل الأعمدة الأشخاص أنفسهم وعددهم {n}، فيمكن مقارنتها.
+
+en: An estimate is the difference in the outcome for 1 more of a number, or for a group against its reference group, with the other columns held equal. β is the same in SDs of the outcome, for 1 SD more of a number.
+tr: Tahmin, diğer sütunlar eşit tutulduğunda, bir sayının 1 birim artmasıyla ya da bir grubun referans grubuna göre sonuçta görülen farktır. β aynı şeyi, sayının 1 SD artması için, sonucun SD’si cinsinden verir.
+ar: التقدير هو الفرق في النتيجة عند زيادة الرقم بمقدار 1، أو لمجموعة مقابل مجموعتها المرجعية، مع تثبيت الأعمدة الأخرى. و‏β هو الشيء نفسه بوحدات الانحراف المعياري للنتيجة، عند زيادة الرقم بانحراف معياري واحد.
+
+en: Odds ratios of “{e}”. Above 1 it is more likely, below 1 less likely: for 1 more of a number, or for a group against its reference group, with the other columns held equal.
+tr: “{e}” için odds oranları. 1’in üstünde daha olası, altında daha az olasıdır: diğer sütunlar eşit tutulduğunda, bir sayının 1 birim artması ya da bir grubun referans grubuna göre durumu.
+ar: نسب أرجحية «{e}». فوق 1 يكون أكثر احتمالًا، وتحت 1 أقل احتمالًا: عند زيادة الرقم بمقدار 1، أو لمجموعة مقابل مجموعتها المرجعية، مع تثبيت الأعمدة الأخرى.
+
+en: Hazard ratios of “{e}”. Above 1 it comes sooner, below 1 later: for 1 more of a number, or for a group against its reference group, with the other columns held equal.
+tr: “{e}” için hazard oranları. 1’in üstünde daha erken, altında daha geç olur: diğer sütunlar eşit tutulduğunda, bir sayının 1 birim artması ya da bir grubun referans grubuna göre durumu.
+ar: نسب مخاطر «{e}». فوق 1 يقع أبكر، وتحت 1 يقع متأخرًا: عند زيادة الرقم بمقدار 1، أو لمجموعة مقابل مجموعتها المرجعية، مع تثبيت الأعمدة الأخرى.
+
+en: Estimates with 95% confidence intervals.
+tr: %95 güven aralıklarıyla tahminler.
+ar: التقديرات مع فترات ثقة 95%.
+
+en: Odds ratios with 95% confidence intervals.
+tr: %95 güven aralıklarıyla odds oranları.
+ar: نسب الأرجحية مع فترات ثقة 95%.
+
+en: Hazard ratios with 95% confidence intervals.
+tr: %95 güven aralıklarıyla hazard oranları.
+ar: نسب المخاطر مع فترات ثقة 95%.
+
+en: vs {b}
+tr: karşılaştırma: {b}
+ar: مقابل {b}
+
+en: {a} against {b}
+tr: {a}, {b} ile karşılaştırıldığında
+ar: {a} مقابل {b}
+
+en: for each {u} of {x}
+tr: {x}, her {u} için
+ar: لكل {u} من {x}
+
+en: Difference in the outcome, {x}
+tr: Sonuçtaki fark: {x}
+ar: الفرق في النتيجة: {x}
+
+en: no interval
+tr: aralık yok
+ar: لا فترة ثقة
+
+en: not reached
+tr: ulaşılmadı
+ar: لم يُبلَغ
+
+en: The model
+tr: Model
+ar: النموذج
+
+en: The full model
+tr: Tam model
+ar: النموذج الكامل
+
+en: Model {n}
+tr: Model {n}
+ar: النموذج {n}
+
+en: Model {n}, with {list}
+tr: Model {n}, eklenen: {list}
+ar: النموذج {n}، بإضافة {list}
+
+en: The models side by side
+tr: Modeller yan yana
+ar: النماذج جنبًا إلى جنب
+
+en: How well the model fits
+tr: Modelin uyumu
+ar: مدى ملاءمة النموذج
+
+en: How well each model fits
+tr: Her modelin uyumu
+ar: مدى ملاءمة كل نموذج
+
+en: What each block adds
+tr: Her bloğun katkısı
+ar: ما تضيفه كل مجموعة عوامل
+
+en: A lower AIC or BIC is a better balance of fit and simplicity.
+tr: Daha düşük AIC veya BIC, uyum ile sadelik arasında daha iyi bir denge demektir.
+ar: كلما انخفض AIC أو BIC كان التوازن بين الملاءمة والبساطة أفضل.
+
+en: R² (McFadden)
+tr: R² (McFadden)
+ar: ‏R² (ماكفادن)
+
+en: R² (Nagelkerke)
+tr: R² (Nagelkerke)
+ar: ‏R² (ناجلكيركه)
+
+en: Variation explained by the model (R²)
+tr: Modelin açıkladığı değişkenlik (R²)
+ar: التباين الذي يفسره النموذج (R²)
+
+en: Area under the ROC curve (AUC)
+tr: ROC eğrisi altında kalan alan (AUC)
+ar: المساحة تحت منحنى ROC (AUC)
+
+en: Area under the ROC curve of the model
+tr: Modelin ROC eğrisi altında kalan alan
+ar: المساحة تحت منحنى ROC للنموذج
+
+en: area under the ROC curve
+tr: ROC eğrisi altında kalan alan
+ar: المساحة تحت منحنى ROC
+
+en: How good the predictions are
+tr: Tahminler ne kadar iyi
+ar: مدى جودة التنبؤات
+
+en: Predicted
+tr: Tahmin edilen
+ar: المتوقَّع
+
+en: Predicted and real outcomes, at a cut-off of {c}
+tr: Tahmin edilen ve gerçek sonuçlar, kesim noktası: {c}
+ar: النتائج المتوقَّعة والفعلية، عند الحد الفاصل {c}
+
+en: Columns are what really happened. “{e}” is predicted when its chance in the model is {c} or more.
+tr: Sütunlar gerçekte olanı gösterir. Modeldeki olasılığı en az {c} olduğunda “{e}” tahmin edilir.
+ar: تبيّن الأعمدة ما حدث فعلًا. ويُتوقَّع «{e}» عندما يبلغ احتماله في النموذج {c} أو أكثر.
+
+en: Measured on the same people the model was made from, so new people will be predicted less well.
+tr: Modelin kurulduğu kişilerde ölçüldü; yeni kişilerde tahminler daha zayıf olacaktır.
+ar: قيست لدى الأشخاص أنفسهم الذين بُني عليهم النموذج، لذا ستكون التنبؤات أضعف لدى أشخاص جدد.
+
+en: Partial correlation (Pearson)
+tr: Kısmi korelasyon (Pearson)
+ar: الارتباط الجزئي (بيرسون)
+
+en: Partial correlation (Spearman, ranks)
+tr: Kısmi korelasyon (Spearman, sıralar)
+ar: الارتباط الجزئي (سبيرمان، رتب)
+
+en: Partial {r}
+tr: Kısmi {r}
+ar: ‏{r} الجزئي
+
+en: partial {r}
+tr: kısmi {r}
+ar: ‏{r} الجزئي
+
+en: Cut-off: {c}
+tr: Kesim noktası: {c}
+ar: الحد الفاصل: {c}
+
+en: {c} or higher
+tr: {c} veya üstü
+ar: {c} أو أعلى
+
+en: {c} or lower
+tr: {c} veya altı
+ar: {c} أو أقل
+
+en: Every cut-off
+tr: Tüm kesim noktaları
+ar: كل الحدود الفاصلة
+
+en: This value or higher
+tr: Bu değer veya üstü
+ar: هذه القيمة أو أعلى
+
+en: This value or lower
+tr: Bu değer veya altı
+ar: هذه القيمة أو أقل
+
+en: There are more cut-offs than this: the table shows a selection.
+tr: Bundan daha fazla kesim noktası var: tablo bir seçkiyi gösterir.
+ar: توجد حدود فاصلة أكثر من هذه: يعرض الجدول مجموعة مختارة منها.
+
+en: This cut-off has the highest sensitivity and specificity together (Youden’s index {j}). Predictive values hold only where the outcome is as common as here.
+tr: Duyarlılık ile özgüllüğün toplamı bu kesim noktasında en yüksektir (Youden indeksi {j}). Öngörü değerleri yalnızca sonucun buradaki kadar yaygın olduğu yerlerde geçerlidir.
+ar: عند هذا الحد الفاصل يكون مجموع الحساسية والنوعية في أعلاه (مؤشر يودن {j}). ولا تصح القيم التنبؤية إلا حيث تكون النتيجة شائعة بقدر شيوعها هنا.
+
+en: This is the cut-off you typed. The highest sensitivity and specificity together are at {c} (Youden’s index {j}).
+tr: Bu, yazdığınız kesim noktasıdır. Duyarlılık ile özgüllüğün toplamı şu noktada en yüksektir: {c} (Youden indeksi {j}).
+ar: هذا هو الحد الفاصل الذي كتبته. ويكون مجموع الحساسية والنوعية في أعلاه عند {c} (مؤشر يودن {j}).
+
+en: The two groups
+tr: İki grup
+ar: المجموعتان
+
+en: {k} of {n} people
+tr: {n} kişiden {k}
+ar: {k} من {n} من الأشخاص
+
+en: Hazard ratio, {a} against {b}
+tr: Hazard oranı: {a}, {b} ile karşılaştırıldığında
+ar: نسبة المخاطر: {a} مقابل {b}
+
+en: Log-rank test
+tr: Log-rank testi
+ar: اختبار log-rank
+
+en: log-rank test
+tr: log-rank testi
+ar: اختبار log-rank
+
+en: Median time (95% CI)
+tr: Medyan süre (%95 GA)
+ar: وسيط المدة (95% CI)
+
+en: Median time to {e}
+tr: Medyan süre: {e}
+ar: وسيط المدة حتى {e}
+
+en: {k} events among {n} people
+tr: {n} kişide {k} olay
+ar: عدد الأحداث {k} بين {n} من الأشخاص
+
+en: Expected events: as many as there would be if all groups had the same curve.
+tr: Beklenen olaylar: tüm grupların eğrisi aynı olsaydı görülecek sayı.
+ar: الأحداث المتوقعة: عددها لو كان لكل المجموعات المنحنى نفسه.
+
+en: The median is not reached when more than half are still free of the event at the end.
+tr: Sonda kişilerin yarısından fazlasında olay hâlâ görülmemişse medyana ulaşılmamıştır.
+ar: لا يُبلَغ الوسيط عندما يبقى أكثر من النصف دون وقوع الحدث في النهاية.
+
+en: Kaplan-Meier estimates. Few people at risk make the end of a curve unsure.
+tr: Kaplan-Meier tahminleri. Risk altında az kişi kaldığında eğrinin sonu belirsizdir.
+ar: تقديرات كابلان-ماير. وقلة المعرّضين للخطر تجعل نهاية المنحنى غير مؤكدة.
+
+en: Log-rank tests. The p values are adjusted for the number of pairs by {m}.
+tr: Log-rank testleri. p değerleri çift sayısına göre düzeltildi ({m}).
+ar: اختبارات log-rank. القيم الاحتمالية p معدّلة لعدد الأزواج باستخدام {m}.
+
+en: F, change over time
+tr: F, zaman içindeki değişim
+ar: ‏F، التغيّر عبر الزمن
+
+en: F, does the change differ between the groups?
+tr: F, değişim gruplar arasında farklı mı?
+ar: ‏F، هل يختلف التغيّر بين المجموعات؟
+
+en: Time × group
+tr: Zaman × grup
+ar: الوقت × المجموعة
+
+en: The means
+tr: Ortalamalar
+ar: المتوسطات
+
+en: partial η²
+tr: kısmi η²
+ar: ‏η² الجزئي
+
+en: generalised η²
+tr: genelleştirilmiş η²
+ar: ‏η² المعمَّم
+
+en: Between the groups
+tr: Gruplar arasında
+ar: بين المجموعات
+
+en: Friedman test (ranks)
+tr: Friedman testi (sıralar)
+ar: اختبار فريدمان (رتب)
+
+en: Every two times
+tr: Zamanlar ikişer ikişer
+ar: كل وقتين
+
+en: Change since the first time, {a} minus {b}
+tr: İlk zamandan bu yana değişim: {a} eksi {b}
+ar: التغيّر منذ أول وقت: {a} ناقص {b}
+
+en: Difference in the change (95% CI)
+tr: Değişimdeki fark (%95 GA)
+ar: الفرق في التغيّر (95% CI)
+
+en: Not adjusted for the number of times.
+tr: Zaman sayısına göre düzeltilmedi.
+ar: غير معدّلة لعدد الأوقات.
+
+en: The result above uses this correction: {how}.
+tr: Yukarıdaki sonuçta kullanılan düzeltme: {how}.
+ar: تستخدم النتيجة أعلاه هذا التصحيح: {how}.
+
+en: Each group counted the same. The p values are adjusted for the number of pairs by {m}, the intervals are not.
+tr: Her grup eşit sayıldı. p değerleri çift sayısına göre düzeltildi ({m}), aralıklar düzeltilmedi.
+ar: حُسبت كل مجموعة بالوزن نفسه. القيم الاحتمالية p معدّلة لعدد الأزواج باستخدام {m}، أما الفترات فغير معدّلة.
+
+en: The p values are adjusted for the number of pairs by {m}, the intervals are not.
+tr: p değerleri çift sayısına göre düzeltildi ({m}), aralıklar düzeltilmedi.
+ar: القيم الاحتمالية p معدّلة لعدد الأزواج باستخدام {m}، أما الفترات فغير معدّلة.
+
+en: Kendall’s W = {w}: 0 is no agreement between people about the order of the times, 1 is full agreement.
+tr: Kendall W = {w}: 0, kişiler arasında zamanların sırası konusunda uyum olmadığını; 1, tam uyumu gösterir.
+ar: معامل كندال ⁦W = {w}⁩: ‏0 يعني عدم وجود اتفاق بين الأشخاص على ترتيب الأوقات، و1 يعني اتفاقًا تامًا.
+
+# checks
+en: Collinearity: no sign of a problem (highest VIF {v}; above 5 is a concern).
+tr: Çoklu doğrusallık: sorun belirtisi yok (en yüksek VIF {v}; 5’in üstü kaygı vericidir).
+ar: الارتباط الخطي المتعدد: لا علامة على مشكلة (أعلى VIF هو {v}؛ وما فوق 5 يستدعي القلق).
+
+en: Collinearity: {list} largely repeat the other columns, so their own estimates are unsure. Consider leaving one out.
+tr: Çoklu doğrusallık: şu sütunlar diğerlerini büyük ölçüde tekrarlıyor: {list}. Bu yüzden kendi tahminleri belirsizdir. Birini çıkarmayı düşünün.
+ar: الارتباط الخطي المتعدد: تكرر هذه الأعمدة غيرها إلى حد كبير: {list}. لذا فإن تقديراتها غير مؤكدة. فكّر في حذف أحدها.
+
+en: Normality: no sign of a problem in what the model leaves unexplained (Shapiro-Wilk, {p}).
+tr: Normallik: modelin açıklamadığı kısımda sorun belirtisi yok (Shapiro-Wilk, {p}).
+ar: التوزيع الطبيعي: لا علامة على مشكلة فيما يتركه النموذج دون تفسير (شابيرو-ويلك، {p}).
+
+en: Normality: what the model leaves unexplained is not normal (Shapiro-Wilk, {p}), and there are few people.
+tr: Normallik: modelin açıklamadığı kısım normal dağılmıyor (Shapiro-Wilk, {p}) ve kişi sayısı az.
+ar: التوزيع الطبيعي: ما يتركه النموذج دون تفسير غير طبيعي التوزيع (شابيرو-ويلك، {p}) وعدد الأشخاص قليل.
+
+en: Normality: what the model leaves unexplained is not quite normal (Shapiro-Wilk, {p}). With this many people the estimates usually cope. Look at the Q-Q plot.
+tr: Normallik: modelin açıklamadığı kısım tam normal dağılmıyor (Shapiro-Wilk, {p}). Bu kadar kişiyle tahminler genellikle bundan etkilenmez. Q-Q grafiğine bakın.
+ar: التوزيع الطبيعي: ما يتركه النموذج دون تفسير ليس طبيعي التوزيع تمامًا (شابيرو-ويلك، {p}). ومع هذا العدد من الأشخاص تتحمّل التقديرات ذلك عادةً. انظر إلى مخطط Q-Q.
+
+en: Equal spread: no sign of a problem (Breusch-Pagan, {p}).
+tr: Eşit yayılım: sorun belirtisi yok (Breusch-Pagan, {p}).
+ar: تساوي التشتت: لا علامة على مشكلة (بروش-باغان، {p}).
+
+en: Equal spread: the points spread more at some fitted values than at others (Breusch-Pagan, {p}), so the intervals may be off. Look at the plot of residuals.
+tr: Eşit yayılım: noktalar bazı tahmin değerlerinde diğerlerinden daha çok yayılıyor (Breusch-Pagan, {p}); bu yüzden aralıklar hatalı olabilir. Artıkların grafiğine bakın.
+ar: تساوي التشتت: تتشتت النقاط عند بعض القيم المقدّرة أكثر من غيرها (بروش-باغان، {p})، لذا قد لا تكون الفترات دقيقة. انظر إلى مخطط البواقي.
+
+en: Few events: only {k} for each estimate in the model (10 or more is a common rule). The ratios may be too extreme.
+tr: Az olay: modeldeki her tahmin için yalnızca {k} (yaygın kural en az 10’dur). Oranlar olduğundan uç çıkabilir.
+ar: أحداث قليلة: {k} فقط لكل تقدير في النموذج (القاعدة الشائعة 10 أو أكثر). وقد تكون النسب متطرفة أكثر من اللازم.
+
+en: Enough events: {k} for each estimate in the model (10 or more is a common rule).
+tr: Yeterli olay: modeldeki her tahmin için {k} (yaygın kural en az 10’dur).
+ar: أحداث كافية: {k} لكل تقدير في النموذج (القاعدة الشائعة 10 أو أكثر).
+
+en: “{e}” is common here ({v}), so an odds ratio looks larger than the ratio of the risks. Do not read it as “times more likely”.
+tr: “{e}” burada yaygın ({v}); bu yüzden odds oranı, risklerin oranından daha büyük görünür. Onu “kat daha olası” diye okumayın.
+ar: ‏«{e}» شائع هنا ({v})، لذا تبدو نسبة الأرجحية أكبر من نسبة الخطرين. فلا تقرأها على أنها «عدد مرات زيادة الاحتمال».
+
+en: Some columns separate the outcome completely, so their ratios run to infinity and mean nothing. Join small groups, or take the column out.
+tr: Bazı sütunlar sonucu tamamen ayırıyor; bu yüzden oranları sonsuza gider ve anlam taşımaz. Küçük grupları birleştirin veya sütunu çıkarın.
+ar: تفصل بعض الأعمدة النتيجة فصلًا تامًا، فتتجه نسبها إلى اللانهاية ولا معنى لها. ادمج المجموعات الصغيرة أو احذف العمود.
+
+en: No estimate for {list}: the other columns already say the same. Take one of them out.
+tr: Tahmin yok: {list}. Diğer sütunlar zaten aynı şeyi söylüyor. Birini çıkarın.
+ar: لا تقدير لـ {list}: فالأعمدة الأخرى تقول الشيء نفسه. احذف أحدها.
+
+en: Proportional hazards: no sign of a problem (Schoenfeld residuals, all columns together {p}).
+tr: Orantılı hazard: sorun belirtisi yok (Schoenfeld artıkları, tüm sütunlar birlikte {p}).
+ar: تناسب المخاطر: لا علامة على مشكلة (بواقي شونفيلد، كل الأعمدة معًا {p}).
+
+en: Proportional hazards: the ratio of {list} changes over time. It is then only an average over the whole follow-up.
+tr: Orantılı hazard: şunların oranı zamanla değişiyor: {list}. Bu durumda oran yalnızca tüm takip süresinin ortalamasıdır.
+ar: تناسب المخاطر: تتغير عبر الزمن نسبة {list}. وهي عندئذ مجرد متوسط لمدة المتابعة كلها.
+
+en: An adjustment removes only what these columns measure. Other causes that both share can remain.
+tr: Düzeltme yalnızca bu sütunların ölçtüğünü çıkarır. İkisinin paylaştığı başka nedenler kalabilir.
+ar: لا يزيل التعديل إلا ما تقيسه هذه الأعمدة. وقد تبقى أسباب أخرى يشترك فيها القياسان.
+
+en: Low values point to “{e}” in these data, so the test counts as positive at the cut-off or below it.
+tr: Bu verilerde düşük değerler “{e}” yanıtına işaret ediyor; bu yüzden test, kesim noktasında veya altında pozitif sayılır.
+ar: تشير القيم المنخفضة في هذه البيانات إلى «{e}»، لذا يُعدّ الاختبار إيجابيًا عند الحد الفاصل أو تحته.
+
+en: The cut-off was chosen on these same people, so it will look better here than in new people. Test it on others before you rely on it.
+tr: Kesim noktası bu kişilerin verileriyle seçildi; bu yüzden burada, yeni kişilerde olacağından daha iyi görünür. Ona güvenmeden önce başka kişilerde deneyin.
+ar: اختير الحد الفاصل من بيانات الأشخاص أنفسهم، لذا سيبدو هنا أفضل مما هو لدى أشخاص جدد. اختبره لدى آخرين قبل الاعتماد عليه.
+
+en: One of the two groups has fewer than 30 people, so the curve is rough.
+tr: İki gruptan birinde 30’dan az kişi var; bu yüzden eğri kabadır.
+ar: تضم إحدى المجموعتين أقل من 30 شخصًا، لذا فالمنحنى تقريبي.
+
+en: Only “{a}” counts as the event. {list} count as “followed until then”. If they make the event impossible, such as another cause of death, the curve overstates it.
+tr: Yalnızca “{a}” olay sayılır. Şunlar “o ana kadar izlendi” sayılır: {list}. Bunlar olayı imkânsız kılıyorsa (örneğin başka bir ölüm nedeni), eğri olayı olduğundan sık gösterir.
+ar: لا يُعدّ حدثًا إلا «{a}». أما {list} فتُعدّ «متابعة حتى ذلك الوقت». وإن كانت تجعل الحدث مستحيلًا، كسبب آخر للوفاة، فإن المنحنى يبالغ في تقديره.
+
+en: “{a}” counts as the event; everyone else counts as followed until their time and still free of it.
+tr: “{a}” olay sayılır; diğer herkes kendi süresine kadar izlenmiş ve olay görülmemiş sayılır.
+ar: يُعدّ «{a}» هو الحدث؛ وكل من عداهم تُعدّ متابعتهم حتى مدتهم دون وقوعه.
+
+en: The group “{g}” has fewer than 10 events, so its curve is unsure.
+tr: “{g}” grubunda 10’dan az olay var; bu yüzden eğrisi belirsizdir.
+ar: تضم مجموعة «{g}» أقل من 10 أحداث، لذا فمنحناها غير مؤكد.
+
+en: There are fewer than 10 events, so the curve is unsure.
+tr: 10’dan az olay var; bu yüzden eğri belirsizdir.
+ar: عدد الأحداث أقل من 10، لذا فالمنحنى غير مؤكد.
+
+en: The log-rank test misses differences when the curves cross: look at the plot.
+tr: Eğriler kesiştiğinde log-rank testi farkları kaçırır: grafiğe bakın.
+ar: يغفل اختبار log-rank الفروق عندما تتقاطع المنحنيات: انظر إلى الرسم.
+
+en: Median follow-up: {m} (reverse Kaplan-Meier).
+tr: Medyan takip: {m} (ters Kaplan-Meier).
+ar: وسيط المتابعة: {m} (كابلان-ماير المعكوس).
+
+en: Only people with a value at every time are used. If people left the study for a reason, the result can be off.
+tr: Yalnızca her zamanda değeri olan kişiler kullanılır. Kişiler bir nedenle çalışmadan ayrıldıysa sonuç yanıltıcı olabilir.
+ar: لا يُستخدم إلا من لديهم قيمة في كل وقت. وإن ترك بعضهم الدراسة لسبب ما فقد تنحرف النتيجة.
+
+en: Sphericity: no sign of a problem (Mauchly’s test, {p}; Greenhouse-Geisser ε = {e}).
+tr: Küresellik: sorun belirtisi yok (Mauchly testi, {p}; Greenhouse-Geisser ε = {e}).
+ar: الكروية: لا علامة على مشكلة (اختبار موكلي، {p}؛ جرينهاوس-جايسر ⁦ε = {e}⁩).
+
+en: Sphericity: the changes between the times spread unequally (Mauchly’s test, {p}; Greenhouse-Geisser ε = {e}). The correction allows for that.
+tr: Küresellik: zamanlar arasındaki değişimlerin yayılımı eşit değil (Mauchly testi, {p}; Greenhouse-Geisser ε = {e}). Düzeltme bunu hesaba katar.
+ar: الكروية: تشتت التغيّرات بين الأوقات غير متساوٍ (اختبار موكلي، {p}؛ جرينهاوس-جايسر ⁦ε = {e}⁩). والتصحيح يأخذ ذلك في الحسبان.
+
+# for an article
+en: {y} was higher with each increase of {u} in {x} ({est}).
+tr: {y}, {x} değerindeki her {u} artışta daha yüksekti ({est}).
+ar: {y}: كانت القيم أعلى مع كل زيادة مقدارها {u} في {x} ({est}).
+
+en: {y} was lower with each increase of {u} in {x} ({est}).
+tr: {y}, {x} değerindeki her {u} artışta daha düşüktü ({est}).
+ar: {y}: كانت القيم أقل مع كل زيادة مقدارها {u} في {x} ({est}).
+
+en: The odds of {e} rose with each increase of {u} in {x} ({est}).
+tr: {e} için odds, {x} değerindeki her {u} artışta yükseldi ({est}).
+ar: ارتفعت أرجحية {e} مع كل زيادة مقدارها {u} في {x} ({est}).
+
+en: The odds of {e} fell with each increase of {u} in {x} ({est}).
+tr: {e} için odds, {x} değerindeki her {u} artışta düştü ({est}).
+ar: انخفضت أرجحية {e} مع كل زيادة مقدارها {u} في {x} ({est}).
+
+en: The odds of {e} were higher in the {a} group than in the {b} group ({est}).
+tr: {e} için odds, {a} grubunda {b} grubuna göre daha yüksekti ({est}).
+ar: كانت أرجحية {e} أعلى في مجموعة {a} منها في مجموعة {b} ({est}).
+
+en: The odds of {e} were lower in the {a} group than in the {b} group ({est}).
+tr: {e} için odds, {a} grubunda {b} grubuna göre daha düşüktü ({est}).
+ar: كانت أرجحية {e} أقل في مجموعة {a} منها في مجموعة {b} ({est}).
+
+en: The hazard of {e} rose with each increase of {u} in {x} ({est}).
+tr: {e} için hazard, {x} değerindeki her {u} artışta yükseldi ({est}).
+ar: ارتفع معدل مخاطر {e} مع كل زيادة مقدارها {u} في {x} ({est}).
+
+en: The hazard of {e} fell with each increase of {u} in {x} ({est}).
+tr: {e} için hazard, {x} değerindeki her {u} artışta düştü ({est}).
+ar: انخفض معدل مخاطر {e} مع كل زيادة مقدارها {u} في {x} ({est}).
+
+en: The hazard of {e} was higher in the {a} group than in the {b} group ({est}).
+tr: {e} için hazard, {a} grubunda {b} grubuna göre daha yüksekti ({est}).
+ar: كان معدل مخاطر {e} أعلى في مجموعة {a} منه في مجموعة {b} ({est}).
+
+en: The hazard of {e} was lower in the {a} group than in the {b} group ({est}).
+tr: {e} için hazard, {a} grubunda {b} grubuna göre daha düşüktü ({est}).
+ar: كان معدل مخاطر {e} أقل في مجموعة {a} منه في مجموعة {b} ({est}).
+
+en: adjusted difference
+tr: düzeltilmiş fark
+ar: الفرق المعدّل
+
+en: adjusted mean difference
+tr: düzeltilmiş ortalama farkı
+ar: فرق المتوسطين المعدّل
+
+en: adjusted odds ratio
+tr: düzeltilmiş odds oranı
+ar: نسبة الأرجحية المعدّلة
+
+en: adjusted hazard ratio
+tr: düzeltilmiş hazard oranı
+ar: نسبة المخاطر المعدّلة
+
+en: No clear association was seen for {list}.
+tr: Şunlar için belirgin bir ilişki görülmedi: {list}.
+ar: لم يظهر ارتباط واضح في حالة {list}.
+
+en: No clear association was seen between {list} and the outcome.
+tr: Şununla sonuç arasında belirgin bir ilişki görülmedi: {list}.
+ar: لم يظهر ارتباط واضح بين {list} والنتيجة.
+
+en: With all predictors in one model, none was clearly associated with the outcome.
+tr: Tüm yordayıcılar tek modeldeyken hiçbiri sonuçla belirgin biçimde ilişkili değildi.
+ar: مع كل العوامل المتنبئة في نموذج واحد، لم يرتبط أي منها بالنتيجة ارتباطًا واضحًا.
+
+en: The table gives every estimate.
+tr: Tüm tahminler tablodadır.
+ar: يعرض الجدول كل التقديرات.
+
+en: The model explained {v} of the variation in {y} among {n} people ({est}).
+tr: Model, {n} kişide {y} değişkenliğinin {v} kadarını açıkladı ({est}).
+ar: فسّر النموذج {v} من التباين في {y} لدى {n} من الأشخاص ({est}).
+
+en: The model used {k} events among {n} people, and its area under the ROC curve was {c}, measured on the same people it was made from.
+tr: Model, {n} kişideki {k} olaya dayandı; kurulduğu kişilerde ölçülen ROC eğrisi altında kalan alan {c} idi.
+ar: استند النموذج إلى {k} من الأحداث بين {n} من الأشخاص، وبلغت المساحة تحت منحنى ROC الخاص به {c}، مقيسة لدى الأشخاص أنفسهم الذين بُني عليهم.
+
+en: The model used {k} events among {n} people, and its concordance was {c}.
+tr: Model, {n} kişideki {k} olaya dayandı; uyumu (C) {c} idi.
+ar: استند النموذج إلى {k} من الأحداث بين {n} من الأشخاص، وبلغ توافقه {c}.
+
+en: Adding {list} improved the model ({est}).
+tr: Şunların eklenmesi modeli iyileştirdi: {list} ({est}).
+ar: حسّنت إضافة {list} النموذج ({est}).
+
+en: Adding {list} did not clearly improve the model ({est}).
+tr: Şunların eklenmesi modeli belirgin biçimde iyileştirmedi: {list} ({est}).
+ar: لم تحسّن إضافة {list} النموذج بوضوح ({est}).
+
+en: These associations do not show that one thing causes the other.
+tr: Bu ilişkiler, birinin diğerine neden olduğunu göstermez.
+ar: لا تُثبت هذه الارتباطات أن أحد الأمرين يسبب الآخر.
+
+en: There were only {k} events for each estimate in the model, so the ratios may be too extreme.
+tr: Modeldeki her tahmin için yalnızca {k} olay vardı; bu nedenle oranlar olduğundan uç çıkmış olabilir.
+ar: لم يتوفر سوى {k} من الأحداث لكل تقدير في النموذج، لذا قد تكون النسب متطرفة أكثر من اللازم.
+
+en: At least one predictor separated the outcomes completely, so its estimate is not reliable.
+tr: En az bir yordayıcı sonuçları tamamen ayırdı; bu nedenle tahmini güvenilir değildir.
+ar: فصل عامل متنبئ واحد على الأقل بين النتائج فصلًا تامًا، لذا فإن تقديره غير موثوق.
+
+en: Some estimates rest on fewer than 10 events and are uncertain.
+tr: Bazı tahminler 10’dan az olaya dayanmaktadır ve belirsizdir.
+ar: تستند بعض التقديرات إلى أقل من 10 أحداث وهي غير مؤكدة.
+
+en: {list} overlapped strongly with the other predictors (variance inflation factor of 5 or more), so their separate estimates are uncertain.
+tr: Şunlar diğer yordayıcılarla güçlü biçimde örtüştü (varyans şişirme faktörü en az 5): {list}. Bu nedenle ayrı ayrı tahminleri belirsizdir.
+ar: تداخل ما يلي بقوة مع العوامل المتنبئة الأخرى (معامل تضخم التباين 5 أو أكثر): {list}. لذا فإن تقديراتها المنفصلة غير مؤكدة.
+
+en: The spread of the residuals was not constant (Breusch-Pagan, {p}), so the intervals may be too narrow or too wide.
+tr: Artıkların yayılımı sabit değildi (Breusch-Pagan, {p}); bu nedenle aralıklar olduğundan dar veya geniş olabilir.
+ar: لم يكن تشتت البواقي ثابتًا (بروش-باغان، {p})، لذا قد تكون الفترات أضيق أو أوسع من اللازم.
+
+en: The residuals departed from a normal distribution (Shapiro-Wilk, {p}), so this result needs caution.
+tr: Artıklar normal dağılımdan saptı (Shapiro-Wilk, {p}); bu nedenle bu sonuç dikkatle yorumlanmalıdır.
+ar: انحرفت البواقي عن التوزيع الطبيعي (شابيرو-ويلك، {p})، لذا ينبغي تفسير هذه النتيجة بحذر.
+
+en: The hazard ratio of {list} changed over time (Schoenfeld residuals), so it is an average over the follow-up.
+tr: Şunların hazard oranı zamanla değişti (Schoenfeld artıkları): {list}. Bu nedenle oran, takip süresinin ortalamasıdır.
+ar: تغيّرت عبر الزمن نسبة مخاطر {list} (بواقي شونفيلد)، لذا فهي متوسط لمدة المتابعة.
+
+en: {x} and {y} were positively correlated after adjustment for {z} ({est}).
+tr: Düzeltmeden sonra ({z}) {x} ile {y} arasında pozitif korelasyon vardı ({est}).
+ar: كان الارتباط بين {x} و{y} طرديًا بعد التعديل وفق {z} ({est}).
+
+en: {x} and {y} were negatively correlated after adjustment for {z} ({est}).
+tr: Düzeltmeden sonra ({z}) {x} ile {y} arasında negatif korelasyon vardı ({est}).
+ar: كان الارتباط بين {x} و{y} عكسيًا بعد التعديل وفق {z} ({est}).
+
+en: {x} and {y} showed no clear correlation after adjustment for {z} ({est}).
+tr: Düzeltmeden sonra ({z}) {x} ile {y} arasında belirgin bir korelasyon bulunmadı ({est}).
+ar: لم يظهر ارتباط واضح بين {x} و{y} بعد التعديل وفق {z} ({est}).
+
+en: {x} and {y} showed no clear positive correlation after adjustment for {z} ({est}).
+tr: Düzeltmeden sonra ({z}) {x} ile {y} arasında belirgin bir pozitif korelasyon bulunmadı ({est}).
+ar: لم يظهر ارتباط طردي واضح بين {x} و{y} بعد التعديل وفق {z} ({est}).
+
+en: {x} and {y} showed no clear negative correlation after adjustment for {z} ({est}).
+tr: Düzeltmeden sonra ({z}) {x} ile {y} arasında belirgin bir negatif korelasyon bulunmadı ({est}).
+ar: لم يظهر ارتباط عكسي واضح بين {x} و{y} بعد التعديل وفق {z} ({est}).
+
+en: Without the adjustment the correlation was {r}.
+tr: Düzeltme yapılmadan korelasyon {r} idi.
+ar: ومن دون التعديل بلغ الارتباط {r}.
+
+en: {x} told people with {e} from the others ({est}).
+tr: {x}, {e} olan kişileri diğerlerinden ayırdı ({est}).
+ar: ميّز {x} من لديهم {e} من غيرهم ({est}).
+
+en: {x} did not clearly tell people with {e} from the others ({est}).
+tr: {x}, {e} olan kişileri diğerlerinden belirgin biçimde ayırmadı ({est}).
+ar: لم يميّز {x} بوضوح من لديهم {e} من غيرهم ({est}).
+
+en: In {v} of all pairs, the person with {e} had the higher value.
+tr: Tüm çiftlerin {v} kadarında, {e} olan kişinin değeri daha yüksekti.
+ar: في {v} من كل الأزواج، كانت القيمة أعلى لدى من لديه {e}.
+
+en: In {v} of all pairs, the person with {e} had the lower value.
+tr: Tüm çiftlerin {v} kadarında, {e} olan kişinin değeri daha düşüktü.
+ar: في {v} من كل الأزواج، كانت القيمة أقل لدى من لديه {e}.
+
+en: At a cut-off of {c}, sensitivity was {a} and specificity {b}.
+tr: Kesim noktası {c} iken duyarlılık {a}, özgüllük {b} idi.
+ar: عند الحد الفاصل {c}، بلغت الحساسية {a} والنوعية {b}.
+
+en: This cut-off was chosen on the same people (Youden’s index), so its accuracy is probably overestimated.
+tr: Bu kesim noktası aynı kişilerin verileriyle seçildi (Youden indeksi); bu nedenle doğruluğu muhtemelen olduğundan yüksek görünmektedir.
+ar: اختير هذا الحد الفاصل من بيانات الأشخاص أنفسهم (مؤشر يودن)، لذا يُرجَّح أن دقته مبالغ فيها.
+
+en: The time to {e} did not differ clearly between the {a} and {b} groups ({est}).
+tr: {e} için geçen süre açısından {a} ve {b} grupları arasında belirgin bir fark bulunmadı ({est}).
+ar: لم يظهر فرق واضح في المدة حتى {e} بين مجموعتي {a} و{b} ({est}).
+
+en: The time to {e} differed between the {k} groups ({est}).
+tr: {e} için geçen süre {k} grup arasında farklıydı ({est}).
+ar: اختلفت المدة حتى {e} بين المجموعات، وعددها {k} ({est}).
+
+en: The time to {e} did not differ clearly between the {k} groups ({est}).
+tr: {e} için geçen süre açısından {k} grup arasında belirgin bir fark bulunmadı ({est}).
+ar: لم يظهر فرق واضح في المدة حتى {e} بين المجموعات، وعددها {k} ({est}).
+
+en: The median time was {list}.
+tr: Medyan süreler: {list}.
+ar: بلغ وسيط المدة {list}.
+
+en: The median time to {e} was {m}, with {k} events among {n} people.
+tr: {e} için medyan süre: {m}; {n} kişide {k} olay görüldü.
+ar: بلغ وسيط المدة حتى {e} ما يلي: {m}، وعدد الأحداث {k} بين {n} من الأشخاص.
+
+en: {v} in the {a} group ({k} events among {n} people)
+tr: {a} grubunda {v} ({n} kişide {k} olay)
+ar: {v} في مجموعة {a} (عدد الأحداث {k} بين {n} من الأشخاص)
+
+en: {v} in the {a} group
+tr: {a} grubunda {v}
+ar: {v} في مجموعة {a}
+
+en: At {m}, the share still free of the event was {list}.
+tr: {m} anında olay görülmeyenlerin oranı: {list}.
+ar: عند {m}، بلغت نسبة من لم يقع لهم الحدث {list}.
+
+en: Median follow-up was {m}.
+tr: Medyan takip süresi {m} idi.
+ar: بلغ وسيط المتابعة {m}.
+
+en: The change in {y} over time differed between the groups ({est}).
+tr: {y} açısından zaman içindeki değişim gruplar arasında farklıydı ({est}).
+ar: {y}: اختلف التغيّر عبر الزمن بين المجموعات ({est}).
+
+en: The change in {y} over time did not differ clearly between the groups ({est}).
+tr: {y} açısından zaman içindeki değişimde gruplar arasında belirgin bir fark bulunmadı ({est}).
+ar: {y}: لم يظهر فرق واضح بين المجموعات في التغيّر عبر الزمن ({est}).
+
+en: {y} changed over time ({est}).
+tr: {y} zaman içinde değişti ({est}).
+ar: {y}: تغيّرت القيم عبر الزمن ({est}).
+
+en: {y} did not change clearly over time ({est}).
+tr: {y} zaman içinde belirgin biçimde değişmedi ({est}).
+ar: {y}: لم تتغيّر القيم بوضوح عبر الزمن ({est}).
+
+en: Over all groups together, {y} changed over time ({est}).
+tr: Tüm gruplar birlikte ele alındığında {y} zaman içinde değişti ({est}).
+ar: {y}: في كل المجموعات معًا، تغيّرت القيم عبر الزمن ({est}).
+
+en: Over all groups together, {y} did not change clearly over time ({est}).
+tr: Tüm gruplar birlikte ele alındığında {y} zaman içinde belirgin biçimde değişmedi ({est}).
+ar: {y}: في كل المجموعات معًا، لم تتغيّر القيم بوضوح عبر الزمن ({est}).
+
+en: From {from} to {to}, the mean rose by {d} ({est}).
+tr: İki zaman arasında ({from} – {to}) ortalama {d} yükseldi ({est}).
+ar: من {from} إلى {to}، ارتفع المتوسط بمقدار {d} ({est}).
+
+en: From {from} to {to}, the mean fell by {d} ({est}).
+tr: İki zaman arasında ({from} – {to}) ortalama {d} düştü ({est}).
+ar: من {from} إلى {to}، انخفض المتوسط بمقدار {d} ({est}).
+
+en: From {from} to {to}, the mean change in the {a} group minus that in the {b} group was {d} ({est}).
+tr: İki zaman arasındaki ({from} – {to}) ortalama değişimin farkı ({a} grubu eksi {b} grubu) {d} idi ({est}).
+ar: من {from} إلى {to}، بلغ متوسط التغيّر في مجموعة {a} ناقص متوسطه في مجموعة {b} ما مقداره {d} ({est}).
+
+en: Averaged over all times, the groups differed ({est}).
+tr: Tüm zamanların ortalamasında gruplar farklıydı ({est}).
+ar: بمتوسط كل الأوقات، اختلفت المجموعات ({est}).
+
+en: Averaged over all times, the groups did not differ clearly ({est}).
+tr: Tüm zamanların ortalamasında gruplar arasında belirgin bir fark bulunmadı ({est}).
+ar: بمتوسط كل الأوقات، لم يظهر فرق واضح بين المجموعات ({est}).
+
+en: The p values are corrected for unequal spread of the changes ({how}).
+tr: p değerleri, değişimlerin eşit olmayan yayılımına göre düzeltildi ({how}).
+ar: صُحّحت القيم الاحتمالية p لعدم تساوي تشتت التغيّرات ({how}).
+
+en: Sphericity was violated (Mauchly’s test, {p}) and not corrected for, so the p value may be too small.
+tr: Küresellik sağlanmadı (Mauchly testi, {p}) ve düzeltme yapılmadı; bu nedenle p değeri olduğundan küçük olabilir.
+ar: لم تتحقق الكروية (اختبار موكلي، {p}) ولم يُصحَّح ذلك، لذا قد تكون القيمة الاحتمالية p أصغر من اللازم.
+
+en: The Friedman test, which uses ranks, gave {p}.
+tr: Sıralara dayanan Friedman testinde {p} bulundu.
+ar: وأعطى اختبار فريدمان المبني على الرتب {p}.
+
+en: Single people: nobody pulls the model strongly (highest Cook’s distance {d}, row {row}; above 1 is a concern).
+tr: Tek kişiler: kimse modeli güçlü biçimde çekmiyor (en yüksek Cook uzaklığı {d}, satır {row}; 1’in üstü kaygı vericidir).
+ar: الأفراد: لا أحد يؤثر في النموذج بقوة (أعلى مسافة كوك {d}، الصف {row}؛ وما فوق 1 يستدعي القلق).
+
+en: Single people: row {row} pulls the model strongly (Cook’s distance {d}; above 1 is a concern). Check that its values are right.
+tr: Tek kişiler: {row}. satır modeli güçlü biçimde çekiyor (Cook uzaklığı {d}; 1’in üstü kaygı vericidir). Değerlerinin doğru olduğunu denetleyin.
+ar: الأفراد: يؤثر الصف {row} في النموذج بقوة (مسافة كوك {d}؛ وما فوق 1 يستدعي القلق). تحقّق من صحة قيمه.
+
+en: Order of the rows: Durbin-Watson {d}. It matters only if the rows follow each other in time; then 1.5 to 2.5 is usual.
+tr: Satırların sırası: Durbin-Watson {d}. Yalnızca satırlar zaman içinde birbirini izliyorsa önemlidir; o durumda 1,5 ile 2,5 arası olağandır.
+ar: ترتيب الصفوف: دوربين-واتسون {d}. ولا يهم إلا إذا كانت الصفوف متتابعة زمنيًا؛ وعندها يكون المعتاد من 1.5 إلى 2.5.
+
+en: Died
+tr: Öldü
+ar: توفي
+
+en: Alive
+tr: Hayatta
+ar: على قيد الحياة
+
+en: Men
+tr: Erkek
+ar: رجال
+
+en: Women
+tr: Kadın
+ar: نساء
+
+en: Boys
+tr: Erkek çocuk
+ar: أولاد
+
+en: Girls
+tr: Kız çocuk
+ar: بنات
+
+en: {list} and {last}
+tr: {list} ve {last}
+ar: {list} و{last}

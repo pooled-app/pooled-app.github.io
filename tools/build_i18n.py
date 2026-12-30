@@ -2,7 +2,7 @@
 
 Each entry in the .txt files is three lines (en:, tr:, ar:) separated by blank lines.
 The English line is the key Pooled looks up. The build stops if a translation
-drops or adds a {placeholder} or an HTML tag, or if a key appears twice.
+drops or adds a {placeholder} or an HTML tag, or if a key appears twice with different translations.
 
     py -3 tools/build_i18n.py            build
     py -3 tools/build_i18n.py --check    also list English strings in the code with no entry
@@ -26,7 +26,7 @@ def read_entries():
                 if cur:
                     if set(cur) != {'en', *LANGS}:
                         errors.append(f'{name}:{n}: entry needs en, tr and ar lines: {cur.get("en", "?")[:60]}')
-                    elif cur['en'] in entries:
+                    elif entries.get(cur['en'], cur) != cur:   # the same translation twice does no harm: two branches may add one word each
                         errors.append(f'{name}:{n}: duplicate key: {cur["en"][:60]}')
                     else:
                         entries[cur['en']] = cur

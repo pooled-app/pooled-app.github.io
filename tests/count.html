@@ -31,11 +31,11 @@ await step('what is sent', async () => {
   check('another site is its name only', [c.cameFrom('https://www.google.com/search?q=my+illness'), c.cameFrom(''), c.cameFrom(`${location.origin}/forest-plot-maker/?x=1#y`)], ['https://www.google.com', '', '/forest-plot-maker/']);
   check('the word changes on Sunday', ['2026-12-26T23:59:00Z', '2026-12-27T00:00:00Z', '2027-01-02T23:59:00Z', '2027-01-03T00:00:00Z'].map(d => c.week(new Date(d))), ['2026-12-20', '2026-12-27', '2026-12-27', '2027-01-03']);
 });
-await step('starting R', async () => {
+await step('R', async () => {
   const { engineCounter } = await as(true), told = []; let now = 1000; const on = engineCounter((n, d) => told.push(d ? [n, d] : [n]), () => now);
   for (const [phase, st, ms] of [['idle', 0, 0], ['loading', 1, 0], ['loading', 1, 2000], ['loading', 2, 3000], ['loading', 2, 4000], ['loading', 3, 1000], ['ready', 3, 400], ['ready', 3, 0]]) { now += ms; on({ phase, step: st, detail: 'never sent' }); }
-  check('each step once, and the time it took', told.splice(0), [['R 1 download'], ['R 2 packages'], ['R 3 meta'], ['R 4 ready', { seconds: 10 }]]);
-  on({ phase: 'loading', step: 1 }); on({ phase: 'error', step: 1, detail: 'never sent' }); on({ phase: 'loading', step: 1 }); check('a failure says at which step, and a new try counts again', told, [['R 1 download'], ['R failed', { step: 1 }], ['R 1 download']]);
+  check('that it is ready, once, and the time it took; not its steps', told.splice(0), [['R 4 ready', { seconds: 10 }]]);
+  on({ phase: 'loading', step: 1 }); on({ phase: 'error', step: 1, detail: 'never sent' }); on({ phase: 'loading', step: 1 }); now += 3000; on({ phase: 'ready', step: 3 }); check('a failure says at which step, and a new try counts again', told, [['R failed', { step: 1 }], ['R 4 ready', { seconds: 3 }]]);
 });
 await step('when nothing is sent', async () => {
   const quiet = async (label, c) => { c.countPage('about'); c.countDownload('a.csv'); check(label, said(), []); };

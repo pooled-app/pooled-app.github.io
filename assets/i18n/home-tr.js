@@ -10,7 +10,7 @@ export default {
  "Plot labels have their own language, in the Labels card.": "Grafik etiketlerinin dili ayrıca seçilir: Etiketler kartında.",
  "Colour mode: match device": "Renk modu: cihaza uy",
  "R engine status": "R motorunun durumu",
- "R not started": "R başlatılmadı",
+ "R not running": "R çalışmıyor",
  "Do your <span class=\"nb\">meta-analysis</span> in the browser. <span class=\"nb\">No R, no code.</span>": "<span class=\"nb\">Meta-analizinizi</span> tarayıcıda yapın. <span class=\"nb\">R yok, kod yok.</span>",
  "Paste your studies and get the pooled result, a forest plot and an explanation in plain words. R’s meta package computes every final number, and you get the script that reproduces it.": "Çalışmalarınızı yapıştırın; havuzlanmış sonucu, orman grafiğini ve sade bir dille açıklamasını alın. Her nihai sayıyı R’ın meta paketi hesaplar ve onu yeniden üreten betik size verilir.",
  "Start an analysis": "Analize başla",

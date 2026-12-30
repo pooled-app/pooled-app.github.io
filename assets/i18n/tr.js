@@ -3507,8 +3507,6 @@ export default {
  "Log hazard ratio": "Log hazard oranı",
  "Still free of the event": "Olay görülmeyenler",
  "Accuracy": "Doğruluk",
- "Sensitivity": "Duyarlılık",
- "Specificity": "Özgüllük",
  "Positive predictive value": "Pozitif öngörü değeri",
  "Negative predictive value": "Negatif öngörü değeri",
  "People": "Kişi",

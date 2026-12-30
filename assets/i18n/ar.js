@@ -3524,8 +3524,6 @@ export default {
  "Log hazard ratio": "لوغاريتم نسبة المخاطر",
  "Still free of the event": "من لم يقع لهم الحدث",
  "Accuracy": "الدقة",
- "Sensitivity": "الحساسية",
- "Specificity": "النوعية",
  "Positive predictive value": "القيمة التنبؤية الإيجابية",
  "Negative predictive value": "القيمة التنبؤية السلبية",
  "People": "الأشخاص",

@@ -2,7 +2,7 @@
 // on a phone one of the three at a time. Until there is a table, every test shows a published example.
 // Results are cards: each keeps its own test, columns and choices, and works itself out again when one of them, or a column it uses, changes.
 // The numbers come from stats.js, the words from stats-text.js. The table stays in this browser's memory: it is not saved and not sent.
-import { readData, canGroup, pair, retype, TESTS, SETS, testOf, dataCSV, COLOURS, LAYERS_OF, kindsOf, build, isBlank, wideNames } from './stats.js';
+import { readData, canGroup, pair, retype, TESTS, SETS, testOf, dataCSV, together, COLOURS, LAYERS_OF, kindsOf, build, isBlank, wideNames } from './stats.js';
 import { example, source } from './stats-examples.js';
 import { words, wordsMany } from './stats-text.js';
 import { LEAD, advise, isTimes, ordered } from './stats-choose.js';
@@ -10,6 +10,7 @@ import { readFile, WHY } from './xlsx.js';
 import { initSheet, empty, fromRows, promote, carry, dropColumns, setColumn, cellsOf, SIGN, KINDS } from './stats-sheet.js';
 import { initColumn } from './stats-column.js';
 import { initMake } from './stats-make.js';
+import { studies, initSend, toWord, bundle } from './stats-take.js';
 import { recipe, filterText } from './stats-calc.js';
 import { readNumber } from './convert-page.js';
 
@@ -44,7 +45,7 @@ const paperEG = t => ({
 const typed = x => JSON.parse(JSON.stringify(x), (_, v) => (typeof v === 'number' ? String(v) : v));   // as in the boxes
 const emptied = x => JSON.parse(JSON.stringify(x), (k, v) => (typeof v === 'number' ? '' : v));
 
-export function initStats({ host, t, lang, icon, save, copy, toast, run, packages, svg, mount, download, engine, highlight, allow, has, paidMark }) {
+export function initStats({ host, t, lang, icon, save, copy, toast, run, packages, svg, mount, download, engine, highlight, allow, has, paidMark, png, send, store }) {
   const $ = s => host.querySelector(s), T = (s, v) => esc(t(s, v)), today = { birth: null, weight: null };
   const egg = id => (today[id] ??= readData(example(id, t)));
   const st = { cards: [], now: 0, own: null, why: '', left: 'data', view: 'data', sample: null, max: '', auto: null };
@@ -53,7 +54,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   //   by: those the person chose. mine: the numbers for a paper are the person's own. asked: the person chose this test. done: it has had a result.
   //   sig: what the result was made from. last: the result. stop: why it cannot run. go: the person pressed Run. drawn, call: the plot, and the R that drew it.
   // left, view: what the left side shows, and what a phone shows. sample: the example's table while it stands on the sheet, untouched. auto: results update by themselves (null: by the size of the table).
-  let sheet = null, column = null, maker = null, count = 0;
+  let sheet = null, column = null, maker = null, sender = null, count = 0;
   const cur = () => st.cards.find(c => c.uid === st.now), of = el => st.cards.find(c => c.uid === +el.closest('[data-card]')?.dataset.card) || cur();
   const LOOK = { colours: 'colour', size: 'normal', title: '', x: '', y: '', result: true };
   const make = (id, more = {}) => ({ uid: ++count, id, pick: {}, by: new Set(), opts: {}, look: { ...LOOK, colours: cur()?.look.colours ?? LOOK.colours, size: id === 'cmat' ? 'large' : cur()?.look.size ?? LOOK.size }, at: 0, ...more });
@@ -115,7 +116,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     const who = risky.length ? `<p class="cv-note warn">${risky.length === 1 ? T('“{name}” may show who a person is. No test needs it.', { name: risky[0].name }) : T('{n} columns may show who a person is, and no test needs them: {list}', { n: risky.length, list: risky.slice(0, 6).map(c => c.name).join(', ') + (risky.length > 6 ? '…' : '') })} <button class="linkish" type="button" data-act="risky">${T(risky.length === 1 ? 'Remove this column' : 'Remove these columns')}</button></p>` : '';
     return `<div class="tools ws-tools">${undo}${ic('out', 'Leave the chosen rows out, or use them again', '<circle cx="8" cy="8" r="6"/><path d="M4 12l8-8"/>')}<label class="chk"><input type="checkbox" data-head${s.named ? ' checked' : ''}> ${T('First row is column names')}</label>${sheets}<span class="ws-gap"></span>${act('paste', 'Paste')}${fileButton('Open a file')}</div><div class="tools ws-tools">${act('calc', 'Compute a column')}${act('recode', 'Group values')}${act('filter', 'Filter rows')}${(s.filters || []).map((f, i) => `<label class="ws-pill ws-sift"><input type="checkbox" data-sift="${i}"${f.on ? ' checked' : ''}><bdi>${esc(filterText(f))}</bdi></label>`).join('')}</div>${why}${who}${s.cols.filter(c => c.fault).slice(0, 3).map(c => `<p class="cv-note warn">${T('“{name}” cannot be worked out.', { name: c.name })} ${T(...c.fault)}</p>`).join('')}${bad.slice(0, 3).map(x => `<p class="cv-note warn">${T('“{name}” has values that are not numbers. They count as missing: {list}', { name: x.name, list: x.bad.slice(0, 5).join(', ') + (x.bad.length > 5 ? '…' : '') })}</p>`).join('')}`;
   }
-  const footHTML = () => `<p class="sta-name">${st.own ? `${st.own.name ? `<b><bdi>${esc(st.own.name)}</bdi></b> · ` : ''}${T('{n} rows, {k} columns', { n: st.own.n, k: st.own.cols.length })}${st.own.out ? ` · ${T('Rows you left out: {n}', { n: st.own.out })}` : ''}${st.own.off ? ` · ${T('Left out by filters: {n}', { n: st.own.off })}` : ''}<br>` : ''}<small>${T('Your data stays in this browser, and is gone when you close or reload the page.')}${st.own ? ` <button class="linkish" type="button" data-act="clear">${T('Remove it now')}</button>` : ''}</small></p><button class="btn sm${st.own ? ' primary' : ''}" type="button" data-left="test">${T(st.own && cur() ? 'Test and choices' : 'Choose a test')}</button>`;
+  const footHTML = () => `<p class="sta-name">${st.own ? `${st.own.name ? `<b><bdi>${esc(st.own.name)}</bdi></b> · ` : ''}${T('{n} rows, {k} columns', { n: st.own.n, k: st.own.cols.length })}${st.own.out ? ` · ${T('Rows you left out: {n}', { n: st.own.out })}` : ''}${st.own.off ? ` · ${T('Left out by filters: {n}', { n: st.own.off })}` : ''}<br>` : ''}<small>${T(st.kept ? 'Your data stays in this browser until you remove it.' : 'Your data stays in this browser, and is gone when you close or reload the page.')}${st.own ? ` <button class="linkish" type="button" data-act="clear">${T('Remove it now')}</button>` : ''}</small></p>${st.own ? `<div class="ws-keep"><label class="chk"><input type="checkbox" data-keep${st.kept ? ' checked' : ''}> ${T('Keep this table in this browser until I remove it')}</label><small>${T('Leave this off on a shared computer, such as one in a hospital or a university.')}</small></div>` : ''}<button class="btn sm${st.own ? ' primary' : ''}" type="button" data-left="test">${T(st.own && cur() ? 'Test and choices' : 'Choose a test')}</button>`;
 
   // ---- the test's card
   const choose = (label, attrs, list, now, none) => `<div class="f cv-f"><label><span>${T(label)}</span><select ${attrs}>${none === undefined ? '' : `<option value="">${esc(none)}</option>`}${list.map(([v, n]) => `<option value="${esc(v)}"${String(v) === String(now) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>`;
@@ -282,7 +283,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       <details class="cv-why sta-look"><summary>${T('Change the plot')}</summary><div class="cv-row">${id === 'desc' && nums.length > 1 ? choose('Column', 'data-at', nums, at) : ''}${k.length > 1 ? choose('Kind of plot', 'data-kind', k.map(x => [x, t(KIND[x])]), kind) : ''}${choose('Colours', 'data-look="colours"', Object.keys(COLOURS).map(x => [x, t(PAINT[x])]), L.colours)}${choose('Size', 'data-look="size"', Object.entries(SIZES).map(([x, s]) => [x, t(s[0])]), L.size)}</div>
       <div class="cv-row">${[['title', 'Title'], ['x', 'Name of the horizontal axis'], ['y', 'Name of the vertical axis']].map(([x, l]) => `<div class="f cv-f"><label><span>${T(l)}</span><input type="text" data-look="${x}" value="${esc(L[x])}" dir="auto"></label></div>`).join('')}</div>${LAYERS_OF[kind] ? `<fieldset class="cv-set"><legend>${T('Show')}</legend>${Object.entries(PARTS).map(([x, l]) => tick(`data-layer="${x}"`, (L.show?.[kind] || LAYERS_OF[kind]).includes(x), l)).join('')}</fieldset>` : ''}${w.sub ? `<label class="chk"><input type="checkbox" data-look="result"${L.result ? ' checked' : ''}> ${T('Write the result on the plot')}</label>` : ''}</details>`];
       out.tables = w.tables.filter(x => x !== w.sum).map(tableHTML).join('');
-      out.files = `<h3 class="h3 sub-h">${T('Take it with you')}</h3><div class="tools sta-files"><button class="btn sm" type="button" data-act="copytable"${free}>${T(w.tables.length > 1 ? 'Copy the tables for Word' : 'Copy the table for Word')}</button><button class="btn sm" type="button" data-act="csv"${free}>${T('Results (CSV)')}</button><button class="btn sm" type="button" data-act="script"${free}>${T('R script')}</button>${last.inp.cols ? `<button class="btn sm" type="button" data-act="data"${free}>${T('Data for the script (CSV)')}</button>` : ''}</div>
+      out.files = `<h3 class="h3 sub-h">${T('Take it with you')}</h3><div class="tools sta-files">${found(c).length ? `<button class="btn sm primary" type="button" data-act="send"${free}>${T('Send to meta-analysis')}</button>` : ''}<button class="btn sm" type="button" data-act="copytable"${free}>${T(w.tables.length > 1 ? 'Copy the tables for Word or Excel' : 'Copy the table for Word or Excel')}</button><button class="btn sm" type="button" data-act="csv"${free}>${T('Results (CSV)')}</button><button class="btn sm" type="button" data-act="script"${free}>${T('R script')}</button>${last.inp.cols ? `<button class="btn sm" type="button" data-act="data"${free}>${T('Data for the script (CSV)')}</button>` : ''}</div>
       <details class="cv-why"><summary>${T('See the R code')}</summary><pre class="listing code" dir="ltr">${highlight(last.b.script(nameOf(c), figure(c)))}</pre></details>`;
     }
     return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, Array.isArray(v) ? v : one(v)]));
@@ -310,7 +311,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     const n = $('.ws-tab[data-see="out"] small'); n.textContent = st.cards.length > 1 ? st.cards.length : '';
   }
   const byHandList = () => (auto() ? [] : st.cards.filter(c => may(c) && old(c)));
-  function mark() { if (!sheet) return; for (const c of st.cards) status(c); paintLine(); const c = cur(), s = $('#sta-stop'); if (s) { const x = c && !old(c) && c.stop ? t(...c.stop) : ''; if (s.textContent !== x) s.textContent = x; } }
+  function mark() { if (!sheet) return; for (const c of st.cards) status(c); paintLine(); const some = st.cards.some(c => c.last?.b && !c.stop); host.querySelectorAll('.ws-all').forEach(x => { x.hidden = !some; }); const c = cur(), s = $('#sta-stop'); if (s) { const x = c && !old(c) && c.stop ? t(...c.stop) : ''; if (s.textContent !== x) s.textContent = x; } }
   function paintOut() {
     const o = $('.sta-out'), have = new Map([...o.children].map(x => [x.dataset.card, x]));
     if (!st.cards.length) o.innerHTML = `<ol class="ws-start"><li><b>${T('Your table')}</b>${T('Type it, paste it from Excel, or open a file.')}</li><li><b>${T('Your question')}</b>${T('Choose a test, and the columns it should use.')}</li><li><b>${T('Your answer')}</b>${T('The result, a plot and a text for your article appear here.')}</li></ol><div class="tools">${act('tests', 'Choose a test', 'primary')}</div>`;
@@ -355,11 +356,11 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       <section class="ws-left"><div class="ws-bar"><div class="ws-switch seg" role="group" aria-label="${T('Left side')}"><button type="button" data-left="data">${T('Data sheet')}</button><button type="button" data-left="test">${T('Test and choices')}</button></div>${wide('left')}</div>
         <div class="ws-data"><div class="ws-top"></div><div class="sh"></div><div class="ws-foot"></div></div><div class="ws-test sta-test"></div></section>
       <div class="ws-line" role="separator" tabindex="0" aria-orientation="vertical" aria-valuemin="35" aria-valuemax="65" aria-label="${T('Width of the two sides')}" title="${T('Drag to make a side wider. Press twice for the usual width.')}"></div>
-      <section class="ws-right" aria-label="${T('Results')}"><div class="ws-bar"><h2>${T('Results')}</h2>${wide('out')}</div><div class="ws-list-up" role="group" aria-label="${T('Results')}"></div><p class="sr" role="status" id="sta-say"></p><div class="ws-out sta-out" tabindex="0"></div></section>
+      <section class="ws-right" aria-label="${T('Results')}"><div class="ws-bar"><h2>${T('Results')}</h2><span class="ws-all" hidden>${ALL()}</span>${wide('out')}</div><div class="ws-list-up" role="group" aria-label="${T('Results')}"></div><p class="sr" role="status" id="sta-say"></p><div class="ws-out sta-out" tabindex="0"></div><div class="ws-all ws-all-foot" hidden>${ALL()}</div></section>
       </div><dialog class="ws-tests" aria-labelledby="ws-tests-h"><div class="ws-tests-top"><h2 id="ws-tests-h">${T('Choose a test')}</h2><button class="ic" type="button" data-act="shut" aria-label="${T('Close')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><button class="btn sm ws-help" type="button" data-act="help" aria-expanded="false">${T('Not sure? Pick your columns')}</button><input type="search" id="ws-find" placeholder="${T('Search, such as paired or chi')}" aria-label="${T('Search for a test')}"></div>
         <div class="ws-advise" hidden></div><div class="ws-list cv">${listHTML()}<p class="hint" id="ws-none" hidden>${T('No test has that word.')}</p></div></dialog>
       <dialog class="ws-ask" aria-labelledby="ws-ask-h"><h2 id="ws-ask-h">${T('Keep your tests?')}</h2><p>${T('They can run again on the new table. Columns are found by their names.')}</p><div class="tools"><button class="btn primary" type="button" data-ask="keep">${T('Replace the data and run them again')}</button><button class="btn" type="button" data-ask="fresh">${T('Start fresh')}</button><button class="btn quiet" type="button" data-ask="">${T('Cancel')}</button></div></dialog>`;
-    sheet = initSheet({ box: $('.sh'), t, rtl: () => document.documentElement.dir === 'rtl', changed, fresh: () => !!st.sample, whole: rows => load({ ...sheet.table.src, name: st.own?.name, book: [{ rows }], at: 0 }), head: i => { if (st.own) column.open(i); else sheet.focus(); }, locked: () => toast(t('A worked-out column cannot be pasted over. Choose a cell beside it.')), leave: () => $('.ws-foot button').focus() }); column = initColumn({ host, t, sheet: () => sheet, make: () => maker }); maker = initMake({ host, t, sheet: () => sheet, say: x => toast(x) });
+    sheet = initSheet({ box: $('.sh'), t, rtl: () => document.documentElement.dir === 'rtl', changed, fresh: () => !!st.sample, whole: rows => load({ ...sheet.table.src, name: st.own?.name, book: [{ rows }], at: 0 }), head: i => { if (st.own) column.open(i); else sheet.focus(); }, locked: () => toast(t('A worked-out column cannot be pasted over. Choose a cell beside it.')), leave: () => $('.ws-foot button').focus() }); column = initColumn({ host, t, sheet: () => sheet, make: () => maker }); maker = initMake({ host, t, sheet: () => sheet, say: x => toast(x) }); sender = initSend({ host, t, send });
     if (table) sheet.load(table); if (st.own) read(); split(st.split ?? 45); maximize(st.max); paintData(); paintForm(); paintOut(); show_(st.view);
   }
   // "Not sure? Pick your columns": the tests that fit them, each ready with those columns.
@@ -386,9 +387,19 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   const read = () => { const s = sheet.table, v = sheet.view, kept = st.own && st.cards.some(c => mode(c) === 'data'); if (s !== st.sample) st.sample = null; st.own = (v.cols.length || kept) && !st.sample ? { name: s.src?.name, cols: v.cols, n: v.n, out: v.out, off: v.off, filters: (s.filters || []).filter(f => f.on && s.cols.some(c => c.name === f.col)).map(filterText) } : null; };
   // The example of this test, on the sheet. The first change to it makes it a table of the person's own.
   function sample() { const id = cur()?.id || 't2'; if (EG[id][0] === 'approval' || (st.sample && st.sample.of === EG[id][0] && sheet.table === st.sample)) return; st.sample = { ...fromRows(example(EG[id][0], t), sheet.nameOf, true), of: EG[id][0] }; sheet.load(st.sample); read(); }
+  // Only if the person asks, the table is kept in this browser (st.kept: where, see owner.js). The other sheets of a file are not.
+  let keeper = 0;
+  const write = () => { clearTimeout(keeper); keeper = 0; const { src, out, ...rest } = sheet.table; st.kept.write({ ...rest, out: [...out], src: src && { name: src.name } }); };
+  function keepNow() {
+    if (!st.kept || !sheet) return; const s = store(); if (st.kept.key !== s.key) { st.kept.drop(); st.kept = s; }   // the person signed in since: it is theirs now
+    try { write(); } catch { unkeep(); paintData(); toast(t('This browser has no room to keep the table. It stays until you close or reload the page.')); }
+  }
+  function unkeep() { clearTimeout(keeper); keeper = 0; try { st.kept?.drop(); } catch { /* storage unavailable */ } st.kept = null; }
+  addEventListener('pagehide', () => { if (keeper) keepNow(); });
+  function restore() { const at = store(), s = at.read(), was = sheet.table; if (!s?.cols?.some(c => c.cells?.some(Boolean))) return; st.kept = at; const now = { ...s, out: new Set(s.out) }; sheet.load(now); changed(now, was); }
   // After every edit: the cards that use what changed are worked out again (refresh).
   function changed(now, was) {
-    const had = !!st.own; read(); st.why = '';
+    const had = !!st.own; read(); st.why = ''; if (st.kept) { clearTimeout(keeper); keeper = setTimeout(keepNow, 400); }
     if (had) now.cols.forEach((c, i) => { const o = was.cols[i]; if (!o || o.name === c.name || o.cells !== c.cells || now.cols.some(x => x.name === o.name)) return; const swap = n => (n === o.name ? c.name : n); for (const { pick: p, opts } of st.cards) { for (const k in p) p[k] = Array.isArray(p[k]) ? p[k].map(swap) : swap(p[k]); if (opts.median) opts.median = opts.median.map(swap); } });
     if (had !== !!st.own) { st.cards = st.cards.filter(c => (mode(c) === 'paper' ? c.mine : st.own && c.asked)); for (const c of st.cards) if (mode(c) === 'data') Object.assign(c, { pick: {}, by: new Set(), opts: {}, wide: undefined, all: false, done: false, last: null, drawn: null, call: null, sig: null }); landing(); paintOut(); }
     paintData(); paintForm(); refresh(now.cols === was.cols ? 150 : 300);
@@ -407,7 +418,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     let s = ''; try { s = await navigator.clipboard.readText(); } catch { /* not allowed: the keys do it */ }
     if (!s.trim() || !sheet.paste(s)) { sheet.focus(); toast(t('Copy your table, then press Ctrl+V here (⌘V on a Mac).')); }
   }
-  function forget() { st.own = st.sample = null; st.cards = st.cards.filter(c => c.mine && mode(c) === 'paper'); st.why = ''; sheet?.load(empty(sheet.nameOf)); landing(); }
+  function forget() { unkeep(); st.own = st.sample = null; st.cards = st.cards.filter(c => c.mine && mode(c) === 'paper'); st.why = ''; sheet?.load(empty(sheet.nameOf)); landing(); }
 
   // ---- what people do
   const small = matchMedia('(max-width:899px)'), set = (o, path, v) => { const l = path.split('.'), end = l.pop(); l.reduce((x, k) => x[k], o)[end] = v; };
@@ -415,6 +426,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     const x = e.target, d = x.dataset, c = of(x), o = c?.opts;
     if (x.matches('[data-file]')) { const f = x.files[0]; x.value = ''; if (f) openFile(f); return; }
     if ('sheet' in d) return load({ ...sheet.table.src, at: +x.value });
+    if ('keep' in d) { if (x.checked) { st.kept = store(); keepNow(); } else unkeep(); paintData(); return $('[data-keep]')?.focus(); }
     if ('sift' in d) return sheet.commit({ ...sheet.table, filters: sheet.table.filters.map((f, i) => (i === +d.sift ? { ...f, on: x.checked } : f)) });
     if ('head' in d) return sheet.commit(promote(sheet.table, x.checked, sheet.nameOf));
     if ('auto' in d) { st.auto = x.checked; paintForm(); paintOut(); return refresh(); }
@@ -472,6 +484,22 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   const mayTake = c => c.last?.b && (c.last.example || allow('stats'));
   // The script says how the columns it reads were made and which rows were left out: data.csv already holds the result.
   const scriptOf = c => { const { last: l } = c, use = new Set(Object.values(l.inp.pick || {}).flat().map(i => l.inp.cols?.[i]?.name)), notes = [...l.made.filter(x => use.has(x.name)).map(x => `${x.name}: ${recipe(x)}`), ...(l.sieve ? [`Only rows with ${l.sieve.list.join('; ')} (${l.sieve.n} left out)`] : [])].map(x => `# ${x.replace(/\s+/g, ' ')}\n`).join(''), s = l.b.script(nameOf(c), figure(c)), i = s.search(/^(?!#)/m); return s.slice(0, i) + notes + s.slice(i); };
+  // ---- every result at once: one Word file, or one script with the tables it reads
+  const found = c => (c.last?.b ? studies(c.last) : []), ready = () => st.cards.filter(c => c.last?.b && !c.stop && !old(c)), ALL = () => `<button class="btn sm" type="button" data-act="allword">${T('All to Word')}</button><button class="btn sm" type="button" data-act="allscript">${T('One R script')}</button>`;
+  const every = () => { const l = ready(); if (!l.length) { toast(t('No result is ready yet.')); return null; } if (l.some(c => !c.last.example) && !allow('stats')) return null; if (l.length < st.cards.length) toast(t('Results left out because they are not up to date: {n}', { n: st.cards.length - l.length })); return l; };
+  const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  async function allWord(b) {
+    const l = every(); if (!l) return; b.disabled = true;
+    try {
+      const out = []; for (const c of l) { if (kindsFor(c).length && c.call !== callOf(c)) await draw(c); const d = c.drawn; out.push({ name: nameOf(c), uses: uses(c), words: said(c), ...(d?.svg && { png: await png(d.svg, d.size.w * 300, d.size.h * 300), w: d.size.w, h: d.size.h }) }); }
+      save('pooled-statistics.docx', new Blob([await toWord(out, { t, lang: lang(), today: new Date().toLocaleDateString('en-CA') })], { type: DOCX }), DOCX);
+    } catch { toast(t('The Word file could not be made. Try again.')); } b.disabled = false;
+  }
+  function allScript() {
+    const l = every(); if (!l) return; const tables = new Map(), name = c => { if (!c.last.inp.cols) return ''; const s = dataCSV(c.last.inp.cols); if (!tables.has(s)) tables.set(s, tables.size ? `data-${tables.size + 1}.csv` : 'data.csv'); return tables.get(s); };
+    const s = together(l.map(c => ({ title: nameOf(c), text: scriptOf(c), file: name(c) }))); if (!tables.size) return save('pooled-statistics.R', s, 'text/plain');
+    save('pooled-statistics.zip', new Blob([bundle(s, Object.fromEntries([...tables].map(([a, b]) => [b, a])))], { type: 'application/zip' }), 'application/zip');
+  }
   const file = c => `pooled-${testOf(c.id).name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
   const resultCSV = w => { const q = v => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v), safe = v => bare(v).replace(/^(?=[=@\t])/, "'"); return '\ufeff' + [...(w.big ? [[w.label, w.big + (w.unit ? ` ${w.unit}` : ''), w.ci, w.note], []] : []), ...w.tables.flatMap(x => [[x.title], x.head, ...x.rows, ...(x.foot ? [[x.foot]] : []), []])].map(r => r.map(v => q(safe(v))).join(',')).join('\r\n'); };
   async function copyTable(c) {
@@ -528,6 +556,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       case 'wipe': touch(c); if (c.id === 't1') c.opts.mu = ''; if (c.id === 'binom') c.opts.share = ''; c.paper = emptied(paperEG(t)[c.id]); paintForm('[data-n]'); return refresh(300);
       case 'example': c.mine = false; c.paper = null; c.opts = {}; return pick(c, { to: '[data-act="wipe"]', scroll: false });
       case 'copy': return copy(bare(said(c).article.replace(/\u2066([^\u2066-\u2069]*)\u2069/g, '\u200e$1\u200e')));   // marks that Word knows keep a minus sign in its place
+      case 'send': return mayTake(c) && sender(found(c)); case 'allword': return allWord(b); case 'allscript': return allScript();
       case 'copytable': return mayTake(c) && copyTable(c);
       case 'csv': return mayTake(c) && save(`${file(c)}.csv`, resultCSV(said(c)), 'text/csv');
       case 'script': return mayTake(c) && save(`${file(c)}.R`, scriptOf(c), 'text/plain', `${file(c)}.R.txt`);
@@ -538,12 +567,12 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   let first = true;
   return {
     show(id) {
-      if (first) { first = false; st.cards = [make(testOf(id) ? id : 't2', { asked: !!testOf(id) })]; st.now = st.cards[0].uid; if (testOf(id)) st.view = st.left = 'test'; page(); return refresh(); }
+      if (first) { first = false; st.cards = [make(testOf(id) ? id : 't2', { asked: !!testOf(id) })]; st.now = st.cards[0].uid; if (testOf(id)) st.view = st.left = 'test'; page(); restore(); return refresh(); }
       if (testOf(id) && id !== cur()?.id) { show_('test'); const c = st.cards.find(x => x.id === id); if (c) pick(c); else add(id); } else refresh();
     },
     redraw() { if (first) return; today.birth = today.weight = null; for (const c of st.cards) if (!c.mine) c.paper = null; const eg = !!st.sample; page(eg ? null : sheet.table); if (eg) { st.sample = true; sample(); paintData(); paintForm(); } refresh(); },
     plan() { if (!first) { paintForm(); paintOut(); refresh(); } },
-    clear() { st.own = st.sample = null; st.cards = []; st.auto = null; st.view = st.left = 'data'; first = true; clearTimeout(timer); sheet = null; host.innerHTML = ''; },
+    clear() { if (keeper) try { write(); } catch { /* no room */ } st.kept = null; st.own = st.sample = null; st.cards = []; st.auto = null; st.view = st.left = 'data'; first = true; clearTimeout(timer); sheet = null; host.innerHTML = ''; },
     state: st,
   };
 }

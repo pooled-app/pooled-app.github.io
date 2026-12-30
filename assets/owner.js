@@ -2,7 +2,7 @@
 // key that ends in the account's id, and its own figures (`by` in graph-store.js) and curves (ownStore in own-page.js). Work done signed out has no owner. Nothing here leaves the browser.
 import { figureStore } from './graph-store.js';
 
-const TABLE = 'pooled.extract', COMPARE = 'pooled.compare', HELD = 'pooled.compare-held', REFUSED = 'pooled.not-mine', ANALYZE = 'pooled.v1', CONVERT = 'pooled.convert', LEFT = 'pooled.not-mine-analyze', DONE = 'pooled.owners', COLORS = 'pooled.colors';
+const TABLE = 'pooled.extract', COMPARE = 'pooled.compare', HELD = 'pooled.compare-held', REFUSED = 'pooled.not-mine', ANALYZE = 'pooled.v1', CONVERT = 'pooled.convert', STATS = 'pooled.stats', LEFT = 'pooled.not-mine-analyze', DONE = 'pooled.owners', COLORS = 'pooled.colors';
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const keyOf = (name, uid) => (uid ? `${name}.${uid}` : name);
@@ -13,9 +13,9 @@ function move(from, to) {
   try { localStorage.setItem(to, s); return true; } catch { if (was !== null) localStorage.setItem(to, was); localStorage.setItem(from, s); return false; }
 }
 
-// { read, write } for one account's table, Analyze page, calculators or comparison, or for work done signed out (uid '').
-const kept = name => uid => ({ read: () => read(keyOf(name, uid)), write: s => write(keyOf(name, uid), s) });
-export const tableStore = kept(TABLE), compareStore = kept(COMPARE), analyzeStore = kept(ANALYZE), convertStore = kept(CONVERT);
+// { key, read, write, drop } for one account's table, Analyze page, calculators, comparison or Statistics table (kept only if the person asks), or for work done signed out (uid '').
+const kept = name => uid => ({ key: keyOf(name, uid), drop: () => localStorage.removeItem(keyOf(name, uid)), read: () => read(keyOf(name, uid)), write: s => write(keyOf(name, uid), s) });
+export const tableStore = kept(TABLE), compareStore = kept(COMPARE), analyzeStore = kept(ANALYZE), convertStore = kept(CONVERT), statsStore = kept(STATS);
 export const isTable = key => !!key?.startsWith(TABLE);
 
 // Until 24 December 2026 a browser had one table and one set of figures for everybody. What was saved to an account goes to that account.
@@ -49,7 +49,7 @@ export async function claim(uid) {
 export const bring = uid => { if (compares(read(COMPARE))) mayHave(COMPARE, keyOf(COMPARE, uid), compares); };
 // The account was deleted.
 export async function forget(uid) {
-  for (const name of [TABLE, COMPARE, ANALYZE, CONVERT]) localStorage.removeItem(keyOf(name, uid));
+  for (const name of [TABLE, COMPARE, ANALYZE, CONVERT, STATS]) localStorage.removeItem(keyOf(name, uid));
   const s = figureStore(undefined, () => uid), own = (await import('./own-page.js')).ownStore(uid); for (const r of await s.all()) { await s.remove(r.id); own.put(r.id, null); } own.clear();
 }
 

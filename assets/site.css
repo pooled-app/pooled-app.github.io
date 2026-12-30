@@ -1911,7 +1911,7 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .ws-sheet{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.ws-sheet select{min-height:36px;padding-block:4px;max-width:160px}
 .ws-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px max(1.4vw,16px);border-top:1px solid var(--rule)}
 .ws-foot p{margin:0;font-size:14px;line-height:1.4}.ws-foot small{font-size:12.5px;color:var(--mute)}
-.ws-foot .btn{flex:none}
+.ws-foot .btn{flex:none}.ws-foot{flex-wrap:wrap}.ws-foot .sta-name{flex:1 1 300px}.ws-keep{order:3;flex-basis:100%}.ws-keep .chk{font-size:14px}.ws-keep small{display:block}
 .ws-test{overflow:auto;padding:16px max(1.4vw,16px) 0}
 .ws-test .card-h{align-items:flex-start}.ws-test .card-h h2{font-size:25px;margin:0 0 2px}.ws-test .card-h .linkish{font-size:14.5px}
 .ws-test>.hint{max-width:64ch}
@@ -2044,6 +2044,9 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .ws-tools+.ws-tools{margin-top:6px}
 .ws-sift{display:inline-flex;align-items:center;gap:8px;max-width:100%}.ws-sift bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ws-sift:has(:checked){border-color:var(--acc);background:var(--acc-soft)}
 .ws-make{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}.ws-make form>.f,.ws-groups>.f{display:block;margin:0 0 12px}.ws-make .f>span,.ws-make .lbl{display:block;margin-bottom:4px}
+.ws-all{display:inline-flex;gap:8px;margin-inline-start:auto}.ws-all[hidden]{display:none}.ws-all:not([hidden])+.ws-max{margin-inline-start:0}.ws-all-foot{display:none}
+.ws-sent small{color:var(--mute);font-weight:400}.ws-sent{overflow-x:auto}.ws-sent table{margin-bottom:8px}.ws-sent th,.ws-sent td{padding-inline:6px}.ws-sent td{font-size:13px}
+@media (max-width:899px){.ws-all-foot:not([hidden]){display:flex;flex-wrap:wrap;margin:0;padding:14px 16px;border-top:1px solid var(--rule)}.ws-all-foot .btn{min-height:44px}}
 .ws-make textarea{width:100%;min-height:74px;font:15px/1.5 var(--mono);resize:vertical}
 .ws-ready,.ws-put{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}.ws-ready .lbl,.ws-put .lbl{flex:1 0 100%;margin:0}.ws-put .ws-pill{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .ws-first{min-height:1.5em;margin:0 0 6px!important;color:var(--mute);font-size:14.5px;overflow-wrap:anywhere}.ws-first.bad{color:var(--acc)}

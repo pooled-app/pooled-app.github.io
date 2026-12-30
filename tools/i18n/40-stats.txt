@@ -515,10 +515,6 @@ en: Take it with you
 tr: İndir ve kullan
 ar: خذها معك
 
-en: Copy the table for Word
-tr: Tabloyu Word için kopyala
-ar: نسخ الجدول إلى Word
-
 en: Results (CSV)
 tr: Sonuçlar (CSV)
 ar: النتائج (CSV)
@@ -1252,9 +1248,9 @@ en: Disapprove
 tr: Onaylamıyor
 ar: لا يؤيد
 
-en: The table of people you open on the Statistics page is not kept anywhere, not even on this device: it is gone when you close or reload the page.
-tr: İstatistik sayfasında açtığınız kişi tablosu hiçbir yerde, bu cihazda bile saklanmaz: sayfayı kapattığınızda veya yenilediğinizde silinir.
-ar: جدول الأشخاص الذي تفتحه في صفحة الإحصاء لا يُحفظ في أي مكان، ولا حتى على هذا الجهاز: يزول عند إغلاق الصفحة أو إعادة تحميلها.
+en: The table of people you open on the Statistics page is never sent anywhere, and it is gone when you close or reload the page. Only if you tick “Keep this table in this browser” does it stay on this device, until you remove it.
+tr: İstatistik sayfasında açtığınız kişi tablosu hiçbir yere gönderilmez ve sayfayı kapattığınızda veya yenilediğinizde silinir. Yalnızca “Bu tabloyu bu tarayıcıda sakla” seçeneğini işaretlerseniz, siz kaldırana kadar bu cihazda kalır.
+ar: جدول الأشخاص الذي تفتحه في صفحة الإحصاء لا يُرسل إلى أي مكان، ويختفي عندما تغلق الصفحة أو تعيد تحميلها. ولا يبقى على هذا الجهاز إلا إذا فعّلت خيار «احتفظ بهذا الجدول في هذا المتصفح»، وذلك إلى أن تزيله.
 
 
 # ---- the text for the article: the finding first, then the values, then what the interval allows for.
@@ -2461,10 +2457,6 @@ en: 556 peas that Gregor Mendel counted in 1865. His theory expected them in the
 tr: Gregor Mendel’in 1865’te saydığı 556 bezelye. Kuramına göre oran 9’a 3’e 3’e 1 olmalıydı.
 ar: 556 حبة بازلاء عدّها غريغور مندل عام 1865. وكانت نظريته تتوقعها بنسبة 9 إلى 3 إلى 3 إلى 1.
 
-en: Copy the tables for Word
-tr: Tabloları Word için kopyala
-ar: انسخ الجداول لبرنامج Word
-
 en: Details of
 tr: Ayrıntılar:
 ar: تفاصيل:
@@ -3130,3 +3122,88 @@ ar: لم يبقَ أي صف. راجع المرشّحات والصفوف التي
 en: A worked-out column cannot be pasted over. Choose a cell beside it.
 tr: Hesaplanan bir sütunun üzerine yapıştırılamaz. Yanındaki bir hücreyi seçin.
 ar: لا يمكن اللصق فوق عمود محسوب. اختر خلية بجانبه.
+
+# Taking results elsewhere: Analyze, Word, one script
+en: Send to meta-analysis
+tr: Meta-analize gönder
+ar: أرسل إلى التحليل التلوي
+
+en: This becomes a new study on the Analyze page, under the studies you already have there.
+tr: Bu sonuç, Analiz sayfasında oradaki çalışmalarınızın altına yeni bir çalışma olarak eklenir.
+ar: تُضاف هذه النتيجة دراسةً جديدة في صفحة التحليل، أسفل الدراسات الموجودة لديك هناك.
+
+en: Name of the study
+tr: Çalışmanın adı
+ar: اسم الدراسة
+
+en: Such as Smith 2024
+tr: Örneğin Smith 2024
+ar: مثل Smith 2024
+
+en: Swap the two groups
+tr: İki grubun yerini değiştir
+ar: بدّل بين المجموعتين
+
+en: Add to meta-analysis
+tr: Meta-analize ekle
+ar: أضف إلى التحليل التلوي
+
+en: You described or compared these values by medians or ranks. A mean and SD can mislead when values are skewed, so say in your review that they were.
+tr: Bu değerleri medyanla veya sıralamayla özetlediniz ya da karşılaştırdınız. Değerler çarpık olduğunda ortalama ve SS yanıltabilir; bu nedenle derlemenizde çarpık olduklarını belirtin.
+ar: لخّصت هذه القيم أو قارنتها بالوسيط أو بالرتب. قد يضلّل المتوسط والانحراف المعياري عندما تكون القيم ملتوية التوزيع، فاذكر ذلك في مراجعتك.
+
+en: 1 study added from Statistics
+tr: İstatistik sayfasından 1 çalışma eklendi
+ar: أُضيفت دراسة واحدة من صفحة الإحصاء
+
+en: All to Word
+tr: Tümünü Word’e aktar
+ar: الكل إلى Word
+
+en: One R script
+tr: Tek R betiği
+ar: نص R واحد
+
+en: No result is ready yet.
+tr: Henüz hazır bir sonuç yok.
+ar: لا توجد نتيجة جاهزة بعد.
+
+en: Results left out because they are not up to date: {n}
+tr: Güncel olmadığı için dışarıda bırakılan sonuç sayısı: {n}
+ar: عدد النتائج التي استُبعدت لأنها غير محدّثة: {n}
+
+en: The Word file could not be made. Try again.
+tr: Word dosyası oluşturulamadı. Yeniden deneyin.
+ar: تعذّر إنشاء ملف Word. حاول مرة أخرى.
+
+en: Copy the tables for Word or Excel
+tr: Tabloları Word veya Excel için kopyala
+ar: انسخ الجداول إلى Word أو Excel
+
+en: Copy the table for Word or Excel
+tr: Tabloyu Word veya Excel için kopyala
+ar: انسخ الجدول إلى Word أو Excel
+
+en: experimental
+tr: deney
+ar: التجريبية
+
+en: New study {n}
+tr: Yeni çalışma {n}
+ar: دراسة جديدة {n}
+
+en: Your data stays in this browser until you remove it.
+tr: Verileriniz siz kaldırana kadar bu tarayıcıda kalır.
+ar: تبقى بياناتك في هذا المتصفح إلى أن تزيلها.
+
+en: Keep this table in this browser until I remove it
+tr: Ben kaldırana kadar bu tabloyu bu tarayıcıda sakla
+ar: احتفظ بهذا الجدول في هذا المتصفح إلى أن أزيله
+
+en: Leave this off on a shared computer, such as one in a hospital or a university.
+tr: Hastane veya üniversite bilgisayarı gibi ortak kullanılan bir bilgisayarda bunu işaretlemeyin.
+ar: لا تفعّل هذا على جهاز مشترك، مثل أجهزة المستشفى أو الجامعة.
+
+en: This browser has no room to keep the table. It stays until you close or reload the page.
+tr: Bu tarayıcıda tabloyu saklayacak yer yok. Tablo, sayfayı kapatana veya yenileyene kadar kalır.
+ar: لا توجد مساحة في هذا المتصفح لحفظ الجدول. سيبقى إلى أن تغلق الصفحة أو تعيد تحميلها.

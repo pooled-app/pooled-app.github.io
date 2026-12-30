@@ -1818,6 +1818,7 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .cp-sum{font-size:17px;max-width:80ch}.cp-sum b{font-weight:500}
 .cp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:18px 0 12px}
 .cp-bar .tools{margin:0}
+.cp-filter{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 300px}.cp-filter select{width:auto;flex:0 1 auto;max-width:100%}
 .cp-wrap{max-height:min(72vh,760px);overflow:auto;overscroll-behavior-x:contain;margin-bottom:14px;border:1px solid var(--rule);border-radius:calc(var(--r) + 2px)}
 .cp-see{max-height:320px;overflow:auto;overscroll-behavior-x:contain;margin:10px 0 14px;border:1px solid var(--rule);border-radius:calc(var(--r) + 2px)}
 .cp-see .cp-grid{width:max-content;font-size:14px}.cp-see .cp-grid th,.cp-see .cp-grid td{padding:7px 12px}.cp-see .cp-first{max-width:200px}
@@ -1932,7 +1933,7 @@ dialog.pv.docked{position:static;z-index:auto;width:100%;height:calc(100dvh - va
 .cp-strip button{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;max-width:260px;padding:6px 12px;border:1px solid var(--rule);border-radius:var(--r);background:transparent;color:var(--ink);font:500 14px/1.3 var(--sans);cursor:pointer}
 .cp-strip button:hover{border-color:var(--mute)}.cp-strip button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .cp-strip small{color:var(--acc);font-size:13px;font-weight:500;white-space:nowrap}
-.cp-hide{min-height:0;padding:4px 0}.cp-filter{max-width:560px}
+.cp-hide{min-height:0;padding:4px 0}
 .cp-ai{margin-top:6px}.cp-ai+.cv-row{margin:4px 0 0}
 .cp textarea{width:100%;min-height:130px;font:14px/1.5 var(--mono);white-space:pre;overflow:auto}
 .cp-extra{margin:0 0 26px}.cp-extra .cp-card{max-width:560px}.cp-extra .f{max-width:420px;margin:10px 0 0}.cp-extra .hint{margin:8px 0 0}

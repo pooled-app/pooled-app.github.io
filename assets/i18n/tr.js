@@ -3605,7 +3605,6 @@ export default {
  "Adjusted for the other columns": "Diğer sütunlara göre düzeltilmiş",
  "Residuals and fitted values": "Artıklar ve tahmin edilen değerler",
  "Q-Q plot of the residuals": "Artıkların Q-Q grafiği",
- "Cook’s distance": "Cook uzaklığı",
  "Ratios with 95% CI": "%95 GA ile oranlar",
  "Ratios over time": "Zaman içinde oranlar",
  "Curves of those who had the event": "Olayı yaşayanların eğrileri",

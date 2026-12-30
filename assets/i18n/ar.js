@@ -3623,7 +3623,6 @@ export default {
  "Adjusted for the other columns": "بعد التعديل وفق الأعمدة الأخرى",
  "Residuals and fitted values": "البواقي والقيم المقدّرة",
  "Q-Q plot of the residuals": "مخطط Q-Q للبواقي",
- "Cook’s distance": "مسافة كوك",
  "Ratios with 95% CI": "النسب مع فترة ثقة 95%",
  "Ratios over time": "النسب عبر الزمن",
  "Curves of those who had the event": "منحنيات من وقع لهم الحدث",

@@ -154,12 +154,16 @@ await step('other plots', async () => {
   const DRAW = { 'leave-one-out': x => N.forestSVG(S.looForestCode(x)), cumulative: x => N.forestSVG(S.cumForestCode(x)), funnel: x => N.plotSVG(S.funnelCode(x), 7, 5.6), 'trim-and-fill': x => N.plotSVG(S.trimfillFunnelCode(x), 7, 5.6), 'meta-regression': x => N.plotSVG(S.bubbleCode(x), 7, 5.6) };
   for (const [name, go] of Object.entries(DRAW)) { const base = await go(st); check(`${name}: drawn`, base.ok ? '' : base.error, ''); for (const k of KEYS) { const r = await go({ ...st, plot: S.applyTheme(mine, k) }); check(`${name}, ${k}: the same words and numbers`, r.ok ? read(r.value).text : r.error, read(base.value).text); } }
 });
-if (Q.has('net')) for (const scn of ['netbin', 'netcont']) await step(`${scn} network`, async () => {
+// ?net: the two networks; ?netset: their settings. Side by side, without the ordinary types: ?net&only=netbin, ?netset&only=netcont.
+const NETS = q => Q.has(q) ? ['netbin', 'netcont'] : [];
+for (const scn of NETS('net')) await step(`${scn} network`, async () => {
   await N.ensurePackages(['netmeta']); const st = { ...S.defaultsFor(scn), scn, plot: D }, rows = table(scn, S.SCENARIOS[scn].example.rows);
   const ran = await N.results(`{ ${S.dataFrameCode(scn, rows, st)}; ${S.netCode(scn, st, rows)}; nm <<- nm; 1 }`); check(`${scn}: the model`, ran.ok ? '' : ran.error, '');
-  for (const [name, code] of [['forest plot', S.netForestCode], ['direct and indirect', S.netsplitForestCode]]) { const base = await N.forestSVG(code(st)); check(`${scn}, ${name}: drawn`, base.ok ? '' : base.error, ''); if (base.ok) for (const k of KEYS) { const r = await N.forestSVG(code({ ...st, plot: S.applyTheme(D, k) })); check(`${scn}, ${name}, ${k}: the same words and numbers`, r.ok ? read(r.value).text : r.error, read(base.value).text); } }
-  // Network in colour is drawn by network.R, not by netmeta: every number netmeta prints is there, and no other (but for the ticks).
   const cells = svg => [...new DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('text')].map(t => t.textContent.replace(/\[ +/g, '[').replace(/; +/g, '; ').replace(/^-0\.00$/, '0.00').trim());
+  // A theme may bring another layout, with its own columns and words, so the results are compared; the sign apart from the digits, as JAMA writes its intervals another way.
+  const digits = svg => (cells(svg).join(' ').match(/\d+\.\d\d(?!\d)|\d+\.\d%/g) || []).sort(), minus = svg => (cells(svg).join(' ').match(/[-−–](?=\d+\.\d\d(?!\d))/g) || []).length;
+  for (const [name, code] of [['forest plot', S.netForestCode], ['direct and indirect', S.netsplitForestCode]]) { const base = await N.forestSVG(code(st)); check(`${scn}, ${name}: drawn`, base.ok ? '' : base.error, ''); if (base.ok) for (const k of KEYS) { const r = await N.forestSVG(code({ ...st, plot: S.applyTheme(D, k) })); check(`${scn}, ${name}, ${k}: the same results`, r.ok ? [digits(r.value), k === 'jama' || minus(r.value)] : r.error, [digits(base.value), k === 'jama' || minus(base.value)]); } }
+  // Network in colour is drawn by network.R, not by netmeta: every number netmeta prints is there, and no other (but for the ticks).
   const colour = { ...D, net_look: 'colour' }, results = svg => cells(svg).filter(x => /^-?\d+\.\d\d$|^\[|^\d+\.\d%$/.test(x)).sort();
   for (const plot_lang of ['en', 'tr', 'ar']) for (const [name, code] of [['forest plot', S.netForestCode], ['direct and indirect', S.netsplitForestCode]]) {
     const base = await N.forestSVG(code(st)), r = await N.forestSVG(code({ ...st, plot: { ...colour, plot_lang } }));
@@ -175,6 +179,25 @@ if (Q.has('net')) for (const scn of ['netbin', 'netcont']) await step(`${scn} ne
   check(`${scn}, network graph: a dashed line for each pair no study compared, and one in the key`, dashed(await graph(true)), none && none + 1); check(`${scn}, network graph: no dashed lines when turned off`, dashed(await graph(false)), 0);
   const count = Object.values(rows.reduce((o, a) => { for (const b of rows) if (b.studlab === a.studlab && a.treat < b.treat) (o[`${a.treat}|${b.treat}`] ||= new Set()).add(a.studlab); return o; }, {})).map(s => `${s.size} ${s.size === 1 ? 'study' : 'studies'}`).sort();
   check(`${scn}, network graph: the number of studies on each line`, cells(await graph(true)).filter(x => /stud/.test(x)).sort(), count);
+});
+for (const scn of NETS('netset')) await step(`${scn} network settings`, async () => {
+  await N.ensurePackages(['netmeta']); const st = { ...S.defaultsFor(scn), scn, plot: D }, rows = table(scn, S.SCENARIOS[scn].example.rows);
+  const ran = await N.results(`{ ${S.dataFrameCode(scn, rows, st)}; ${S.netCode(scn, st, rows)}; nm <<- nm; 1 }`); check(`${scn}: the model`, ran.ok ? '' : ran.error, '');
+  const results = svg => [...new DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('text')].filter(t => /-?\d+\.\d\d/.test(t.textContent));
+  // Every setting draws, in each look and layout.
+  const PLOTS = { graph: [x => N.plotSVG(S.netgraphCode(x, rows), 7, 6.2), { net_k: false, net_n: false, net_text: 1.4, net_point: 1.5, net_line: 0.5, font: 'serif', net_col_node: '#224466', net_col_line: '#884422' }],
+    forest: [x => N.forestSVG(S.netForestCode(x)), { net_sort: 'name', net_col_k: true, net_pscore: true }], split: [x => N.forestSVG(S.netsplitForestCode(x)), {}] };
+  const SHARED = { font: 'serif', fontsize: 13, fs_heading: 15, squaresize: 0.6, lwd: 2, spacing: 1.4, plotwidth: 7, colgap: 0.8, col_square: '#224466', col_square_lines: '#224466', col_study: '#884422', col_diamond: '#118833', net_xlim_lo: scn === 'netbin' ? '0.1' : '-10', net_xlim_hi: '10', net_at: scn === 'netbin' ? '0.1, 1, 10' : '-10, 0, 10', plot_lang: 'ar' };
+  const LOOKS = { netmeta: {}, 'RevMan 5': { layout: 'RevMan5' }, JAMA: { layout: 'JAMA' }, Modern: { layout: 'ggplot' }, Colourful: { net_look: 'colour' } };
+  for (const [name, [go, own]] of Object.entries(PLOTS)) for (const [look, base] of Object.entries(LOOKS)) {
+    if (name === 'graph' && !['netmeta', 'Colourful'].includes(look)) continue;
+    const plain = await go({ ...st, plot: { ...D, ...base } }); check(`${scn}, ${name}, ${look}: drawn`, plain.ok ? '' : plain.error, ''); if (!plain.ok) continue;
+    if (name !== 'graph') check(`${scn}, ${name}, ${look}: every result is there`, results(plain.value).length >= 5, true);
+    const settings = name === 'graph' ? own : { ...own, ...SHARED };
+    const all = await go({ ...st, labels: { ...st.labels, smlab: 'My heading' }, plot: { ...D, ...base, ...settings } }); check(`${scn}, ${name}, ${look}: all settings together`, all.ok ? '' : all.error, '');
+    if (!all.ok) for (const [k, v] of Object.entries(settings)) { const r = await go({ ...st, plot: { ...D, ...base, [k]: v } }); check(`${scn}, ${name}, ${look}, ${k}: drawn`, r.ok ? '' : r.error, ''); }
+    if (name === 'forest' && all.ok && look !== 'JAMA') check(`${scn}, ${look}: your heading is on the forest plot`, /My heading/.test(all.value), true);
+  }
 });
 window.pageResult = { pass, fail: fails.length, fails };
 document.getElementById('sum').textContent = `${pass} passed, ${fails.length} failed`;

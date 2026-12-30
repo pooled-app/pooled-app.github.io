@@ -612,6 +612,12 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     await tab('summary'); await choose('netbin', 'OR'); $('b-example').click(); await until(() => D.querySelector('#p-summary .net-best')); const text = id => until(() => D.querySelector(`${id} .rtext p`)?.textContent, 60000);
     check('on the screen: Summary', /better results than.*P-score.*24 studies of 4 treatments/.test(await text('#p-summary')), true); check('which no longer sees disagreement', /disagree somewhere/.test($('p-summary').textContent), false);
     for (const [k, want] of [['netgraph', /Every pair of treatments/], ['league', /Of the 6 pairs/], ['split', /any of the 6 comparisons.*p = 0\.70.*low power/]]) { await tab(k); check(`on the screen: ${k}`, want.test(await text(`#${k}-text`)), true); }
+    // The network plots share one Customise panel, with the themes of the ordinary plots.
+    const drawn = async k => { await tab(k); return until(() => D.querySelector(`#${k}-host svg`), 60000); }, pressed = () => D.querySelector('#custom [data-theme-k][aria-pressed="true"], #custom [data-net-look][aria-pressed="true"]')?.textContent;
+    for (const k of ['netgraph', 'forest', 'split']) { await drawn(k); check(`${k}: the panel stands beside it, with nine themes`, [$('custom').closest('[role="tabpanel"]')?.id, D.querySelectorAll('#custom .themes button').length], [`p-${k}`, 9]); }
+    D.querySelector('#custom [data-net-look]').click(); check('Colourful is marked', pressed(), 'Colourful'); D.querySelector('#custom [data-theme-k="jama"]').click(); check('a theme leaves Colourful', pressed(), 'JAMA journal style');
+    await tab('code'); check('the R script follows', !!await until(() => /layout = "JAMA"/.test($('p-code').textContent)), true); await tab('forest'); D.querySelector('#custom [data-theme-k="meta"]').click();
+    await choose('binary', 'RR'); check('back on the ordinary forest plot, with its own settings', [$('custom').closest('[role="tabpanel"]')?.id, !!D.querySelector('#custom [data-net-look]')], ['p-forest', false]);
   });
   // The page keeps answers that netmeta asks for again and again: every number must stay what netmeta gives by itself.
   if (new URLSearchParams(location.search).has('net')) for (const [scn, over] of [['netbin', { sm: 'OR' }], ['netcont', { sm: 'MD', method_tau: 'DL', common: true }]]) await step(`networks: the quick way gives the same, ${scn}`, async () => {

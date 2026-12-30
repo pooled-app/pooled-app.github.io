@@ -1,4 +1,4 @@
-import { defaultsFor, SCENARIOS, netColour, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
+import { defaultsFor, SCENARIOS, netColour, netWidth, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
 import { DTA_GROUPS, ROC_GROUPS, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
@@ -1951,10 +1951,6 @@ function syncTabs() {
   const list = tabList(), bar = $('res-tabs');
   ALL_TABS.forEach(k => { $(`t-${k}`).hidden = !list.includes(k); });
   list.forEach(k => bar.appendChild($(`t-${k}`)));
-  // A network's forest plot has no customise panel (netmeta draws it with its own settings).
-  $('b-custom').hidden = isNet();
-  $('custom').hidden = isNet();
-  $('forest-look').hidden = !isNet();
 }
 function selectTab(t) {
   if (!tabList().includes(t)) t = 'summary';
@@ -1963,7 +1959,7 @@ function selectTab(t) {
     const b = $(`t-${k}`), p = $(`p-${k}`), on = k === t;
     b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; p.hidden = !on;
   });
-  paintTourHere(); renderVisiblePlot();
+  placeCustom(); paintTourHere(); renderVisiblePlot();
 }
 $('res-tabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) selectTab(b.id.slice(2)); });
 $('res-tabs').addEventListener('keydown', e => {
@@ -2037,7 +2033,7 @@ async function drawForest(quiet = false) {
   if (!lastFit) return;   // the result went away while R was drawing
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the forest plot: {error}', { error: r.error })); $('forest-meta').textContent = ''; plots.forest = null; return; }
   plots.forest = { svg: mountSVG(host, r.value, r.size, t('Forest plot')), size: r.size, call: r.call || call };
-  $('forest-meta').textContent = t(gg ? '{w} × {h} in, drawn with ggplot2' : isDta() || (isNet() && netColour(st.plot)) ? '{w} × {h} in' : '{w} × {h} in, sized by meta', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) });
+  $('forest-meta').textContent = t(gg ? '{w} × {h} in, drawn with ggplot2' : isDta() || (isNet() && (netColour(st.plot) || st.plot.layout === 'ggplot')) ? '{w} × {h} in' : '{w} × {h} in, sized by meta', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) });
   $('forest-text').innerHTML = lastFit.dta ? articleBox(dtaForestText(lastFit, dtaKit())) : '';
 }
 async function drawRoc() {
@@ -2061,7 +2057,7 @@ async function drawNetgraph() {
   if (!r.ok) { plotPlaceholder(host, t('R could not draw the network graph: {error}', { error: r.error })); plots.netgraph = null; return; }
   plots.netgraph = { svg: mountSVG(host, r.value, r.size, t('Network graph')), size: r.size, call };
   $('netgraph-read').innerHTML = (netColour(st.plot) ? t('Each circle is a treatment; each solid line joins two treatments compared head-to-head, and is thicker the more studies compare them. Lines to {ref}, the reference, have the colour of the other treatment; the rest are grey.', { ref: ltr(esc(f.reference)) }) +
-    ' ' + t(st.plot.net_dashes ? 'A dashed line joins two treatments that are compared only indirectly, through the rest of the network.' : 'Treatments with no line between them are compared only indirectly, through the rest of the network.') : t('Each point is a treatment; each line joins two treatments compared head-to-head, and is thicker the more studies compare them. The numbers on the lines are those study counts. Treatments with no line between them are compared only indirectly, through the rest of the network.')) +
+    ' ' + t(st.plot.net_dashes ? 'A dashed line joins two treatments that are compared only indirectly, through the rest of the network.' : 'Treatments with no line between them are compared only indirectly, through the rest of the network.') : t('Each point is a treatment; each line joins two treatments compared head-to-head, and is thicker the more studies compare them. The numbers on the lines are those study counts. Treatments with no line between them are compared only indirectly, through the rest of the network.').replace(st.plot.net_k ? '' : t('The numbers on the lines are those study counts.') + ' ', '')) +
     ' ' + t(f.d > 1 ? 'The network has {k} studies, {m} pairwise comparisons and {d} different designs.' : 'The network has {k} studies and {m} pairwise comparisons.', { k: f.k, m: f.m, d: f.d });
 }
 function drawLeague() {
@@ -2168,7 +2164,7 @@ const hint = s => `<p class="hint" style="margin:0">${t(s)}</p>`;
 const AXIS_NOTE = { ratio: 'A ratio is always above 0, so axis values of 0 or less are not used.', proportion: 'A proportion lies between 0 and 1, so axis values outside that are not used.', correlation: 'A correlation lies between -1 and 1, so axis values outside that are not used.', rate: 'A rate is never below 0, so axis values below 0 are not used.', order: 'Axis from must be smaller than Axis to, so R chooses the axis itself.' };
 const axisNote = pre => { const u = axisOf(st.plot, cur().sm, pre).unused; return u ? t(AXIS_NOTE[u]) : ''; };
 const axisHint = pre => `<p class="hint" id="${pre}axis-note" style="margin:0"${axisNote(pre) ? '' : ' hidden'}>${axisNote(pre)}</p>`;
-function refreshAxisNotes() { for (const pre of ['', 'loo_', 'cum_']) { const e = $(`${pre}axis-note`); if (e) { e.textContent = axisNote(pre); e.hidden = !e.textContent; } } }
+function refreshAxisNotes() { for (const pre of ['', 'loo_', 'cum_', 'net_']) { const e = $(`${pre}axis-note`); if (e) { e.textContent = axisNote(pre); e.hidden = !e.textContent; } } }
 const groupHTML = (g, i, body, reset = true) => `<details${i < 2 ? ' open' : ''} data-g="${g.id}"><summary>${t(g.title)}</summary><div class="grp">${body}${reset ? `<button type="button" class="reset" data-reset="${g.id}">${t('Reset {group}', { group: lower(t(g.title)) })}</button>` : ''}</div></details>`;
 const LOO_COLOURS = [['loo_col_bg', 'Marker fill'], ['loo_col_border', 'Marker border'], ['loo_col', 'Confidence interval lines'], ['loo_col_diamond', 'Overall diamond'], ['loo_col_diamond_lines', 'Diamond border'], ['loo_col_predict', 'Prediction interval']];
 const LOO_GROUPS = [
@@ -2262,10 +2258,11 @@ function dataHTML() {
   return part('Columns', columns) + part('Lines under the plot', lines);
 }
 function renderDataChoices() { const e = $('data-choices'); if (e && !isNet()) e.innerHTML = dataHTML(); }
+const FONT_SEL = () => sel('font', 'Font', [['sans', 'Sans serif (Helvetica)'], ['serif', 'Serif (Times)'], ['mono', 'Monospace (Courier)']]);
 function renderCustom() {
   const p = st.plot, gg = p.layout === 'ggplot';   // ggplot2 has no use for a few of the forest() settings
-  const body = {
-    theme: `<div class="themes">${Object.entries(THEMES).map(([k, th]) => `<button type="button" data-theme-k="${k}"><i style="background:${th.plot?.col_diamond || '#808080'}${th.plot?.col_paper ? `;box-shadow:0 0 0 3px ${th.plot.col_paper},0 0 0 4px var(--mute);margin-inline:5px 4px` : ''}"></i>${esc(t(th.name))}</button>`).join('')}</div>
+  const look = isNet() && (netColour(p) ? 'colour' : Object.keys(THEMES).find(k => Object.entries(applyTheme(p, k)).every(([x, v]) => p[x] === v))), body = {
+    theme: `<div class="themes">${isNet() ? `<button type="button" data-net-look aria-pressed="${look === 'colour'}"><i style="background:linear-gradient(90deg,#1d4ed8 34%,#d97706 34% 67%,#059669 67%)"></i>${esc(t('Colourful'))}</button>` : ''}${Object.entries(THEMES).map(([k, th]) => `<button type="button" data-theme-k="${k}"${isNet() ? ` aria-pressed="${look === k}"` : ''}><i style="background:${th.plot?.col_diamond || '#808080'}${th.plot?.col_paper ? `;box-shadow:0 0 0 3px ${th.plot.col_paper},0 0 0 4px var(--mute);margin-inline:5px 4px` : ''}"></i>${esc(t(th.name))}</button>`).join('')}</div>
       <div class="two"><button class="btn sm" type="button" id="b-theme-save">${t('Save theme')}</button><label class="btn sm file">${t('Load theme')}<input type="file" id="f-theme" accept=".json,application/json"></label></div>
       ${hint('A saved theme keeps every plot in your paper looking the same.')}`,
     data: `<div id="data-choices" class="grp" style="padding:0">${dataHTML()}</div>`,
@@ -2273,7 +2270,7 @@ function renderCustom() {
       sel('sort', 'Study order', [['entered', 'As entered'], ['effect', 'By effect size'], ['weight', 'By weight'], ['se', 'By standard error'], ['name', 'By study name']]) +
       chk('show_weights', 'Size squares by weight'),
     text: `<label class="f"><span>${t(gg ? 'Axis label' : 'Summary label (column heading)')}</span><input type="text" id="p-smlab" value="${esc(cur().labels.smlab || '')}" placeholder="${esc(smName(cur().sm))}" autocomplete="off"></label>` +
-      sel('font', 'Font', [['sans', 'Sans serif (Helvetica)'], ['serif', 'Serif (Times)'], ['mono', 'Monospace (Courier)']]) +
+      FONT_SEL() +
       rng('fontsize', 'Text size', 7, 20, 0.5, ' pt') + (gg ? '' : rng('fs_heading', 'Heading size', 7, 20, 0.5, ' pt')),
     colours: COLOR_KEYS.filter(([k]) => !(gg && /_lines$/.test(k))).map(([k, l]) => `<label class="col"><span>${t(l)}</span><input type="color" id="p-${k}" data-k="${k}" value="${esc(p[k])}"></label>`).join(''),
     shapes: rng('squaresize', 'Square size', 0.3, 1.5, 0.01) + rng('lwd', 'Line width', 0.5, 3, 0.25) + rng('spacing', 'Row spacing', 0.8, 2, 0.05) + rng('plotwidth', 'Plot width', 4, 16, 0.5, ' cm') + (gg ? chk('plain', 'Plain style: thin lines, names not bold') : rng('colgap', 'Column gap', 0.1, 2, 0.1, ' cm')),
@@ -2283,15 +2280,46 @@ function renderCustom() {
   };
   const kit = { chk, sel, rng, col, hint }, panel = list => list.map((g, i) => groupHTML(g, i, dtaBody[g.id], g.keys.length > 0)).join(''), dtaBody = isDta() ? dtaCustom(kit, body.theme) : {};
   $('roc-custom').innerHTML = isDta() ? panel(ROC_GROUPS) : '';
-  $('custom').innerHTML = isDta() ? panel(DTA_GROUPS) : GROUPS.filter(g => !(gg && g.id === 'advanced')).map((g, i) => groupHTML(g, i, body[g.id], g.keys.length > 0)).join('');
+  $('custom').innerHTML = isNet() ? netCustom(body) : isDta() ? panel(DTA_GROUPS) : GROUPS.filter(g => !(gg && g.id === 'advanced')).map((g, i) => groupHTML(g, i, body[g.id], g.keys.length > 0)).join('');
   $('funnel-custom').innerHTML = `<details open><summary>${t('Funnel plot')}</summary><div class="grp">${chk('funnel_contour', 'Contour-enhanced (90, 95, 99%)')}${chk('funnel_studlab', 'Label studies')}<label class="col"><span>${t('Point colour')}</span><input type="color" id="p-funnel_col" data-k="funnel_col" value="${esc(p.funnel_col)}"></label>${sel('funnel_pch', 'Point shape', SHAPES)}${rng('funnel_cex', 'Point size', 0.5, 3, 0.1)}<button type="button" class="reset" data-reset="funnel">${t('Reset funnel plot')}</button></div></details>`;
-  renderLooCustom(); renderNetLook(); more.panel();
+  renderLooCustom(); more.panel();
 }
-// The network plots have two looks, chosen above any of them; what the graph shows is chosen above the graph.
-const NET_LOOKS = [['meta', 'Plain', '#8c1c24'], ['colour', 'Colourful', 'linear-gradient(90deg,#1d4ed8 34%,#d97706 34% 67%,#059669 67%)']];
-function renderNetLook() {
-  const looks = `<div class="themes" role="group" aria-label="${esc(t('Theme'))}"><span>${esc(t('Theme'))}</span>${NET_LOOKS.map(([k, l, c]) => `<button type="button" data-net-look="${k}" aria-pressed="${netColour(st.plot) === (k === 'colour')}"><i style="background:${c}"></i>${esc(t(l))}</button>`).join('')}</div>`;
-  for (const k of ['netgraph', 'forest', 'split']) $(`${k}-look`).innerHTML = looks + (k === 'netgraph' ? chk('net_n', 'People in each treatment (n)') + (netColour(st.plot) ? chk('net_dashes', 'Dashed lines for indirect comparisons') : '') : '');
+// The network plots share one panel, which moves to the plot on screen. Themes, fonts, sizes and colours are those of the ordinary
+// forest plot, so one theme fits every plot of a paper; Colourful, a colour for each treatment, is for networks alone.
+const NET_COLOURS = [['net_col_node', 'Treatments'], ['net_col_line', 'Lines'], ...COLOR_KEYS.slice(0, 3)];
+const NET_GROUPS = [
+  { id: 'net-show', title: 'What the plot shows', keys: ['net_n', 'net_k', 'net_dashes'] },
+  { id: 'net-sizes', title: 'Text and sizes', keys: ['font', 'net_text', 'net_point', 'net_line'] },
+  { id: 'net-colours', title: 'Colours', keys: NET_COLOURS.map(c => c[0]) },
+  { id: 'net-rows', title: 'Order and columns', keys: ['net_sort', 'net_col_k', 'net_pscore'] },
+  { id: 'net-layout', title: 'Layout', keys: [] },
+  { id: 'net-axis', title: 'Axis', keys: ['net_xlim_lo', 'net_xlim_hi', 'net_at'] },
+];
+function netCustom(body) {
+  const p = st.plot, colour = netColour(p), modern = colour || p.layout === 'ggplot', own = k => (k === 'plotwidth' && Math.abs(p.plotwidth - AUTO.plotwidth(p)) < 0.006 && modern ? netWidth(p) : p[k]);
+  const width = rng('plotwidth', 'Plot width', 4, 24, 0.1, ' cm').replaceAll(`${p.plotwidth}`, () => own('plotwidth'));
+  const colours = COLOR_KEYS.filter(([k]) => !(k === 'col_predict' || (modern && /_lines$/.test(k)) || (colour && !NET_COLOURS.some(c => c[0] === k)) || (st.tab !== 'split' && /diamond/.test(k)))).map(([k, l]) => col(k, l === 'Study squares' ? 'Squares' : l)).join('');
+  const parts = {
+    theme: body.theme,
+    'net-show': chk('net_n', 'People in each treatment (n)') + chk('net_k', 'Number of studies on each line') + (colour ? chk('net_dashes', 'Dashed lines for indirect comparisons') : ''),
+    'net-sizes': FONT_SEL() + rng('net_text', 'Text size', 0.6, 1.6, 0.1, '×') + rng('net_point', 'Circle size', 0.4, 2, 0.1, '×') + rng('net_line', 'Line width', 0.4, 2, 0.1, '×'),
+    'net-colours': NET_COLOURS.slice(colour ? 2 : 0).map(([k, l]) => col(k, l)).join('') + (colour ? hint('Each treatment has a colour of its own.') : ''),
+    'net-rows': sel('net_sort', 'Order of the treatments', [['best', 'Best P-score first'], ['effect', 'By effect size'], ['name', 'By name']]) + chk('net_col_k', 'Studies that compared it with the reference directly') + chk('net_pscore', 'P-score'),
+    'net-layout': sel('layout', 'Layout', [['meta', 'netmeta default'], ['RevMan5', 'RevMan 5'], ['JAMA', 'JAMA'], ['ggplot', 'Modern']]),
+    text: (st.tab === 'forest' && !(p.layout === 'JAMA' && !colour) ? `<label class="f"><span>${t('Heading over the plot')}</span><input type="text" id="p-smlab" value="${esc(cur().labels.smlab || '')}" autocomplete="off"></label>` : '') + FONT_SEL() + rng('fontsize', 'Text size', 7, 20, 0.5, ' pt') + (modern ? '' : rng('fs_heading', 'Heading size', 7, 20, 0.5, ' pt')),
+    colours: colours + (colour ? hint(st.tab === 'split' ? 'Direct, indirect and network estimates each have a colour of their own.' : 'Each treatment has a colour of its own.') : ''),
+    shapes: rng('squaresize', 'Square size', 0.3, 1.5, 0.01) + rng('lwd', 'Line width', 0.5, 3, 0.25) + rng('spacing', 'Row spacing', 0.8, 2, 0.05) + width + (modern ? '' : rng('colgap', 'Column gap', 0.1, 2, 0.1, ' cm')),
+    'net-axis': `<div class="two">${txt('net_xlim_lo', 'Axis from', 'auto')}${txt('net_xlim_hi', 'Axis to', 'auto')}</div>` + txt('net_at', 'Tick marks', RATIO.has(cur().sm) ? 'e.g. 0.25, 0.5, 1, 2' : 'e.g. -2, 0, 2') + axisHint('net_'),
+    numbers: sel('digits', 'Decimals', [0, 1, 2, 3, 4].map(n => [n, String(n)])),
+  };
+  const show = { netgraph: ['theme', 'net-show', 'net-sizes', 'net-colours'], split: ['theme', 'net-layout', 'text', 'colours', 'shapes', 'net-axis', 'numbers'] }[st.tab] || ['theme', 'net-rows', 'net-layout', 'text', 'colours', 'shapes', 'net-axis', 'numbers'];
+  return show.filter(id => !(id === 'net-layout' && colour)).map((id, i) => { const g = [...GROUPS, ...NET_GROUPS].find(x => x.id === id); return groupHTML(g, i, parts[id], g.keys.length > 0); }).join('');
+}
+// The panel stands beside the plot it is about.
+function placeCustom() {
+  const home = $(`p-${isNet() && ['netgraph', 'split'].includes(st.tab) ? st.tab : 'forest'}`).querySelector('.plot-bench');
+  if ($('custom').parentElement !== home) home.append($('custom'));
+  if (isNet()) reopen(() => renderCustom());
 }
 const replot = debounce(() => { refreshAxisNotes(); markDirty(); renderCode(); persist(); if (st.tab === 'more' && $('more-custom')) { dirty.more = false; more.restyle(); } else renderVisiblePlot(); figure.restyle(); if (lastFit?.dta) renderDtaSummary(); }, 350);
 // Several outcomes in one figure: a copy of the analysis on screen becomes a panel.
@@ -2301,7 +2329,7 @@ const figure = initFigure({
   may: () => Boolean(tourSaved) || allow('figure'), downloadPlot: (...a) => downloadPlot(...a),
 });
 onLang.push(() => figure.relabel());
-const unitOf = k => (/(plotwidth|colgap|dta_width)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize)$/.test(k) ? '×' : '');
+const unitOf = k => (/(plotwidth|colgap|dta_width)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize|point|line)$/.test(k) ? '×' : '');
 function onPlotInput(e) {
   const t = e.target;
   if (t.id === 'p-smlab') { cur().labels.smlab = t.value; replot(); return; }
@@ -2325,30 +2353,29 @@ function onPlotInput(e) {
   }
   replot();
 }
-['custom', 'funnel-custom', 'loo-custom', 'roc-custom', 'more', 'netgraph-look', 'forest-look', 'split-look'].forEach(id => {
+['custom', 'funnel-custom', 'loo-custom', 'roc-custom', 'more'].forEach(id => {
   $(id).addEventListener('input', onPlotInput);
   $(id).addEventListener('change', e => { if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') onPlotInput(e); });
   $(id).addEventListener('click', e => {
     const r = e.target.closest('[data-reset]');
     if (r) {
       const g = r.dataset.reset;
-      const keys = g === 'funnel' ? Object.keys(PLOT_DEFAULTS).filter(k => k.startsWith('funnel_')) : [...GROUPS, ...LOO_GROUPS, ...DTA_GROUPS, ...ROC_GROUPS, ...Object.values(MORE_GROUPS).flat()].find(x => x.id === g).keys;
+      const keys = g === 'funnel' ? Object.keys(PLOT_DEFAULTS).filter(k => k.startsWith('funnel_')) : [...GROUPS, ...LOO_GROUPS, ...DTA_GROUPS, ...ROC_GROUPS, ...NET_GROUPS, ...Object.values(MORE_GROUPS).flat()].find(x => x.id === g).keys;
       if (g === 'layout') st.plot = relayout(st.plot, PLOT_DEFAULTS.layout);
       // On a page of another colour these plots go back to the theme, not to black on white; without it, they follow.
-      const page = pageOf(st.plot), look = () => ({ ...Object.fromEntries(Object.entries(LOO_FROM_FOREST).map(([l, f]) => [l, st.plot[f]])), ...moreLook(st.plot) });
-      const start = { ...startOf(st.plot.layout), ...(page && g !== 'funnel' && g !== 'dta-colours' && !GROUPS.some(x => x.id === g) ? look() : {}) };
+      const themed = ['dta-colours', 'net-colours'].includes(g), page = pageOf(st.plot), look = () => ({ ...Object.fromEntries(Object.entries(LOO_FROM_FOREST).map(([l, f]) => [l, st.plot[f]])), ...moreLook(st.plot) });
+      const start = { ...startOf(st.plot.layout), ...(page && g !== 'funnel' && !themed && !GROUPS.some(x => x.id === g) ? look() : {}) };
       keys.forEach(k => { st.plot[k] = start[k]; });
-      if ((page && g === 'colours') || g === 'dta-colours') Object.assign(st.plot, look());
+      if ((page && g === 'colours') || themed) Object.assign(st.plot, look());
       [...keys, ...(g === 'layout' ? ['plotwidth'] : [])].forEach(k => { if (AUTO[k]) st.plot[k] = AUTO[k](st.plot); });
       if (r.dataset.reset === 'text') cur().labels.smlab = '';
       reopen(() => renderCustom()); replot(); return;
     }
-    const nl = e.target.closest('[data-net-look]');
-    if (nl) { st.plot.net_look = nl.dataset.netLook; renderNetLook(); $(id).querySelector(`[data-net-look="${st.plot.net_look}"]`).focus(); replot(); return; }
+    if (e.target.closest('[data-net-look]')) { st.plot.net_look = 'colour'; reopen(() => renderCustom()); $(id).querySelector('[data-net-look]').focus(); replot(); return; }
     const th = e.target.closest('[data-theme-k]');
     if (th) {
-      st.plot = applyTheme(st.plot, th.dataset.themeK);
-      reopen(() => renderCustom()); replot(); toast(t('Theme: {name}', { name: t(THEMES[th.dataset.themeK].name) }));
+      st.plot = applyTheme(st.plot, th.dataset.themeK); if (isNet()) st.plot.net_look = 'meta';
+      reopen(() => renderCustom()); $(id).querySelector(`[data-theme-k="${th.dataset.themeK}"]`)?.focus(); replot(); toast(t('Theme: {name}', { name: t(THEMES[th.dataset.themeK].name) }));
     }
     if (e.target.id === 'b-loo-match') {
       for (const [l, f] of Object.entries(LOO_FROM_FOREST)) st.plot[l] = st.plot[f];

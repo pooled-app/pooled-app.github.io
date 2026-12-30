@@ -766,3 +766,204 @@ ar: الفرق الذي يظهر في إحداهما ولا يظهر في اخت
 en: Tested one at a time, the results were {sens} for sensitivity and {spec} for specificity; a difference seen only in this way is weak evidence.
 tr: Tek tek test edildiğinde sonuç duyarlılık için {sens}, özgüllük için {spec} oldu; yalnızca bu yolla görülen bir fark zayıf bir kanıttır.
 ar: عند اختبار كل منهما وحدها كانت النتيجة {sens} للحساسية و{spec} للنوعية؛ والفرق الذي يظهر بهذه الطريقة فقط دليل ضعيف.
+
+# Convert: cluster and cross-over trials
+en: Trial designs
+tr: Çalışma tasarımları
+ar: تصاميم التجارب
+
+en: Cluster trial
+tr: Küme randomize çalışma
+ar: تجربة عنقودية
+
+en: effective numbers
+tr: etkin sayılar
+ar: الأعداد الفعّالة
+
+en: Cross-over trial
+tr: Çapraz geçişli çalışma
+ar: تجربة متقاطعة
+
+en: difference and SE
+tr: fark ve SH
+ar: الفرق والخطأ المعياري
+
+en: ICC = intracluster correlation coefficient
+tr: ICC = küme içi korelasyon katsayısı
+ar: ICC = معامل الارتباط داخل العناقيد
+
+en: For a trial that randomised groups of people, such as schools or practices, but counted the people as if each had been randomised.
+tr: Okul ya da muayenehane gibi insan gruplarını randomize eden, ama kişileri tek tek randomize edilmiş gibi sayan çalışmalar için.
+ar: لتجربة وزّعت مجموعات من الناس عشوائيًا، كالمدارس أو العيادات، لكنها عدّت الأشخاص كأن كلًا منهم وُزّع عشوائيًا على حدة.
+
+en: A result with its SE
+tr: Bir sonuç ve SH’si
+ar: نتيجة مع خطئها المعياري
+
+en: For a ratio, use the SE of its logarithm.
+tr: Bir oran için logaritmasının SH’sini kullanın.
+ar: إذا كانت النتيجة نسبة فاستخدم الخطأ المعياري للوغاريتمها.
+
+en: Average cluster size
+tr: Ortalama küme büyüklüğü
+ar: متوسط حجم العنقود
+
+en: All the people divided by all the clusters.
+tr: Tüm kişilerin sayısı, tüm kümelerin sayısına bölünür.
+ar: عدد كل الأشخاص مقسومًا على عدد كل العناقيد.
+
+en: From the trial itself, or from a similar one. It is usually below 0.05.
+tr: Çalışmanın kendisinden ya da benzer bir çalışmadan. Genellikle 0.05’in altındadır.
+ar: من التجربة نفسها أو من تجربة مشابهة. وهو عادةً أقل من 0.05.
+
+en: Design effect
+tr: Tasarım etkisi
+ar: أثر التصميم
+
+en: Corrected SE
+tr: Düzeltilmiş SH
+ar: الخطأ المعياري المصحح
+
+en: Events, group 1
+tr: Olaylar, grup 1
+ar: الأحداث، المجموعة 1
+
+en: Events, group 2
+tr: Olaylar, grup 2
+ar: الأحداث، المجموعة 2
+
+en: People in one cluster resemble each other, so they tell less than the same number of separate people. Design effect = 1 + (average cluster size − 1) × ICC.
+tr: Aynı kümedeki kişiler birbirine benzer, bu yüzden aynı sayıdaki bağımsız kişiden daha az bilgi verirler. Tasarım etkisi = 1 + (ortalama küme büyüklüğü − 1) × ICC.
+ar: يتشابه أفراد العنقود الواحد، لذلك يقدمون معلومات أقل مما يقدمه العدد نفسه من أشخاص مستقلين. أثر التصميم = 1 + (متوسط حجم العنقود − 1) × ICC.
+
+en: The SE is multiplied by the square root of the design effect. This is the Cochrane Handbook method.
+tr: SH, tasarım etkisinin kareköküyle çarpılır. Bu, Cochrane El Kitabı’nın yöntemidir.
+ar: يُضرب الخطأ المعياري في الجذر التربيعي لأثر التصميم. هذه طريقة دليل Cochrane.
+
+en: Each n is divided by the design effect. The means and SDs stay as they are. This is the Cochrane Handbook method.
+tr: Her n, tasarım etkisine bölünür. Ortalamalar ve SS’ler olduğu gibi kalır. Bu, Cochrane El Kitabı’nın yöntemidir.
+ar: يُقسم كل n على أثر التصميم. وتبقى المتوسطات والانحرافات المعيارية كما هي. هذه طريقة دليل Cochrane.
+
+en: Events and totals are divided by the design effect, then rounded. This is the Cochrane Handbook method.
+tr: Olaylar ve toplamlar tasarım etkisine bölünür, sonra yuvarlanır. Bu, Cochrane El Kitabı’nın yöntemidir.
+ar: تُقسم الأحداث والمجاميع على أثر التصميم ثم تُقرّب. هذه طريقة دليل Cochrane.
+
+en: An ICC lies between 0 and 1.
+tr: ICC, 0 ile 1 arasındadır.
+ar: يقع ICC بين 0 و1.
+
+en: A cluster has at least one person.
+tr: Bir kümede en az bir kişi vardır.
+ar: في العنقود شخص واحد على الأقل.
+
+en: An average cluster cannot be larger than the whole trial.
+tr: Ortalama küme, çalışmanın tamamından büyük olamaz.
+ar: لا يمكن أن يكون متوسط العنقود أكبر من التجربة كلها.
+
+en: If the paper’s own analysis allowed for the clusters, use its result as it is, without this correction.
+tr: Makalenin kendi analizi kümeleri hesaba kattıysa, sonucunu bu düzeltme olmadan olduğu gibi kullanın.
+ar: إذا كان تحليل البحث نفسه قد راعى العناقيد فاستخدم نتيجته كما هي، من دون هذا التصحيح.
+
+en: Unless a study reported its ICC, that ICC is an assumption. State it in your methods, and repeat the analysis with a lower and a higher one.
+tr: Çalışma ICC değerini bildirmediyse bu ICC bir varsayımdır. Yöntemler bölümünde belirtin ve analizi daha düşük ve daha yüksek bir ICC ile tekrarlayın.
+ar: ما لم تذكر الدراسة قيمة ICC فهي افتراض. اذكره في قسم الطرق، وكرّر التحليل بقيمة أقل وأخرى أعلى.
+
+en: Unless the trial reported it, an ICC of {x} is an assumption. State it in your methods and repeat the analysis with the values below.
+tr: Çalışma bildirmediyse {x} değerindeki ICC bir varsayımdır. Yöntemler bölümünde belirtin ve analizi aşağıdaki değerlerle tekrarlayın.
+ar: ما لم تذكره التجربة فإن قيمة ICC البالغة {x} افتراض. اذكره في قسم الطرق وكرّر التحليل بالقيم أدناه.
+
+en: Before rounding: {a} of {b} in group 1, and {c} of {d} in group 2.
+tr: Yuvarlamadan önce: grup 1’de {b} kişide {a}, grup 2’de {d} kişide {c}.
+ar: قبل التقريب: {a} من {b} في المجموعة 1، و{c} من {d} في المجموعة 2.
+
+en: Rounding to whole people changes these small numbers a lot. If the paper gives a result with its SE, correct that instead.
+tr: Tam kişiye yuvarlamak bu küçük sayıları çok değiştirir. Makale bir sonucu SH’siyle veriyorsa onun yerine onu düzeltin.
+ar: التقريب إلى أشخاص كاملين يغيّر هذه الأعداد الصغيرة كثيرًا. إذا ذكر البحث نتيجة مع خطئها المعياري فصحّحها بدلًا من ذلك.
+
+en: If the ICC were different
+tr: ICC farklı olsaydı
+ar: لو كان ICC مختلفًا
+
+en: For a trial in which the same people took both treatments, one after the other.
+tr: Aynı kişilerin iki tedaviyi de art arda aldığı çalışmalar için.
+ar: لتجربة تلقى فيها الأشخاص أنفسهم العلاجين، أحدهما بعد الآخر.
+
+en: Mean and SD on each treatment
+tr: Her tedavide ortalama ve SS
+ar: المتوسط والانحراف المعياري مع كل علاج
+
+en: SD of the differences
+tr: Farkların SS’si
+ar: الانحراف المعياري للفروق
+
+en: A paired t test: t
+tr: Eşleştirilmiş t testi: t
+ar: اختبار t للعينات المزدوجة: قيمة t
+
+en: A paired t test: p value
+tr: Eşleştirilmiş t testi: p değeri
+ar: اختبار t للعينات المزدوجة: قيمة p
+
+en: A paired analysis: CI
+tr: Eşleştirilmiş analiz: GA
+ar: تحليل مزدوج: فترة الثقة
+
+en: Treatment {n}
+tr: Tedavi {n}
+ar: العلاج {n}
+
+en: For “p < 0.001”, type 0.001. The SE then comes out a little too large, which is the cautious side.
+tr: “p < 0.001” için 0.001 yazın. SH o zaman biraz büyük çıkar, bu da temkinli taraftır.
+ar: إذا كُتب «p < 0.001» فاكتب 0.001. عندها يخرج الخطأ المعياري أكبر قليلًا، وهذا هو الجانب الحذر.
+
+en: Each person is compared with themselves, so the SE comes from the differences within people. Entering the two treatments as separate groups would make the trial look less precise than it is.
+tr: Her kişi kendisiyle karşılaştırılır, bu yüzden SH kişi içi farklardan gelir. İki tedaviyi ayrı gruplar olarak girmek, çalışmayı olduğundan daha az kesin gösterir.
+ar: يُقارن كل شخص بنفسه، لذلك يأتي الخطأ المعياري من الفروق داخل الأشخاص. وإدخال العلاجين كمجموعتين منفصلتين يجعل التجربة تبدو أقل دقة مما هي عليه.
+
+en: SD of the differences = √(SD 1² + SD 2² − 2 × r × SD 1 × SD 2), and SE = that SD / √n. This is the Cochrane Handbook formula.
+tr: Farkların SS’si = √(SS 1² + SS 2² − 2 × r × SS 1 × SS 2) ve SH = bu SS / √n. Bu, Cochrane El Kitabı’nın formülüdür.
+ar: الانحراف المعياري للفروق = √(SD 1² + SD 2² − 2 × r × SD 1 × SD 2)، والخطأ المعياري = هذا الانحراف / √n. هذه معادلة دليل Cochrane.
+
+en: SE = SD of the differences / √n.
+tr: SH = farkların SS’si / √n.
+ar: الخطأ المعياري = الانحراف المعياري للفروق / √n.
+
+en: SE = difference / t.
+tr: SH = fark / t.
+ar: الخطأ المعياري = الفرق / t.
+
+en: The p value gives t with n − 1 degrees of freedom, and SE = difference / t.
+tr: p değeri, n − 1 serbestlik derecesiyle t’yi verir ve SH = fark / t.
+ar: تعطي قيمة p قيمة t بعدد n − 1 من درجات الحرية، والخطأ المعياري = الفرق / t.
+
+en: SE = half the width of the CI / t, with n − 1 degrees of freedom.
+tr: SH = GA genişliğinin yarısı / t (n − 1 serbestlik derecesiyle).
+ar: الخطأ المعياري = نصف عرض فترة الثقة / t، بعدد n − 1 من درجات الحرية.
+
+en: These numbers give an SE of 0. Check them against the paper.
+tr: Bu sayılar 0 değerinde bir SH veriyor. Makaleyle karşılaştırın.
+ar: تعطي هذه الأرقام خطأً معياريًا يساوي 0. راجعها مع البحث.
+
+en: A result of exactly no difference cannot give an SE.
+tr: Tam olarak farksız bir sonuç SH veremez.
+ar: النتيجة التي لا فرق فيها إطلاقًا لا تعطي خطأً معياريًا.
+
+en: The difference is treatment 1 minus treatment 2.
+tr: Fark, tedavi 1 eksi tedavi 2’dir.
+ar: الفرق هو العلاج 1 ناقص العلاج 2.
+
+en: Unless a study reported it, r = {r} is an assumption. State it in your methods and repeat the analysis with the SEs below.
+tr: Bir çalışma bildirmediyse r = {r} bir varsayımdır. Yöntemler bölümünde belirtin ve analizi aşağıdaki SH’lerle tekrarlayın.
+ar: ما لم تذكرها دراسة فإن r = {r} افتراض. اذكره في قسم الطرق وكرّر التحليل بالأخطاء المعيارية أدناه.
+
+en: This holds only if the analysis compared each person with themselves. If it treated the two treatments as separate groups, choose “Mean and SD on each treatment”.
+tr: Bu, yalnızca analiz her kişiyi kendisiyle karşılaştırdıysa geçerlidir. İki tedaviyi ayrı gruplar saydıysa “Her tedavide ortalama ve SS”yi seçin.
+ar: يصح هذا فقط إذا قارن التحليل كل شخص بنفسه. أما إذا عدّ العلاجين مجموعتين منفصلتين فاختر «المتوسط والانحراف المعياري مع كل علاج».
+
+en: To pool it in Analyze, choose “Ratios from papers”, “Mean difference” and “Estimate and standard error”.
+tr: Analiz sayfasında birleştirmek için “Makalelerden oranlar”, “Ortalama fark” ve “Tahmin ve standart hata” seçeneklerini kullanın.
+ar: لدمجها في صفحة التحليل اختر «نسب من الأبحاث» ثم «فرق المتوسطات» ثم «التقدير والخطأ المعياري».
+
+en: If the first treatment may still have been working in the second period, use the first period only, as two ordinary groups.
+tr: İlk tedavinin etkisi ikinci dönemde sürüyor olabilirse yalnızca ilk dönemi, iki sıradan grup olarak kullanın.
+ar: إذا احتمل أن يكون أثر العلاج الأول مستمرًا في الفترة الثانية فاستخدم الفترة الأولى وحدها كمجموعتين عاديتين.

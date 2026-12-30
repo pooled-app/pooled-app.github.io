@@ -477,8 +477,9 @@ export function initCompare({ host, t, toast, go, save, store, table, projects, 
     else if (d.many && !['v', 'why'].includes(d.many)) lots(el); else if (d.type || d.weights || d.off) { if (manyOn()) lots(el); else if (agree.change(el, relOf(), relInfo(), saidFor)) { keep(); draw(); } }
   }
   // The window of the article is not inside this page's part of the document, so it hears the same things there.
-  for (const el of [host, articles.box]) { el.addEventListener('click', clicked); el.addEventListener('keydown', keyed); el.addEventListener('input', typing); el.addEventListener('change', changed); }
-  articles.box.addEventListener('close', () => { if (sel) draw('.cp-settle input'); });
+  // The article may stand inside the page: then its own listener has the event already.
+  for (const el of [host, articles.box]) for (const [k, f] of [['click', clicked], ['keydown', keyed], ['input', typing], ['change', changed]]) el.addEventListener(k, e => { if (el !== host || !articles.box.contains(e.target)) f(e); });
+  articles.box.addEventListener('close', () => { if (sel && tab === 'settle' && host.offsetParent) draw('.cp-settle input'); });
 
   const over = (e, on) => { const d = e.target.closest?.('.cp-drop'); host.querySelectorAll('.cp-drop').forEach(x => x.classList.toggle('on', on && x === d)); return d; };
   host.addEventListener('dragover', e => { if (over(e, true)) e.preventDefault(); }); host.addEventListener('dragleave', e => over(e, false));

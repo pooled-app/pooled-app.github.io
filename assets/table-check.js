@@ -41,6 +41,7 @@ const words = s => norm(s).split(' ').filter(w => w && !COUNTS.has(w)), minus = 
 // "pain drug", "pain placebo" → drug and placebo are the groups. [] when the headings do not tell.
 function labelsOf(heads) {
   const l = [...new Set(heads.map(h => h.join(' ')))].map(s => s.split(' ').filter(Boolean)), pairs = new Map();
+  if (l.length === 2 && l.every(w => w.length) && !(minus(...l).length && minus(l[1], l[0]).length)) return l.map(w => w.join(' '));   // "metformin" and "metformin + drug"
   for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) { const a = minus(l[i], l[j]).join(' '), b = minus(l[j], l[i]).join(' '); if (!a || !b) continue; const k = [a, b].sort().join('|'), p = pairs.get(k) || { of: [a, b], n: 0, known: versus(a) || versus(b) || [a, b].some(x => armOf(x) !== null) }; p.n++; pairs.set(k, p); }
   const all = [...pairs.values()], sure = all.filter(p => p.known).sort((a, b) => b.n - a.n), best = sure[0] || (all.length === 1 ? all[0] : null); if (!best) return [];
   return [...new Set([...best.of, ...(sure[0] ? sure.filter(p => p.of.some(x => best.of.includes(x) && versus(x))).flatMap(p => p.of) : [])])];
@@ -69,23 +70,45 @@ function byName(labels, arms) {
   for (const s of labels) if (!out[s] && armOf(s) === 0) one(s, free().filter(a => armOf(a.name) === 0)); const open = labels.filter(s => !out[s]); if (labels.length === arms.length && open.length === 1) one(open[0], free());
   return labels.every(s => out[s]) && new Set(Object.values(out)).size === labels.length ? out : {};
 }
+// "69 of 128" where the article prints 53.9%, and the other way round. → Map(cell → { is, forms: [{ page, n, text }], share: { e, n, p } }).
+// 'converted' when both groups fit a percentage with a decimal, side by side; one alone can be chance, so that is 'possible'.
+const PCT = /^\s*%|^\s*\)?\s*(?:percent|per cent)/i;
+export function sharesOf(cells, art) {
+  const out = new Map(), seat = h => art.seats?.get(spotOf(h)), isPct = h => { const s = seat(h), t = s && art.tables[s.t]; return PCT.test(art.pages[h.page].runs[h.n.run].str.slice(h.n.to)) || (!!t && statsIn([t.rows[s.r].label, t.rows[s.r].section, t.cols[s.c].all].join(' ')).includes('pct')); };
+  const list = art.shares ??= [...art.at].flatMap(([v, l]) => (v <= 100 ? l.filter(h => !h.unclear && isPct(h)).map(h => ({ v, h, d: (/[.,·](\d+)$/.exec(h.n.v)?.[1] || '').length })) : []));
+  for (const b of resultsOf(cells).blocks) {
+    const topic = b.topic.filter(w => w.length > 2), fits = [], sides = new Set(b.of.map(x => x.label));
+    for (const s of sides) {
+      const l = b.of.filter(x => x.label === s), n = l.find(x => x.kind === 'n')?.v[0], ev = l.filter(x => x.kind === '' && x.cell.numbers.length === 1), pct = ev.find(x => /%|percent|proportion|yüzde|نسبة/i.test(x.cell.c.name)), e = ev.find(x => x !== pct && Number.isInteger(x.v[0]));
+      const p = pct && !Number.isInteger(pct.v[0]) && pct.v[0] < 1 ? 100 * pct.v[0] : e && n > 0 && e.v[0] <= n ? 100 * e.v[0] / n : null; if (p === null || !(p > 0 && p < 100)) continue;
+      const near = list.filter(q => Math.abs(q.v - p) <= .5 * 10 ** -q.d + 1e-9).map(q => { const a = seat(q.h), r = a && art.tables[a.t].rows[a.r]; return { ...q, like: r && topic.length ? topic.filter(w => like(w, words(`${r.section} ${r.label}`))).length / topic.length : 0 }; }).sort((x, y) => y.like - x.like || y.d - x.d); if (near.length) fits.push({ x: pct && pct.v[0] < 1 ? pct : e, e: e?.v[0], n, p, near });
+    }
+    let both = null; if (fits.length > 1) for (const a of fits[0].near) { const at = seat(a.h), c = a.d && fits[1].near.find(c => { const to = seat(c.h); return c.d && c.h.page === a.h.page && c.h.n !== a.h.n && (at || to ? at && to && at.t === to.t && at.r === to.r && a.like >= .5 : Math.abs(c.h.y - a.h.y) < 4 * a.h.h); }); if (c) { both = [a, c]; break; } }
+    fits.forEach((f, i) => { const q = both && i < 2 ? both[i] : f.near[0]; if (both ? i < 2 : q.d && q.like >= .5) out.set(f.x.cell, { is: both ? 'converted' : 'possible', forms: [{ page: q.h.page, n: q.h.n, text: `${q.h.n.v}%` }], share: { e: f.e, n: f.n, p: Number(f.p.toFixed(q.d)) } }); });
+  }
+  return out;
+}
 const SPREAD = /^\D*?([-−–]?\d[\d.,·]*)\s*(±|\+\/?-|\()\s*(\d[\d.,·]*)\s*\)?\D*$/;
 // → for the numbers it can place: Map(cell → [{ is, hit, table, row, col, prints, own }]), one for each number, null where nothing is certain. is:
 // 'right' under its own group, 'swap' under another one, 'order' mean and SD changed over, 'row' in the row while the groups are not known, 'not' when
 // the row is certain and has another number there (prints).
-export function checkTables(cells, art) {
+// only(page, y): whether a row may be used, when a person marked the place to look in.
+export function checkTables(cells, art, only = () => true) {
   const tables = tablesOf(art), out = new Map(), { labels, blocks } = resultsOf(cells); if (!tables.length) return out;
-  const armsOf = t => t.arms ??= [...t.cols.reduce((m, c, i) => { if (c.kind === 'group' && c.arm) { const k = armKey(c.arm), a = m.get(k) || { key: k, name: c.arm, cols: [], n: '' }; a.cols.push(i); a.n ||= c.n; m.set(k, a); } return m; }, new Map()).values()];
+  const armsOf = t => t.arms ??= [...t.cols.reduce((m, c, i) => { if (t.cols.some(c => c.kind === 'group' && c.arm) ? c.kind === 'group' && c.arm : c.n) { const k = c.arm ? armKey(c.arm) : `n=${c.n}`, a = m.get(k) || { key: k, name: c.arm || `n = ${c.n}`, cols: [], n: '' }; a.cols.push(i); a.n ||= c.n; m.set(k, a); } return m; }, new Map()).values()];
   for (const b of blocks) {
     const near = new Map(), topic = b.topic.filter(w => w.length > 2);
-    b.of.forEach((x, i) => { if (x.kind === 'n') return; for (const v of new Set(x.v.map(Math.abs))) for (const h of art.at.get(v) || []) { const s = !h.unclear && art.seats.get(spotOf(h)); if (!s) continue; const k = `${s.t}/${s.r}`, e = near.get(k) || { t: s.t, r: s.r, got: [] }; e.got.push({ i, c: s.c, h, v }); near.set(k, e); } });
+    b.of.forEach((x, i) => { if (x.kind === 'n') return; for (const v of new Set(x.v.map(Math.abs))) for (const h of art.at.get(v) || []) { const s = !h.unclear && art.seats.get(spotOf(h)); if (!s || !only(h)) continue; const k = `${s.t}/${s.r}`, e = near.get(k) || { t: s.t, r: s.r, got: [] }; e.got.push({ i, c: s.c, h, v }); near.set(k, e); } });
     const rows = [...near.values()].map(e => { const t = tables[e.t], r = t.rows[e.r], w = words(`${r.section} ${r.label}`), share = topic.length ? topic.filter(q => like(q, w)).length / topic.length : 0, own = words(r.label), mine = own.length ? own.filter(q => like(q, topic)).length / own.length : 0; return { ...e, share, mine, n: new Set(e.got.map(g => g.v)).size, score: new Set(e.got.map(g => g.v)).size + 1.5 * share + 1.5 * mine }; }).sort((x, y) => y.score - x.score);
     b.rows = rows.filter(e => e.score > rows[0].score - .01 && (e.n > 1 || (e.share >= .5 && e.mine >= .5)));
   }
   // The groups: by their names, or else by where most of the numbers stand.
   const votes = new Map(); for (const b of blocks) if (b.rows.length === 1) { const e = b.rows[0], arms = armsOf(tables[e.t]); b.of.forEach((x, i) => { if (!x.label) return; const l = arms.filter(a => e.got.some(g => g.i === i && a.cols.includes(g.c))); if (l.length === 1) { const k = votes.get(x.label) || new Map(); k.set(l[0].key, (k.get(l[0].key) || 0) + 1); votes.set(x.label, k); } }); }
   const most = {}; for (const [s, m] of votes) { const l = [...m].sort((a, b) => b[1] - a[1]), all = l.reduce((n, x) => n + x[1], 0); if (l[0][1] > 3 && l[0][1] >= .75 * all) most[s] = l[0][0]; }
-  const groupsOf = t => { if (t.said) return t.said; const arms = armsOf(t), names = labels.length > 1 && arms.length > 1 ? byName(labels, arms) : {}; if (labels.every(s => names[s])) return t.said = names; const l = Object.fromEntries(labels.map(s => [s, arms.find(a => a.key === most[s])])); return t.said = labels.length > 1 && labels.every(s => l[s]) && new Set(Object.values(l)).size === labels.length ? l : {}; };
+  // Or by their size, when each group has one of its own: "(n = 201)" and "(n = 99)".
+  const sizes = {}; for (const s of labels) { const l = [...new Set(blocks.flatMap(b => b.of).filter(x => x.label === s && x.kind === 'n').map(x => String(x.v[0])))]; if (l.length === 1) sizes[s] = l[0]; }
+  const bySize = arms => { const o = {}; for (const s of labels) { const l = arms.filter(a => a.n && a.n === sizes[s]); if (l.length === 1) o[s] = l[0]; } return labels.length > 1 && arms.length === labels.length && labels.every(s => o[s]) && new Set(Object.values(o)).size === labels.length ? o : null; };
+  const groupsOf = t => { if (t.said) return t.said; const arms = armsOf(t), names = labels.length > 1 && arms.length > 1 ? byName(labels, arms) : {}; if (labels.every(s => names[s])) return t.said = names; const size = bySize(arms); if (size) return t.said = size; const l = Object.fromEntries(labels.map(s => [s, arms.find(a => a.key === most[s])])); return t.said = labels.length > 1 && labels.every(s => l[s]) && new Set(Object.values(l)).size === labels.length ? l : {}; };
   for (const t of tables) delete t.said;
   for (const b of blocks) b.of.forEach((x, i) => {
     const put = y => { if (!out.has(x.cell)) out.set(x.cell, x.cell.numbers.map(() => null)); out.get(x.cell)[x.i] = y; };

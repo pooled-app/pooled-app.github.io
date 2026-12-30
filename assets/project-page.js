@@ -76,7 +76,7 @@ export function initProjects({ bar, list, t, toast, go, table, figures, graph, l
   async function save(fresh = false) {
     if (!await account.needUser(t('Sign in or create a free account to keep this project.'), () => save(fresh))) return;
     const x = await table(), p = x.read(); let title = '';
-    if (fresh || !linkOf(p)) { title = await account.askName(t('Save to your account'), t('Save'), fresh ? t('{title} (copy)', { title: linkOf(p)?.title.slice(0, 180) || '' }) : p.outcomes.map(o => o.name).filter(Boolean).slice(0, 2).join(', ')); if (!title) return; }
+    if (fresh || !linkOf(p)) { title = await account.askName(t('Save to your account'), t('Save'), fresh ? t('{title} (copy)', { title: linkOf(p)?.title.slice(0, 180) || '' }) : p.name || p.outcomes.map(o => o.name).filter(Boolean).slice(0, 2).join(', ')); if (!title) return; }
     await run(() => working('Saving…', () => send(x, { fresh, title })));
   }
 

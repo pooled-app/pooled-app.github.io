@@ -3,11 +3,13 @@
 // Results are cards: each keeps its own test, columns and choices, and works itself out again when one of them, or a column it uses, changes.
 // The numbers come from stats.js, the words from stats-text.js. The table stays in this browser's memory: it is not saved and not sent.
 import { readData, column as columnOf, canGroup, pair, retype, TESTS, SETS, testOf, dataCSV, together, COLOURS, LAYERS_OF, kindsOf, build, isBlank, wideNames } from './stats.js';
-import { example, source, ORDER } from './stats-examples.js';
+import { example, source, short, ORDER } from './stats-examples.js';
+import { shapeHTML } from './stats-guide.js';
+import { STATS_TOURS, PATIENTS, SLIP, FAR } from './stats-tours.js';
 import { words, wordsMany, unitOf } from './stats-text.js';
 import { LEAD, advise, isTimes, ordered } from './stats-choose.js';
 import { readFile, WHY } from './xlsx.js';
-import { initSheet, empty, fromRows, promote, carry, dropColumns, setColumn, cellsOf, SIGN, KINDS } from './stats-sheet.js';
+import { initSheet, empty, fromRows, put, addColumn, promote, carry, dropColumns, setColumn, cellsOf, SIGN, KINDS } from './stats-sheet.js';
 import { initColumn } from './stats-column.js';
 import { initMake } from './stats-make.js';
 import { studies, initSend, toWord, bundle } from './stats-take.js';
@@ -59,12 +61,15 @@ const emptied = x => JSON.parse(JSON.stringify(x), (k, v) => (typeof v === 'numb
 export function initStats({ host, t, lang, icon, save, copy, toast, run, packages, svg, mount, download, engine, highlight, allow, has, paidMark, png, send, store }) {
   const $ = s => host.querySelector(s), T = (s, v) => esc(t(s, v)), today = {};
   const egg = id => (today[id] ??= ordered_(id, readData(example(id, t)))), ordered_ = (id, d) => (ORDER[id] ? { ...d, cols: d.cols.map(c => columnOf(c.name, c.raw, { type: 'ordinal', order: ORDER[id].map(x => t(x)) })) } : id === 'judges' ? { ...d, cols: d.cols.map(c => retype(c, 'number')) } : d);
-  const st = { cards: [], now: 0, own: null, why: '', left: 'data', view: 'data', sample: null, max: '', auto: null };
+  const st = { cards: [], now: 0, own: null, why: '', left: 'data', view: 'data', sample: null, blank: false, max: '', auto: null };
   // cards: { uid, id, mode, wide, pick, by, opts, paper, mine, look, kind, at, shut, asked, done, …what R said }. now: the card whose choices stand on the left.
   //   pick: the names of its columns; ys: further outcomes; cols: the columns of the groups, when each has its own (wide). of: the outcome whose details are shown. more: "More choices" is open. all: every column is offered.
   //   by: those the person chose. mine: the numbers for a paper are the person's own. asked: the person chose this test. done: it has had a result.
   //   sig: what the result was made from. last: the result. stop: why it cannot run. go: the person pressed Run. drawn, call: the plot, and the R that drew it.
-  // left, view: what the left side shows, and what a phone shows. sample: the example's table while it stands on the sheet, untouched. auto: results update by themselves (null: by the size of the table).
+  //   seeded: the example whose own question its columns were chosen for. none: every box for a paper's numbers is empty.
+  // left, view: what the left side shows, and what a phone shows. sample: the example's table while it stands on the sheet, untouched. blank: the person emptied the sheet, so no example is put there.
+  // own: the table once it is the person's. own.of: it began as this example. own.pure: only its columns and rows were set, every value is still the published one, so it stays an example (free, with its source).
+  // auto: results update by themselves (null: by the size of the table).
   let sheet = null, column = null, maker = null, sender = null, count = 0;
   const cur = () => st.cards.find(c => c.uid === st.now), of = el => st.cards.find(c => c.uid === +el.closest('[data-card]')?.dataset.card) || cur();
   const LOOK = { colours: 'colour', size: 'normal', title: '', x: '', y: '', result: true };
@@ -72,7 +77,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
 
   const mode = c => (testOf(c.id).plan ? 'paper' : testOf(c.id).paper && (c.mode ?? (c.id === 'mcnemar' && !st.own ? 'paper' : 'data'))) === 'paper' ? 'paper' : 'data';
   const cols = c => (st.own ? st.own.cols : COUNTS.includes(EG[c.id][0]) ? [] : egg(EG[c.id][0]).cols);
-  const isExample = c => (mode(c) === 'paper' ? !c.mine : !st.own);
+  const isExample = c => (mode(c) === 'paper' ? !c.mine : !st.own || st.own.pure), setOf = c => (mode(c) === 'paper' ? (c.id === 'gof' ? 'peas' : EG[c.id][0]) : st.own ? st.own.of : EG[c.id][0]);   // setOf: the example a card shows
   const paper = c => (c.paper ??= typed(paperEG(t)[c.id]));
   const touch = c => { if (c.id === 't1') c.opts.mu ??= options(c).mu; if (c.id === 'binom') c.opts.share ??= options(c).share; c.mine = true; };
   const fits = (kind, c) => (kind === 'scores' || kind === 'answers' ? takes(kind, c) : kind === 'nums' ? c.type === 'number' : kind === 'terms' ? c.type === 'number' || canGroup(c) : kind === 'num' ? c.type === 'number' : kind === 'rank' ? c.type === 'number' || c.ranks : kind === 'any' ? c.type !== 'id' && c.levels.length > 0 : canGroup(c));
@@ -98,13 +103,18 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   };
   const TIME = /(?<!\p{L})(time|days?|weeks?|months?|years?|follow|survival|duration|süre|gün|hafta|ay|yıl|takip|زمن|مدة|(ال)?متابعة|أيام|أشهر|سنوات)/iu;
   const prefer = (id, k, free, c) => (['km', 'cox'].includes(id) ? (k === 'time' ? free.find(i => TIME.test(c[i].name) && !/(?<!\p{L})(age|yaş|عمر)/iu.test(c[i].name)) : k === 'event' ? free.find(i => c[i].levels.length === 2 && c[i].levels.some(l => happened([l, 'x']) === l && happened(['x', l]) === l)) ?? free.find(i => c[i].levels.length === 2) : undefined) : ['logit', 'roc'].includes(id) && k === 'y' ? free.find(i => c[i].levels.length === 2) : undefined);
+  // On an example, the columns of its own question are chosen first; the person can change them like any others.
+  function seed(card) { const [id, at] = EG[card.id], c = cols(card); if (card.seeded === id || !c.length) return; card.pick = Object.fromEntries(Object.entries(at).map(([k, v]) => [k, Array.isArray(v) ? v.map(i => c[i].name) : c[v].name])); card.by = new Set(Object.keys(at)); card.seeded = id; }
+  // The choices that belong to the example's own question, such as the weight its mean is compared with.
+  const egStart = card => { const { id } = card, first = mode(card) === 'paper' || (EG[id][1].y !== undefined && card.pick.y === egg(EG[id][0]).cols[EG[id][1].y].name); return { ...(id === 't1' && { mu: first ? '3000' : '' }), ...(id === 'binom' && { share: first ? '25' : '' }), ...egOpts(id, t) }; };
+  const withEg = card => { const a = egStart(card), o = card.opts; return { ...a, ...o, ...((a.ref || o.ref) && { ref: { ...a.ref, ...o.ref } }) }; };
   function picks(card) {
-    if (apart(card)) return widePicks(card);
-    const c = cols(card), T0 = testOf(card.id), names = card.pick; if (!st.own) return c.length ? EG[card.id][1] : {}; const lost = [];
+    if (!st.own) seed(card); if (apart(card)) return widePicks(card);
+    const c = cols(card), T0 = testOf(card.id), names = card.pick, lost = [];
     const taken = new Set(), place = n => place_(c, n), out = {}, some = T0.id === 'cmat' ? 'rank' : 'any';
     // The same thing measured twice: two columns that share their first word (Pain before, Pain after), and for answers also the same two answers.
     const alike = (a, b, kind) => { const w = x => x.name.toLowerCase().match(/^\p{L}+/u)?.[0]; return w(a) && w(a) === w(b) && (kind !== 'grp' || a.levels.join('\n') === b.levels.join('\n')); };
-    for (const [k, kind] of Object.entries(T0.needs)) {
+    for (const [k, kind] of Object.entries(T0.needs).sort(([a], [b]) => (['chi', 'fisher'].includes(T0.id) ? (b === 'g') - (a === 'g') : 0))) {   // both take groups: most people write down who was treated before what happened
       if (LISTS.includes(k)) {   // several columns in the order they were added; one that is gone stops the result, for the others would mean something else without it
         const l = names[k] || (k !== 'ms' ? [] : T0.id === 'rm' ? kin(card) : mates(card)), i = l.map(place); out[k] = i.filter(x => x !== undefined); const bad = l.findIndex((_, j) => i[j] === undefined || !fits(kind.replace('?', ''), c[i[j]])); if (bad >= 0) lost.push({ k, name: l[bad], kind: i[bad] !== undefined && (kind === 'answers' ? 'grp' : 'num') }); else out[k].forEach(x => taken.add(x)); continue;
       }
@@ -121,7 +131,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     return out;
   }
   function options(card, p = picks(card)) {
-    const { id } = card, o = { mu: id === 't1' && isExample(card) ? '3000' : '', ...(id === 'binom' && { share: isExample(card) ? '25' : '' }), ...(!st.own && egOpts(id, t)), ...card.opts }, c = cols(card), levels = ({ levels: l, ordered }) => (l.includes(o.first) && l.includes(o.second) && o.first !== o.second ? {} : (([a, b]) => ({ first: a, second: b }))(ordered ? [l[1], l[0]] : pair(l)));   // in an order of the person's own, the first is the control
+    const { id } = card, o = { mu: '', ...(id === 'binom' && { share: '' }), ...((mode(card) === 'paper' ? !card.mine : !st.own) ? withEg(card) : card.opts) }, c = cols(card), levels = ({ levels: l, ordered }) => { const [a, b] = ordered ? [l[1], l[0]] : pair(l), second = l.includes(o.second) ? o.second : b; return { first: l.includes(o.first) && o.first !== second ? o.first : a !== second ? a : l.find(x => x !== second) ?? '', second }; };   // in an order of the person's own, the first is the control
     if (mode(card) === 'data' && ['t2', 'mw', 'chi', 'fisher'].includes(id) && p.g !== undefined) Object.assign(o, levels(c[p.g]));
     if (id === 'km' && p.g !== undefined && c[p.g].levels.length === 2 && !c[p.g].levels.includes(o.second)) o.second = pair(c[p.g].levels)[1];
     if (['km', 'cox'].includes(id) && p.event !== undefined && !c[p.event].levels.includes(o.event)) o.event = happened(c[p.event].levels);
@@ -135,14 +145,17 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   const fileButton = (label, cls = '') => `<label class="btn sm file ${cls}">${T(label)}<input type="file" accept=".xlsx,.csv,.tsv,.txt" data-file></label>`;
   function topHTML() {
     const s = sheet.table, own = st.own, why = `<p class="cv-err" role="alert">${esc(st.why)}</p>`, undo = ic('undo', 'Undo', '<path d="M6 3L2.5 6.5 6 10M3 6.5h6.5a4 4 0 010 8H7"/>', sheet.undoable ? '' : ' disabled') + ic('redo', 'Redo', '<path d="M10 3l3.5 3.5L10 10M13 6.5H6.5a4 4 0 000 8H9"/>', sheet.redoable ? '' : ' disabled');
-    if (!own) return `<p class="hint">${st.sample ? `${T('This is an example.')} ${esc(source(EG[cur()?.id || 't2'][0], t))}` : T('One row for each person, one column for each thing you measured. Type here, paste from Excel, or drop a file.')}</p>
-      <div class="tools ws-chips">${act('paste', 'Paste from Excel', 'primary')}${fileButton('Open an Excel or CSV file')}${st.sample ? act('blank', 'Empty table') : `${act('sample', 'Try an example (189 births)')}${act('paper', 'Use numbers from a paper')}`}${sheet.undoable || sheet.redoable ? undo : ''}</div>${why}`;
+    const guide = `<button class="btn sm quiet" type="button" data-tour="st-sheet">${T('Show me how')}</button>`, of = own ? own.of : st.sample?.of;
+    if (!own && !of) { const id = cur() && !COUNTS.includes(EG[cur().id][0]) ? EG[cur().id][0] : 'birth'; return `<p class="hint">${T('One row for each person, one column for each thing you measured. Type here, paste from Excel, or drop a file.')}</p>
+      <div class="tools ws-chips">${act('paste', 'Paste from Excel', 'primary')}${fileButton('Open an Excel or CSV file')}${act('sample', t('Try an example ({what})', { what: short(id, t) }))}${act('paper', 'Use numbers from a paper')}${sheet.undoable || sheet.redoable ? undo : ''}${guide}</div>${why}`; }
+    const pill = of ? `<p class="ws-from"><span class="ws-eg">${T(own && !own.pure ? 'Example data, changed' : 'Example data')}</span><span>${esc(source(of, t))}</span> <button class="linkish" type="button" data-act="blank" title="${T('Empty the sheet for your own data')}">${T('Clear')}</button></p>` : st.tour?.made ? `<p class="ws-from"><span class="ws-eg">${T('Practice data')}</span><span>${T(st.tour.source[0])}</span></p>` : '', has_ = own?.cols || [];
     const book = s.src?.book || [], sheets = book.length > 1 ? `<label class="ws-sheet"><span>${T('Sheet')}</span><select data-sheet>${book.map((b, i) => `<option value="${i}"${i === s.src.at ? ' selected' : ''}>${esc(b.name)}</option>`).join('')}</select></label>` : '';
-    const risky = own.cols.filter(c => c.auto && (c.personal || c.type === 'id')), bad = own.cols.filter(c => c.bad.length);
+    const risky = has_.filter(c => c.auto && (c.personal || c.type === 'id')), bad = has_.filter(c => c.bad.length);
     const who = risky.length ? `<p class="cv-note warn">${risky.length === 1 ? T('“{name}” may show who a person is. No test needs it.', { name: risky[0].name }) : T('{n} columns may show who a person is, and no test needs them: {list}', { n: risky.length, list: risky.slice(0, 6).map(c => c.name).join(', ') + (risky.length > 6 ? '…' : '') })} <button class="linkish" type="button" data-act="risky">${T(risky.length === 1 ? 'Remove this column' : 'Remove these columns')}</button></p>` : '';
-    return `<div class="tools ws-tools">${undo}${ic('out', 'Leave the chosen rows out, or use them again', '<circle cx="8" cy="8" r="6"/><path d="M4 12l8-8"/>')}<label class="chk"><input type="checkbox" data-head${s.named ? ' checked' : ''}> ${T('First row is column names')}</label>${sheets}<span class="ws-gap"></span>${act('paste', 'Paste')}${fileButton('Open a file')}</div><div class="tools ws-tools">${act('calc', 'Compute a column')}${act('recode', 'Group values')}${act('filter', 'Filter rows')}${(s.filters || []).map((f, i) => `<label class="ws-pill ws-sift"><input type="checkbox" data-sift="${i}"${f.on ? ' checked' : ''}><bdi>${esc(filterText(f))}</bdi></label>`).join('')}</div>${why}${who}${s.cols.filter(c => c.fault).slice(0, 3).map(c => `<p class="cv-note warn">${T('“{name}” cannot be worked out.', { name: c.name })} ${T(...c.fault)}</p>`).join('')}${bad.slice(0, 3).map(x => `<p class="cv-note warn">${T('“{name}” has values that are not numbers. They count as missing: {list}', { name: x.name, list: x.bad.slice(0, 5).join(', ') + (x.bad.length > 5 ? '…' : '') })}</p>`).join('')}`;
+    return `${pill}<div class="tools ws-tools">${undo}${ic('out', 'Leave the chosen rows out, or use them again', '<circle cx="8" cy="8" r="6"/><path d="M4 12l8-8"/>')}${ic('cut', 'Delete the chosen rows', '<path d="M2.5 4.5h11M6 4.5v-2h4v2M4 4.5l.7 9h6.6l.7-9M6.7 7v4M9.3 7v4"/>')}<label class="chk"><input type="checkbox" data-head${s.named ? ' checked' : ''}> ${T('First row is column names')}</label>${sheets}<span class="ws-gap"></span>${act('paste', 'Paste')}${fileButton('Open a file')}</div><div class="tools ws-tools">${act('calc', 'Compute a column')}${act('recode', 'Group values')}${act('filter', 'Filter rows')}${(s.filters || []).map((f, i) => `<label class="ws-pill ws-sift"><input type="checkbox" data-sift="${i}"${f.on ? ' checked' : ''}><bdi>${esc(filterText(f))}</bdi></label>`).join('')}<span class="ws-gap"></span>${guide}</div>${why}${who}${s.cols.filter(c => c.fault).slice(0, 3).map(c => `<p class="cv-note warn">${T('“{name}” cannot be worked out.', { name: c.name })} ${T(...c.fault)}</p>`).join('')}${bad.slice(0, 3).map(x => `<p class="cv-note warn">${T('“{name}” has values that are not numbers. They count as missing: {list}', { name: x.name, list: x.bad.slice(0, 5).join(', ') + (x.bad.length > 5 ? '…' : '') })}</p>`).join('')}`;
   }
-  const footHTML = () => `<p class="sta-name">${st.own ? `${st.own.name ? `<b><bdi>${esc(st.own.name)}</bdi></b> · ` : ''}${T('{n} rows, {k} columns', { n: st.own.n, k: st.own.cols.length })}${st.own.out ? ` · ${T('Rows you left out: {n}', { n: st.own.out })}` : ''}${st.own.off ? ` · ${T('Left out by filters: {n}', { n: st.own.off })}` : ''}<br>` : ''}<small>${T(st.kept ? 'Your data stays in this browser until you remove it.' : 'Your data stays in this browser, and is gone when you close or reload the page.')}${st.own ? ` <button class="linkish" type="button" data-act="clear">${T('Remove it now')}</button>` : ''}</small></p>${st.own ? `<div class="ws-keep"><label class="chk"><input type="checkbox" data-keep${st.kept ? ' checked' : ''}> ${T('Keep this table in this browser until I remove it')}</label><small>${T('Leave this off on a shared computer, such as one in a hospital or a university.')}</small></div>` : ''}<button class="btn sm${st.own ? ' primary' : ''}" type="button" data-left="test">${T(st.own && cur() ? 'Test and choices' : 'Choose a test')}</button>`;
+  const sizeOf = ({ n, cols: { length: k } }) => t(n === 1 ? (k === 1 ? '{n} row, {k} column' : '{n} row, {k} columns') : k === 1 ? '{n} rows, {k} column' : '{n} rows, {k} columns', { n, k });
+  const footHTML = () => `<p class="sta-name">${st.sample ? `${esc(sizeOf(sheet.view))}<br>` : ''}${st.own ? `${st.own.name ? `<b><bdi>${esc(st.own.name)}</bdi></b> · ` : ''}${esc(sizeOf(st.own))}${st.own.out ? ` · ${T('Rows you left out: {n}', { n: st.own.out })}` : ''}${st.own.off ? ` · ${T('Left out by filters: {n}', { n: st.own.off })}` : ''}<br>` : ''}<small>${T(st.kept ? 'Your data stays in this browser until you remove it.' : 'Your data stays in this browser, and is gone when you close or reload the page.')}${st.own && !st.tour ? ` <button class="linkish" type="button" data-act="clear">${T('Remove it now')}</button>` : ''}</small></p>${st.own && !st.tour ? `<div class="ws-keep"><label class="chk"><input type="checkbox" data-keep${st.kept ? ' checked' : ''}> ${T('Keep this table in this browser until I remove it')}</label><small>${T('Leave this off on a shared computer, such as one in a hospital or a university.')}</small></div>` : ''}<button class="btn sm${st.own ? ' primary' : ''}" type="button" data-left="test">${T(st.own && cur() ? 'Test and choices' : 'Choose a test')}</button>`;
 
   // ---- the test's card
   const choose = (label, attrs, list, now, none) => `<div class="f cv-f"><label><span>${T(label)}</span><select ${attrs}>${none === undefined ? '' : `<option value="">${esc(none)}</option>`}${list.map(([v, n]) => `<option value="${esc(v)}"${String(v) === String(now) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>`;
@@ -153,17 +166,17 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     // The columns that fit a box, and with "Show all columns" those that would fit as another kind.
     const could = (kind, x) => !fits(kind, x) && x.type !== 'id' && fits(kind, retype(x, AS[kind])), list = (kind, skip = []) => { const l = c.map((x, i) => [i, `${SIGN[x.type]} ${x.name}`]).filter(([i]) => fits(kind, c[i]) && !skip.includes(i)); return X.two && kind === 'grp' ? [...l.filter(([i]) => c[i].levels.length === 2), ...l.filter(([i]) => c[i].levels.length !== 2)] : l; };
     const others = kind => (k.all && st.own ? c.map((x, i) => [`${i}:${AS[kind]}`, `${SIGN[x.type]} ${x.name}`]).filter(([, ], i) => could(kind, c[i])) : []);
-    const picker = (label, attrs, kind, now, { none, skip } = {}) => { const all = others(kind), opt = ([v, n]) => `<option value="${esc(v)}"${String(v) === String(now ?? '') ? ' selected' : ''}>${esc(n)}</option>`; return `<div class="f cv-f"><label><span>${T(label)} ${sign(TAKES[kind])}</span><select ${attrs}${st.own ? '' : ' disabled'}>${none === undefined ? '' : `<option value="">${esc(none)}</option>`}${list(kind, skip).map(opt).join('')}${all.length ? `<optgroup label="${T('Of another kind')}">${all.map(opt).join('')}</optgroup>` : ''}</select></label></div>`; };
+    const picker = (label, attrs, kind, now, { none, skip } = {}) => { const all = others(kind), opt = ([v, n]) => `<option value="${esc(v)}"${String(v) === String(now ?? '') ? ' selected' : ''}>${esc(n)}</option>`; return `<div class="f cv-f"><label><span>${T(label)} ${sign(TAKES[kind])}</span><select ${attrs}>${none === undefined ? '' : `<option value="">${esc(none)}</option>`}${list(kind, skip).map(opt).join('')}${all.length ? `<optgroup label="${T('Of another kind')}">${all.map(opt).join('')}</optgroup>` : ''}</select></label></div>`; };
     const col = (key, label, none) => { const kind = X.needs[key].replace('?', ''), free = X.needs[key].endsWith('?') && !p.lost?.some(x => x.k === key); return picker(label, `data-pick="${key}"`, kind, p[key], { none: free ? none ?? t('No groups, everyone together') : p[key] === undefined ? t('Choose a column') : undefined }); };
     const lvl = key => (p[key] === undefined ? [] : c[p[key]].levels.map(l => [l, l]));
     if (raw) {
       if (id === 'mcnemar' && !st.own) form = `<p class="cv-note">${T('Open your data to compare two of its columns, or use the example under “Numbers from a paper”.')}</p>`;
       else if (isModel(id)) {
-        const m = modelForm(id, { t, T, esc, sign, choose, boxed, tick, col, own: !!st.own, cols: c, p, o, fits, SIGN, needs: X.needs, names: key => (st.own ? k.pick[key] || [] : (p[key] || []).map(i => c[i].name)) }); form = m.form; more.push(...m.more);
+        const m = modelForm(id, { t, T, esc, sign, choose, boxed, tick, col, cols: c, p, o, fits, SIGN, needs: X.needs, names: key => k.pick[key] || [] }); form = m.form; more.push(...m.more);
       } else if ('vars' in X.needs) {
-        const med = new Set(o.median || []), mat = id === 'cmat', shown = c.map((x, i) => i).filter(i => fits(mat ? 'rank' : 'any', c[i]) && i !== p.by), off = st.own ? '' : ' disabled';
-        form = `${'by' in X.needs ? `<div class="cv-row">${col('by', 'Show separately for the groups of')}</div>` : ''}<fieldset class="cv-set"><legend>${T(id === 'table1' ? 'Rows of the table' : mat ? 'Columns to compare' : 'Columns to describe')}</legend><div class="tools sta-every"><button class="linkish" type="button" data-act="every"${off}>${T('Select all')}</button><button class="linkish" type="button" data-act="nothing"${off}>${T('Clear')}</button>${id === 'table1' && p.vars.some(i => c[i].type === 'number') ? `<button class="linkish" type="button" data-act="skew" title="${T('Median for columns with skewed values: a Shapiro-Wilk p below 0.05 and, with 50 people or more, a skewness beyond 0.5.')}">${T('Choose mean or median for me')}</button>` : ''}</div>
-          <div class="sta-vars">${shown.map(i => { const x = c[i]; return `<div class="sta-var"><label class="chk"><input type="checkbox" data-var="${i}"${p.vars.includes(i) ? ' checked' : ''}${off}> ${sign([x.type])} <bdi>${esc(x.name)}</bdi></label>${id === 'table1' && x.type === 'number' && p.vars.includes(i) ? `<select data-median="${esc(x.name)}" aria-label="${T('How to show “{name}”', { name: x.name })}"><option value="">${T('mean (SD)')}</option><option value="1"${med.has(x.name) ? ' selected' : ''}>${T('median (Q1 to Q3)')}</option></select>` : ''}</div>`; }).join('')}</div></fieldset>
+        const med = new Set(o.median || []), mat = id === 'cmat', shown = c.map((x, i) => i).filter(i => fits(mat ? 'rank' : 'any', c[i]) && i !== p.by);
+        form = `${'by' in X.needs ? `<div class="cv-row">${col('by', 'Show separately for the groups of')}</div>` : ''}<fieldset class="cv-set"><legend>${T(id === 'table1' ? 'Rows of the table' : mat ? 'Columns to compare' : 'Columns to describe')}</legend><div class="tools sta-every"><button class="linkish" type="button" data-act="every">${T('Select all')}</button><button class="linkish" type="button" data-act="nothing">${T('Clear')}</button>${id === 'table1' && p.vars.some(i => c[i].type === 'number') ? `<button class="linkish" type="button" data-act="skew" title="${T('Median for columns with skewed values: a Shapiro-Wilk p below 0.05 and, with 50 people or more, a skewness beyond 0.5.')}">${T('Choose mean or median for me')}</button>` : ''}</div>
+          <div class="sta-vars">${shown.map(i => { const x = c[i]; return `<div class="sta-var"><label class="chk"><input type="checkbox" data-var="${i}"${p.vars.includes(i) ? ' checked' : ''}> ${sign([x.type])} <bdi>${esc(x.name)}</bdi></label>${id === 'table1' && x.type === 'number' && p.vars.includes(i) ? `<select data-median="${esc(x.name)}" aria-label="${T('How to show “{name}”', { name: x.name })}"><option value="">${T('mean (SD)')}</option><option value="1"${med.has(x.name) ? ' selected' : ''}>${T('median (Q1 to Q3)')}</option></select>` : ''}</div>`; }).join('')}</div></fieldset>
           ${id === 'table1' && p.by !== undefined ? `${tick('data-opt="tests"', o.tests, 'Add p values')}<p class="hint">${T('Leave them out for a randomised trial: chance is the only thing that can make its groups differ, so the CONSORT guideline advises against these p values.')}</p>` : ''}`;
         if (mat) { const show = o.show || ['stars']; form += `<div class="cv-row">${choose('Correlation', 'data-opt="how"', CORR.map(([v, n]) => [v, t(n)]), o.how || 'pearson')}</div>`; more.push(tick('data-show="stars"', show.includes('stars'), 'Stars for small p values'), tick('data-show="ci"', show.includes('ci'), 'Intervals in the table')); }
         if (id === 'desc') more.push(tick('data-opt="shape"', o.shape, 'Skewness and kurtosis'), `<div class="cv-row">${boxed('Percentiles, such as 5, 95', 'data-opt="cuts"', o.cuts, 'dir="ltr" inputmode="decimal"')}</div>`);
@@ -177,13 +190,14 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
           if (isTimes(W.groups)) form += `<p class="cv-note warn">${T('These columns look like the same people measured more than once. This test is for separate groups.')}${names.length === 2 ? ` <button class="linkish" type="button" data-act="paired">${T('Use the paired t test')}</button>` : ''}</p>`;
         } else {
           form += `<div class="cv-row">${keys.filter(x => x in X.needs).map((x, i) => col(x, [a, b][i])).join('')}</div>`;
-          if (X.many && st.own && p.y !== undefined) { const ys = p.ys?.slice(1) || [], left = list(X.needs.y, [p.y, p.g, ...ys]); if (ys.length || left.length) form += `<div class="sta-ys">${ys.map(i => `<span class="sta-chip"><bdi>${esc(c[i].name)}</bdi><button type="button" data-less="y" data-i="${i}" aria-label="${T('Remove “{name}”', { name: c[i].name })}">×</button></span>`).join('')}${left.length ? `<label><span class="sr">${T('Add another outcome')}</span><select data-ymore><option value="">+ ${T('Add another outcome')}</option>${left.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join('')}</select></label>` : ''}</div>`; }
+          if (X.many && p.y !== undefined) { const ys = p.ys?.slice(1) || [], left = list(X.needs.y, [p.y, p.g, ...ys]); if (ys.length || left.length) form += `<div class="sta-ys">${ys.map(i => `<span class="sta-chip"><bdi>${esc(c[i].name)}</bdi><button type="button" data-less="y" data-i="${i}" aria-label="${T('Remove “{name}”', { name: c[i].name })}">×</button></span>`).join('')}${left.length ? `<label><span class="sr">${T('Add another outcome')}</span><select data-ymore><option value="">+ ${T('Add another outcome')}</option>${left.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join('')}</select></label>` : ''}</div>`; }
           const lack = st.own && Object.values(X.needs).find(kind => !kind.endsWith('?') && !c.some(x => fits(kind, x)));
-          if (lack) form += `<p class="cv-note warn">${lack === 'grp' && X.many && numeric(k).length > 1 ? `${T('Your columns are all numbers. Are your groups in separate columns?')} <button class="linkish" type="button" data-wide="1">${T('Yes, a column for each group')}</button>` : T(lack === 'grp' ? 'No column of your table holds groups. If one does, press its name on the data sheet and choose Nominal or Ordinal.' : 'No column of your table holds numbers. If one does, press its name on the data sheet and choose Continuous.')}</p>`;
+          const alone = lack === 'grp' && c.find(x => ['group', 'ordinal'].includes(x.type) && x.levels.length === 1);
+          if (lack) form += `<p class="cv-note warn">${lack === 'grp' && X.many && numeric(k).length > 1 ? `${T('Your columns are all numbers. Are your groups in separate columns?')} <button class="linkish" type="button" data-wide="1">${T('Yes, a column for each group')}</button>` : `${alone ? T('Only one group in “{name}” so far: {level}. Type a second one on the data sheet, and the test runs.', { name: alone.name, level: alone.levels[0] }) : T(lack === 'grp' ? 'No column of your table holds groups. If one does, press its name on the data sheet and choose Nominal or Ordinal.' : 'No column of your table holds numbers. If one does, press its name on the data sheet and choose Continuous.')} ${[alone && ['left="data"', 'Go to the data sheet'], !alone && lack === 'grp' && c.some(x => x.type === 'number') && ['act="recode"', 'Turn numbers into groups'], X.paper && ['mode="paper"', 'Type numbers from a paper']].filter(Boolean).map(([a, l]) => `<button class="linkish" type="button" data-${a}>${T(l)}</button>`).join(' · ')}`}</p>`;
           const g = lvl('g'), side = [];
           if (X.two && g.length) side.push(choose('Compare this group', 'data-opt="first"', g, o.first), choose('with (the control group)', 'data-opt="second"', g, o.second));
-          if (['chi', 'fisher'].includes(id) && g.length === 2) side.push(choose('Control group', 'data-opt="second"', g, o.second));
-          const said = id === 'mcnemar' ? lvl('before') : lvl('y'); if (((id === 'mcnemar' || (['chi', 'fisher'].includes(id) && g.length === 2)) && said.length === 2) || (id === 'binom' && said.length)) side.push(choose('Answer to report', 'data-opt="event"', said, o.event));
+          if (['chi', 'fisher'].includes(id) && g.length > 1) side.push(choose('Control group', 'data-opt="second"', g, o.second));
+          const said = id === 'mcnemar' ? lvl('before') : lvl('y'); if ((id === 'mcnemar' && said.length === 2) || (['chi', 'fisher'].includes(id) && g.length > 1 && said.length > 1) || (id === 'binom' && said.length)) side.push(choose('Answer to report', 'data-opt="event"', said, o.event));
           if (side.length) form += `<div class="cv-row">${side.join('')}</div>`;
           if (id === 'gof' && p.y !== undefined) form += `<fieldset class="cv-set"><legend>${T('What you expected: equal shares, or a ratio such as 2 to 1')}</legend><div class="sta-ratio">${c[p.y].all.map(l => `<label><bdi>${esc(l)}</bdi><input type="text" data-expect="${esc(l)}" value="${esc(o.expect?.[l] ?? '1')}" inputmode="decimal" dir="ltr"></label>`).join('')}</div></fieldset>`;
         }
@@ -204,15 +218,18 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     if (p.ys?.length > 1 || id === 'cmat') more.unshift(`<div class="cv-row">${choose(id === 'cmat' ? 'Adjust the p values for the number of pairs' : 'Adjust the p values for the number of outcomes', 'data-opt="adjust"', FIX.map(([v, n]) => [v, t(n)]), o.adjust || '')}</div>`);
     if (way && !(way === 1 && G.length < 2)) { const v = { a: G[0], b: G[1] }; more.unshift(`<div class="cv-row">${choose('Direction', 'data-opt="tail"', [['', t(way === 4 ? 'Two-sided: a relation in either direction' : way === 2 ? 'Two-sided: a change in either direction' : 'Two-sided: a difference in either direction')], ['greater', t(['', 'One-sided: {a} is higher than {b}', 'One-sided: values rise', 'One-sided: above that value', 'One-sided: they rise together'][way], v)], ['less', t(['', 'One-sided: {a} is lower than {b}', 'One-sided: values fall', 'One-sided: below that value', 'One-sided: one falls as the other rises'][way], v)]], o.tail || '')}</div>`); }
     if (more.length) form += `<details class="cv-why sta-more"${k.more ? ' open' : ''}><summary>${T('More choices')}</summary>${more.join('')}</details>`;
-    const eg = isExample(k) ? `<p class="cv-note">${raw && st.own ? '' : `${id === 'size' ? '' : T('This is an example.')} ${esc(source(!raw && id === 'gof' ? 'peas' : EG[id][0], t))}`}</p>` : '';
-    return `<div class="card-h"><div><h2 id="sta-h">${T(X.name)}</h2><button class="linkish" type="button" data-act="tests">${T('Add another test')}</button></div>${X.paper && !X.plan ? `<div class="seg" role="group" aria-label="${T('What do you have?')}"><button type="button" data-mode="data" aria-pressed="${raw}">${T('A table of people')}</button><button type="button" data-mode="paper" aria-pressed="${!raw}">${T('Numbers from a paper')}</button></div>` : ''}</div>
-      <p class="hint">${T(LEAD[id])}</p>${eg}<div class="sta-form">${form}</div>
+    const eg = isExample(k) && setOf(k) ? `<p class="cv-note sta-eg">${id === 'size' ? '' : T('This is an example.')} ${esc(source(setOf(k), t))}${raw && !st.own && !st.sample ? ` <button class="linkish" type="button" data-act="sample">${T('Show it on the data sheet')}</button>` : ''}</p>` : '';
+    return `<div class="card-h"><div><h2 id="sta-h">${T(X.name)}</h2><button class="linkish" type="button" data-act="tests">${T('Add another test')}</button> <button class="linkish" type="button" data-tour="st-${id}">${T('Show me how')}</button></div>${X.paper && !X.plan ? `<div class="seg" role="group" aria-label="${T('What do you have?')}"><button type="button" data-mode="data" aria-pressed="${raw}">${T('A table of people')}</button><button type="button" data-mode="paper" aria-pressed="${!raw}">${T('Numbers from a paper')}</button></div>` : ''}</div>
+      <p class="hint">${T(LEAD[id])}</p>${eg}<div class="sta-form">${X.plan ? '' : shapeHTML(id, !raw, { t, T, esc, sign })}<div class="sta-picks">${form}</div></div>
       <div class="run-row">${byHand(k) ? `<button class="btn primary" type="button" data-act="run"${isExample(k) ? '' : paidMark('stats')}>${T(id === 'table1' ? 'Make the table' : id === 'desc' ? 'Describe the data' : X.plan ? 'Work it out' : 'x1' in X.needs ? 'Run the model' : 'Run the test')}</button>` : `<button class="btn primary ws-see" type="button" data-see="out">${T('See the result')}</button>`}<p class="cv-err" role="alert" id="sta-stop"></p></div>`;
   }
 
+  const BACK = () => `<button class="btn sm quiet" type="button" data-act="example">${T('Fill with example numbers')}</button>`;
+  // Are all its boxes for numbers empty?
+  const bare0 = c => { const v = paper(c), kind = testOf(c.id).paper; return c.mine && kind !== 'plan' && (kind === 'means' ? v.rows.flatMap(x => x.slice(1)) : kind === 'fit' ? v.rows.map(x => x[1]) : v.cells ? v.cells.flat() : kind === 'share' ? [v.x, v.n] : [v.mean, v.sd, v.n]).every(x => !String(x).trim()); };
   // The boxes for a paper's numbers. data-n: where the number goes in the kept object.
   function paperHTML(k, v) {
-    const { id } = k, box = (path, val, label, kind = 'num') => `<input type="text" data-n="${path}" value="${esc(val)}" aria-label="${esc(label)}"${kind === 'num' ? ' inputmode="decimal" dir="ltr"' : ''}>`, kindOf = testOf(id).paper, wipe = `<button class="btn sm quiet" type="button" data-act="wipe">${T('Empty the boxes')}</button>`, back = isExample(k) ? '' : `<button class="btn sm quiet" type="button" data-act="example">${T('Example')}</button>`;
+    const { id } = k, box = (path, val, label, kind = 'num') => `<input type="text" data-n="${path}" value="${esc(val)}" aria-label="${esc(label)}"${kind === 'num' ? ' inputmode="decimal" dir="ltr"' : ''}>`, kindOf = testOf(id).paper, wipe = `<button class="btn sm quiet" type="button" data-act="wipe">${T('Empty the boxes')}</button>`, back = isExample(k) ? '' : BACK();
     const gone = (what, i, on, name) => (on ? `<button class="btn sm quiet" type="button" data-less="${what}" data-i="${i}" aria-label="${T('Remove “{name}”', { name })}">×</button>` : '');
     // On a phone each group is a card of its own, and data-l names its boxes (site.css).
     const cell = (path, val, group, name) => `<td data-l="${name === 'N' ? 'N' : T(name)}">${box(path, val, `${group}: ${name === 'N' ? 'N' : t(name)}`)}</td>`, sheetOf = (heads, rows, least, most, add) => `<div class="table-wrap"><table class="grid sta-grid" data-most="${most}"><thead><tr>${heads.map(h => `<th scope="col">${h === 'N' ? 'N' : T(h)}</th>`).join('')}${rows.length > least ? '<td></td>' : ''}</tr></thead><tbody>${rows.map((r, i) => `<tr><td class="t">${box(`rows.${i}.0`, r[0], t('Name of group {n}', { n: i + 1 }), 'text')}</td>${heads.slice(1).map((h, j) => cell(`rows.${i}.${j + 1}`, r[j + 1], r[0], h)).join('')}${rows.length > least ? `<td class="x">${gone('row', i, true, r[0])}</td>` : ''}</tr>`).join('')}</tbody></table></div><div class="row-tools">${rows.length < most ? `<button class="btn sm" type="button" data-act="row">${T(add)}</button>` : ''}${back}${wipe}</div>`;
@@ -238,7 +255,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   }
 
   // ---- working it out: first the numbers of every card that needs it, then the plots, the card on the left before the others
-  const LARGE = 5000, auto = () => st.auto ?? !(st.own?.n > LARGE), may = c => isExample(c) || has('stats'), byHand = c => !auto() || !may(c), alive = c => st.cards.includes(c);
+  const LARGE = 5000, auto = () => st.auto ?? !(st.own?.n > LARGE), may = c => !!st.tour || isExample(c) || has('stats'), byHand = c => !auto() || !may(c), alive = c => st.cards.includes(c);
   const ids = new WeakMap(); let made = 0; const idOf = x => { if (!ids.has(x)) ids.set(x, ++made); return ids.get(x); };   // a column that changed is another object (stats-sheet.js), so its number tells which results it touches
   function wanted(c) {
     const p = picks(c), l = cols(c), use = [...Object.keys(testOf(c.id).needs), 'ys', 'cols'].map(k => (p[k] === undefined ? 0 : [].concat(p[k]).map(i => (l[i] ? idOf(l[i]) : 0))));
@@ -273,6 +290,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   async function numbers(c) {
     const sig = wanted(c), inp = input(c), b = inp.stop ? inp : build(c.id, inp);
     const end = () => { c.sig = sig; c.go = c.busy = false; paintCard(c); mark(); };
+    c.none = !!b.stop && mode(c) === 'paper' && bare0(c); if (c.none) { c.last = c.drawn = c.call = c.stop = c.lost = null; return end(); }
     if (b.stop) { c.stop = b.stop; c.lost = inp.lost; return end(); }
     const own = !isExample(c), l = inp.cols, p = inp.pick; let r;
     if (c.last?.b?.code === b.code) r = { ok: true, value: c.last.r }; else { c.busy = true; status(c); try { if (packagesOf(c.id).length) await packages(packagesOf(c.id)); r = await run(b.code); } catch (e) { r = { ok: false, error: e?.message }; } }
@@ -293,9 +311,11 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   const PEN = '<path d="M10.5 3l2.5 2.5L6 12.5l-3 .5.5-3z"/>', TWO = '<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-1h-8v8h1"/>', UP = '<path d="M3 10l5-5 5 5"/>', DOWN = '<path d="M3 6l5 5 5-5"/>', BIN = '<path d="M4 4l8 8M12 4l-8 8"/>';
   const nameOf = c => t(testOf(c.id).name);
   const uses = c => { if (testOf(c.id).plan) return t(GOALS[paper(c).goal]); const n = c.last?.b ? c.last.names : {}, p = c.pick, b = c.last?.b, vars = isModel(c.id) ? b && Object.keys(testOf(c.id).needs).flatMap(k => c.last.inp.pick[k] ?? []).map(i => c.last.inp.cols[i].name) : b?.parts ? b.parts.map(x => x.name) : c.id === 'cmat' ? b?.facts.names : apart(c) ? p.cols?.filter(Boolean) : b?.facts.vars?.map(v => v.name); if (c.id === 'binom' && mode(c) === 'data') return n.y || p.y || ''; return mode(c) === 'paper' ? t('Numbers from a paper') : vars ? vars.slice(0, 4).join(', ') + (vars.length > 4 ? '…' : '') : (c.last?.b?.facts.names || [n.x, n.y, n.g].some(Boolean) ? c.last.b.facts.names || [n.x, n.y, n.g] : [p.before, p.after, p.x, p.y, p.g]).filter(Boolean).join(' · '); };
+  // Which data a result stands on: results of several examples can stand together.
+  const tagOf = c => { const of = setOf(c), what = of && of !== 'size' ? short(of, t) : '', s = isExample(c) ? (what ? t('Example: {what}', { what }) : t('Example')) : mode(c) === 'data' && what ? t('Example, changed: {what}', { what }) : st.cards.length < 2 ? '' : t(mode(c) === 'paper' ? 'Your numbers' : 'Your data'); return s && `<small class="ws-eg">${esc(s)}</small>`; };
   function cardHTML(c) {
     const h = `ws-c${c.uid}`, b = (name, label, path, off) => ic(name, label, path, off ? ' disabled' : ''), i = st.cards.indexOf(c);
-    return `<header class="ws-ch"><button class="ws-ct" type="button" data-act="edit"><b id="${h}">${esc(nameOf(c))}</b><span><bdi>${esc(uses(c))}</bdi></span></button>${isExample(c) ? `<small class="ws-eg">${T('Example')}</small>` : ''}<span class="ws-state"></span>
+    return `<header class="ws-ch"><button class="ws-ct" type="button" data-act="edit"><b id="${h}">${esc(nameOf(c))}</b><span><bdi>${esc(uses(c))}</bdi></span></button>${tagOf(c)}<span class="ws-state"></span>
       <div class="ws-acts">${b('edit', 'Change the choices', PEN)}${b('twin', 'Make a copy', TWO)}${b('higher', 'Move up', UP, !i)}${b('lower', 'Move down', DOWN, i === st.cards.length - 1)}<button class="ic" type="button" data-act="fold" aria-expanded="${!c.shut}" aria-label="${T('Show the result')}" title="${T(c.shut ? 'Show the result' : 'Hide the result')}"><svg viewBox="0 0 16 16" aria-hidden="true">${c.shut ? '<path d="M8 3v10M3 8h10"/>' : '<path d="M3 8h10"/>'}</svg></button>${b('remove', 'Remove this result', BIN)}</div></header>`;
   }
   // The parts of a result: [what it depends on, its HTML]. Only a part that changed is written again, so nothing jumps and an open drawer stays open.
@@ -304,6 +324,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     if (!may(c)) out.note = `<p class="cv-note">${T('Running tests on your own data comes with the Researcher plan.')} ${act('run', 'Run the test').replace('data-act', `${paidMark('stats')} data-act`)}</p>`;
     else if (c.stop) out.note = `<p class="cv-note warn" role="status">${T(...c.stop)}${c.lost ? ` <button class="linkish" type="button" data-repick="${c.lost}">${T('Choose a column')}</button>` : ''}</p>`;
     else if (last?.error !== undefined) out.note = `<div class="err-box" role="alert"><b>${T('R could not finish this test.')}</b>${esc(last.error || '')}</div>`;
+    else if (c.none) out.note = `<p class="ph">${T('Fill in the boxes, and the result appears here.')}</p>`;
     else if (!last) out.note = byHand(c) ? `<div class="tools">${act('run', 'Run the test', 'primary')}</div>` : `<p class="cv-wait">${T(engine().phase === 'ready' ? 'Working in R…' : 'Working in R… The first time takes up to a minute.')}</p>`;
     if (last?.b && may(c) && !c.lost) {
       const w = said(c), L = c.look, k = kindsFor(c), kind = k.includes(c.kind) ? c.kind : k[0], free = last.example ? '' : paidMark('stats');
@@ -380,7 +401,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   // ---- drawing the page
   const listHTML = () => SETS.map(g => `<section><p class="tg-h">${T(g)}</p><div class="cv-menu">${TESTS.filter(x => x.set === g).map(x => `<button type="button" data-test="${x.id}"><span>${T(x.name)}</span><small>${T(x.sub)}</small></button>`).join('')}</div></section>`).join('');
   function paintForm(to) { const c = cur(); $('.sta-test').innerHTML = c ? formHTML(c) : `<h2>${T('Choose a test')}</h2><button class="btn sm" type="button" data-act="help">${T('Not sure? Pick your columns')}</button><div class="ws-list cv">${listHTML()}</div>`; if (to) $(to)?.focus(); }
-  function paintData() { $('.ws-top').innerHTML = topHTML(); $('.ws-foot').innerHTML = footHTML(); $('.ws-data').classList.toggle('eg', !!st.sample); }
+  function paintData() { $('.ws-top').innerHTML = topHTML(); $('.ws-foot').innerHTML = footHTML(); }
   // What the left side shows (data or test), or on a phone also the result.
   function show_(v) {
     st.view = v; if (v !== 'out') { st.left = v; if (st.max === 'out') maximize(''); } else if (st.max === 'left') maximize(''); const w = $('.ws'); w.dataset.see = v; w.dataset.left = st.left; if (v === 'out') $('.ws-tab[data-see="out"]').classList.remove('new');
@@ -399,21 +420,22 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       <section class="ws-right" aria-label="${T('Results')}"><div class="ws-bar"><h2>${T('Results')}</h2><span class="ws-all" hidden>${ALL()}</span>${wide('out')}</div><div class="ws-list-up" role="group" aria-label="${T('Results')}"></div><p class="sr" role="status" id="sta-say"></p><div class="ws-out sta-out" tabindex="0"></div><div class="ws-all ws-all-foot" hidden>${ALL()}</div></section>
       </div><dialog class="ws-tests" aria-labelledby="ws-tests-h"><div class="ws-tests-top"><h2 id="ws-tests-h">${T('Choose a test')}</h2><button class="ic" type="button" data-act="shut" aria-label="${T('Close')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><button class="btn sm ws-help" type="button" data-act="help" aria-expanded="false">${T('Not sure? Pick your columns')}</button><input type="search" id="ws-find" placeholder="${T('Search, such as paired or chi')}" aria-label="${T('Search for a test')}"></div>
         <div class="ws-advise" hidden></div><div class="ws-list cv">${listHTML()}<p class="hint" id="ws-none" hidden>${T('No test has that word.')}</p></div></dialog>
-      <dialog class="ws-ask" aria-labelledby="ws-ask-h"><h2 id="ws-ask-h">${T('Keep your tests?')}</h2><p>${T('They can run again on the new table. Columns are found by their names.')}</p><div class="tools"><button class="btn primary" type="button" data-ask="keep">${T('Replace the data and run them again')}</button><button class="btn" type="button" data-ask="fresh">${T('Start fresh')}</button><button class="btn quiet" type="button" data-ask="">${T('Cancel')}</button></div></dialog>`;
-    sheet = initSheet({ box: $('.sh'), t, rtl: () => document.documentElement.dir === 'rtl', changed, fresh: () => !!st.sample, whole: rows => load({ ...sheet.table.src, name: st.own?.name, book: [{ rows }], at: 0 }), head: i => { if (st.own) column.open(i); else sheet.focus(); }, locked: () => toast(t('A worked-out column cannot be pasted over. Choose a cell beside it.')), leave: () => $('.ws-foot button').focus() }); column = initColumn({ host, t, sheet: () => sheet, make: () => maker }); maker = initMake({ host, t, sheet: () => sheet, say: x => toast(x) }); sender = initSend({ host, t, send });
+      <dialog class="ws-ask" aria-labelledby="ws-ask-h"><h2 id="ws-ask-h">${T('Keep your tests?')}</h2><p>${T('They can run again on the new table. Columns are found by their names.')}</p><div class="tools"><button class="btn primary" type="button" data-ask="keep">${T('Replace the data and run them again')}</button><button class="btn" type="button" data-ask="fresh">${T('Start fresh')}</button><button class="btn quiet" type="button" data-ask="">${T('Cancel')}</button></div></dialog>
+      <dialog class="ws-ask ws-paste" aria-labelledby="ws-paste-h"><h2 id="ws-paste-h">${T('Paste your table')}</h2><p id="ws-paste-p">${T('Copy the cells in Excel, then press Ctrl+V here (⌘V on a Mac). On a phone, hold the box and choose Paste.')}</p><textarea rows="5" dir="auto" spellcheck="false" aria-labelledby="ws-paste-h" aria-describedby="ws-paste-p"></textarea><div class="tools"><button class="btn primary" type="button" data-act="pasted">${T('Use this table')}</button><button class="btn quiet" type="button" data-act="unpaste">${T('Cancel')}</button></div></dialog>`;
+    sheet = initSheet({ box: $('.sh'), t, rtl: () => document.documentElement.dir === 'rtl', changed, fresh: () => !!st.sample || !!st.own?.pure, whole: rows => load({ ...sheet.table.src, name: st.own?.name, book: [{ rows }], at: 0 }), head: i => column.open(i), locked: () => toast(t('A worked-out column cannot be pasted over. Choose a cell beside it.')), leave: () => $('.ws-foot button').focus() }); column = initColumn({ host, t, sheet: () => sheet, make: () => maker }); maker = initMake({ host, t, sheet: () => sheet, say: x => toast(x) }); sender = initSend({ host, t, send });
     if (table) sheet.load(table); if (st.own) read(); split(st.split ?? 45); maximize(st.max); paintData(); paintForm(); paintOut(); show_(st.view);
   }
   // "Not sure? Pick your columns": the tests that fit them, each ready with those columns.
   let chosen = new Set(), advice = [];
   function paintAdvice() {
     const l = st.own ? st.own.cols : egg('birth').cols, on = l.filter(c => chosen.has(c.name)), box = $('.ws-advise'); advice = advise(on);
-    box.innerHTML = `<p class="hint">${T('Press the columns your question is about, such as the outcome and the groups.')}</p><div class="sta-vars">${l.filter(c => c.type !== 'id' && c.levels.length).map(c => `<div class="sta-var"><label class="chk"><input type="checkbox" data-choice="${esc(c.name)}"${chosen.has(c.name) ? ' checked' : ''}> ${sign([c.type])} <bdi>${esc(c.name)}</bdi></label></div>`).join('')}</div>${advice.length ? `<ol class="ws-fit">${advice.map((x, i) => `<li><button type="button" data-advice="${i}"><b>${T(testOf(x.id).name)}</b>${i ? '' : `<em>${T('Fits best')}</em>`}<span>${T(x.why)}</span></button></li>`).join('')}</ol>` : on.length ? `<p class="hint">${T('No test here fits these columns together. Try two or three.')}</p>` : ''}`;
+    box.innerHTML = `<p class="hint">${T('Press the columns your question is about, such as the outcome and the groups.')}</p><div class="sta-choices">${l.filter(c => c.type !== 'id' && c.levels.length).map(c => `<button type="button" class="ws-pill sta-choice" data-choice="${esc(c.name)}" aria-pressed="${chosen.has(c.name)}">${sign([c.type])} <bdi>${esc(c.name)}</bdi></button>`).join('')}</div>${advice.length ? `<ol class="ws-fit">${advice.map((x, i) => `<li><button type="button" data-advice="${i}"><b>${T(testOf(x.id).name)}</b>${i ? '' : `<em>${T('Fits best')}</em>`}<span>${T(x.why)}</span></button></li>`).join('')}</ol>` : on.length ? `<p class="hint">${T('No test here fits these columns together. Try two or three.')}</p>` : ''}`;
   }
   function help(on) { $('.ws-advise').hidden = !on; $('.ws-help').ariaExpanded = String(on); $('.ws-tests .ws-list').hidden = $('#ws-find').hidden = on; if (on) { const l = st.own?.cols.map(c => c.name) || []; chosen = new Set([...chosen].filter(n => !st.own || l.includes(n))); paintAdvice(); } }
-  const address = () => { const c = cur(); if (c?.asked && host.offsetParent) history.replaceState(history.state, '', `#stats/${c.id}`); };
+  const address = () => { const c = cur(); if (!st.tour && c?.asked && host.offsetParent) history.replaceState(history.state, '', `#stats/${c.id}`); };
   // The card whose choices stand on the left.
   function pick(c, { to, scroll = true } = {}) {
-    st.now = c?.uid ?? 0; address(); if (st.sample) sample(); paintData(); paintForm(to); paintOut(); refresh();
+    st.now = c?.uid ?? 0; address(); sample(); paintData(); paintForm(to); paintOut(); refresh();
     if (scroll && c) { const o = $('.sta-out'), el = $(`[data-card="${c.uid}"]`), soft = matchMedia('(prefers-reduced-motion:no-preference)').matches ? 'smooth' : 'auto'; if (el?.offsetParent) { if (getComputedStyle(o).overflowY === 'visible') el.scrollIntoView({ block: 'start', behavior: soft }); else o.scrollTo({ top: el.offsetTop - o.offsetTop - 14, behavior: soft }); } }
   }
   // Another test, in a card of its own. The example that was there from the start makes room for the first test the person chooses.
@@ -424,9 +446,15 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   const landing = () => { if (!st.cards.length && !st.own) st.cards = [make('t2')]; if (!cur()) st.now = st.cards.at(-1)?.uid ?? 0; };
 
   // ---- the person's table
-  const read = () => { const s = sheet.table, v = sheet.view, kept = st.own && st.cards.some(c => mode(c) === 'data'); if (s !== st.sample) st.sample = null; st.own = (v.cols.length || kept) && !st.sample ? { name: s.src?.name, cols: v.cols, n: v.n, out: v.out, off: v.off, filters: (s.filters || []).filter(f => f.on && s.cols.some(c => c.name === f.col)).map(filterText) } : null; };
-  // The example of this test, on the sheet. The first change to it makes it a table of the person's own.
-  function sample() { const id = cur()?.id || 't2'; if (COUNTS.includes(EG[id][0]) || (st.sample && st.sample.of === EG[id][0] && sheet.table === st.sample)) return; st.sample = { ...fromRows(example(EG[id][0], t), sheet.nameOf, true), of: EG[id][0] }; sheet.load(st.sample); read(); }
+  let eg = null;   // the example's table as it was put on the sheet
+  const pure = s => !!s.of && s.of === eg?.of && s.cols.every(c => c.made || !c.cells.some(Boolean) || eg.cols.some(x => x.cells === c.cells));   // a list of cells is never changed in place, so the same list holds the same values
+  const read = () => { const s = sheet.table, v = sheet.view, kept = st.own && st.cards.some(c => mode(c) === 'data'); st.sample = s === eg ? eg : null; st.own = (v.cols.length || kept) && !st.sample ? { name: s.src?.name, cols: v.cols, n: v.n, out: v.out, off: v.off, of: s.of, pure: pure(s), filters: (s.filters || []).filter(f => f.on && s.cols.some(c => c.name === f.col)).map(filterText) } : null; };
+  const lay = (id, rows, order) => { const s = fromRows(rows, sheet.nameOf, true); eg = { ...s, of: id, cols: s.cols.map(c => (!c.cells.some(Boolean) ? c : order ? { ...c, type: 'ordinal', order } : id === 'judges' ? { ...c, type: 'number' } : c)) }; sheet.load(eg); read(); };
+  // The example of the test on the left stands on the sheet, to be changed like any table, until the person has a table or empties the sheet.
+  function sample(asked = false) {
+    const c = cur(), id = c ? EG[c.id][0] : ''; if (st.own || st.tour || !id || COUNTS.includes(id) || st.sample?.of === id || (!asked && !st.sample && (st.blank || !c.asked || mode(c) === 'paper'))) return;
+    lay(id, example(id, t), ORDER[id]?.map(x => t(x)));
+  }
   // Only if the person asks, the table is kept in this browser (st.kept: where, see owner.js). The other sheets of a file are not.
   let keeper = 0;
   const write = () => { clearTimeout(keeper); keeper = 0; const { src, out, ...rest } = sheet.table; st.kept.write({ ...rest, out: [...out], src: src && { name: src.name } }); };
@@ -437,28 +465,39 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   function unkeep() { clearTimeout(keeper); keeper = 0; try { st.kept?.drop(); } catch { /* storage unavailable */ } st.kept = null; }
   addEventListener('pagehide', () => { if (keeper) keepNow(); });
   function restore() { const at = store(), s = at.read(), was = sheet.table; if (!s?.cols?.some(c => c.cells?.some(Boolean))) return; st.kept = at; const now = { ...s, out: new Set(s.out) }; sheet.load(now); changed(now, was); }
+  const renew = c => Object.assign(c, { pick: {}, by: new Set(), opts: {}, look: { ...c.look, title: '', x: '', y: '' }, seeded: '', wide: undefined, all: false, done: false, last: null, drawn: null, call: null, sig: null });   // the names on its plot told of the other table
   // After every edit: the cards that use what changed are worked out again (refresh).
   function changed(now, was) {
     const had = !!st.own; read(); st.why = ''; if (st.kept) { clearTimeout(keeper); keeper = setTimeout(keepNow, 400); }
-    if (had) now.cols.forEach((c, i) => { const o = was.cols[i]; if (!o || o.name === c.name || o.cells !== c.cells || now.cols.some(x => x.name === o.name)) return; const swap = n => (n === o.name ? c.name : n); for (const { pick: p, opts } of st.cards) { if (opts.ref?.[o.name]) opts.ref = { ...opts.ref, [c.name]: opts.ref[o.name] }; for (const k in p) p[k] = Array.isArray(p[k]) ? p[k].map(swap) : swap(p[k]); if (opts.median) opts.median = opts.median.map(swap); } });
-    if (had !== !!st.own) { st.cards = st.cards.filter(c => (mode(c) === 'paper' ? c.mine : st.own && c.asked)); for (const c of st.cards) if (mode(c) === 'data') Object.assign(c, { pick: {}, by: new Set(), opts: {}, wide: undefined, all: false, done: false, last: null, drawn: null, call: null, sig: null }); landing(); paintOut(); }
+    if (had || now.of) now.cols.forEach((c, i) => { const o = was.cols[i]; if (!o || o.name === c.name || o.cells !== c.cells || now.cols.some(x => x.name === o.name)) return; const swap = n => (n === o.name ? c.name : n); for (const { pick: p, opts } of st.cards) { if (opts.ref?.[o.name]) opts.ref = { ...opts.ref, [c.name]: opts.ref[o.name] }; for (const k in p) p[k] = Array.isArray(p[k]) ? p[k].map(swap) : swap(p[k]); if (opts.median) opts.median = opts.median.map(swap); } });
+    // Another table: the tests stay and look for their columns in it. Those of an example that was only changed keep theirs.
+    if (had !== !!st.own || was.of !== now.of) {
+      const same = c => !!now.of && was.of === now.of && EG[c.id][0] === now.of; st.cards = st.cards.filter(c => (mode(c) === 'paper' ? c.mine : c.asked || same(c)));
+      for (const c of st.cards) if (mode(c) === 'data') { if (same(c)) { if (!had) c.opts = withEg(c); c.asked = true; } else renew(c); } landing(); paintOut();
+    }
     paintData(); paintForm(); refresh(now.cols === was.cols ? 150 : 300);
   }
   // Another table in the place of this one. fresh: without the tests either.
   function load(src, { head, fresh = false } = {}) {
-    const was = sheet.table, had = !!st.own, cards = st.cards, now = st.now; let s = { ...fromRows(src.book[src.at].rows, sheet.nameOf, head), src }; if (fresh) { st.cards = cards.filter(c => mode(c) === 'paper' && c.mine); landing(); } else if (had) s = carry(was, s, sheet.nameOf);
+    const was = sheet.table, had = !!st.own && !st.own.of, cards = st.cards, now = st.now; let s = { ...fromRows(src.book[src.at].rows, sheet.nameOf, head), src }; if (fresh) { st.cards = cards.filter(c => mode(c) === 'paper' && c.mine); landing(); } else if (had) s = carry(was, s, sheet.nameOf);
     sheet.commit(s); if (fresh) pick(cur(), { scroll: false }); show_('data'); if (had) toast(t(fresh ? 'The new table is in place.' : 'The new table is in place. The columns kept their choices.'), { label: t('Undo'), fn: () => { if (fresh) { st.cards = cards; st.now = now; } sheet.undo(); pick(cur(), { scroll: false }); } });
   }
   const ask = () => new Promise(res => { const d = $('.ws-ask'); d.returnValue = ''; d.addEventListener('close', () => res(d.returnValue), { once: true }); d.showModal(); });
   async function openFile(f) {
-    try { const book = (await readFile(f.name, await f.arrayBuffer(), { lang: lang() })).filter(s => !s.hidden && s.rows.length); if (!book.length) throw { why: 'empty' }; const keep = st.own && st.cards.some(c => mode(c) === 'data') ? await ask() : 'keep'; if (keep) load({ name: f.name, book, at: 0 }, { fresh: keep === 'fresh' }); }
+    try { const book = (await readFile(f.name, await f.arrayBuffer(), { lang: lang() })).filter(s => !s.hidden && s.rows.length); if (!book.length) throw { why: 'empty' }; const keep = st.own && !st.own.of && st.cards.some(c => mode(c) === 'data') ? await ask() : 'keep'; if (keep) load({ name: f.name, book, at: 0 }, { fresh: keep === 'fresh' }); }
     catch (e) { st.why = t(WHY[e?.why] || WHY.kind); paintData(); }
   }
+  // The Paste button reads what was copied. Where the browser does not allow that, a box takes it from the keys.
   async function pasteFrom() {
-    let s = ''; try { s = await navigator.clipboard.readText(); } catch { /* not allowed: the keys do it */ }
-    if (!s.trim() || !sheet.paste(s)) { sheet.focus(); toast(t('Copy your table, then press Ctrl+V here (⌘V on a Mac).')); }
+    let s = ''; try { s = await navigator.clipboard.readText(); } catch { /* not allowed */ } if (s.trim() && sheet.paste(s)) return sheet.focus();
+    const d = $('.ws-paste'); d.querySelector('textarea').value = ''; d.showModal(); d.querySelector('textarea').focus();
   }
-  function forget() { unkeep(); st.own = st.sample = null; st.cards = st.cards.filter(c => c.mine && mode(c) === 'paper'); st.why = ''; sheet?.load(empty(sheet.nameOf)); landing(); }
+  function pasted(s) { if (!s.trim()) return $('.ws-paste textarea').focus(); $('.ws-paste').close(); sheet.paste(s); sheet.focus(); }
+  // all: the tests go too. Otherwise those the person chose stay, on their examples.
+  function forget(all) {
+    unkeep(); const own = !!st.own; st.own = st.sample = null; st.blank = true; st.cards = st.cards.filter(c => (c.mine && mode(c) === 'paper') || (!all && c.asked)); if (own) for (const c of st.cards) if (mode(c) === 'data') renew(c);
+    st.why = ''; sheet?.load(empty(sheet.nameOf)); landing();
+  }
 
   // ---- what people do
   const small = matchMedia('(max-width:899px)'), set = (o, path, v) => { const l = path.split('.'), end = l.pop(); l.reduce((x, k) => x[k], o)[end] = v; };
@@ -470,7 +509,6 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     if ('sift' in d) return sheet.commit({ ...sheet.table, filters: sheet.table.filters.map((f, i) => (i === +d.sift ? { ...f, on: x.checked } : f)) });
     if ('head' in d) return sheet.commit(promote(sheet.table, x.checked, sheet.nameOf));
     if ('auto' in d) { st.auto = x.checked; paintForm(); paintOut(); return refresh(); }
-    if ('choice' in d) { if (x.checked) chosen.add(d.choice); else chosen.delete(d.choice); paintAdvice(); return $(`[data-choice="${CSS.escape(d.choice)}"]`)?.focus(); }
     // A column of another kind, from "Show all columns": it becomes the kind this box needs, on the sheet too.
     if ((d.pick || d.slot) && x.value.includes(':')) { const [i, type] = x.value.split(':'), at = cols(c)[i], key = d.pick; if (key) c.pick[key] = at.name, c.by.add(key); else { const l = picks(c).cols.map(j => cols(c)[j]?.name); l[d.slot] = at.name; c.pick.cols = l; } if (key === 'g') delete o.first, delete o.second; sheet.commit(setColumn(sheet.table, at.at, { type })); return toast(t('“{name}” is now {kind}.', { name: at.name, kind: t(KINDS[type]) }), { label: t('Undo'), fn: () => sheet.undo() }); }
     if ('ymore' in d) { if (x.value !== '') c.pick.ys = [...(c.pick.ys || []), cols(c)[x.value].name]; paintForm('[data-ymore]'); return refresh(); }
@@ -495,11 +533,14 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   });
   host.addEventListener('input', e => {
     const x = e.target, d = x.dataset, c = of(x);
-    if (x.id === 'ws-find') return find(x.value); if (x.type === 'range') { x.closest('label').querySelector('output').textContent = t('{n}%', { n: x.value }); return; } if (d.n) { touch(c); set(paper(c), d.n, x.value); refresh(300); } else if (d.opt && x.type === 'text') { c.opts[d.opt] = x.value; refresh(300); } else if (d.expect !== undefined) { c.opts.expect = { ...c.opts.expect, [d.expect]: x.value }; refresh(300); } else if (d.look && x.type === 'text') { c.look[d.look] = x.value; refresh(150); }
+    if (x.id === 'ws-find') return find(x.value); if (x.type === 'range') { x.closest('label').querySelector('output').textContent = t('{n}%', { n: x.value }); return; } if (d.n) { const was = isExample(c); touch(c); set(paper(c), d.n, x.value); if (was) mineNow(c); refresh(300); } else if (d.opt && x.type === 'text') { c.opts[d.opt] = x.value; refresh(300); } else if (d.expect !== undefined) { c.opts.expect = { ...c.opts.expect, [d.expect]: x.value }; refresh(300); } else if (d.look && x.type === 'text') { c.look[d.look] = x.value; refresh(150); }
   });
+  // The first number typed over an example: its note goes, and the way back to it appears.
+  function mineNow(c) { $('.sta-test .sta-eg')?.remove(); if (!$('.sta-test [data-act="example"]')) $('.sta-test [data-act="wipe"]')?.insertAdjacentHTML('beforebegin', BACK()); paintCard(c); }
   host.addEventListener('toggle', e => { if (e.target.matches('.sta-more')) cur().more = e.target.open; }, true);
   // A block of numbers copied from a paper or from Excel goes into the boxes, from the one that has the cursor.
   host.addEventListener('paste', e => {
+    if (e.target.matches?.('.ws-paste textarea')) { const s = e.clipboardData.getData('text/plain'); if (s.trim()) { e.preventDefault(); pasted(s); } return; }
     const grid = e.target.closest?.('.sta-grid'), block = grid && cellsOf(e.clipboardData.getData('text/plain')).filter(r => r.some(x => x.trim())); if (!grid || block.flat().length < 2) return; e.preventDefault();
     const c = cur(), v = paper(c), r0 = e.target.closest('tr').rowIndex - 1, c0 = [...e.target.closest('tr').querySelectorAll('input')].indexOf(e.target); touch(c); if (r0 < 0) { block[0].forEach((x, j) => { const i = grid.rows[0].querySelectorAll('input')[c0 + j]; if (i) set(v, i.dataset.n, x.trim()); }); paintForm(`[data-n="${e.target.dataset.n}"]`); return refresh(300); }
     const most = +grid.dataset.most || v.rows?.length || 2, width = v.rows?.[0]?.length; if (Array.isArray(v.rows?.[0])) while (v.rows.length < Math.min(most, r0 + block.length)) v.rows.push([t('Group {n}', { n: v.rows.length + 1 }), ...Array(width - 1).fill('')]);
@@ -558,14 +599,15 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     const b = e.target.closest('button'); if (!b || !host.contains(b)) return; const d = b.dataset, c = of(b);
     if (d.see) return show_(d.see); if (d.left) return show_(d.left); if (d.max) return maximize(st.max === d.max ? '' : d.max); if (b.closest('.sh, .sh-col')) return;
     if ('ask' in d) return $('.ws-ask').close(d.ask);
-    if (d.advice) { const { id, pick: p, wide: w } = advice[d.advice]; $('.ws-tests').close(); show_('test'); return void add(id, st.own ? { pick: structuredClone(p), by: new Set(Object.keys(p)), ...(w && { wide: true }) } : {}, { to: '[data-act="tests"]' }); }
+    if ('choice' in d) { if (!chosen.delete(d.choice)) chosen.add(d.choice); paintAdvice(); return $(`[data-choice="${CSS.escape(d.choice)}"]`)?.focus(); }
+    if (d.advice) { const { id, pick: p, wide: w } = advice[d.advice]; $('.ws-tests').close(); show_('test'); return void add(id, st.own || EG[id][0] === 'birth' ? { pick: structuredClone(p), by: new Set(Object.keys(p)), seeded: 'birth', ...(w && st.own && { wide: true }) } : {}, { to: '[data-act="tests"]' }); }
     if ('wide' in d) { c.wide = !!d.wide; c.done = false; c.asked = true; paintForm(`.sta-shape [data-wide="${d.wide}"]`); paintOut(); return refresh(); }
     if (d.of) { c.of = +d.of; paintCard(c); $(`[data-card="${c.uid}"] [data-of="${d.of}"]`)?.focus(); return refresh(); }
     if (d.test) { $('.ws-tests').close(); show_('test'); return void add(d.test, {}, { to: '[data-act="tests"]' }); }
     if (d.jump) { const to = st.cards.find(x => x.uid === +d.jump); if (st.view !== 'out' || !small.matches) show_(small.matches ? 'out' : 'test'); return pick(to); }
     if (d.repick) { show_('test'); return pick(c, { to: d.repick === 'cols' ? '[data-slot], [data-group]' : LISTS.includes(d.repick) ? `[data-xadd="${d.repick}"], [data-rep]` : `[data-pick="${d.repick}"]`, scroll: false }); }
     // The other test for the same columns, beside this one: names of columns that fit there too are kept.
-    if (d.go) { const same = testOf(d.go).paper === testOf(c.id).paper && c.mine && mode(c) === 'paper'; return void add(d.go, { pick: { ...c.pick }, by: new Set(c.by), opts: { ...c.opts }, look: { ...c.look }, wide: c.wide, ...(mode(c) === 'paper' && testOf(d.go).paper && { mode: 'paper' }), ...(same && { paper: structuredClone(paper(c)), mine: true }) }, { after: c }); }
+    if (d.go) { const same = testOf(d.go).paper === testOf(c.id).paper && c.mine && mode(c) === 'paper'; return void add(d.go, { seeded: c.seeded, pick: { ...c.pick }, by: new Set(c.by), opts: { ...c.opts }, look: { ...c.look }, wide: c.wide, ...(mode(c) === 'paper' && testOf(d.go).paper && { mode: 'paper' }), ...(same && { paper: structuredClone(paper(c)), mine: true }) }, { after: c }); }
     if (d.mode) { c.mode = d.mode; c.asked = true; return pick(c, { to: `[data-mode="${d.mode}"]`, scroll: false }); }
     if (d.xless) { c.pick[d.xless] = c.pick[d.xless].filter(n => n !== d.name); paintForm(`[data-xadd="${d.xless}"]`); return refresh(); }
     if (d.less === 'y') { const n = cols(c)[d.i].name; c.pick.ys = c.pick.ys.filter(x => x !== n); paintForm('[data-ymore]'); return refresh(); }
@@ -578,8 +620,11 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       case 'out': return sheet.outSelected();
       case 'calc': case 'recode': case 'filter': sheet.keep(); return maker[d.act]();
       case 'risky': return sheet.commit(dropColumns(sheet.table, st.own.cols.filter(x => x.auto && (x.personal || x.type === 'id')).map(x => x.at), sheet.nameOf));
-      case 'sample': st.sample = true; if (!c || COUNTS.includes(EG[c.id][0])) { landing(); st.now = st.cards.find(x => !COUNTS.includes(EG[x.id][0]))?.uid ?? 0; } return pick(cur(), { scroll: false });
-      case 'blank': case 'clear': forget(); pick(cur(), { scroll: false }); return sheet.focus();
+      case 'pasted': return pasted($('.ws-paste textarea').value);
+      case 'unpaste': return $('.ws-paste').close();
+      case 'cut': { const n = sheet.deleteSelected(); toast(n ? t('Rows deleted: {n}', { n }) : t('Choose a cell in the row first.'), n ? { label: t('Undo'), fn: () => sheet.undo() } : undefined); return sheet.focus(); }
+      case 'sample': if (!c || COUNTS.includes(EG[c.id][0])) { st.now = st.cards.find(x => !COUNTS.includes(EG[x.id][0]))?.uid ?? 0; if (!st.now) { const x = make('t2', { asked: true }); st.cards.push(x); st.now = x.uid; } } st.blank = false; sample(true); show_('data'); return pick(cur(), { scroll: false });
+      case 'blank': case 'clear': forget(d.act === 'clear'); pick(cur(), { scroll: false }); return sheet.focus();
       case 'paper': show_('test'); if (c && isExample(c) && testOf(c.id).paper) { c.mode = 'paper'; c.asked = true; return pick(c, { to: '[data-n]' }); } return void add('t2', { mode: 'paper' }, { to: '[data-n]' });
       case 'help': if (!$('.ws-tests').open) { $('.ws-tests').showModal(); return help(true); } return help($('.ws-advise').hidden);
       case 'all': c.all = !c.all; return paintForm('[data-act="all"]');
@@ -592,7 +637,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       case 'run': return start(c);
       case 'update': for (const x of byHandList()) x.go = true; return refresh();
       case 'edit': show_('test'); return pick(c, { to: small.matches ? undefined : '#sta-h', scroll: false });
-      case 'twin': return void add(c.id, { mode: c.mode, wide: c.wide, of: c.of, more: c.more, pick: structuredClone(c.pick), by: new Set(c.by), opts: structuredClone(c.opts), look: { ...c.look }, kind: c.kind, at: c.at, mine: c.mine, paper: c.mine ? structuredClone(c.paper) : null }, { after: c });
+      case 'twin': return void add(c.id, { seeded: c.seeded, mode: c.mode, wide: c.wide, of: c.of, more: c.more, pick: structuredClone(c.pick), by: new Set(c.by), opts: structuredClone(c.opts), look: { ...c.look }, kind: c.kind, at: c.at, mine: c.mine, paper: c.mine ? structuredClone(c.paper) : null }, { after: c });
       case 'higher': return swap(-1);
       case 'lower': return swap(1);
       case 'fold': c.shut = !c.shut; c.asked = true; paintOut(); return refresh();
@@ -610,17 +655,50 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     }
   });
 
+  // ---- a guided tour (tours in stats-tours.js, played by tour.js): the table and the tests of the person are put away as they are, and come back untouched
+  for (const [id, T] of Object.entries(STATS_TOURS)) T.source ??= [source(EG[id.slice(3)][0], x => x)];
+  let away = null;
+  // The practice table after n steps of its tour; going back takes the steps back too.
+  function stage(n) {
+    const c = cur(), s = sheet.table; if (!st.tour?.made || !c || st.stage === n) return; const was = st.stage; st.stage = n; let x = st.tour.base;
+    if (n > 1) x = put(x, SLIP.row, SLIP.col, [[SLIP.right]], sheet.nameOf); if (n > 2) x = { ...x, out: new Set([FAR]) }; if (n > 3) x = addColumn(x, { name: 'Change', type: 'number', made: { calc: '[SBP_After] - [SBP_Before]' } }, sheet.nameOf);
+    c.pick = { y: n > 4 ? 'Change' : 'SBP_After', g: 'Group' }; c.done = false; if (was) { if (x !== s) sheet.commit(x); } else sheet.load(x);
+  }
+  const tour = {
+    open(T) {
+      tour.close(); sheet.keep(); if (keeper) keepNow(); for (const d of host.querySelectorAll('dialog[open]')) d.close();
+      away = { st: { ...st }, held: sheet.held(), eg, top: $('.sta-out').scrollTop }; clearTimeout(timer);
+      Object.assign(st, { tour: { ...T }, stage: 0, kept: null, own: null, sample: null, why: '', blank: false, max: '', auto: true, cards: [] }); eg = null;
+      const c = make(T.stats, { asked: true }), id = EG[T.stats][0]; st.cards = [c]; st.now = c.uid;
+      if (T.made) { const x = fromRows(PATIENTS, sheet.nameOf, true); st.tour.base = { ...x, cols: x.cols.map((y, i) => (i ? y : { ...y, type: 'id' })) }; Object.assign(c, { by: new Set(['y', 'g']), opts: { first: 'Drug', second: 'Placebo' } }); stage(1); read(); } else if (COUNTS.includes(id)) sheet.load(empty(sheet.nameOf)); else lay(id, example(id, t), ORDER[id]?.map(x => t(x)));
+      maximize(''); paintData(); paintForm(); paintOut(); refresh();
+    },
+    see({ see, stage: n }) { if (!away) return; if (n) { stage(n); paintForm(); refresh(); } if (see) show_(see); },
+    ready: () => { const c = cur(); return !!c?.last && !old(c) && !c.busy; },
+    close() {
+      if (!away) return; const { st: was, held, eg: e, top } = away; away = null; clearTimeout(timer); Object.assign(st, { tour: null }, was); eg = e; sheet.hold(held); for (const c of st.cards) c.busy = false;
+      maximize(st.max); paintData(); paintForm(); paintOut(); show_(st.view); refresh(); $('.sta-out').scrollTop = top;
+    },
+  };
+
   let first = true;
   return {
+    tour, tours: STATS_TOURS,
     show(id) {
-      if (first) { first = false; st.cards = [make(testOf(id) ? id : 't2', { asked: !!testOf(id) })]; st.now = st.cards[0].uid; if (testOf(id)) st.view = st.left = 'test'; page(); restore(); return refresh(); }
+      if (first) { first = false; st.cards = [make(testOf(id) ? id : 't2', { asked: !!testOf(id) })]; st.now = st.cards[0].uid; if (testOf(id)) st.view = st.left = 'test'; page(); restore(); if (!st.own) { sample(); paintData(); paintForm(); } return refresh(); }
       if (testOf(id) && id !== cur()?.id) { show_('test'); const c = st.cards.find(x => x.id === id); if (c) pick(c); else add(id); } else refresh();
     },
-    redraw() { if (first) return; for (const k in today) today[k] = null; for (const c of st.cards) if (!c.mine) c.paper = null; const eg = !!st.sample; page(eg ? null : sheet.table); if (eg) { st.sample = true; sample(); paintData(); paintForm(); } refresh(); },
+    // Another language: the example's columns and groups have other names now.
+    redraw() {
+      if (first) return; const on = !!st.sample, was = {}; for (const c of st.cards) if (!st.own && c.seeded) was[c.seeded] ??= egg(c.seeded).cols.map(x => x.name); for (const k in today) today[k] = null;
+      for (const c of st.cards) { if (!c.mine) c.paper = null; const l = !st.own && was[c.seeded]; if (l) { const now = n => egg(c.seeded).cols[l.indexOf(n)]?.name ?? n; for (const k in c.pick) c.pick[k] = Array.isArray(c.pick[k]) ? c.pick[k].map(now) : c.pick[k] && now(c.pick[k]); for (const k of ['first', 'second', 'event', 'ref', 'back', 'median', 'measure', 'expect']) delete c.opts[k]; } }
+      if (on) st.sample = null; page(on ? null : sheet.table); if (on) { sample(true); paintData(); paintForm(); } refresh();
+    },
     // R was started afresh: what it did not finish is worked out again.
     again() { if (first) return; for (const c of st.cards) if (c.last?.error !== undefined || c.drawn?.error !== undefined) { if (!c.last?.b) c.last = null; c.sig = c.call = c.drawn = null; c.go = true; } refresh(); },
     plan() { if (!first) { paintForm(); paintOut(); refresh(); } },
-    clear() { if (keeper) try { write(); } catch { /* no room */ } st.kept = null; st.own = st.sample = null; st.cards = []; st.auto = null; st.view = st.left = 'data'; first = true; clearTimeout(timer); sheet = null; host.innerHTML = ''; },
+    clear() { if (keeper) try { write(); } catch { /* no room */ } away = st.tour = null; st.kept = null;   // nobody's table waits behind a tour
+      st.own = st.sample = eg = null; st.blank = false; st.cards = []; st.auto = null; st.view = st.left = 'data'; first = true; clearTimeout(timer); sheet = null; host.innerHTML = ''; },
     state: st,
   };
 }

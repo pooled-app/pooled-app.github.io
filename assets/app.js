@@ -346,14 +346,14 @@ function showGraph(key) {
   grapher.then(x => x?.show(key));
 }
 // The Statistics page (stats-page.js): everyday tests on a table with one row for each person, or on a paper's numbers. The table is kept only in memory, unless the person asks to keep it (statsStore).
-let stats = null;
+let stats = null, statsNow = null;
 function showStats(id) {
   startEngine().catch(() => {});
   stats ??= import('./stats-page.js').then(m => m.initStats({ host: $('st-host'), t, lang: getLang, icon: ICON, save: saveFile, copy: copyText, toast, run: runR, packages: ensurePackages, svg: plotSVG, mount: mountSVG, download: downloadPlot, engine: engineState, highlight: highlightR, allow, has, paidMark, png: svgToPNG, send: fromStats, store: () => Own.statsStore(owner) }))
-    .catch(() => { stats = null; $('st-host').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
+    .then(x => { statsNow = x; Object.assign(TOURS, x.tours); return x; }).catch(() => { stats = null; $('st-host').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   stats.then(x => x?.show(id));
 }
-onLang.push(() => stats?.then(x => x?.redraw())); onPlan.push(() => stats?.then(x => x?.plan()));
+onLang.push(() => { if (statsNow?.state.tour) tour.close(); stats?.then(x => x?.redraw()); }); onPlan.push(() => stats?.then(x => x?.plan()));
 // The My Data page: the extraction table.
 function showData() {
   const out = signedOut(), gate = $('data-gate'); gate.hidden = !out; $('data-in').hidden = out; gate.innerHTML = out ? dataGate(Own.hasUnowned()) : ''; if (out) return;
@@ -1958,10 +1958,11 @@ onLang.push(paintToolTours, showNavLink, () => { if (!document.querySelector('[d
 // A tour shows the example for its data type; whatever you had there comes back when it closes.
 const tour = initTour({
   t, esc, selectTab: k => selectTab(k),
-  ready: T => (T.tool ? practice.ready() : Boolean(lastFit && !lastFit.preview)),
+  ready: T => (T.stats ? statsNow.tour.ready() : T.tool ? practice.ready() : Boolean(lastFit && !lastFit.preview)),
   failed: T => (T.tool ? practice.failed() : engineState().phase === 'error'),
   // T: a tour from tours.js. The plots start from the default look, so a tour never shows what you have switched off.
   openExample: T => {
+    if (T.stats) return statsNow.tour.open(T);
     if (T.tool) { if (toolAt() !== T.at) location.hash = TOOL_AT[T.at]; (T.at === 'data' && signedOut() ? $('data-gate') : toursLine()).after($('practice')); practice.open(T.tool); return; }
     const k = T.scn, own = ['scn', 'tab', 'plot', 'figure', 'cloud', 'customOpen', 'looCustomOpen', 'moreCustomOpen'];
     tourSaved = { ...Object.fromEntries(own.map(x => [x, st[x]])), k, data: st.data[k], model: st.model[k], pick: more.picked() };
@@ -1973,6 +1974,7 @@ const tour = initTour({
     if (T.data) { st.data[k] = clone(TABLES[T.data].rows); Object.assign(m.labels, TABLES[T.data].labels); } else applyExample(k);
     setScenario(k); schedule(0);
   },
+  see: s => statsNow.tour.see(s),   // a step on the Statistics page: its side, its table
   part: to => practice.part(to),   // all studies or one outcome, in a tour's copy of the extraction table
   openPanel: () => { st.customOpen = st.looCustomOpen = st.moreCustomOpen = true; syncCustomToggles(); more.panel(); },
   // The figure of a tour: none, or two published examples.
@@ -1984,6 +1986,7 @@ const tour = initTour({
   },
   // done: the last step was reached. The example of the comparison then stays, to try things on, unless there is a comparison of your own.
   restore: done => {
+    statsNow?.tour.close();
     if (practice.on) { practice.close(); if (done && toolAt() === 'compare') comparer?.then(x => x?.example()); }
     if (!tourSaved) return;
     const { k, data, model, pick, ...own } = tourSaved; tourSaved = null;

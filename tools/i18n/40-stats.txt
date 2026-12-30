@@ -1669,17 +1669,9 @@ en: Open an Excel or CSV file
 tr: Excel ya da CSV dosyası aç
 ar: افتح ملف Excel أو CSV
 
-en: Try an example (189 births)
-tr: Bir örnek deneyin (189 doğum)
-ar: جرّب مثالًا (189 ولادة)
-
 en: Use numbers from a paper
 tr: Bir makaledeki sayıları kullan
 ar: استخدم أرقامًا من بحث منشور
-
-en: Empty table
-tr: Boş tablo
-ar: جدول فارغ
 
 en: Copy your table, then press Ctrl+V here (⌘V on a Mac).
 tr: Tablonuzu kopyalayın, sonra burada Ctrl+V tuşlarına basın (Mac’te ⌘V).

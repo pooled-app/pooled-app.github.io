@@ -14,7 +14,7 @@ import { initViewer } from './viewer.js';
 import { initLearn, TRY } from './learn.js';
 import { svgToCanvas, canvasToTIFF, pageColour } from './raster.js';
 import { paid, has, why, allow, tell, paidMark, plotNeeds, onPlan } from './plan.js';
-import { initRuns, FREE } from './runs.js';
+import { initRuns, FREE, codes, same } from './runs.js';
 import { PLANS } from './config.js';
 import { parseTable, isHeader, namedGroups, plainNumber, unclearComma, sameNames, linkedGroups } from './table.js';
 import { initAccount, saveToAccount, renderLibrary, renderProfile, renderFeedback, dataGate, accountsOn, accountKit, storedUser } from './account.js';
@@ -287,7 +287,7 @@ function route(e) {
   if (view === 'stats') showStats(part);
   if (view === 'analyze' && SCENARIOS[part]) { history.replaceState(history.state, '', '#analyze'); openType(part, key === 'example'); }   // #analyze/netbin/example, from the pages in tools/guides
   countPage(view === 'home' ? '' : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
-  if (view === 'analyze') { startEngine().catch(() => {}); if (ranWith === null && running === null) begin(); requestAnimationFrame(showActiveTab); }
+  if (view === 'analyze') { startEngine().catch(() => {}); if (ranWith === null && running === null) begin(); else compare(); requestAnimationFrame(showActiveTab); }
   const y = left; left = undefined; numberStep();
   if (y !== undefined) { scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); return; }   // twice: a page can draw itself again just after it opens
   const note = noteAt();
@@ -723,7 +723,7 @@ function toggleExtra(which) {
     if (which !== 'sub' && !m.labels[which]) m.labels[which] = ex[`${which}Name`];
   }
   renderGrid(); renderModel(); changed();
-  if (m[key]) toast(t(isDta() ? 'Subgroup column added. Press Run analysis, and the ROC plot gives each subgroup its own colour.' : which === 'sub' ? 'Subgroup column added. Press Run analysis to see each subgroup and the test for subgroup differences.' : 'Covariate column added. Press Run analysis, then see More analyses for the meta-regression.'));
+  if (m[key]) toast(t(isDta() ? 'Subgroup column added. Fill it in, and the ROC plot gives each subgroup its own colour.' : which === 'sub' ? 'Subgroup column added. Fill it in to see each subgroup and the test for subgroup differences.' : 'Covariate column added. Fill it in, then see More analyses for the meta-regression.'));
 }
 $('b-col-sub').addEventListener('click', () => toggleExtra('sub'));
 $('b-col-cov').addEventListener('click', () => toggleExtra('cov'));
@@ -805,17 +805,17 @@ function fromConvert(scn, list) {
 }
 function loadExample() {
   pushHistory(); unlinkType(st.scn); applyExample(st.scn);
-  renderGrid(); renderModel(); changed(); schedule(0); toast(t('Example loaded: {title}', { title: t(SCENARIOS[st.scn].example.title) }));
+  renderGrid(); renderModel(); changed(); if (ranWith === null && running === null) begin(); toast(t('Example loaded: {title}', { title: t(SCENARIOS[st.scn].example.title) }));
 }
-// The example from the home page or from a link (#analyze/binary/example) opens on its plot, the reward for trying it.
-const toResults = () => setTimeout(() => $('results').scrollIntoView(), 60);   // after route() has shown the page
+// The example from the home page or from a link (#analyze/binary/example) opens at the Run analysis button, on the tab of its plot;
+// at the results when they are there already.
+const toResults = () => setTimeout(() => (ranWith === input() ? $('results').scrollIntoView() : $('b-run').scrollIntoView({ block: 'center' })), 60);   // after route() has shown the page
 function showPlot() { selectTab(isNet() ? 'netgraph' : isDta() ? 'roc' : 'forest'); toResults(); }
 function openType(k, example) {
   if (st.scn !== k) setScenario(k);
   if (!example) return;
-  if (isExample(k)) schedule(0);
-  else if (isBlank(rows(), SCENARIOS[k].cols)) loadExample();
-  else { toast(t('Your own table is open, so the example was not loaded')); return; }
+  if (isBlank(rows(), SCENARIOS[k].cols)) loadExample();
+  else if (!isExample(k)) { toast(t('Your own table is open, so the example was not loaded')); return; }
   showPlot();
 }
 // While R loads, the example's forest plot is the quick drawing from the home page: same studies, same numbers.
@@ -1471,7 +1471,11 @@ function refreshRef() {
   const html = T.map(x => `<option value="${esc(x)}"${x === ref ? ' selected' : ''}>${esc(x)}</option>`).join('');
   if (sel.innerHTML !== html) sel.innerHTML = html;
 }
-// The analysis runs only when Run analysis is pressed. A change marks the results as old, until it is run or taken back.
+// The first run of an analysis comes only from Run analysis. After it, a change to the same analysis (live) updates the results by
+// itself and is never counted; other studies mark them as old, until they are run or taken back.
+let owed = false;   // a run of your own table that was asked for and is not counted yet, because R has not finished it
+let askedFor = [];   // the studies of the last run that was asked for. Not of the last update, or a table could become another one bit by bit
+const live = () => same(codes(clean.rows), askedFor) && (sample() || ((!isNet() || has('network')) && (!isDta() || has('dta'))));
 function changed() {
   persist(); drawSource(); validate(); refreshRef(); renderCode();
   if (isBlank(rows(), COLS())) blank(); else compare();
@@ -1481,24 +1485,27 @@ function changed() {
 const input = () => { const m = cur(); return JSON.stringify([st.scn, clean.ok, clean.rows, { ...m, tsa: 0, acr: 0, reg_sub: 0, bias: 0, order: 0, labels: { ...m.labels, smlab: 0 } }]); };
 let doneFn = () => '', busyFn = doneFn;
 function compare() {
+  if (updating) clearTimeout(schedT);   // a run that was asked for, by the button or a tour, stays
   if (running !== null && running === input()) { stale(!lastFit?.preview); setStatus(busyFn, true); return; }
   const old = ranWith !== input(), shown = !$('p-summary').querySelector('.empty');
-  stale(old && shown, old && shown);
+  const soon = old && clean.ok && (ranWith !== null || running !== null) && live();
+  stale(old && shown, old && shown && !soon);
+  if (soon) { setStatus(() => t('Updating the results…'), true); if (running === null || lastFit?.preview) schedule(600, true); return; }   // a run in R comes back here when it is done
   setStatus(!old ? doneFn : !clean.ok ? () => t('Fix the items marked in red to run the analysis.') : shown ? () => t('Press Run analysis to update the results.') : () => t('Press Run analysis to see the results.'));
 }
 function done(key, status) { ranWith = key; running = null; doneFn = status; compare(); }
 function blank() { clearTimeout(schedT); clearResults(); if (isNet()) warmNet(); else if (isDta()) ensurePackages(['lme4']).catch(() => {}); }
-// A table that has just been opened. An example shows its results at once, and so does a table whose result went because R was
-// started afresh (again); your own table waits for the button.
-let again = '';
+// A table that has just been opened waits for the button, an example too (the owner's rule). Only a result that was on the page and
+// went because R was started afresh comes back by itself (again).
+let again = '', wasDone = false;
 function begin() {
-  validate(); const same = again === input(); again = '';
-  if (isExample() || same) schedule(0);
+  validate(); const back = again === input(); again = '';
+  if (back) schedule(0, wasDone);
   else if (isBlank(rows(), COLS())) blank();
   else { clearPlots(t('Press Run analysis to draw this plot.'), t('Press Run analysis to see these analyses.')); renderEmpty(); compare(); }
 }
-let schedT;
-function schedule(ms) { clearTimeout(schedT); schedT = setTimeout(run, ms); }
+let schedT, updating = false;
+function schedule(ms, update = false) { clearTimeout(schedT); updating = update; schedT = setTimeout(() => run(update), ms); }
 // The status line; kept as a function so it can be redrawn in another language.
 let statusFn = () => '', statusBusy = false;
 function setStatus(msg, busy = false) {
@@ -1524,14 +1531,16 @@ function clearPlots(plotText, moreText) {
   ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'deeks-read', 'fagan-read', 'forest-text', 'roc-text', 'deeks-text', 'fagan-text', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table'].forEach(id => { $(id).innerHTML = ''; });
   $('more').innerHTML = `<p class="ph">${esc(moreText)}</p>`;
 }
-async function run() {
+// update: not asked for with the button, but the same analysis after a change. It uses no free analysis.
+async function run(update) {
   if (location.hash !== '#analyze') return;
   const v = validate();
   if (!v.ok && isBlank(rows(), COLS())) { blank(); return; }
   if (!v.ok) { setStatus(() => t('Fix the items marked in red to run the analysis.')); runId++; running = null; stale(!!lastFit, !!lastFit); if (!lastFit) renderEmpty(); return; }
-  const own = !sample();
+  const own = !sample() && (!update || owed);
   if (own && ((isNet() && !allow('network')) || (isDta() && !allow('dta')))) return;
   if (own && !runs.may(v.rows)) { noneLeft(); return; }
+  if (!update) { askedFor = codes(v.rows); owed = own; }
   const id = ++runId, key = running = input();
   const scn = st.scn, m = clone(mine(cur()));
   stale(true);
@@ -1552,13 +1561,14 @@ async function run() {
   }
   try {
     await startEngine();
+    if (id !== runId) return;
     const fit = await fitModel(dataFrameCode(scn, v.rows, m), modelCode(scn, m));
     if (id !== runId) return;
     stale(false); noPool = null;
     if (!fit.ok) { lastFit = null; renderError(fit.error, fit.notes); done(key, () => t('R stopped with an error.')); return; }
     if (!(fit.value.k >= 2)) { renderNoPool(fit.value, v.rows.length); done(key, () => t('Nothing to pool.')); renderCode(); selectTab('summary'); return; }
     lastFit = { ...fit.value, notes: fit.notes, scn, m, rows: v.rows };
-    if (own) runs.count(v.rows);
+    if (own) { owed = false; runs.count(v.rows); }
     if (exactWaiters.length) setTimeout(() => exactWaiters.splice(0).forEach(fn => fn(scn)), 0);
     renderSummary(); renderCode(); renderExport();
     markDirty();
@@ -1920,7 +1930,6 @@ function tryNote(id) {
     if (!R.length) loadExample();
     if (pick === 'sub' && !cur().use_sub) toggleExtra('sub');
     if (pick === 'reg' && !cur().use_cov) toggleExtra('cov');
-    schedule(0);
   }
   if (tab === 'more') { more.choose(pick); dirty.more = true; }
   selectTab(tab); location.hash = 'analyze'; toResults();
@@ -2694,7 +2703,7 @@ onLang.push(() => showEngine(engineState()));
 addEventListener('unhandledrejection', e => { if (e.reason?.name === 'Restarted') e.preventDefault(); });   // plots R was drawing just then are drawn again
 $('eng-pill').addEventListener('click', async () => {
   if (engineState().phase === 'loading') return;
-  const now = input(); again = ranWith === now || running === now ? now : '';
+  const now = input(); again = ranWith === now || running === now ? now : ''; wasDone = ranWith === now;
   runId++; ranWith = running = null;
   const started = restartEngine(t('R was restarted. Try again.'));
   if (location.hash === '#analyze') begin();

@@ -46,10 +46,18 @@ await step('what uses a free analysis', async () => {
 const box2 = async (hash, o) => { await load(hash, o); return W.eval("import(new URL('assets/runs.js', location.href).href)"); };
 await step('what uses a free analysis, with the plans on', async () => {
   const { initRuns } = await box2('#convert'); let who = null, sent = 0, answer = 0; const client = async () => ({ rpc: async () => { sent++; return { data: answer }; }, from: () => ({ select: () => ({ maybeSingle: async () => ({ data: { month: new Date().toISOString().slice(0, 7) + '-01', used: 9 } }) }) }) });
-  const R = initRuns({ user: () => who, client, changed: () => {} }), T = (n, k = 0) => Array.from({ length: n }, (_, i) => ({ studlab: `S${i}`, x: i + k, n: 50 }));
+  const R = initRuns({ user: () => who, client, changed: () => {} }), T = (n, k = 0) => Array.from({ length: n }, (_, i) => ({ studlab: `Author ${i + k}`, x: i, n: 50 }));
   check('a visitor has 3', [R.left(), R.max()], [3, 3]); await R.count(T(4)); check('a new table uses one', R.left(), 2); await R.count(T(4)); check('again: none', R.left(), 2);
   const fix = T(4); fix[0].x = 99; fix[1].studlab = 'New name'; await R.count(fix); await R.count([...fix, ...T(3, 500)]); check('a correction and three more studies: none', R.left(), 2);
-  await R.count(T(4, 1000)); await R.count(T(4, 2000)); check('two other outcomes: none left', R.left(), 0); check('a new one may not run, an old one may', [R.may(T(4, 3000)), R.may(T(4, 2000))], [false, true]); check('nothing is sent for a visitor', sent, 0);
+  await R.count(T(4, 1000)); await R.count(T(4, 2000)); check('two other reviews: none left', R.left(), 0); check('a new one may not run, an old one may', [R.may(T(4, 3000)), R.may(T(4, 2000))], [false, true]); check('nothing is sent for a visitor', sent, 0);
+  const N = (...l) => l.map((studlab, i) => ({ studlab, x: i * 7 + l.length, n: 50 })), names = (a, b) => N(...Array.from({ length: b - a }, (_, i) => `Author ${i + a}`)), same = async (a, b) => { R.forget(''); await R.count(a); const l = R.left(); await R.count(b); return R.left() === l; };
+  check('3 of 10 studies the same: the same analysis; 2 of 10: another', [await same(names(0, 10), names(7, 17)), await same(names(0, 10), names(8, 18))], [true, false]);
+  check('another outcome that only 4 of 20 studies report, and the other way round', [await same(names(0, 20), names(0, 4)), await same(names(0, 4), names(0, 20))], [true, true]);
+  R.forget(''); await R.count(names(0, 20)); await R.count(names(0, 6)); await R.count(names(10, 20)); check('three outcomes of one review use one', R.left(), 2);
+  check('capitals, accents and signs do not matter', await same(N('Çelik 2020', 'O’Neil, 2019', 'A 1'), N('celik, 2020', 'ONeil 2019', 'a-1')), true);
+  check('a network has a study in several rows', await same(N('A 1', 'A 1', 'A 1', 'B 2', 'C 3', 'D 4', 'E 5'), N('A 1', 'A 1', 'A 1', 'F 6', 'G 7', 'H 8', 'I 9')), false);
+  for (const w of ['Study', 'New study', 'Çalışma', 'Yeni çalışma', 'دراسة', 'دراسة جديدة', '']) { const L = k => [1, 2, 3].map(i => ({ studlab: `${w} ${i}`, x: i * k, n: 50 })); check(`“${w} 1” says nothing: the numbers decide`, [await same(L(1), L(1)), await same(L(1), L(100))], [true, false]); }
+  R.forget(''); for (const k of [0, 1000, 2000]) await R.count(T(4, k));
   who = { id: 'a' }; answer = 7; check('an account has its own 10', [R.left(), R.may(T(4, 3000))], [10, true]); await R.count(T(4)); check('the database knows of more, from another device', [R.left(), sent], [3, 1]); await R.sync(); check('and is asked after signing in', R.left(), 1);
   const k = Object.keys(W.localStorage).find(x => x === 'pooled.runs:a'), old = JSON.parse(W.localStorage.getItem(k)); W.localStorage.setItem(k, JSON.stringify({ ...old, month: '2020-01' })); check('a new month starts again', R.left(), 10); R.forget('a'); check('an account that is deleted leaves nothing', W.localStorage.getItem(k), null);
 });

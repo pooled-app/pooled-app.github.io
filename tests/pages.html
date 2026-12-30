@@ -133,8 +133,9 @@ await step('Back and Forward', async () => {
   W.scrollBy(0, 300); await wait(250); W.location.hash = 'about'; await until(() => shown()[0] === 'about'); W.history.back(); await until(() => shown()[0] === 'learn'); await wait(250);
   check('a note opens where you were in it, not at its title', top(), note - 300);
 });
-await step('the example opens on its plot', async () => {
-  await open(''); $('[data-intent=example]').click(); await until(() => $('#forest-host .quick svg, #forest-host > svg'));
+await step('the example opens at the button, on the tab of its plot', async () => {
+  await open(''); $('[data-intent=example]').click(); await wait(600); const b = $('#b-run').getBoundingClientRect(); check('nothing has run, and the button is in view', [$('#res-status').textContent, !!$('#forest-host svg'), b.top > 0 && b.bottom < W.innerHeight], ['Press Run analysis to see the results.', false, true]);
+  $('#b-run').click(); await until(() => $('#forest-host .quick svg, #forest-host > svg'));
   check('Try an example shows the forest plot', [W.location.hash, $('#t-forest').getAttribute('aria-selected'), $('#p-forest').hidden], ['#analyze', 'true', false]);
   const cells = () => $$('#grid input').map(i => i.value).join('|'), own = $('#grid input'); own.value = 'My own study'; own.dispatchEvent(new Event('input', { bubbles: true })); await wait(400); const mine = cells();
   check('the table took the change', mine.includes('My own study'), true);

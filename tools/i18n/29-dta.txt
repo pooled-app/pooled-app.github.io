@@ -88,9 +88,9 @@ en: At least 2 studies need people with the condition, and at least 2 need peopl
 tr: En az 2 çalışmada hastalığı olan, en az 2 çalışmada da hastalığı olmayan kişiler bulunmalı.
 ar: يلزم أن تضم دراستان على الأقل مصابين بالحالة، ودراستان على الأقل غير مصابين.
 
-en: Subgroup column added. Press Run analysis, and the ROC plot gives each subgroup its own colour.
-tr: Alt grup sütunu eklendi. Analizi çalıştır düğmesine basın; ROC grafiği her alt gruba ayrı bir renk verir.
-ar: أُضيف عمود المجموعة الفرعية. اضغط «شغّل التحليل» فيعطي مخطط ROC كل مجموعة فرعية لونًا خاصًا بها.
+en: Subgroup column added. Fill it in, and the ROC plot gives each subgroup its own colour.
+tr: Alt grup sütunu eklendi. Doldurun; ROC grafiği her alt gruba ayrı bir renk verir.
+ar: أُضيف عمود المجموعة الفرعية. املأه فيعطي مخطط ROC كل مجموعة فرعية لونًا خاصًا بها.
 
 en: The first analysis loads the lme4 package into R, which takes a few seconds.
 tr: İlk analiz lme4 paketini R’a yükler; bu birkaç saniye sürer.

@@ -14,7 +14,7 @@ const until = async (fn, ms = 15000) => { for (const t0 = Date.now(); Date.now()
 const kept = { ...localStorage }; localStorage.clear();
 const frame = document.createElement('iframe'); frame.src = `../index.html?lang=en&t=${Date.now()}#analyze`; document.getElementById('host').append(frame);
 await until(() => frame.contentDocument?.querySelector('#grid input')); const W = frame.contentWindow, D = frame.contentDocument, $ = id => D.getElementById(id); await wait(300);
-const example = async scn => { D.querySelector(`#scn-tabs [data-scn="${scn}"]`).click(); $('b-example').click(); await until(() => $('p-summary').querySelector('.big') && !$('p-summary').classList.contains('stale')); await wait(700); };
+const example = async scn => { D.querySelector(`#scn-tabs [data-scn="${scn}"]`).click(); $('b-example').click(); $('b-run').click(); await until(() => $('p-summary').querySelector('.big') && !$('p-summary').classList.contains('stale')); await wait(700); };
 const type = async (c, v) => { const x = D.querySelector(`#grid input[data-r="0"][data-c="${c}"]`), was = x.value; x.value = v; x.dispatchEvent(new W.Event('input', { bubbles: true })); await wait(900); return was; };
 const look = () => [$('p-summary').classList.contains('stale'), $('p-forest').classList.contains('stale'), !$('res-old').hidden];
 
@@ -27,11 +27,17 @@ await step('an error in the data', async () => {
   await type('n.e', 'abc'); $('b-clear').click(); await wait(900); check('an empty table has nothing old', [$('res-old').hidden, $('p-summary').classList.contains('stale')], [true, false]);
 });
 await step('only the button runs the analysis', async () => {
-  await example('binary'); const res = () => $('p-summary').querySelector('.big').textContent, first = res(), was = await type('event.e', '1'); await wait(700);
-  check('a change alone leaves the result, marked as old', [res(), look()], [first, [true, true, true]]); check('and says what to press', $('res-status').textContent, 'Press Run analysis to update the results.');
-  await type('event.e', was); check('taken back: it is right again, without a run', look(), [false, false, false]); await type('event.e', '1');
-  $('b-run').click(); await until(() => res() !== first && !$('p-summary').classList.contains('stale')); check('the button brings the new result', look(), [false, false, false]);
-  $('c-hk').click(); await wait(200); check('a setting waits too', look(), [true, true, true]); $('c-hk').click(); check('there is no switch for running by itself', !!$('c-auto'), false);
+  const waits = () => [$('p-summary').textContent.includes('Results appear here'), $('res-status').textContent, $('forest-host').textContent], WAITS = [true, 'Press Run analysis to see the results.', 'Press Run analysis to draw this plot.'];
+  for (const scn of ['binary', 'dta', 'netbin']) { D.querySelector(`#scn-tabs [data-scn="${scn}"]`).click(); $('b-clear').click(); $('b-example').click(); await wait(400); check(`${scn}: the example waits too`, waits(), WAITS); }
+  D.querySelector('#scn-tabs [data-scn="mean"]').click(); D.querySelector('#scn-tabs [data-scn="binary"]').click(); await wait(400); check('and when it is opened again', waits(), WAITS);
+  await example('binary'); const res = () => $('p-summary').querySelector('.big').textContent, first = res(), fresh = () => !$('p-summary').classList.contains('stale'); type('event.e', '1');
+  check('after it, a change is on its way by itself, and nothing says to press', [look(), $('res-status').textContent], [[true, true, false], 'Updating the results…']);
+  await until(() => res() !== first && fresh()); const second = res(); check('the new result came without the button', look(), [false, false, false]);
+  const ci = () => $('p-summary').textContent, text = ci(); $('c-hk').click(); await until(() => ci() !== text && fresh()); check('a setting updates it too', look(), [false, false, false]); $('c-hk').click(); await until(() => res() === second && fresh());
+  const paste = l => { const e = D.querySelector('#grid input'), d = new W.DataTransfer(); d.setData('text/plain', l.map((n, i) => [n, 5 + i, 50, 9 + i, 50].join('\t')).join('\n')); e.dispatchEvent(new W.ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); };
+  const names = [...D.querySelectorAll('#grid input[data-c="studlab"]')].map(i => i.value); paste(names.map((n, i) => (i < 2 ? n : `Other ${i} 1999`))); await wait(1200);
+  check('2 of 7 studies the same is another analysis: it waits for the button', [res(), look(), $('res-status').textContent], [second, [true, true, true], 'Press Run analysis to update the results.']);
+  paste(names.map((n, i) => (i < 3 ? n : `Other ${i} 1999`))); await until(() => res() !== second && fresh()); check('3 of 7 is the same one', look(), [false, false, false]); check('there is no switch for running by itself', !!$('c-auto'), false);
   const own = $('grid').rows.length; D.querySelector('#scn-tabs [data-scn="mean"]').click(); await wait(100); D.querySelector('#scn-tabs [data-scn="binary"]').click(); await wait(900);
   check('your own table, opened again, waits for the button', [$('p-summary').textContent.includes('Results appear here'), $('res-status').textContent, $('forest-host').textContent, $('grid').rows.length], [true, 'Press Run analysis to see the results.', 'Press Run analysis to draw this plot.', own]);
   $('b-run').click(); await until(() => $('p-summary').querySelector('.big')); check('and then shows it', res() !== first, true); $('b-clear').click(); await wait(200); check('an empty table says so at once', $('res-status').textContent, 'Waiting for your studies.');

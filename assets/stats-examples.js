@@ -275,6 +275,7 @@ const SAY = { 0: { Yes: 'Smoker', No: 'Non-smoker' }, 2: { Yes: 'Low weight', No
 const SOURCE = {
   birth: '189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, Applied Logistic Regression, 1989).',
   weight: '72 young women treated for anorexia, weighed before and after (Hand and others, A Handbook of Small Data Sets, 1993).',
+  peas: '556 peas that Gregor Mendel counted in 1865. His theory expected them in the ratio 9 to 3 to 3 to 1.',
   approval: '1,600 Americans who were asked twice whether they approve of the president (Agresti, Categorical Data Analysis, 1990).',
 };
 export const source = (id, t) => t(SOURCE[id]);

@@ -2038,9 +2038,32 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .sta-out .data+.hint,.sta-out .scroll+.hint{margin-top:8px;max-width:74ch}
 .sta-out .rtext{margin:24px 0}
 .sta-files{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.sta-vars{display:grid;gap:2px 24px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));max-height:340px;overflow:auto;margin-bottom:12px}
-.sta-var{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
-.sta-var select{min-height:36px;padding-block:4px;font-size:13.5px}
+.sta-vars{display:flex;flex-wrap:wrap;gap:8px;max-height:340px;overflow:auto;margin:0 -3px 12px;padding:3px}
+.sta-var{display:flex;flex-wrap:wrap;align-items:center;max-width:100%;border:1px solid var(--rule);border-radius:20px;transition:background .15s,border-color .15s}
+.sta-var .chk{position:relative;gap:8px;min-height:36px;margin:0;padding:4px 13px 4px 9px;font-size:14.5px;cursor:pointer}[dir=rtl] .sta-var .chk{padding:4px 9px 4px 13px}
+.sta-var .chk input{position:absolute;opacity:0}
+.sta-var:hover{background:var(--sheet)}.sta-var:has(:checked){border-color:var(--acc);background:var(--acc-soft)}
+.sta-var:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:1px}
+.sta-var select{width:auto;min-height:32px;margin-inline-end:8px;padding-block:2px;border:0;background-color:transparent;font-size:13.5px}
+.sta-every{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px}.sta-every .linkish{min-height:28px;font-size:14px}
+.sta-shape{width:fit-content;margin-bottom:16px}.sta-shape button{white-space:normal}
+.sta-ys{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 16px}
+.sta-chip{display:inline-flex;align-items:center;gap:2px;min-height:34px;max-width:100%;padding-inline-start:13px;border:1px solid var(--acc);border-radius:99px;background:var(--acc-soft);font-size:14.5px;overflow:hidden}
+.sta-chip button{width:32px;height:32px;border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}.sta-chip button:hover{color:var(--acc)}
+.sta-ys select{width:auto;max-width:100%;min-height:34px;padding-block:2px;border-style:dashed;border-radius:99px;font-size:14.5px;color:var(--mute)}
+.sta-all{margin:0 0 14px;font-size:14.5px}
+.ws-card+.ws-card:last-child{min-height:calc(100dvh - 240px)}
+.sta-more{margin-top:6px}.sta-more>.chk{display:flex;width:fit-content}.sta-more>:last-child{margin-bottom:0}
+.cv-f .sh-k{vertical-align:1px}
+.sta-ratio{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:14px}.sta-ratio label{display:flex;align-items:center;gap:8px}.sta-ratio input{width:84px;min-height:38px}
+.sta-of{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 24px;font-size:14.5px;color:var(--mute)}.sta-of span{margin-inline-end:4px}
+.ws-pill[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft)}
+.ws-tests-top .ws-help{grid-column:1/-1;justify-self:start}.ws-help[aria-expanded=true]{border-color:var(--acc);background:var(--acc-soft)}
+.ws-advise{overflow:auto;padding:14px 18px 18px}
+.ws-fit{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.ws-fit button{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;gap:3px 10px;width:100%;padding:11px 14px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:var(--ink);font:400 15px/1.35 var(--sans);text-align:start;cursor:pointer}
+.ws-fit button:hover{border-color:var(--acc);background:var(--sheet)}.ws-fit b{font-weight:600}.ws-fit span{grid-column:1/-1;color:var(--mute);font-size:14.5px}
+.ws-fit em{padding:3px 8px;border-radius:99px;background:var(--acc-soft);font:500 12px/1.2 var(--sans)}
 .sta-test>.cv-note{margin-bottom:18px}
 .sta-name{margin:0}
 .sta-form .cv-row,.sta-out .cv-row{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
@@ -2049,6 +2072,19 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .sta-grid tbody th{position:static}
 .sta-grid td .btn{min-height:32px;padding:0 10px}
 .sta-grid td:not(.t,.x) input{width:104px}
+/* On a phone each group of a paper's numbers is a card with named boxes, so nothing hides at the side. */
+@media(max-width:680px){
+  .sta-form .table-wrap:has(.sta-grid){width:100%;max-height:none;border:0;overflow:visible}
+  .sta-grid,.sta-grid tbody{display:block}.sta-grid thead tr:not(:has(input)){display:none}
+  .sta-grid tr{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;padding:12px;margin-bottom:10px;border:1px solid var(--rule);border-radius:8px}
+  .sta-grid thead,.sta-grid thead tr{display:block}.sta-grid thead tr:has(input){display:grid}.sta-grid thead th,.sta-grid tbody th{grid-column:1/-1;padding:0;border:0!important;text-align:start;white-space:normal}
+  .sta-grid td{display:block;border:0!important}.sta-grid tbody td.t{grid-column:1/-1}.sta-grid tr:has(td.x) td.t{padding-inline-end:44px}.sta-grid td.x{position:absolute;inset:12px 12px auto auto;width:auto}[dir=rtl] .sta-grid td.x{inset:12px auto auto 12px}
+  .sta-grid td[data-l]::before{content:attr(data-l);display:block;margin-bottom:3px;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+  .sta-grid thead:has(input) th{display:none}.sta-grid thead .t{background:none}
+  .sta-grid td.t input,.sta-grid td:not(.t,.x) input{width:100%;min-width:0;min-height:44px;border:1px solid var(--rule);border-radius:var(--r);font-size:16px}
+  .sta-grid td .btn{min-height:44px;min-width:44px}
+  .sta-var .chk{min-height:44px}.sta-chip{min-height:44px}.sta-chip button{width:44px;height:44px}.sta-ys select,.sta-every .linkish{min-height:44px}
+}
 
 .nav-s{display:none}
 /* The menu on narrower screens: a line of its own under the name, which stays in sight while the name scrolls away.

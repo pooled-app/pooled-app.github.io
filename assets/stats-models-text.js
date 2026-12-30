@@ -1,8 +1,11 @@
 // What the Statistics page says about its models: the headline, the tables, the checks and the text for an article (stats-text.js calls it).
 // h: the helpers of words() in stats-text.js, so that numbers, p values and intervals look the same everywhere. No page code here.
 import { unitOf, PLAIN } from './stats-text.js';
+import { isAgree } from './stats-agree.js';
+import { agreeWords } from './stats-agree-text.js';
 
 export function modelWords(id, r, facts, opts, out, h) {
+  if (isAgree(id)) return agreeWords(id, r, facts, opts, out, h);
   const { t, iso, N, P, pct, ci, span, df, list, clear, places, main, side, text, inside, run, say, limits, C, S, names, fmtP, pHead, normal, series, event, strength } = h;
   const rowsOf = facts.terms?.flatMap((x, i) => (x.levels ? x.levels.slice(1).map((l, j) => ({ i, name: x.name, level: l, ref: x.levels[0], block: x.block, first: !j })) : [{ i, name: x.name, level: null, block: x.block, first: true }])) || [];
   const label = x => (x.level === null ? x.name : `${x.name}: ${x.level} (${t('vs {b}', { b: x.ref })})`), G = x => l => (PLAIN.test(l) || /^([IVX]+[a-d]?|.)$/i.test(l) ? `${bare(x.name)}: ${l}` : l), ok = v => v !== null && v !== undefined && Number.isFinite(v);

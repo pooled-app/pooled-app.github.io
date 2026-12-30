@@ -3,6 +3,9 @@
 // weight: 72 young women treated for anorexia, weight in lb before and after. Hand et al., A Handbook of Small Data Sets, Chapman & Hall 1993, data set 285.
 // lung: 228 people with advanced lung cancer (R package survival). Loprinzi et al., J Clin Oncol 1994;12:601-607.
 // jaw: distance from the pituitary to the maxillary fissure of 27 children, every two years (R package nlme). Potthoff & Roy, Biometrika 1964;51:313-326.
+// scans: 85 xeromammograms read by two radiologists (Boyd et al. 1982). Altman, Practical Statistics for Medical Research, Chapman & Hall 1991, page 403; Stata's manual for kap.
+// judges: 6 targets, 4 judges. Shrout & Fleiss, Psychol Bull 1979;86:420-428, table 2. flow: the first readings of 17 people. Bland & Altman, Lancet 1986;1:307-310.
+// plans: items C1 to C5 of bfi (R package psychTools), the first 100 rows without a gap in the 25 items. C4 and C5 ask the opposite.
 // approval (counts only): 1,600 Americans asked twice, a month apart, whether they approve of the president. Agresti, Categorical Data
 // Analysis, Wiley 1990, page 350; R's help for mcnemar.test.
 const ROWS = {
@@ -522,16 +525,233 @@ Girls,23,23,23.5,24
 Girls,20,21,22,21.5
 Girls,16.5,19,19,19.5
 Girls,24.5,25,28,28`,
+scans: `Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Normal
+Normal,Benign
+Normal,Benign
+Normal,Benign
+Normal,Benign
+Normal,Benign
+Normal,Benign
+Normal,Benign
+Normal,Benign
+Normal,Benign
+Normal,Benign
+Normal,Benign
+Normal,Benign
+Benign,Normal
+Benign,Normal
+Benign,Normal
+Benign,Normal
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Benign
+Benign,Suspected cancer
+Suspected cancer,Normal
+Suspected cancer,Normal
+Suspected cancer,Normal
+Suspected cancer,Benign
+Suspected cancer,Benign
+Suspected cancer,Benign
+Suspected cancer,Benign
+Suspected cancer,Benign
+Suspected cancer,Benign
+Suspected cancer,Benign
+Suspected cancer,Benign
+Suspected cancer,Benign
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Suspected cancer
+Suspected cancer,Cancer
+Suspected cancer,Cancer
+Cancer,Cancer`,
+judges: `9,2,5,8
+6,1,3,2
+8,4,6,8
+7,1,2,6
+10,5,6,9
+6,2,4,7`,
+flow: `494,512
+395,430
+516,520
+434,428
+476,500
+557,600
+413,364
+442,380
+650,658
+433,445
+417,432
+656,626
+267,260
+478,477
+178,259
+423,350
+427,451`,
+plans: `2,3,3,4,4
+5,4,4,3,4
+4,5,4,2,5
+4,4,3,5,5
+4,4,5,3,2
+6,6,6,1,3
+5,4,4,2,3
+3,2,4,2,4
+6,5,6,2,1
+4,3,5,3,2
+5,4,3,2,2
+4,4,4,2,1
+5,5,5,2,2
+5,5,5,3,5
+4,4,4,4,4
+5,5,5,4,3
+5,4,5,4,6
+1,1,1,5,6
+4,6,5,5,4
+5,4,4,2,3
+4,3,2,4,5
+3,5,6,3,6
+5,5,4,1,1
+5,2,5,1,1
+6,5,6,1,1
+4,5,4,3,4
+5,4,5,2,5
+5,5,3,5,4
+5,5,5,4,3
+5,5,5,2,4
+1,5,6,4,6
+4,6,4,2,4
+2,2,4,3,4
+5,6,3,1,5
+6,5,6,3,4
+6,6,6,1,1
+6,5,5,2,2
+4,4,4,3,4
+4,5,4,3,3
+5,3,3,4,5
+5,4,5,3,4
+5,2,1,2,1
+4,4,3,4,5
+3,2,3,4,6
+3,6,3,1,3
+5,5,4,1,2
+4,3,1,4,2
+6,6,6,6,2
+5,5,3,2,5
+5,6,2,5,2
+6,5,5,2,2
+5,5,4,4,5
+5,5,5,5,1
+5,4,5,2,4
+6,6,6,1,4
+6,4,4,2,2
+5,3,2,4,6
+5,5,4,3,4
+6,5,5,2,2
+4,6,6,1,4
+1,2,2,2,6
+4,2,2,4,5
+5,5,4,2,2
+6,5,6,1,4
+4,6,6,1,2
+5,4,6,2,4
+5,5,5,1,2
+5,5,5,1,1
+5,4,6,3,2
+5,4,5,1,2
+5,5,6,3,4
+2,4,2,5,1
+4,2,3,5,4
+6,5,4,4,3
+6,6,5,1,6
+3,3,4,4,5
+5,6,5,1,1
+4,5,5,2,3
+2,5,4,4,3
+4,4,5,2,2
+4,5,4,4,5
+4,4,5,2,4
+5,2,4,1,2
+5,4,5,3,4
+2,2,3,4,4
+6,6,5,1,1
+4,5,6,3,1
+5,6,4,1,4
+2,1,2,6,6
+6,4,4,1,1
+4,5,6,2,6
+4,2,5,3,5
+4,3,4,4,2
+6,6,4,1,5
+2,1,2,4,6
+6,4,5,2,1
+5,3,4,6,5
+3,6,3,3,4
+5,4,4,4,6
+3,5,2,3,4`,
 };
 const HEAD = {
   birth: ['Smoking in pregnancy', 'Birth weight (g)', 'Size at birth', 'Ethnic group', 'Mother’s age (years)', 'Mother’s weight (lb)', 'Blood pressure before'],
   lung: ['Follow-up (days)', 'Outcome', 'Age (years)', 'Sex', 'Performance status'],
   jaw: ['Child', 'Age 8', 'Age 10', 'Age 12', 'Age 14'],
+  scans: ['First radiologist', 'Second radiologist'], judges: ['Judge 1', 'Judge 2', 'Judge 3', 'Judge 4'], flow: ['Wright meter (L/min)', 'Mini Wright meter (L/min)'],
+  plans: ['Exacting in my work', 'Continue until all is perfect', 'Do things by a plan', 'Do things half-way', 'Waste my time'],
   weight: ['Treatment', 'Weight before (lb)', 'Weight after (lb)'],
 };
 // The Yes and No of these columns, in words that stand alone in a sentence. Low is under 2,500 g.
 const SAY = { 0: { Yes: 'Smoker', No: 'Non-smoker' }, 2: { Yes: 'Low weight', No: 'Normal weight' }, 6: { Yes: 'High blood pressure', No: 'Normal blood pressure' } };
+// The order of the answers, where they have one: the columns are ordinal.
+export const ORDER = { scans: ['Normal', 'Benign', 'Suspected cancer', 'Cancer'] };
 const SOURCE = {
+  scans: '85 breast X-rays, each read by two radiologists (Altman, Practical Statistics for Medical Research, 1991).',
+  judges: 'Six people, each scored by the same four judges (Shrout and Fleiss, Psychological Bulletin, 1979).',
+  flow: 'The breathing of 17 people, measured with two kinds of peak flow meter (Bland and Altman, Lancet, 1986).',
+  plans: 'Five questions about working carefully, answered from 1 (very inaccurate) to 6 (very accurate) by the first 100 people with every answer in a large online survey (bfi, R package psychTools; Revelle and others, 2010).',
+  size: 'How many people are needed to find a difference of half an SD between two groups?',
   birth: '189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, Applied Logistic Regression, 1989).',
   weight: '72 young women treated for anorexia, weighed before and after (Hand and others, A Handbook of Small Data Sets, 1993).',
   lung: '228 people with advanced lung cancer, followed until they died or the study ended (Loprinzi and others, Journal of Clinical Oncology, 1994).',

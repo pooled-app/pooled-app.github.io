@@ -2,12 +2,15 @@
 // stats-page.js puts it on the page and listens to it. h: its own small builders, so that both look the same.
 import { pair, wideNames } from './stats.js';
 import { BLOCKS } from './stats-models.js';
+import { isAgree } from './stats-agree.js';
+import { agreeForm } from './stats-agree-form.js';
 
 const WORDS = {
   lin: { y: 'Outcome (numbers)' }, logit: { y: 'Outcome (two answers)' }, cox: { time: 'Time until the event, or until the last visit', event: 'What happened by then' }, km: { time: 'Time until the event, or until the last visit', event: 'What happened by then', g: 'Compare the groups of' },
   roc: { x: 'Measurement or score', y: 'What is really true (two answers)' }, pcor: { x: 'First measurement', y: 'Second measurement' }, rm: { g: 'Compare the groups of' },
 };
 export function modelForm(id, h) {
+  if (isAgree(id)) return agreeForm(id, h);
   const { t, T, esc, sign, choose, boxed, tick, col, own, cols: c, p, o, fits, names, SIGN } = h, off = own ? '' : ' disabled', row = (...l) => `<div class="cv-row">${l.join('')}</div>`, W = WORDS[id], more = []; let form = '';
   // Chosen columns one under the other, each with its reference group and a × to take it out, and a list to add another.
   const taken = new Set([...['x', 'y', 'time', 'event'].map(k => p[k]), ...['zs', ...BLOCKS].flatMap(k => p[k] || [])]);

@@ -12,7 +12,7 @@ const args = process.argv.slice(2), pages = args.length ? args : quick;
 const minutes = Number(process.env.MINUTES || 10), atOnce = Number(process.env.AT_ONCE || 4), showFails = 10;
 
 const { base, close } = await serve();
-const cut = s => String(s).replace(/\s+/g, ' ').slice(0, 200);
+const cut = s => String(s).replace(/\s+/g, ' ').slice(0, +process.env.CUT || 200);
 let bad = 0;
 const before = args.length ? '' : filesNow();
 

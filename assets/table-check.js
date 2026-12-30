@@ -13,7 +13,7 @@ import { index } from './source-check.js';
 // ---- the article: its tables, and the section each number of the text stands in
 const spotOf = h => `${h.page}/${h.n.run}/${h.n.from}`;
 export function tablesOf(art) {
-  if (art.tables) return art.tables; let list = []; try { list = findTables(art.pages); } catch { /* the rest of the check does not need them */ }
+  if (art.tables) return art.tables; let list = []; try { list = art.given || findTables(art.pages); } catch { /* the rest of the check does not need them */ }
   art.tables = list.map(t => ({ ...t, cols: t.cols.map(c => ({ ...c, ...readColumn(c.head) })) })); art.seats = new Map(); const on = new Map();
   art.tables.forEach((t, ti) => t.rows.forEach((r, ri) => r.cells.forEach((c, ci) => { if (c) { const p = r.page ?? t.page; on.set(p, [...(on.get(p) || []), { t: ti, r: ri, c: ci, box: c.box }]); } })));
   for (const [p, cells] of on) for (const n of art.pages[p].numbers) { const x = n.x + n.w / 2, y = n.y + n.h / 2, at = cells.find(({ box: b }) => x > b.x - 1 && x < b.x + b.w + 1 && y > b.y - 2 && y < b.y + b.h + 2); if (at) art.seats.set(`${p}/${n.run}/${n.from}`, at); }
@@ -37,7 +37,7 @@ export function articleIndex(pages) { const art = { pages }; tablesOf(art); sect
 const edge = s => new RegExp(`(?<!\\p{L})(?:${s})(?!\\p{L})`, 'iu'), SD = edge('sd|s\\.d\\.|std\\.?(?:\\s?dev(?:iation)?\\.?)?|standard deviations?|ss|standart sapma|الانحراف المعياري|انحراف معياري'), MEAN = edge('means?|average|ortalama|المتوسط|متوسط'), SIZE = edge('n|total|sample size|toplam|العدد|المجموع|العدد الكلي');
 export const kindOf = name => { let k = [['sd', SD], ['mean', MEAN]].filter(([, x]) => x.test(name)); if (!k.length) k = SIZE.test(name) ? [['n', SIZE]] : []; const rest = k.reduce((s, [, x]) => s.replace(x, ' '), name).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); return { is: k.map(x => x[0]).join('+'), group: rest }; };
 const COUNTS = new Set('event events responders responder cases case no number percent percentage median iqr se sem ci lower upper min max q1 q3 p value values score scores for in of the and at with group arm patients participants olay vaka için'.split(' ')), ARM = /^(?:study |trial |treatment )?(?:arms?|groups?|conditions?|allocation|treatments?|interventions?|kol|grup|tedavi|المجموعة|الذراع|العلاج)$/;
-const words = s => norm(s).split(' ').filter(w => w && !COUNTS.has(w)), minus = (a, b) => a.filter(w => !b.includes(w)), versus = s => isVersus(s) || /^(?:c|ctrl|cont|plc|pbo)$/.test(s);
+const words = s => norm(s).replace(/(?<!\p{L})cases? (?=group|arm)/gu, 'casegroup ').split(' ').filter(w => w && !COUNTS.has(w)), minus = (a, b) => a.filter(w => !b.includes(w)), versus = s => isVersus(s) || /^(?:c|ctrl|cont|plc|pbo)$/.test(s);
 // "pain drug", "pain placebo" → drug and placebo are the groups. [] when the headings do not tell.
 function labelsOf(heads) {
   const l = [...new Set(heads.map(h => h.join(' ')))].map(s => s.split(' ').filter(Boolean)), pairs = new Map();
@@ -87,6 +87,11 @@ export function sharesOf(cells, art) {
     fits.forEach((f, i) => { const q = both && i < 2 ? both[i] : f.near[0]; if (both ? i < 2 : q.d && q.like >= .5) out.set(f.x.cell, { is: both ? 'converted' : 'possible', forms: [{ page: q.h.page, n: q.h.n, text: `${q.h.n.v}%` }], share: { e: f.e, n: f.n, p: Number(f.p.toFixed(q.d)) } }); });
   }
   return out;
+}
+// The same number on the pages of the file: where the most of its row stands beside it. row: the numbers of that row. → a hit, or null
+export function onPages(art, v, row) {
+  let best = null, most = 0; const all = art.at.get(v) || [], near = h => { let k = 0; for (const x of row) if (x !== v && (art.at.get(x) || []).some(q => q.page === h.page && Math.abs(q.n.y - h.n.y) < 1.5 * h.n.h)) k++; return k; };
+  for (const h of all) { const k = near(h) + (art.seats?.has(spotOf(h)) ? .5 : 0); if (k > most) { best = h; most = k; } } return most >= 1 || all.length === 1 ? best || all[0] : null;
 }
 const SPREAD = /^\D*?([-−–]?\d[\d.,·]*)\s*(±|\+\/?-|\()\s*(\d[\d.,·]*)\s*\)?\D*$/;
 // → for the numbers it can place: Map(cell → [{ is, hit, table, row, col, prints, own }]), one for each number, null where nothing is certain. is:

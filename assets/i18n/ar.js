@@ -1211,6 +1211,7 @@ export default {
  "± is how far off a reading by hand can be.": "الرمز ± هو مقدار ما قد تخطئ به القراءة اليدوية.",
  "Mean: sheet {s}, graph {g}": "المتوسط: الورقة {s}، الرسم {g}",
  "SD: sheet {s}, graph {g}": "الانحراف المعياري: الورقة {s}، الرسم {g}",
+ "Two sheets of the same published trials. Two numbers in the second one are changed on purpose.": "ورقتان للدراسات المنشورة نفسها. غُيّر رقمان في الورقة الثانية عمدًا.",
  "Show me how": "أرني كيف",
  "(R is still working; the result appears here in a moment.)": "(لا يزال R يعمل؛ ستظهر النتيجة هنا بعد لحظات.)",
  "(R could not start, so this part stays empty. Check your connection and reload.)": "(تعذّر تشغيل R، لذلك يبقى هذا الجزء فارغًا. تحقّق من اتصالك وأعد تحميل الصفحة.)",

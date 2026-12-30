@@ -558,6 +558,13 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
       near(`${name}: τ²`, q.het.tau2, r.het.tau2, Math.max(1e-6, r.het.tau2 * 1e-3));
     }
   });
+  await step('raw rates: the interval of τ² is meta’s, for every way to estimate it', async () => {
+    for (const [scn, sm] of [['rate', 'IR'], ['rate', 'IRS'], ['inc', 'IRD']]) for (const tau of ['REML', 'DL', 'SJ']) {
+      const thousands = ex(scn).map(r => r.map((v, i) => (S.colsOf(scn, {})[i].key.startsWith('time') ? v / 1000 : v)));   // ordinary numbers, on which meta's own search is exact
+      const d = await fit(scn, ex(scn), { sm, method: 'Inverse', method_tau: tau, per: 1000 }); await fit(scn, thousands, { sm, method: 'Inverse', method_tau: tau, per: 1 }); const own = await R('c(m$lower.tau2, m$upper.tau2)');
+      near(`${sm}, ${tau}: from`, d.het.tau2_lower, own[0], own[1] * 1e-4); near(`${sm}, ${tau}: to`, d.het.tau2_upper, own[1], own[1] * 1e-4);
+    }
+  });
   await step('raw rates: the unit of time changes nothing', async () => {
     for (const [scn, sm] of [['rate', 'IR'], ['rate', 'IRS'], ['inc', 'IRD']]) for (const tau of ['REML', 'PM', 'ML']) {
       const years = r => r.map((v, i) => (S.colsOf(scn, {})[i].key.startsWith('time') ? v / 365.25 : v)), over = per => ({ sm, method: 'Inverse', method_tau: tau, hk: true, per });

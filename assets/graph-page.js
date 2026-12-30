@@ -94,9 +94,11 @@ export function initGraph({ host, t, note = () => '', toast, openTable, save, st
     const figure = r && G.valid(r.f); if (!figure) { problem = r ? 'This figure is damaged and cannot be opened.' : 'This figure is not in this browser.'; await flush(); f = null; return start(); }
     try { await use(r.image, figure, key); } catch { problem = 'This figure is damaged and cannot be opened.'; f = null; return start(); }
   }
+  const examples = () => `<button class="btn" type="button" data-act="example">${T('Example')}</button><button class="btn" type="button" data-act="example" data-eg="km">${T('Example: survival curves')}</button>`;
   async function example(b) {
+    if (!(await flush())) return toast(t('This browser could not save the figure. Use “Save to a file” to keep it.'));   // the open figure comes first
     const curves = b?.dataset.eg === 'km', figure = curves ? { ...G.empty(), name: 'Moertel 1990', kind: 'km', xon: true, unit: 'months', ...structuredClone(CURVES) } : { ...G.empty(), name: 'Proudfoot 2003', kind: 'xy', err: 'se', y: EXAMPLE.map(m => ({ ...m })), groups: [{ name: 'Beat the Blues', n: '27' }, { name: 'Usual care', n: '25' }], unit: 'months', now: { g: 0, time: write('0', 'months') } };
-    try { const r = await fetch(new URL(curves ? 'km-example.png' : 'graph-example.png', import.meta.url)); if (!r.ok) throw new Error('missing'); await use(await r.blob(), figure, fresh()); } catch { problem = 'The example could not load. Check your connection and try again.'; drawStart(); }
+    try { const r = await fetch(new URL(curves ? 'km-example.png' : 'graph-example.png', import.meta.url)); if (!r.ok) throw new Error('missing'); await use(await r.blob(), figure, fresh()); } catch { problem = 'The example could not load. Check your connection and try again.'; if (f || alone) { toast(t(problem)); problem = ''; } else drawStart(); }
   }
 
   // ---- the first screen
@@ -104,7 +106,7 @@ export function initGraph({ host, t, note = () => '', toast, openTable, save, st
   const file = (label, primary) => `<label class="btn file${primary ? ' primary' : ' sm'}">${T(label)}<input type="file" data-file accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.json,application/json"></label>`;
   // "New figure", beside "All figures": opens another one without leaving this page. What is open stays under "All figures".
   const newButton = () => `<button class="btn sm" type="button" data-act="new" aria-expanded="false" aria-controls="gr-new-fig">${T('New figure')}</button>`;
-  const newBox = () => `<div class="gr-drop gr-new" id="gr-new-fig" hidden><div class="tools">${file('Choose a picture', 1)}<button class="btn quiet" type="button" data-act="new">${T('Cancel')}</button></div><p>${T('Or take a screenshot of the figure and paste it here with Ctrl+V. The picture stays in this browser.')}${f ? ` ${T('The figure you have open is kept under “All figures”.')}` : ''}</p></div>`;
+  const newBox = () => `<div class="gr-drop gr-new" id="gr-new-fig" hidden><div class="tools">${file('Choose a picture', 1)}${examples()}<button class="btn quiet" type="button" data-act="new">${T('Cancel')}</button></div><p>${T('Or take a screenshot of the figure and paste it here with Ctrl+V. The picture stays in this browser.')}${f ? ` ${T('The figure you have open is kept under “All figures”.')}` : ''}</p></div>`;
   function drawAlone() {
     host.innerHTML = `<section class="card gr"><div class="tools gr-back"><button class="btn sm" type="button" data-act="back">${T('All figures')}</button>${newButton()}</div>${newBox()}<div class="own"></div></section>`;
     yours = initOwn({ el: $('.own'), key: '', t, save, copy, toast, store: own });
@@ -112,7 +114,7 @@ export function initGraph({ host, t, note = () => '', toast, openTable, save, st
   function drawStart() {
     if (alone) return drawAlone();
     host.innerHTML = `<section class="card gr gr-start"><h2>${T('Open a figure')}</h2><p class="hint">${T('Open a picture of the graph, mark two numbers on its axis, then click the points. Survival curves can be followed by their colour.')}</p>
-      <div class="gr-drop"><div class="tools">${file('Choose a picture', 1)}<button class="btn" type="button" data-act="example">${T('Example')}</button><button class="btn" type="button" data-act="example" data-eg="km">${T('Example: survival curves')}</button></div><p>${T('Or take a screenshot of the figure and paste it here with Ctrl+V. The picture stays in this browser.')}</p></div>
+      <div class="gr-drop"><div class="tools">${file('Choose a picture', 1)}${examples()}</div><p>${T('Or take a screenshot of the figure and paste it here with Ctrl+V. The picture stays in this browser.')}</p></div>
       <p class="gr-alone">${T('Do you have the values and not a picture?')} <button class="btn sm" type="button" data-act="alone">${T('Draw a Kaplan-Meier curve')}</button></p>
       <p class="cv-err gr-no" role="alert">${problem ? T(problem) : ''}</p>
       ${list.length ? `<h3>${T('Your figures')}</h3><ul class="gr-list">${list.map(r => `<li data-id="${esc(r.id)}"><b><bdi>${esc(r.name || t('No name'))}</bdi></b>${asking === r.id ? `<span>${T('Remove this figure and its points?')}</span><span class="tools"><button class="btn sm danger" type="button" data-act="remove-yes">${T('Remove')}</button><button class="btn sm quiet" type="button" data-act="remove-no">${T('Cancel')}</button></span>`

@@ -15,6 +15,15 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const LABEL = { mean: 'Mean', sd: 'SD', n: 'n', event: 'Events', lower: 'Lower 95% CI', upper: 'Upper 95% CI', min: 'Lowest possible score', max: 'Highest possible score', raw: 'As printed' }, STEP = 200, ROWS = 100, SEE = 200, HERE = 'My Pooled table', XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const NO_ROOM = 'This browser has no room to keep the comparison. Finish it before you close the page.', ASKS = { arm: 'Arm', outcome: 'Outcome', study: 'Study', row: 'Time point', column: 'Column' }, fresh = () => ({ sides: [null, null], links: {}, choices: {}, work: {}, same: {} }), base = s => s.replace(/\.\w+$/, '');
 
+// How often the two agree, in percent. 100 only when nothing differs.
+const share = c => (c.same < c.both ? Math.min(99.9, Math.round(1000 * c.same / c.both) / 10) : 100);
+// Two people's sheets of published trials, for the Example button and the tour. Two numbers in the second are changed on purpose.
+export async function exampleSides(t) {
+  const [{ EXAMPLE }, { parseTable }] = await Promise.all([import('./extract-page.js'), import('./table.js')]), [a, b] = [0, 1].map(() => parseTable(EXAMPLE[0])), row = name => b.find(r => r[0] === name);
+  a[0][1] = b[0][1] = 'Time'; row('Lahdensuo 1996')[4] = '65'; row('Neri 1996')[6] = '1.4';
+  return [['First person', a], ['Second person', b]].map(([who, rows]) => ({ title: t(who), book: [{ name: '', rows, merges: [], blanks: 0 }], on: [''] }));
+}
+
 // save(name, data, type): download a file. at: the address of the extraction table. lang(): the language of the page. table(): { read(), replace(p) }, the extraction table. projects(): { list(), table(id) } when signed in, else null. analyses(): { list(), sheet(id) }, the same for saved analyses.
 // account: { signIn(i), when(date) }, or none where there are no accounts. signIn opens the sign-in window; after it, app.js starts this page again for the
 // account and calls choose(i) for the side being filled. Without i, it is for opening the agreed table.
@@ -154,7 +163,7 @@ export function initCompare({ host, t, toast, go, save, store, table, projects, 
     return `<fieldset class="cp-unit${settled(u, c) ? ' ok' : ''}" data-unit="${esc(u.id)}"><legend><b>${B(nameOf(u))}</b> ${about.map(B).join(' · ')}</legend><div class="cp-picks">${side('a', 0)}${side('b', 1)}${row || u.key === 'raw' ? '' : pick('own', T('Another value'))}${pick('none', T('Leave it out'))}</div><div class="cv-row"><div class="f cp-own"${c.pick === 'own' ? '' : ' hidden'}><label for="cp-v${i}">${T('Agreed value')}</label><input id="cp-v${i}" type="text" data-own autocomplete="off"${['info', 'cell'].includes(u.type) ? '' : ' dir="ltr"'} value="${esc(c.v)}"><span class="cv-err" role="status">${bad ? T(...bad) : ''}</span></div>${
       ['num', 'cell', 'row'].includes(u.type) ? `<div class="f"><label for="cp-w${i}">${T('Reason (optional)')}</label><input id="cp-w${i}" type="text" data-why maxlength="500" autocomplete="off" value="${esc(c.why)}"></div>` : ''}</div>${row ? `<p class="hint">${B(u.a || u.b)}</p>` : ''}${more}</fieldset>`;
   };
-  const countsHTML = () => { const c = r.counts, d = r.others.filter(u => u.is !== 'same').length; return `<dl class="ex-dl cp-counts"><div><dt>${T('The same')}</dt><dd>${T('{k} of {n} numbers that both tables have', { k: c.same, n: c.both })}${c.both ? ` (<bdi>${Math.floor(1000 * c.same / c.both) / 10}%</bdi>)` : ''}</dd></div><div><dt>${T('Different')}</dt><dd>${c.differ}</dd></div>${[['a', 0], ['b', 1]].map(([k, i]) => `<div><dt>${t('Only in {name}', { name: '\u0000' }).split('\u0000').map(esc).join(B(title(i)))}</dt><dd>${c[k]}</dd></div>`).join('')}${d ? `<div><dt>${T('Different study details and scales')}</dt><dd>${d}</dd></div>` : ''}</dl>`; };
+  const countsHTML = () => { const c = r.counts, d = r.others.filter(u => u.is !== 'same').length; return `<dl class="ex-dl cp-counts"><div><dt>${T('The same')}</dt><dd>${T('{k} of {n} numbers that both tables have', { k: c.same, n: c.both })}${c.both ? ` (<bdi>${pct(c)}</bdi>)` : ''}</dd></div><div><dt>${T('Different')}</dt><dd>${c.differ}</dd></div>${[['a', 0], ['b', 1]].map(([k, i]) => `<div><dt>${t('Only in {name}', { name: '\u0000' }).split('\u0000').map(esc).join(B(title(i)))}</dt><dd>${c[k]}</dd></div>`).join('')}${d ? `<div><dt>${T('Different study details and scales')}</dt><dd>${d}</dd></div>` : ''}</dl>`; };
   const doneText = () => { const l = jobs.filter(asks), n = jobs.reduce((n, j) => n + total(j), 0); if (l.length) return `${t('Match the names first.')}${jobs.length > 1 ? ` ${l.map(jobName).join(', ')}` : ''}`; return n ? t('{k} of {n} settled', { k: n - left(), n }) : t('Nothing differs.'); };
   function diffHTML() {
     const l = units(), only = k => l.filter(u => u.is === k && !settled(u, W().choices[u.id])).length;
@@ -162,7 +171,7 @@ export function initCompare({ host, t, toast, go, save, store, table, projects, 
   }
 
   // ---- two sheets: the whole table with the differences in it, or only those
-  const pct = c => `${Math.floor(1000 * c.same / c.both) / 10}%`, unitAt = () => new Map(r.units.filter(u => u.is !== 'same').map(u => [`${u.line}/${u.col ?? 'row'}`, u])), done = u => settled(u, W().choices[u.id]);
+  const pct = c => `${share(c)}%`, unitAt = () => new Map(r.units.filter(u => u.is !== 'same').map(u => [`${u.line}/${u.col ?? 'row'}`, u])), done = u => settled(u, W().choices[u.id]);
   const took = u => { const c = W().choices[u.id] || {}; return c.pick === 'a' ? u.a : c.pick === 'b' ? u.b : c.pick === 'own' ? c.v : ''; };
   function cellHTML(u) {
     const ok = done(u), row = u.type === 'row', side = (k, n) => `<span><i aria-hidden="true">${n}</i><span class="cp-t">${u[k] ? B(u[k]) : `<em>${T('empty')}</em>`}</span></span>`, on = u.id === sel;
@@ -188,7 +197,7 @@ export function initCompare({ host, t, toast, go, save, store, table, projects, 
   const agreeTab = () => {
     const only = (j, k) => j.r.only[k].map(colName).join(', '), sum = { r: { counts: {} } }, many = jobs.length > 1; for (const { r } of jobs) for (const [k, n] of Object.entries(r.counts)) sum.r.counts[k] = (sum.r.counts[k] || 0) + n;
     const of = f => (many ? [...jobs, sum] : jobs).map(j => f(j.r.counts)), blank = many ? [''] : [];
-    return [t('Agreement'), [[t('Agreement'), ...(many ? [...jobs.map(jobName), t('All sheets')] : [''])], ['A', title(0)], ['B', title(1)], [t('Values that both files have'), ...of(c => c.both)], [t('The same'), ...of(c => c.same)], [t('Different'), ...of(c => c.differ)], [t('Agreement (%)'), ...of(c => (c.both ? Math.floor(1000 * c.same / c.both) / 10 : ''))], [t('Filled in only in A'), ...of(c => c.a)], [t('Filled in only in B'), ...of(c => c.b)], [t('Rows only in A'), ...of(c => c.rowsA)], [t('Rows only in B'), ...of(c => c.rowsB)], [t('Columns only in A'), ...jobs.map(j => only(j, 'a')), ...blank], [t('Columns only in B'), ...jobs.map(j => only(j, 'b')), ...blank]]];
+    return [t('Agreement'), [[t('Agreement'), ...(many ? [...jobs.map(jobName), t('All sheets')] : [''])], ['A', title(0)], ['B', title(1)], [t('Values that both files have'), ...of(c => c.both)], [t('The same'), ...of(c => c.same)], [t('Different'), ...of(c => c.differ)], [t('Agreement (%)'), ...of(c => (c.both ? share(c) : ''))], [t('Filled in only in A'), ...of(c => c.a)], [t('Filled in only in B'), ...of(c => c.b)], [t('Rows only in A'), ...of(c => c.rowsA)], [t('Rows only in B'), ...of(c => c.rowsB)], [t('Columns only in A'), ...jobs.map(j => only(j, 'a')), ...blank], [t('Columns only in B'), ...jobs.map(j => only(j, 'b')), ...blank]]];
   };
   const diffTab = () => { const many = jobs.length > 1; return [t('Differences'), [[...(many ? [t('Sheet')] : []), t('Study'), t('Row'), t('Column'), `A: ${title(0)}`, `B: ${title(1)}`, t('Agreed value'), t('Reason')], ...jobs.flatMap(j => differences(j.r, j.w.choices, { row: t('Whole row'), left: t('Left out') }).map(l => [...(many ? [jobName(j)] : []), ...l.map(typed)]))]]; };
   const typed = v => (typeof v === 'string' && v.length < 16 && String(Number(v)) === v ? Number(v) : v);
@@ -208,7 +217,7 @@ export function initCompare({ host, t, toast, go, save, store, table, projects, 
     const two = sheets(), set = st.sides.every(s => s && some(s)), pair = set && !two ? [0, 1].map(tableOf) : null, wrap = $('.cp-wrap'), was = wrap && [wrap.scrollLeft, wrap.scrollTop], lists = [0, 1].map(i => $(`[data-side="${i}"] .cp-tables`)?.scrollTop);
     jobs = two && set ? pairBooks(...st.sides.map(chosen), st.same).map(p => { const key = keyOf(...p), w = st.work[key] ??= { links: {}, choices: {} }; return { key, pair: p, w, r: sheetJob(p, w.links) }; }) : pair?.every(Boolean) ? [{ key: null, w: st, r: compare(...pair, st.links, { t }) }] : [];
     if (!jobs.some(j => j.key === cur)) goJob(jobs[0]?.key ?? null); r = jobs.find(j => j.key === cur)?.r || null; if (r && sel && !units().some(u => u.id === sel)) sel = null;
-    host.innerHTML = `<div class="cp"><p class="cp-save cv-err" role="status">${room ? '' : T(NO_ROOM)}</p><div class="cp-sides">${sideHTML(0)}${sideHTML(1)}</div>${st.sides.every(Boolean) ? '' : `<p class="hint">${T('From Google Sheets: choose File, Download, Microsoft Excel, then open that file here. Your files are not sent anywhere.')}</p>`}${matchHTML()}${pair && !r ? `<p class="cv-note warn">${T('Pooled finds no results it knows in this sheet, so it cannot be compared with a Pooled table. Open a file on both sides, or check how the sheet is read.')}</p>` : ''}${r ? jobsHTML() + namesHTML() + (two ? sheetsHTML() : diffHTML()) : ''}${st.sides.some(s => s && some(s)) ? articles.html() : ''}${r ? endHTML() : ''}${st.sides.some(Boolean) ? `<button class="btn sm quiet" type="button" data-act="restart">${T('Start again')}</button>` : ''}</div>`;
+    host.innerHTML = `<div class="cp"><p class="cp-save cv-err" role="status">${room ? '' : T(NO_ROOM)}</p><div class="cp-sides">${sideHTML(0)}${sideHTML(1)}</div>${st.sides.some(Boolean) || pick.some(Boolean) ? '' : `<div class="tools cp-eg"><button class="btn" type="button" data-act="example">${T('Example')}</button><p class="hint">${T('Two sheets of the same published trials. Two numbers in the second one are changed on purpose.')}</p></div>`}${st.sides.every(Boolean) ? '' : `<p class="hint">${T('From Google Sheets: choose File, Download, Microsoft Excel, then open that file here. Your files are not sent anywhere.')}</p>`}${matchHTML()}${pair && !r ? `<p class="cv-note warn">${T('Pooled finds no results it knows in this sheet, so it cannot be compared with a Pooled table. Open a file on both sides, or check how the sheet is read.')}</p>` : ''}${r ? jobsHTML() + namesHTML() + (two ? sheetsHTML() : diffHTML()) : ''}${st.sides.some(s => s && some(s)) ? articles.html() : ''}${r ? endHTML() : ''}${st.sides.some(Boolean) ? `<button class="btn sm quiet" type="button" data-act="restart">${T('Start again')}</button>` : ''}</div>`;
     host.querySelectorAll('[data-all]').forEach(e => { const l = [...e.closest('details,fieldset').querySelectorAll('[data-part]')]; e.indeterminate = !e.checked && l.some(x => x.checked); });
     if (was && $('.cp-wrap')) [$('.cp-wrap').scrollLeft, $('.cp-wrap').scrollTop] = was;
     lists.forEach((y, i) => { const l = y && $(`[data-side="${i}"] .cp-tables`); if (l) l.scrollTop = y; });
@@ -241,7 +250,11 @@ export function initCompare({ host, t, toast, go, save, store, table, projects, 
     (await table()).replace(x.p); draw(null); go(home); toast(`${t('The agreed table is open. Undo brings back the one before.')}${x.skipped.length ? ` ${t('Not used: {l}', { l: x.skipped.slice(0, 6).join(', ') })}` : ''}`);
   };
 
+  // Never over what is open here. It is kept like your own files only once something in it is changed.
+  async function example() { let two; try { two = await exampleSides(t); } catch { errors[0] = t('The example could not load. Check your connection and try again.'); return draw(); } if (st.sides.some(Boolean)) return; st.sides = two; errors = ['', '']; pick = [null, null]; reset(); draw(host.contains(document.activeElement) ? '[data-side="0"] [data-act="other"]' : null); }
+
   const ACT = {
+    example,
     here: choose, 'pick-again': choose, 'sign-in': i => account.signIn(i), 'pick-no'(i) { pick[i] = null; draw(`[data-side="${i}"] [data-act="here"]`); },
     'use-it'(i) { const g = pick[i].got; try { if (g.book) useBook(i, g.title, g.book); else use(i, g.title, g.table, g.on); } catch (e) { pick[i] = null; fail(i, e, '[data-act="here"]'); } },
     other(i) { st.sides[i] = null; how[i] = false; fold[1 - i] = null; reset(); keep(); draw(`[data-side="${i}"] input[type="file"]`); },
@@ -251,7 +264,7 @@ export function initCompare({ host, t, toast, go, save, store, table, projects, 
     'open-no'() { asking = false; draw('[data-act="open"]'); }, 'open-yes': finish, async 'keep-here'() { save(`pooled-table-${today()}.json`, tableFile((await table()).read()), 'application/json'); },
     'view-all'() { view = 'all'; draw(); }, 'view-diff'() { view = 'diff'; shown = STEP; draw(); }, rows() { const n = rows; rows += ROWS; draw(null); host.querySelectorAll('.cp-wrap tbody tr')[n]?.querySelector('button')?.focus(); },
     next() { const l = units(), i = l.findIndex(u => u.id === sel), u = [...l.slice(i + 1), ...l.slice(0, i)].find(x => !done(x)); if (u) return show1(u); const j = jobs.findIndex(x => x.key === cur), next = [...jobs.slice(j + 1), ...jobs.slice(0, j)].find(x => left(x)); if (next) { goJob(next.key); draw(); show1(units().find(x => !done(x))); } else { sel = null; draw('[data-act="save"]:not([disabled])'); } }, shut() { const id = sel; sel = null; draw(`[data-cell="${CSS.escape(id)}"]`); },
-    restart() { const was = st, back = articles.clear(); st = fresh(); seen = [null, null]; fold = [null, null]; pick = [null, null]; see = [null, null]; errors = ['', '']; view = 'all'; reset(); keep(); draw('[data-side="0"] input[type="file"]'); toast(t('Comparison cleared'), { label: t('Undo'), fn: () => { st = was; back(); keep(); draw(); } }); },
+    restart() { const was = st, back = articles.clear(); st = fresh(); seen = [null, null]; fold = [null, null]; pick = [null, null]; see = [null, null]; errors = ['', '']; view = 'all'; reset(); keep(); draw('[data-side="0"] input[type="file"]'); toast(t('Comparison cleared'), { label: t('Undo'), here: true, fn: () => { st = was; back(); keep(); draw(); } }); },
   };
   // One difference of the table, opened under it. The cell is brought into view inside the table, not the whole page.
   function show1(u) { sel = u.id; while (u.line >= rows) rows += ROWS; draw(`.cp-settle input`); const w = $('.cp-wrap'), c = $(`[data-cell="${CSS.escape(u.id)}"]`); if (!w || !c) return; const a = w.getBoundingClientRect(), b = c.getBoundingClientRect(), side = $('.cp-wrap .cp-first').offsetWidth, rtl = getComputedStyle(w).direction === 'rtl'; if (b.top < a.top + 60 || b.bottom > a.bottom) w.scrollTop += b.top - a.top - a.height / 2; if (b.left < a.left + (rtl ? 0 : side) || b.right > a.right - (rtl ? side : 0)) w.scrollLeft += b.left - a.left - a.width / 2;
@@ -282,5 +295,5 @@ export function initCompare({ host, t, toast, go, save, store, table, projects, 
   host.addEventListener('drop', e => { const d = over(e, false), f = e.dataTransfer?.files[0]; if (!d) return; e.preventDefault(); if (f && d.matches('[data-articles]')) articles.add(e.dataTransfer.files); else if (f) openFile(Number(d.closest('[data-side]').dataset.side), f); });
 
   async function show() { draw(); }
-  return { show, redraw: () => draw(), choose(i) { if (!st.sides[i]) choose(i); } };
+  return { show, redraw: () => draw(), example, choose(i) { if (!st.sides[i]) choose(i); } };
 }

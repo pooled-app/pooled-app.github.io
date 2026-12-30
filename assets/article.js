@@ -5,6 +5,7 @@
 //
 // Each function returns the text. h: { t, fmt, pText, lang, show: a pooled value as the page writes it, measure: "risk ratio", single: one group only,
 //   P: the pooled result, nullEffect: 1 or 0, I2, sm, e, c, out: the user's names, finding: "The risk of death was 20% lower with A than with B" or '' }
+import { zeroOf } from './scenarios.js';
 const ci = (P, h) => h.t('{est} (95% CI {lo} to {hi})', { est: h.show(P.est), lo: h.show(P.lower), hi: h.show(P.upper) });
 const join = list => list.filter(Boolean).join(' ');
 // Names are kept in their own direction inside Arabic, as t() does with what it fills in.
@@ -15,14 +16,16 @@ const side = (P, nullEffect) => (P.lower > nullEffect ? 1 : P.upper < nullEffect
 
 // ---- the main result. f: pooled_extract() in pooled.R
 // Events per 1,000 people that the pooled ratio adds to (or takes from) the risk without it (Cochrane Handbook 15.4.4).
-export const extraPer1000 = (x, risk, sm) => 1000 * (Math.min(1, sm === 'OR' ? x * risk / (1 - risk + x * risk) : x * risk) - risk);
+export const extraPer1000 = (x, risk, sm) => 1000 * (sm === 'RD' ? Math.min(1, Math.max(0, risk + x)) - risk : Math.min(1, sm === 'OR' ? x * risk / (1 - risk + x * risk) : x * risk) - risk);
 export function resultText(f, h) {
   const { t, fmt, pText, P, single } = h, ratio = h.nullEffect === 1, het = f.het, clear = side(P, h.nullEffect);
   const v = { finding: h.finding, out: h.out, measure: h.measure, est: h.show(P.est), lo: h.show(P.lower), hi: h.show(P.upper), k: f.k, p: P.p != null && Number.isFinite(P.p) ? pText(P.p) : '' };
   const change = x => { const d = Math.round(100 * (x - 1)); return d ? t(d < 0 ? 'a {x}% reduction' : 'a {x}% increase', { x: Math.abs(d) }) : t('no change'); };
-  const events = x => { const d = extraPer1000(x, f.risk_c, h.sm); return t(d < 0 ? '{n} fewer' : '{n} more', { n: fmt(Math.abs(d), Math.abs(d) < 10 ? 1 : 0) }); };
+  const risk = h.acr ? h.acr / 100 : f.risk_c;   // the risk typed under the result, or the studies' own
+  const events = x => { const d = extraPer1000(x, risk, h.sm); return t(d < 0 ? '{n} fewer' : '{n} more', { n: fmt(Math.abs(d), Math.abs(d) < 10 ? 1 : 0) }); };
   const i2 = (het.I2 ?? 0) * 100, spread = t(het.I2_lower != null ? 'I² = {i2}%, 95% CI {lo}% to {hi}%; τ² = {tau2}; Q = {q}, df = {df}, {p}' : 'I² = {i2}%; τ² = {tau2}; Q = {q}, df = {df}, {p}',
     { i2: fmt(i2, 1), lo: fmt((het.I2_lower ?? 0) * 100, 0), hi: fmt((het.I2_upper ?? 0) * 100, 0), tau2: fmt(het.tau2, 4), q: fmt(het.Q, 2), df: het.df_Q, p: pText(het.p_Q) });
+  const zero = f.scn === 'binary' && f.m ? zeroOf(f.m) : null;
   const pi = f.random && f.prediction && Number.isFinite(f.predict?.lower) && f.predict, piSide = pi && side(pi, h.nullEffect);
   return join([
     h.finding ? t('{finding} ({measure} {est}, 95% CI {lo} to {hi}; {p}; {k} studies).', v)
@@ -32,13 +35,16 @@ export function resultText(f, h) {
     ['COR', 'ZCOR'].includes(h.sm) ? t(clear ? 'The two measures shared about {r2}% of their variance.' : 'This does not show a clear correlation, because the 95% CI includes 0.', { r2: fmt(100 * P.est ** 2, 0) })
       : !single && (ratio ? t(clear ? 'The 95% CI is compatible with effects from {a} to {b}.' : 'This does not show a clear difference: the 95% CI is compatible with effects from {a} to {b}.', { a: change(P.lower), b: change(P.upper) })
         : !clear && t('This does not show a clear difference, because the 95% CI includes the null value.')),
-    f.risk_c > 0 && f.risk_c < 1 && ['RR', 'OR'].includes(h.sm) && t('At the median event rate with {c} ({r} per 1,000), this corresponds to {x} events per 1,000 people (95% CI {lo} to {hi}).', { c: h.c, r: fmt(1000 * f.risk_c, 1000 * f.risk_c < 10 ? 1 : 0), x: events(P.est), lo: events(P.lower), hi: events(P.upper) }),
+    risk > 0 && risk < 1 && ['RR', 'OR'].includes(h.sm) && t(h.acr ? 'At an assumed event rate of {r} per 1,000 with {c}, this corresponds to {x} events per 1,000 people (95% CI {lo} to {hi}).' : 'At the median event rate with {c} ({r} per 1,000), this corresponds to {x} events per 1,000 people (95% CI {lo} to {hi}).', { c: h.c, r: fmt(1000 * risk, 1000 * risk < 10 ? 1 : 0), x: events(P.est), lo: events(P.lower), hi: events(P.upper) }),
     f.k > 1 && t(i2 >= 75 ? 'Results varied widely between the studies ({het}).' : i2 >= 30 ? 'Results varied between the studies ({het}).' : het.I2_upper == null || het.I2_upper >= 0.5 ? 'Little variation was seen between the studies, but this is uncertain ({het}).' : 'The studies gave similar results ({het}).', { het: spread }),
     pi && t(single ? 'In a new study, the true value would be expected to lie between {lo} and {hi} (95% prediction interval).' : piSide ? 'In a new study, the true effect would be expected to lie between {lo} and {hi} (95% prediction interval), on the same side of no effect.'
       : 'In a new study, the true effect could lie anywhere between {lo} and {hi} (95% prediction interval), so it may be absent or reversed in some settings.', { lo: h.show(pi.lower), hi: h.show(pi.upper) }),
     f.random && f.k > 1 && f.k < 5 && t('With only {k} studies, the variation between them is estimated poorly.', { k: f.k }),
     f.subgroup && t('The test for subgroup differences gave Q = {q} (df = {df}, {p}).', { q: fmt(f.subgroup.Q_b, 2), df: f.subgroup.df_b, p: pText(f.subgroup.p_b) }),
-    t(!f.random ? 'The analysis used a common-effect model.' : f.scn === 'proportion' && f.method === 'GLMM' ? 'The analysis used a random-effects model.'
+    h.sm === 'SMD' && f.m?.smd && t('Standardised mean differences were calculated as {name}.', { name: { Hedges: 'Hedges’ g', Cohen: 'Cohen’s d', Glass: 'Glass’s Δ' }[f.m.smd] }),
+    zero === 'TACC' && t('Studies without events in one group were given the treatment-arm continuity correction.'), zero === 'exact' && f.common && t('The Mantel-Haenszel result used no continuity correction.'), zero && f.m.allstudies && t('Studies without events in either group were included.'),
+    f.scn === 'binary' && f.method === 'GLMM' ? t(f.random ? 'The analysis used a random-effects logistic regression model.' : 'The analysis used a common-effect logistic regression model.')
+    : t(!f.random ? 'The analysis used a common-effect model.' : f.method === 'GLMM' ? 'The analysis used a random-effects model.'
       : f.method_random_ci === 'HK' ? 'The analysis used a random-effects model ({m} estimator of τ², Hartung-Knapp confidence interval).' : 'The analysis used a random-effects model ({m} estimator of τ²).', { m: f.method_tau }),
   ]);
 }

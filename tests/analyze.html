@@ -30,6 +30,8 @@ const ASPIRIN = [['MRC-1', 49, 615, 67, 624], ['CDP', 44, 758, 64, 771], ['MRC-2
 const ALIKE = [['A 2020', 10, 100, 20, 100], ['B 2020', 20, 200, 41, 200], ['C 2020', 15, 150, 30, 150]];   // τ² is zero
 const NONE = [['A 2020', 0, 50, 0, 50], ['B 2020', 0, 40, 0, 41], ['C 2020', 0, 60, 0, 62]];
 const MEANS = Array.from({ length: 10 }, (_, i) => [`T${i + 1} 2020`, 10 + (i * 3) % 7, 4, 20 + 7 * i, 12 + (i * 5) % 4, 4.5, 21 + 7 * i]);
+// Twelve of the trials of rosiglitazone (Nissen & Wolski 2007; metadat::dat.nissen2007): heart attacks and people, treated then control. Six have an empty cell.
+const RARE = [['49653/011', 2, 357, 0, 176], ['49653/020', 2, 391, 1, 207], ['49653/024', 1, 774, 1, 185], ['49653/093', 0, 213, 1, 109], ['49653/094', 1, 232, 0, 116], ['100684', 0, 43, 1, 47], ['49653/143', 1, 121, 0, 124], ['49653/211', 5, 110, 2, 114], ['49653/284', 1, 382, 0, 384], ['AVA100193', 1, 394, 0, 124], ['DREAM', 15, 2635, 9, 2634], ['ADOPT', 27, 1456, 41, 2895]];
 const table = (scn, rows) => rows.map(r => Object.fromEntries(S.colsOf(scn, {}).map((c, i) => [c.key, r[i]])));
 const setup = (scn, over = {}) => ({ ...S.defaultsFor(scn), scn, plot: { ...S.PLOT_DEFAULTS }, ...over });
 
@@ -72,6 +74,21 @@ await step('more analyses: settings in the code', () => {
   check('an analysis saved before these settings existed keeps its theme', [dark.cum_col_diamond, dark.tf_col, dark.bub_col, dark.tsa_col_z], [dark.col_diamond, dark.funnel_col, dark.col_diamond, dark.col_ink]);
   const own = S.withAuto({ ...S.PLOT_DEFAULTS, funnel_col: '#224466' }, { funnel_col: '#224466' }); check('and its point colour', [own.tf_col, own.cum_col], ['#224466', '#000000']);
   const kept = S.plotDiff({ ...S.PLOT_DEFAULTS, funnel_col: '#224466' }); check('a new one keeps points of two colours apart', S.withAuto({ ...S.PLOT_DEFAULTS, ...kept }, kept).tf_col, S.PLOT_DEFAULTS.tf_col);
+});
+await step('rare events, kinds of SMD, estimate with SE: the code', () => {
+  const code = (scn, over) => S.modelCode(scn, setup(scn, over));
+  check('no correction', /MH\.exact = TRUE/.test(code('binary', { zero: 'exact' })), true);
+  check('TACC and studies without events', /MH\.exact = FALSE[^]*incr = "TACC"[^]*allstudies = TRUE/.test(code('binary', { zero: 'TACC', allstudies: true })), true);
+  check('not where they do nothing', [{ sm: 'RD' }, { sm: 'OR', method: 'Peto' }, { sm: 'OR', method: 'GLMM' }].some(x => /incr|allstudies|MH\.exact = TRUE/.test(code('binary', { zero: 'TACC', allstudies: true, ...x }))), false);
+  check('inverse variance cannot go without a correction', /exact|incr/.test(code('binary', { zero: 'exact', method: 'Inverse' })), false);
+  check('the SMD chosen', ['Hedges', 'Cohen', 'Glass'].map(smd => code('continuous', { sm: 'SMD', smd }).match(/method\.smd = "(\w+)"/)?.[1]), ['Hedges', 'Cohen', 'Glass']);
+  check('an estimate with its SE', /TE = te, seTE = se/.test(code('generic', { input: 'se' })), true);
+  check('the columns follow', S.colsOf('generic', { input: 'se', sm: 'HR' }).map(c => c.key), ['studlab', 'te', 'se']);
+  // the quick result, by hand
+  const one = (scn, rows, over) => { const m = setup(scn, over), f = previewFit(scn, rows.map(r => Object.fromEntries(S.colsOf(scn, m).map((c, i) => [c.key, r[i]]))), m); return f.pooled_random.est; };
+  near('ratio of means', one('continuous', [['A', 12, 2, 50, 10, 2, 50], ['B', 24, 2, 50, 20, 2, 50]], { sm: 'ROM' }), 1.2, 1e-9);
+  near('Glass’s Δ', one('continuous', [['A', 12, 9, 50, 10, 4, 50], ['B', 12, 9, 50, 10, 4, 50]], { sm: 'SMD', smd: 'Glass' }), 0.5, 1e-9);
+  near('hazard ratio from ln and SE', one('generic', [['A', Math.log(0.8), 0.1], ['B', Math.log(0.8), 0.2]], { sm: 'HR', input: 'se' }), 0.8, 1e-9);
 });
 await step('preview', () => {
   const pf = (rows, over) => previewFit('binary', table('binary', rows), setup('binary', { hk: true, ...over }));
@@ -239,6 +256,37 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     check('aspirin, odds ratio, common effect', shown(a.pooled_common), ['0.897', '0.841', '0.957']);
     check('aspirin, odds ratio, random effects (DL)', shown(a.pooled_random), ['0.876', '0.774', '0.992']);
   });
+  // metafor is another program for the same methods; its numbers for these trials: rma.glmm(model = "UM.FS"), rma.mh(add = 0)
+  await step('rare events, against metafor', async () => {
+    const v = k => `c(${table('binary', RARE).map(r => r[k])})`, args = `ai = ${v('event.e')}, n1i = ${v('n.e')}, ci = ${v('event.c')}, n2i = ${v('n.c')}`;
+    const other = (code, m = 'exp') => R(`{ x <- suppressWarnings(metafor::${code.replace('ARGS', args)}); ${m}(c(x$b, x$ci.lb, x$ci.ub)) }`);
+    const same = (name, P, w, tol) => ['est', 'lower', 'upper'].forEach((k, i) => near(`${name}: ${k}`, P[k], w[i], tol));
+    const g = await fit('binary', RARE, { sm: 'OR', method: 'GLMM', common: true }); same('logistic model', g.pooled_random, await other('rma.glmm(measure = "OR", ARGS, model = "UM.FS")'), 1e-4); near('about 1.43', g.pooled_random.est, 1.434, 1e-3);
+    same('Mantel-Haenszel without a correction, OR', (await fit('binary', RARE, { sm: 'OR', zero: 'exact', common: true })).pooled_common, await other('rma.mh(measure = "OR", ARGS, add = 0, correct = FALSE)'), 1e-6);
+    const none = [...RARE, ['Z', 0, 80, 0, 81]], both = await fit('binary', none, { sm: 'RR', zero: 'exact', allstudies: true, common: true }), left = await fit('binary', none, { sm: 'RR', zero: 'exact', common: true });
+    check('a study without events: included, or left out', [both.k, left.k], [13, 12]);
+    // TACC by hand (Sweeting 2004): the numbers added are in proportion to the groups, and sum to 1
+    const T = table('binary', RARE).map(r => { const z = [r['event.e'], r['event.c']].includes(0) ? 1 : 0, N = r['n.e'] + r['n.c'], a = z * r['n.e'] / N, c = z * r['n.c'] / N; return Math.log((r['event.e'] + a) * (r['n.c'] - r['event.c'] + c) / (r['event.c'] + c) / (r['n.e'] - r['event.e'] + a)); });
+    const got = await fit('binary', RARE, { sm: 'OR', method: 'Inverse', zero: 'TACC' }); const te = await R('m$TE'); T.forEach((x, i) => near(`TACC, ${RARE[i][0]}`, te[i], x, 1e-9)); check('TACC pools all 12', got.k, 12);
+    // every other analysis of a logistic model
+    const st = setup('binary', { sm: 'OR', method: 'GLMM' }); await fit('binary', RARE, { sm: 'OR', method: 'GLMM' });
+    const L = await R(`{ ${S.looCode(st)}; f <- tempfile(); grDevices::pdf(f); forest(m.inf); grDevices::dev.off(); pooled_loo(m.inf, m)$est }`);
+    near('leave-one-out: without ADOPT', L[11], (await R(`{ x <- update(m, subset = 1:11); exp(x$TE.random) }`)), 1e-6);
+    const C = await R(`{ ${S.cumCode(st)}; f <- tempfile(); grDevices::pdf(f); forest(m.cum); grDevices::dev.off(); pooled_cum(m.cum, m) }`); near('cumulative: the last row is the result', C.est.at(-1), g.pooled_random.est, 1e-6); check('no row with an endless interval', C.upper.some(x => x > 1e6), false);
+  });
+  await step('kinds of difference between means, against metafor', async () => {
+    const v = k => `c(${table('continuous', MEANS).map(r => r[k])})`, args = `m1i = ${v('mean.e')}, sd1i = ${v('sd.e')}, n1i = ${v('n.e')}, m2i = ${v('mean.c')}, sd2i = ${v('sd.c')}, n2i = ${v('n.c')}`;
+    for (const [name, over, code, tol] of [['ratio of means', { sm: 'ROM' }, `metafor::escalc(measure = "ROM", ${args}, correct = FALSE)`, 1e-8], ['Cohen’s d', { sm: 'SMD', smd: 'Cohen' }, `metafor::escalc(measure = "SMD", ${args}, correct = FALSE)`, 1e-8], ['Hedges’ g', { sm: 'SMD' }, `metafor::escalc(measure = "SMD", ${args})`, 1e-6]]) {
+      await fit('continuous', MEANS, over); const d = await R(`max(abs(m$TE - as.numeric(${code}$yi)))`); near(`${name}: every study`, d, 0, tol);
+    }
+    await fit('continuous', MEANS, { sm: 'SMD', smd: 'Glass' }); const G = await R('m$TE'); table('continuous', MEANS).forEach((r, i) => near(`Glass’s Δ, study ${i + 1}`, G[i], (r['mean.e'] - r['mean.c']) / r['sd.c'], 1e-9));
+    const q = await fit('continuous', MEANS, { sm: 'ROM' }); check('the pooled ratio is a ratio', [q.log_scale, q.pooled_random.est > 0], [true, true]);
+  });
+  await step('an estimate with its SE gives what its interval gives', async () => {
+    const rows = S.SCENARIOS.generic.example.rows, ci = await fit('generic', rows), m = setup('generic', { input: 'se' });
+    const se = rows.map(r => ({ studlab: r[0], te: Math.log(r[1]), se: (Math.log(r[3]) - Math.log(r[2])) / 3.919928 })), r = await N.fitModel(S.dataFrameCode('generic', se, m), S.modelCode('generic', m));
+    for (const k of ['est', 'lower', 'upper']) near(k, r.value.pooled_random[k], ci.pooled_random[k], 1e-4);
+  });
   // the Example of each data type, against the result printed in the paper it is taken from
   await step('the examples match their papers', async () => {
     const ex = (scn, over) => fit(scn, S.SCENARIOS[scn].example.rows, over), two = P => [P.est, P.lower, P.upper].map(x => x.toFixed(2));
@@ -307,6 +355,24 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     check('Hartung-Knapp ticked but not used: it says so', /Hartung-Knapp was not used/.test($('p-summary').textContent), true);
     check('and the results paragraph does not claim it', /Hartung-Knapp/.test(D.querySelector('.rtext').textContent), false);
     await show(BCG); check('used: no such note', /was not used/.test($('p-summary').textContent), false); tick('c-hk', false);
+  });
+  await step('rare events and 1,000 people on the screen', async () => {
+    const pick = (id, v) => { const s = $(id); s.value = v; s.dispatchEvent(new W.Event('change', { bubbles: true })); };
+    await tab('summary'); await choose('binary', 'RR'); await show(BCG); const T = () => [...D.querySelectorAll('#p-summary .people tbody tr')].map(r => [...r.cells].map(c => c.textContent.replace(/[\u2066-\u2069]/g, '')));
+    // the median control risk is 0.0207 (330 of the 13 trials' groups in order); RR 0.489 [0.344; 0.696]
+    const risk = BCG.map(r => r[3] / r[4]).sort((a, b) => a - b)[6]; check('one row, at the studies’ median risk', T().length, 1); near('that risk', parseFloat(T()[0][0]), 1000 * risk, 1);
+    pick('l-acr', '10'); await until(() => T()[0][0] === '100'); check('a risk of 10%: 51 fewer of 100', [T()[0][2], T()[0][3]], ['51 fewer [66 fewer; 30 fewer]', '20 for one fewer (95% CI 16 to 33)']); check('no new run is needed', /Press Run/.test($('res-status').textContent), false);
+    check('and the text uses it', /At an assumed event rate of 100 per 1,000/.test(D.querySelector('#p-summary .rtext').textContent), true);
+    pick('l-acr', '5, 20'); check('two risks, two rows', T().length, 2); pick('l-acr', '150'); check('not a percentage', /between 0 and 100/.test($('p-summary').textContent), true); pick('l-acr', '');
+    await choose('binary', 'OR'); check('the choice for empty cells is there', $('w-zero').hidden, false); pick('s-method', 'GLMM'); check('not for a logistic model', $('w-zero').hidden, true); await show(RARE); await until(() => T()[0]);
+    check('the result through no effect', /through no effect/.test(T()[0][3]), true); check('text', /random-effects logistic regression model/.test($('p-summary').textContent), true);
+    await tab('loo'); await until(() => D.querySelector('#loo-host svg, #p-loo svg'), 90000); await tab('more'); D.querySelector('[data-pick="lab"]').click(); await until(() => D.querySelector('#more-lab svg'), 60000); check('L’Abbé plot of a logistic model', !!D.querySelector('#more-lab svg'), true);
+    pick('s-sm', 'RR'); await wait(700); check('GLMM with a risk ratio: refused', /logistic model works only with the odds ratio/.test(D.querySelector('#notes, #msgs, .msgs')?.textContent || D.body.textContent), true); pick('s-method', 'MH');
+    // an estimate with its SE: the table is worked out from the intervals
+    await tab('summary'); await choose('generic', 'HR'); await show([['A', 0.8, 0.6, 1.0667], ['B', 0.7, 0.5, 0.98]]); pick('s-input', 'se'); check('ln and SE worked out', grid()[0].slice(0, 3), ['A', '-0.2231', '0.1468']); await wait(700); await settled(); check('the result stays', /0\.76/.test($('p-summary').textContent), true);
+    pick('s-input', 'ci'); check('and back to the interval', grid()[0][1], '0.8');
+    await choose('continuous', 'ROM'); await show(MEANS); check('ratio of means in words', /% (higher|lower)<?\/?b?>? on average/.test($('p-summary').textContent), true);
+    await choose('binary', 'RR');
   });
   await step('one-group data on the screen', async () => {
     const PROP = [['A 2020', 2, 20], ['B 2020', 30, 300], ['C 2020', 1, 45], ['D 2020', 30, 90]], MEAN = [['A 2020', 5.1, 1, 30], ['B 2020', 6.2, 1.1, 40], ['C 2020', 5.6, 0.9, 35]], bad = /no effect|significant|(either|same) side/;

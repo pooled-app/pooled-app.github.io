@@ -133,8 +133,9 @@ pooled_json <- function(expr) {
     warning = function(w) { notes <<- c(notes, conditionMessage(w)); invokeRestart("muffleWarning") },
     message = function(mm) { notes <<- c(notes, trimws(conditionMessage(mm))); invokeRestart("muffleMessage") }
   )
-  res <- if (inherits(value, "pooled_error")) list(ok = FALSE, error = value$msg, notes = unique(notes))
-         else list(ok = TRUE, value = value, notes = unique(notes))
+  # I(): a single note stays a list, or the page cannot read it
+  res <- if (inherits(value, "pooled_error")) list(ok = FALSE, error = value$msg, notes = I(unique(notes)))
+         else list(ok = TRUE, value = value, notes = I(unique(notes)))
   as.character(jsonlite::toJSON(res, auto_unbox = TRUE, digits = NA, na = "null", null = "null"))
 }
 

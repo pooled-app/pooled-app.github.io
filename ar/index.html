@@ -306,9 +306,14 @@ translateHome();
         <p class="hint"><a class="more" href="#learn/models">What do these settings mean?</a> <button class="linkish" type="button" data-tour="model">Show me how</button></p>
         <div class="fields">
           <label class="f wide" id="w-sm"><span>Effect measure</span><select id="s-sm"></select></label>
+          <label class="f wide" id="w-input" hidden><span>What the papers give</span><select id="s-input"></select></label>
+          <label class="f wide" id="w-smd" hidden><span>Type of standardised difference</span><select id="s-smd"></select></label>
+          <p class="hint wide" id="h-smd" hidden>Do not mix final values and changes from baseline here: their SDs differ, so the standardised differences do not match. A mean difference can combine them.</p>
           <label class="f rate-only" id="w-per"><span>Show rates per</span><select id="s-per"></select></label>
           <label class="f rate-only" id="w-unit"><span>Unit of the time you entered</span><input id="l-unit" type="text" autocomplete="off" placeholder="person-years"></label>
           <label class="f wide" id="w-method"><span>Pooling method</span><select id="s-method"></select></label>
+          <label class="f wide" id="w-zero" hidden><span>Studies with no events in one group</span><select id="s-zero"></select></label>
+          <label class="chk wide" id="w-all" hidden><input type="checkbox" id="c-all"> Include studies with no events in either group</label>
           <label class="f wide net-only" id="w-ref"><span>Reference treatment</span><select id="s-ref"></select></label>
           <label class="f wide net-only" id="w-small"><span>For ranking, smaller values of the outcome are</span><select id="s-small"><option value="desirable">Better (for example pain, deaths)</option><option value="undesirable">Worse (for example quitting smoking, recovery)</option></select></label>
           <label class="f dta-only" hidden><span>Confidence level</span><select id="s-level"></select></label>
@@ -658,9 +663,9 @@ translateHome();
       <article id="measures">
         <h2>Choosing an effect measure</h2>
         <p><b>Binary outcomes.</b> Risk ratios are easiest to explain to clinicians. Odds ratios have better mathematical properties and suit case-control studies. Risk differences give absolute effects but are often heterogeneous across studies with different baseline risks.</p>
-        <p><b>Continuous outcomes.</b> Use the mean difference when all studies measure the outcome on the same scale, such as QRS duration in milliseconds. Use the standardised mean difference (Hedges’ g) when studies use different scales for the same concept, such as different pain scores.</p>
+        <p><b>Continuous outcomes.</b> Use the mean difference when all studies measure the outcome on the same scale, such as QRS duration in milliseconds. Use the standardised mean difference (Hedges’ g) when studies use different scales for the same concept, such as different pain scores. Glass’s Δ divides by the SD of the control group only, for treatments that also change the spread. The ratio of means suits values that are always above 0 and skewed, such as costs or length of stay.</p>
         <p><b>Single proportions.</b> meta’s default, a logit transformation pooled with a random intercept logistic model (GLMM), handles proportions near 0% or 100% well. The Freeman-Tukey transformation was popular but can give seriously misleading back-transformed results (Schwarzer and colleagues, 2019), so use it only if you have a reason.</p>
-        <p><b>Ratios from papers.</b> When studies report a hazard ratio with a 95% CI, Pooled pools the log ratio and works out each standard error from the confidence interval, as meta’s <code>metagen()</code> does. Enter the ratio itself, not its logarithm.</p>
+        <p><b>Ratios from papers.</b> When studies report a hazard ratio with a 95% CI, Pooled pools the log ratio and works out each standard error from the confidence interval, as meta’s <code>metagen()</code> does. Enter the ratio itself, not its logarithm. If the papers give a standard error instead, choose that under Model and enter the logarithm of the ratio with its standard error.</p>
         <p><b>Single means.</b> When each study measures one group, Pooled pools the means as reported. For values that are always above 0 and skewed, such as length of stay, choose the log mean.</p>
         <p><b>Correlations and rates.</b> These have notes of their own, right after this one.</p>
         <p class="do">What to do: choose the measure in your protocol, before you see the results. If you pool odds ratios or risk ratios, give the absolute effect as well, because it shows what the result means for patients. Convert works it out from a control risk.</p>
@@ -683,7 +688,8 @@ translateHome();
       <article id="zero">
         <h2>Zero cells</h2>
         <p>A study with no events in one arm has an undefined odds or risk ratio. By default meta adds 0.5 to every cell of such a study (a continuity correction) so it can still contribute. Studies with no events in either arm carry no information about a ratio and are left out of the pooled odds or risk ratio; they still count toward a risk difference.</p>
-        <p class="do">What to do: if several studies have zero cells, mention the correction in your methods. When events are rare (below about 1%), repeat the analysis with the Peto odds ratio, as long as the groups are similar in size and the effect is not very large. Avoid the risk difference for rare events: its intervals are too wide and it can miss real effects.</p>
+        <p>Under Model you can choose another way. The treatment-arm correction adds numbers in proportion to the size of each group, for trials whose groups differ in size. Mantel-Haenszel also works without any correction. The logistic model (GLMM) uses the counts as they are and gives an odds ratio. You can also include studies with no events in either group, but they only pull a ratio towards no effect.</p>
+        <p class="do">What to do: if several studies have zero cells, mention the correction in your methods. When events are rare (below about 1%), repeat the analysis with the Peto odds ratio, as long as the groups are similar in size and the effect is not very large. If they are not, use Mantel-Haenszel without a correction. Avoid the risk difference for rare events: its intervals are too wide and it can miss real effects.</p>
       </article>
 
       <article id="funnel">

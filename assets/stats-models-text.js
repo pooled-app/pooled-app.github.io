@@ -5,7 +5,7 @@ import { unitOf, PLAIN } from './stats-text.js';
 export function modelWords(id, r, facts, opts, out, h) {
   const { t, iso, N, P, pct, ci, span, df, list, clear, places, main, side, text, inside, run, say, limits, C, S, names, fmtP, pHead, normal, series, event, strength } = h;
   const rowsOf = facts.terms?.flatMap((x, i) => (x.levels ? x.levels.slice(1).map((l, j) => ({ i, name: x.name, level: l, ref: x.levels[0], block: x.block, first: !j })) : [{ i, name: x.name, level: null, block: x.block, first: true }])) || [];
-  const label = x => (x.level === null ? x.name : `${x.name}: ${x.level} (${t('vs {b}', { b: x.ref })})`), G = x => l => (PLAIN.test(l) ? `${bare(x.name)}: ${l}` : l), ok = v => v !== null && v !== undefined && Number.isFinite(v);
+  const label = x => (x.level === null ? x.name : `${x.name}: ${x.level} (${t('vs {b}', { b: x.ref })})`), G = x => l => (PLAIN.test(l) || /^([IVX]+[a-d]?|.)$/i.test(l) ? `${bare(x.name)}: ${l}` : l), ok = v => v !== null && v !== undefined && Number.isFinite(v);
   const blocks = [...new Set((facts.terms || []).map(x => x.block))], several = rowsOf.length > 1, both = blocks.length > 1, table = (title, head, rows, foot = '') => out.tables.push({ title: t(title), head, rows, foot, wide: head.length > 5 });
   const Pc = p => fmtP(p), F = (f, a, b) => iso(`F(${df(a)}, ${df(b)}) = ${N(f)}`), X2 = (v, k) => iso(`χ²(${df(k)}) = ${N(v)}`), inUnit = x => { const [, u] = unitOf(x.name); return u ? `1 ${u}` : '1'; }, bare = x => unitOf(x)[0];
   const joined = l => (l.length < 2 ? l.join('') : t('{list} and {last}', { list: l.slice(0, -1).join(C), last: l.at(-1) }));
@@ -29,8 +29,8 @@ export function modelWords(id, r, facts, opts, out, h) {
   function findings(rows, est, words) {
     const all = rowsOf.map((x, i) => ({ ...x, v: rows[i] })).filter(x => ok(x.v?.p)), sure = all.filter(x => clear(x.v.p)), rest = all.filter(x => !clear(x.v.p)), MOST = 8;
     const l = sure.slice(0, MOST).map(x => { const o = facts.terms[x.i]; return x.level === null ? t(x.v.b > 0 ? words.up : words.down, { ...words.v, x: bare(x.name), u: inUnit(x), est: est(x) }) : t(x.v.b > 0 ? words.high : words.low, { ...words.v, a: G(o)(x.level), b: G(o)(x.ref), est: est(x) }); });
-    const none = rest.slice(0, MOST).map(x => `${x.level === null ? bare(x.name) : t('{a} against {b}', { a: G(facts.terms[x.i])(x.level), b: G(facts.terms[x.i])(x.ref) })} (${est(x)})`);
-    return [several && !l.length && t('With all predictors in one model, none was clearly associated with the outcome.'), ...l, none.length > 0 && t(several ? 'No clear association was seen for {list}.' : 'No clear association was seen between {list} and the outcome.', { list: series(none) }), all.length > MOST && t('The table gives every estimate.')];
+    const none = rest.slice(0, MOST).map(x => `${x.level === null ? bare(x.name) : `${bare(x.name)}: ${t('{a} against {b}', { a: x.level, b: x.ref })}`} (${est(x)})`);
+    return [...l, none.length > 0 && t(several ? 'No clear association was seen for {list}.' : 'No clear association was seen between {list} and the outcome.', { list: series(none) }), all.length > MOST && t('The table gives every estimate.')];
   }
   const adj = (plain, adjusted) => t(several ? adjusted : plain);
 

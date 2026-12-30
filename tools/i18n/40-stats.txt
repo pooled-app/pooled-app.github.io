@@ -4240,10 +4240,6 @@ en: No clear association was seen between {list} and the outcome.
 tr: Şununla sonuç arasında belirgin bir ilişki görülmedi: {list}.
 ar: لم يظهر ارتباط واضح بين {list} والنتيجة.
 
-en: With all predictors in one model, none was clearly associated with the outcome.
-tr: Tüm yordayıcılar tek modeldeyken hiçbiri sonuçla belirgin biçimde ilişkili değildi.
-ar: مع كل العوامل المتنبئة في نموذج واحد، لم يرتبط أي منها بالنتيجة ارتباطًا واضحًا.
-
 en: The table gives every estimate.
 tr: Tüm tahminler tablodadır.
 ar: يعرض الجدول كل التقديرات.

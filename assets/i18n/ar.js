@@ -3450,7 +3450,6 @@ export default {
  "adjusted hazard ratio": "نسبة المخاطر المعدّلة",
  "No clear association was seen for {list}.": "لم يظهر ارتباط واضح في حالة {list}.",
  "No clear association was seen between {list} and the outcome.": "لم يظهر ارتباط واضح بين {list} والنتيجة.",
- "With all predictors in one model, none was clearly associated with the outcome.": "مع كل العوامل المتنبئة في نموذج واحد، لم يرتبط أي منها بالنتيجة ارتباطًا واضحًا.",
  "The table gives every estimate.": "يعرض الجدول كل التقديرات.",
  "The model explained {v} of the variation in {y} among {n} people ({est}).": "فسّر النموذج {v} من التباين في {y} لدى {n} من الأشخاص ({est}).",
  "The model used {k} events among {n} people, and its area under the ROC curve was {c}, measured on the same people it was made from.": "استند النموذج إلى {k} من الأحداث بين {n} من الأشخاص، وبلغت المساحة تحت منحنى ROC الخاص به {c}، مقيسة لدى الأشخاص أنفسهم الذين بُني عليهم.",

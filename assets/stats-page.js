@@ -478,7 +478,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   });
   host.addEventListener('input', e => {
     const x = e.target, d = x.dataset, c = of(x);
-    if (x.id === 'ws-find') return find(x.value); if (x.type === 'range') { x.closest('label').querySelector('output').textContent = `${x.value}%`; return; } if (d.n) { touch(c); set(paper(c), d.n, x.value); refresh(300); } else if (d.opt && x.type === 'text') { c.opts[d.opt] = x.value; refresh(300); } else if (d.expect !== undefined) { c.opts.expect = { ...c.opts.expect, [d.expect]: x.value }; refresh(300); } else if (d.look && x.type === 'text') { c.look[d.look] = x.value; refresh(150); }
+    if (x.id === 'ws-find') return find(x.value); if (x.type === 'range') { x.closest('label').querySelector('output').textContent = t('{n}%', { n: x.value }); return; } if (d.n) { touch(c); set(paper(c), d.n, x.value); refresh(300); } else if (d.opt && x.type === 'text') { c.opts[d.opt] = x.value; refresh(300); } else if (d.expect !== undefined) { c.opts.expect = { ...c.opts.expect, [d.expect]: x.value }; refresh(300); } else if (d.look && x.type === 'text') { c.look[d.look] = x.value; refresh(150); }
   });
   host.addEventListener('toggle', e => { if (e.target.matches('.sta-more')) cur().more = e.target.open; }, true);
   // A block of numbers copied from a paper or from Excel goes into the boxes, from the one that has the cursor.

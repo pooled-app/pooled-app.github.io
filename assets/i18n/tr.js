@@ -3430,7 +3430,6 @@ export default {
  "adjusted hazard ratio": "düzeltilmiş hazard oranı",
  "No clear association was seen for {list}.": "Şunlar için belirgin bir ilişki görülmedi: {list}.",
  "No clear association was seen between {list} and the outcome.": "Şununla sonuç arasında belirgin bir ilişki görülmedi: {list}.",
- "With all predictors in one model, none was clearly associated with the outcome.": "Tüm yordayıcılar tek modeldeyken hiçbiri sonuçla belirgin biçimde ilişkili değildi.",
  "The table gives every estimate.": "Tüm tahminler tablodadır.",
  "The model explained {v} of the variation in {y} among {n} people ({est}).": "Model, {n} kişide {y} değişkenliğinin {v} kadarını açıkladı ({est}).",
  "The model used {k} events among {n} people, and its area under the ROC curve was {c}, measured on the same people it was made from.": "Model, {n} kişideki {k} olaya dayandı; kurulduğu kişilerde ölçülen ROC eğrisi altında kalan alan {c} idi.",

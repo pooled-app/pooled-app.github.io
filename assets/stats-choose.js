@@ -1,5 +1,6 @@
 // The Statistics page: what each test is for, in one sentence, and which tests fit the columns someone picked. No page code here.
 import { canGroup, wideNames, pair } from './stats.js';
+import { happened } from './stats-models.js';
 
 export const LEAD = {
   t2: 'Compares the mean of two separate groups, such as a treated group and a control group.',
@@ -16,6 +17,13 @@ export const LEAD = {
   t1: 'Compares the mean of one group with a value you already know, such as a normal value.',
   binom: 'Compares one percentage with a value you already know, such as a published rate of complications.',
   gof: 'Compares how many people gave each answer with what you expected, such as equal shares or a ratio of 2 to 1.',
+  rm: 'Compares three or more measurements of the same people, such as at several visits, also between groups.',
+  pcor: 'Shows whether two measurements rise and fall together once others, such as age, are taken into account.',
+  roc: 'Shows how well a measurement or a score tells people with a condition from people without it, and finds a cut-off.',
+  lin: 'Shows how several predictors together relate to an outcome that is a number, each adjusted for the others.',
+  logit: 'Shows how several predictors together relate to a yes or no outcome, as adjusted odds ratios.',
+  cox: 'Shows how several predictors together relate to the time until an event, as adjusted hazard ratios.',
+  km: 'Shows how long people stay free of an event, such as death or relapse, and compares groups.',
   desc: 'Sums up each column, and shows whether its values are normally distributed.',
   table1: 'The table that opens most papers: who was in the study, for each group.',
 };
@@ -30,15 +38,20 @@ export const alike = (a, b) => (first(a) && first(a) === first(b)) || isTimes([a
 export function advise(l) {
   const num = l.filter(c => c.type === 'number'), rank = l.filter(c => c.type === 'number' || c.ranks), grp = l.filter(c => canGroup(c) && !num.includes(c)), names = x => x.map(c => c.name), out = [], add = (id, why, pick, more) => out.push({ id, why, pick, ...more });
   if (!l.length) return out; const table = grp.length ? { vars: names(l.filter(c => c !== grp[0])), by: grp[0].name } : null;
+  // A time and an answer that says whether it happened by then.
+  const time = num.find(c => /(?<!\p{L})(time|follow|survival|süre|takip|زمن|مدة|(ال)?متابعة)/iu.test(c.name)), event = time && grp.find(c => c.levels.length === 2 && c.levels.some(l => happened([l, 'x']) === l && happened(['x', l]) === l)), rest = l.filter(c => c !== time && c !== event);
+  if (event) { const g = rest.find(c => grp.includes(c)); add('km', 'A time and whether the event happened: draw the survival curves.', { time: time.name, event: event.name, g: g?.name ?? null }); if (rest.length) add('cox', 'To see several columns together, each adjusted for the others.', { time: time.name, event: event.name, x1: names(rest) }); return out; }
+  const two = grp.find(c => c.levels.length === 2), model = () => { if (num.length) add('lin', 'If the outcome is the number, with the other columns as predictors.', { y: num[0].name, x1: names(l.filter(c => c !== num[0])) }); if (two) add('logit', 'If the outcome is the yes or no answer, with the other columns as predictors.', { y: two.name, x1: names(l.filter(c => c !== two)) }); };
   if (num.length && grp.length === 1) {
-    const g = grp[0], two = g.levels.length === 2, pick = { y: num[0].name, g: g.name, ...(num.length > 1 && { ys: names(num.slice(1)) }) };
-    add(two ? 't2' : 'anova', two ? 'Two groups and a measurement: compare the means.' : 'Three or more groups and a measurement: compare the means.', pick); add(two ? 'mw' : 'kw', 'For few people whose values are skewed, or for scores.', pick); add('table1', 'To describe the people in each group.', table);
+    const g = grp[0], two_ = g.levels.length === 2, pick = { y: num[0].name, g: g.name, ...(num.length > 1 && { ys: names(num.slice(1)) }) };
+    add(two_ ? 't2' : 'anova', two_ ? 'Two groups and a measurement: compare the means.' : 'Three or more groups and a measurement: compare the means.', pick); add(two_ ? 'mw' : 'kw', 'For few people whose values are skewed, or for scores.', pick); add('table1', 'To describe the people in each group.', table); if (l.length > 2) model(); if (two_ && num.length === 1) add('roc', 'To see how well the number tells the two groups apart.', { x: num[0].name, y: g.name });
   } else if (num.length === 2 && !grp.length) {
     const [a, b] = num, twice = alike(a, b), before = { before: a.name, after: b.name };
     if (twice) add('tpair', 'The same people measured twice: compare the two means.', before), add('wilcox', 'The same people measured twice, when the changes are skewed.', before);
     add('corr', 'To see whether the two rise and fall together.', { x: a.name, y: b.name }); if (!isTimes(names(num))) add('t2', 'If each column holds the values of another group of people.', { cols: ordered(names(num)) }, { wide: true }); if (!twice) add('tpair', 'If both columns are the same people, measured twice.', before);
   } else if (num.length > 2 && !grp.length) {
-    add('cmat', 'To see how they all rise and fall together.', { vars: names(num) }); if (wideNames(names(num)).y && !isTimes(names(num))) add('anova', 'If each column holds the values of another group of people.', { cols: names(num) }, { wide: true }); add('desc', 'To sum up each column.', { vars: names(num) });
+    const same = !!wideNames(names(num)).y; if (same || isTimes(names(num))) add('rm', 'The same people measured three times or more: compare the means.', { ms: names(num) });
+    add('cmat', 'To see how they all rise and fall together.', { vars: names(num) }); if (wideNames(names(num)).y && !isTimes(names(num))) add('anova', 'If each column holds the values of another group of people.', { cols: names(num) }, { wide: true }); if (!same && num.length === 3) add('pcor', 'To see whether two of them go together once the third is taken into account.', { x: num[0].name, y: num[1].name, zs: [num[2].name] }); if (!same) model(); add('desc', 'To sum up each column.', { vars: names(num) });
   } else if (num.length === 1 && !grp.length) add('t1', 'To compare its mean with a value you know.', { y: num[0].name }), add('desc', 'To sum it up and see whether it is normal.', { vars: names(num) });
   else if (grp.length === 1 && !num.length) add(grp[0].levels.length === 2 ? 'binom' : 'gof', grp[0].levels.length === 2 ? 'To compare the percentage with a value you know.' : 'To compare the counts with what you expected.', { y: grp[0].name }), add(grp[0].levels.length === 2 ? 'gof' : 'desc', grp[0].levels.length === 2 ? 'To compare the counts with what you expected.' : 'To count each answer.', grp[0].levels.length === 2 ? { y: grp[0].name } : { vars: names(grp) });
   else if (grp.length === 2 && !num.length) {
@@ -46,7 +59,7 @@ export function advise(l) {
     if (twice) add('mcnemar', 'The same people answered yes or no twice.', { before: a.name, after: b.name });
     if (score) add(by.levels.length === 2 ? 'mw' : 'kw', 'A score in separate groups: compare the ranks.', { y: y.name, g: by.name });
     add('chi', 'To compare the percentages between the groups.', { g: by.name, y: y.name }); add('fisher', 'The same, when some counts are small.', { g: by.name, y: y.name });
-  } else if (rank.length || grp.length) add('table1', 'To describe the people in each group.', table || { vars: names(l) });
+  } else if (rank.length || grp.length) add('table1', 'To describe the people in each group.', table || { vars: names(l) }); if (l.length > 2 && num.length + grp.length === l.length && grp.length > 1) model();
   return out;
 }
 // The control group stands second.

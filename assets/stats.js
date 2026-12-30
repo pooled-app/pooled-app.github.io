@@ -4,6 +4,8 @@
 // people download is the same body, reading their own file, so the two cannot give different answers.
 // Participants' rows are only ever put in the code that runs in this browser. The script never holds them.
 
+import { MODELS, isModel, prepare, modelBody, modelPlots, MODEL_KINDS, SHARED_MODELS } from './stats-models.js';
+
 // ---- reading a table
 const BLANK = /^(na|n\/a|#n\/a|nan|null|\.|-|–|—|\?)?$/i;
 const latin = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[−–](?=[\d.])/g, '-');
@@ -85,13 +87,15 @@ export const TESTS = [
   { id: 'desc', set: 'Describe the sample', name: 'Descriptive statistics', sub: 'mean, median, normality', needs: { vars: 'any', by: 'grp?' } },
   { id: 'table1', set: 'Describe the sample', name: 'Table 1', sub: 'who was in the study', needs: { vars: 'any', by: 'grp?' } },
 ];
+// The models stand with the tests of their kind, in the order of the sets.
+{ const all = TESTS.splice(0).concat(MODELS); for (const set of ['Compare groups', 'Before and after', 'Look for a relation', 'Several predictors together', 'Time to an event', 'One group', 'Describe the sample']) TESTS.push(...all.filter(x => x.set === set)); }
 export const testOf = id => TESTS.find(x => x.id === id);
 export const SETS = [...new Set(TESTS.map(x => x.set))];
 
 // ---- writing R
-const q = s => JSON.stringify(String(s)).replace(/[\u202a-\u202e\u2066-\u2069]/g, c => `\\u${c.charCodeAt(0).toString(16)}`),   // R refuses direction marks as they are
+export const q = s => JSON.stringify(String(s)).replace(/[\u202a-\u202e\u2066-\u2069]/g, c => `\\u${c.charCodeAt(0).toString(16)}`),   // R refuses direction marks as they are
   vec = (l, f = String) => `c(${l.map(f).join(', ')})`, num = x => (x === null || !Number.isFinite(x) ? 'NA' : String(x));
-const lines = (...l) => l.filter(x => x !== null && x !== false && x !== '').join('\n');
+export const lines = (...l) => l.filter(x => x !== null && x !== false && x !== '').join('\n');
 
 // The data frame d, from the rows (to run) and from the person's own file (in the script).
 // parts: { name in d: { col, levels? } }; levels makes it a factor. keep: rows with something missing stay (Table 1, descriptives).
@@ -118,7 +122,7 @@ const SIDE = o => o.tail && `one_sided <- function(x) pt(x$statistic[[1]], x$par
 const ALT = o => (o.tail ? `, alternative = "${o.tail}"` : ''), tOf = (o, x) => (o.tail ? `one_sided(${x})` : `${x}$p.value`);
 const GROUPS = `groups <- data.frame(name = levels(d$g), n = as.vector(table(d$g)), mean = as.vector(tapply(d$y, d$g, mean)), sd = as.vector(tapply(d$y, d$g, sd)),
   median = as.vector(tapply(d$y, d$g, median)), q1 = as.vector(tapply(d$y, d$g, quantile, 0.25)), q3 = as.vector(tapply(d$y, d$g, quantile, 0.75)))`;
-const NORMAL = `normal <- function(x) if (length(x) >= 3 && length(x) <= 5000 && diff(range(x)) > 0) unlist(shapiro.test(x)[c("statistic", "p.value")], use.names = FALSE) else c(NA, NA)`;
+export const NORMAL = `normal <- function(x) if (length(x) >= 3 && length(x) <= 5000 && diff(range(x)) > 0) unlist(shapiro.test(x)[c("statistic", "p.value")], use.names = FALSE) else c(NA, NA)`;
 const LEVENE = `spread <- anova(lm(abs(d$y - ave(d$y, d$g, FUN = median)) ~ d$g))   # Levene's test, around the median`;
 const SMD = `# Confidence interval of Cohen's d, from the noncentral t distribution
 d_ci <- function(t, df, k) {
@@ -324,10 +328,10 @@ function describe({ kinds, by, tests, n, shape, cuts = [] }, table) {
 export const COLOURS = { colour: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'], one: ['#257de0'], grey: ['#4d4d4d', '#8c8c8c', '#b8b8b8', '#6e6e6e', '#d0d0d0', '#333333', '#a0a0a0', '#5c5c5c'], black: ['#111111'] };
 const THEME = `look <- theme_classic(base_size = 13) + theme(plot.title = element_text(face = "bold", size = 14), plot.subtitle = element_text(colour = "#444444", size = 11.5), axis.text = element_text(colour = "#222222"),
   strip.background = element_blank(), strip.text = element_text(face = "bold"), legend.title = element_text(size = 12), legend.position = "top", plot.margin = margin(10, 14, 10, 10))`;
-export const KINDS = { t2: ['box', 'violin', 'means', 'qq'], mw: ['box', 'violin'], anova: ['box', 'violin', 'means', 'qq'], kw: ['box', 'violin'], chi: ['dodge', 'stack'], fisher: ['dodge', 'stack'], tpair: ['lines', 'pbox', 'dhist', 'dqq'], wilcox: ['lines', 'pbox', 'dhist'], mcnemar: ['twice'], corr: ['fit', 'points'], cmat: ['pairs', 'heat'], t1: ['hist', 'qq1'], binom: ['share'], gof: ['fitted'], desc: ['hist', 'qq1', 'box1', 'violin1', 'bars'], table1: [] };
+export const KINDS = { t2: ['box', 'violin', 'means', 'qq'], mw: ['box', 'violin'], anova: ['box', 'violin', 'means', 'qq'], kw: ['box', 'violin'], chi: ['dodge', 'stack'], fisher: ['dodge', 'stack'], tpair: ['lines', 'pbox', 'dhist', 'dqq'], wilcox: ['lines', 'pbox', 'dhist'], mcnemar: ['twice'], corr: ['fit', 'points'], cmat: ['pairs', 'heat'], t1: ['hist', 'qq1'], binom: ['share'], gof: ['fitted'], desc: ['hist', 'qq1', 'box1', 'violin1', 'bars'], table1: [], ...MODEL_KINDS };
 // What a plot of the values can show at once, and what it shows until the person says otherwise.
 export const LAYERS_OF = { box: ['box', 'points'], pbox: ['box', 'points'], box1: ['box', 'points'], violin: ['violin', 'box'], violin1: ['violin', 'box'] };
-export const kindsOf = (id, raw) => (raw || ['chi', 'fisher', 'mcnemar', 'binom', 'gof'].includes(id) ? KINDS[id] : ['t2', 'anova'].includes(id) ? ['means'] : []);
+export const kindsOf = (id, raw) => (raw || isModel(id) || ['chi', 'fisher', 'mcnemar', 'binom', 'gof'].includes(id) ? KINDS[id] : ['t2', 'anova'].includes(id) ? ['means'] : []);
 // p: { kind, title, sub, x, y, colours, names: [before, after], n, mu, show: [violin, box, points] }
 // Labels under the axis, of up to 15 letters a line, that would run into each other are turned. xs: the labels; w: the width they share, in inches.
 // → how far the first one then reaches past the left of the axis, in points, or 0 when they fit.
@@ -367,15 +371,17 @@ above <- with(pairs, data.frame(row = side(i), col = side(j), x = sapply(j, midd
     dodge: () => [`shares <- as.data.frame(as.table(100 * prop.table(tab, 1))); names(shares) <- c("g", "y", "share")`, lines(`ggplot(shares, aes(g, share, fill = y)) +`, `  geom_col(position = position_dodge(0.8), width = 0.76) + geom_text(aes(label = sprintf("%.0f%%", share)), position = position_dodge(0.8), vjust = -0.5, size = 3.6) +`, `  scale_fill_manual(values = ${fill(p.k)}) + scale_y_continuous(limits = c(0, 108), breaks = seq(0, 100, 20), expand = c(0, 0)) + ${wrap}`)],
     stack: () => [`shares <- as.data.frame(as.table(100 * prop.table(tab, 1))); names(shares) <- c("g", "y", "share")`, lines(`ggplot(shares, aes(g, share, fill = y)) +`, `  geom_col(width = 0.6, colour = "white", linewidth = 0.6) + geom_text(aes(label = ifelse(share < 4, "", sprintf("%.0f%%", share))), position = position_stack(0.5), size = 3.6) +`, `  scale_fill_manual(values = ${fill(p.k)}) + scale_y_continuous(breaks = seq(0, 100, 20), expand = c(0, 0)) + ${wrap}`)],
     twice: () => [`shares <- data.frame(g = factor(1:2, labels = ${vec(p.names || [], q)}), share = 100 * c(sum(tab[1, ]), sum(tab[, 1])) / sum(tab))`, lines(`ggplot(shares, aes(g, share, fill = g)) + geom_col(width = 0.5) + geom_text(aes(label = sprintf("%.1f%%", share)), vjust = -0.5, size = 4) +`, `  scale_fill_manual(values = ${fill(2)}, guide = "none") + scale_y_continuous(limits = c(0, 108), breaks = seq(0, 100, 20), expand = c(0, 0)) + ${wrap}`)],
+    ...modelPlots(p, { fill, c1, c2, wrap, many }),
   }[p.kind]();
-  const [before, main] = Array.isArray(g) ? g : ['', g], text = Object.entries({ title: p.title, subtitle: p.sub, x: p.x, y: p.y, ...(['dodge', 'stack'].includes(p.kind) && { fill: p.legend }) }).map(([k, v]) => `${k} = ${v ? q(v) : 'NULL'}`).join(', ');
-  return lines(THEME, before, `figure <- ${main} +\n  labs(${text}) + look${turn ? ` + theme(axis.text.x = element_text(angle = 35, hjust = 1), plot.margin = margin(10, 14, 10, ${turn}))` : ''}${p.kind === 'pairs' ? ' + theme(panel.border = element_rect(fill = NA, colour = "#c8c8c8"), axis.line = element_blank(), axis.text = element_text(size = 8))' : p.kind === 'heat' ? ' + theme(axis.line = element_blank(), axis.ticks = element_blank(), legend.position = "right")' : ''}`);
+  const [before, main, after] = Array.isArray(g) ? g : ['', g], text = Object.entries({ title: p.title, subtitle: p.sub, x: p.x, y: p.y, ...(['dodge', 'stack'].includes(p.kind) && { fill: p.legend }), ...(p.grouped && { colour: p.legend, fill: p.legend }) }).map(([k, v]) => `${k} = ${v ? q(v) : 'NULL'}`).join(', ');
+  return lines(THEME, before, `figure <- ${main} +\n  labs(${text}) + look${turn ? ` + theme(axis.text.x = element_text(angle = 35, hjust = 1), plot.margin = margin(10, 14, 10, ${turn}))` : ''}${p.kind === 'pairs' ? ' + theme(panel.border = element_rect(fill = NA, colour = "#c8c8c8"), axis.line = element_blank(), axis.text = element_text(size = 8))' : p.kind === 'heat' ? ' + theme(axis.line = element_blank(), axis.ticks = element_blank(), legend.position = "right")' : ''}`, after);
 }
 
 // ---- one test, ready to run
 // input: { cols, pick, nums, opts }: the table and the chosen columns, or the numbers from a paper.
 // → { stop: [why, values] } when it cannot run, else { code, script(name, plot), draw(plot), facts }.
-const stop = (why, v) => ({ stop: [why, v] }), NUMERIC = new Set(['num', 'rank']);
+export const stop = (why, v) => ({ stop: [why, v] });
+const NUMERIC = new Set(['num', 'rank']);
 const READ = `data <- read.csv("data.csv", check.names = FALSE, colClasses = "character", na.strings = "", fileEncoding = "UTF-8-BOM")`;
 // Groups in separate columns, such as Drug_SBP and Placebo_SBP: the words that all names share say what was measured, the rest is the group.
 export function wideNames(names) {
@@ -391,7 +397,7 @@ function widen(list) {
     file: lines(READ, `wide <- data.frame(lapply(data[${vec(list.map(c => c.name), q)}], as.numeric)); names(wide) <- ${vec(labels, q)}`, `d <- stack(wide); names(d) <- c("y", "g")   # one row for each value, with its group`, `d <- d[complete.cases(d), , drop = FALSE]; d$g <- droplevels(d$g)`) };
 }
 // Text of several scripts in one: what the first already defines or reads is not written again.
-const SHARED = () => [READ, NORMAL, SMD, PAIRS, PAIRS_T, DUNN, SHAPE, ONE_SAMPLE, GROUPS, 'library(ggplot2)', THEME];
+const SHARED = () => [READ, NORMAL, SMD, PAIRS, PAIRS_T, DUNN, SHAPE, ONE_SAMPLE, ...SHARED_MODELS, GROUPS, 'library(ggplot2)', THEME];
 function once(texts) { let all = ''; return texts.map(x => { for (const k of SHARED()) if (all.includes(k) && k !== GROUPS) x = x.split(k).join(''); all += x; return x.replace(/\n{3,}/g, '\n\n').trim(); }); }
 const HEADER = (title, raw) => [`# ${title}`, '# Made with Pooled, https://pooled-app.github.io', ...(raw ? ['# Keep data.csv in the same folder as this script. It holds your table; this script does not.'] : []), ''].join('\n');
 // All results in one script. l: [{ title, text (its own script), file (the table it reads, or '') }].
@@ -420,12 +426,13 @@ function single(id, { cols = null, pick = {}, nums = null, opts = {} }) {
       const list = pick.cols.filter(i => i !== undefined).map(i => cols[i]); if (list.length < 2 || (T.two && list.length !== 2)) return stop('Choose the column of each group.'); if (new Set(list).size < list.length) return stop('Choose two different columns.');
       wide = widen(list); cols = wide.cols; pick = { y: 0, g: 1 }; if (T.two) [o.first, o.second] = wide.labels;
     }
-    const C = Object.fromEntries(Object.entries(T.needs).filter(([, k]) => k !== 'any').map(([k]) => [k, cols[pick[k]]])), n = cols[0]?.cells.length || 0;
-    const missing = Object.entries(T.needs).find(([k, kind]) => !kind.endsWith('?') && kind !== 'any' && !C[k]); if (missing) return stop('Choose the columns first.');
+    const LIST = ['any', 'terms', 'terms?', 'nums'], C = Object.fromEntries(Object.entries(T.needs).filter(([, k]) => !LIST.includes(k)).map(([k]) => [k, cols[pick[k]]])), n = cols[0]?.cells.length || 0;
+    const missing = Object.entries(T.needs).find(([k, kind]) => !kind.endsWith('?') && !LIST.includes(kind) && !C[k]); if (missing) return stop('Choose the columns first.');
     const usable = (...keys) => Array.from({ length: n }, (_, i) => i).filter(i => keys.every(k => (NUMERIC.has(T.needs[k].replace('?', '')) ? C[k].nums[i] !== null : !BLANK.test(C[k].cells[i]))));
     const twin = (a, b) => C[a] === C[b];
     let parts, keep = false;
-    if (['t2', 'mw', 'anova', 'kw', 'chi', 'fisher'].includes(id)) {
+    if (isModel(id)) { const m = prepare(id, { cols, pick, o }); if (m.stop) return m; parts = m.parts; Object.assign(facts, m.facts); Object.assign(o, m.opts); }
+    else if (['t2', 'mw', 'anova', 'kw', 'chi', 'fisher'].includes(id)) {
       const extra = ['s', 'w'].filter(k => C[k]); if (twin('y', 'g') || extra.some(k => twin(k, 'y') || twin(k, 'g'))) return stop('Choose two different columns.');
       let levels = C.g.levels, rows = usable('y', 'g', ...extra); if (T.two) { levels = [o.first, o.second]; if (levels[0] === levels[1] || !levels.every(l => C.g.levels.includes(l))) return stop('Choose two different groups.'); }
       if (C.w) { if (rows.some(i => !whole(C.w.nums[i]))) return stop('Counts must be whole numbers, 0 or more.'); rows = rows.filter(i => C.w.nums[i] > 0); }
@@ -481,10 +488,10 @@ function single(id, { cols = null, pick = {}, nums = null, opts = {} }) {
   } else {
     const made = paper[T.paper](nums, id); if (made.stop) return made; run = file = made.code; Object.assign(facts, made.facts); Object.assign(o, made.opts); if (id === 't1' && (o.mu === null || !Number.isFinite(o.mu))) return stop('Type the value to compare with.'); if (id === 'binom' && !known(o.share)) return stop(SHARE);
   }
-  const b = body[id](raw, o), fig = p => plot({ ...p, k: Math.max(facts.ys?.length || 0, facts.levels?.length || 1), names: facts.names, n: facts.used, xs: { bars: facts.vars?.[p.at]?.levels, heat: facts.names, pbox: facts.names, lines: facts.names, twice: facts.names }[p.kind] || (['box', 'violin', 'violin1', 'box1', 'means', 'dodge', 'stack', 'fitted'].includes(p.kind) && facts.levels) || [], middle: id === 'wilcox' ? 'median' : 'mean', share: o.share, ...(id === 't1' && { mu: o.mu }), ...(id === 'desc' && { by: !!o.by }) });
+  const b = (body[id] || modelBody[id])(raw, o), fig = p => plot({ ...p, id, terms: facts.terms, times: facts.times, levels: facts.levels, grouped: o.grouped, percent: id === 'logit' ? '100 * ' : '', k: Math.max(facts.ys?.length || 0, facts.levels?.length || 1), names: facts.names, n: facts.used, xs: { bars: facts.vars?.[p.at]?.levels, heat: facts.names, pbox: facts.names, lines: facts.names, twice: facts.names, course: facts.times, people: facts.times, spread: facts.ys, emm: facts.terms?.[p.at || 0]?.levels }[p.kind] || (['box', 'violin', 'violin1', 'box1', 'means', 'dodge', 'stack', 'fitted'].includes(p.kind) && facts.levels) || [], middle: id === 'wilcox' ? 'median' : 'mean', share: o.share, ...(id === 't1' && { mu: o.mu }), ...(id === 'desc' && { by: !!o.by }) });
   // Only one column is drawn for the descriptives: p.at, its place among the ticked ones.
   const one = p => (id === 'desc' ? `d <- data.frame(y = d$v${(p.at || 0) + 1}, g = d$g); d <- d[!is.na(d$y), ]` : '');
-  const work = ['cmat', 'binom', 'gof'].includes(id) ? () => b.code : p => (p.kind === 'means' && raw ? GROUPS : '');   // the numbers that a plot needs
+  const work = ['cmat', 'binom', 'gof'].includes(id) || isModel(id) ? () => b.code : p => (p.kind === 'means' && raw ? GROUPS : '');   // the numbers that a plot needs
   return { facts, before: `${run}\n${b.code}`, after: b.out, p: b.p, inner: `${run}\n${b.code}\n${b.out}`,
     draw: p => `local({\n${lines(run, work(p), one(p), fig(p))}\nprint(figure)\n})`,
     say: p => [file, '', b.code, '', ...b.show.split('; ').map(x => `print(${x})`), ...(p ? ['', '# The plot', 'library(ggplot2)', one(p), fig(p), 'print(figure)', `ggsave("figure.png", figure, width = ${p.w}, height = ${p.h}, dpi = 300)`] : [])].filter(x => x !== false && x !== null).join('\n') };

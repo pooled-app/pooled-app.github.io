@@ -177,7 +177,7 @@ export function initArticles({ host, t, T, B, draw, rows, save, today, names, gr
       busy = ''; draw();
     });
   }
-  const NO = { none: 'Europe PMC has no open copy of this article with tables. The tables of your file are used.', other: 'In Europe PMC this DOI is another article. Type the right one.', net: 'Europe PMC did not answer. Check your connection and try again.' };
+  const NO = { none: 'Europe PMC has no open copy of this article with tables. The tables of your file are used.', other: 'In Europe PMC this DOI is another article. Type the right one.', net: 'Europe PMC did not answer. Check your connection, or try again later. Until then the tables of your file are used.' };
   const exactHTML = a => {
     if (a.exact) return `<p class="cp-web">${T(a.exact.n === 1 ? '1 table from Europe PMC is used too.' : '{n} tables from Europe PMC are used too.', { n: a.exact.n })} <a href="https://europepmc.org/article/PMC/${esc(a.exact.id)}" target="_blank" rel="noopener noreferrer">${esc(a.exact.id)}</a></p>`;
     const id = `cp-d${a.id}`, ask = `<button class="btn sm" type="button" data-exact="${a.id}">${T('Get its exact tables from Europe PMC')}<span class="sr"> ${B(a.name)}</span></button>`, no = a.no ? `<p class="cv-note${a.no === 'net' ? ' warn' : ''}" role="status">${T(NO[a.no])}</p>` : ''; if (a.no === 'none') return no;

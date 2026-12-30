@@ -60,11 +60,32 @@ export function subgroupText(G, name, h) {
     t(differ ? (name ? 'The {measure} differed by {name} (test for subgroup differences: Q = {q}, df = {df}, {p}).' : 'The {measure} differed between the subgroups (test for subgroup differences: Q = {q}, df = {df}, {p}).')
       : name ? 'There was no clear evidence that the {measure} differed by {name} (test for subgroup differences: Q = {q}, df = {df}, {p}).' : 'There was no clear evidence that the {measure} differed between the subgroups (test for subgroup differences: Q = {q}, df = {df}, {p}).', v),
     t('The pooled {measure} in each subgroup was: {list}.', v),
+    G.tau_common && t('One between-study variance (τ²) was assumed for all subgroups.'),
     differ ? t('The result for all studies together may therefore not apply equally to every subgroup. The subgroups contain different studies, so other differences between those studies may also explain this.')
       : t('This test has low power, so a real difference between the subgroups cannot be ruled out.'),
   ]);
 }
 
+// What each term of a meta-regression says. names: { cov, cov2, subgroup }.
+export function metaregTerms(R, names) {
+  return R.term.map((term, i) => ({ term, i, level: term.startsWith('subgroup') ? term.slice(8) : '', name: names[term] || names.subgroup, est: R.est[i], lower: R.lower[i], upper: R.upper[i], se: R.se?.[i], p: R.p[i] })).filter(x => x.term !== 'intrcpt');
+}
+// Several terms in one model: two covariates, or a covariate and subgroups, or more than two subgroups.
+export function metaregManyText(R, N, scale, h) {
+  const { t, fmt, pText, measure } = h, T = metaregTerms(R, N), cats = T.filter(x => x.level), out = x => fmt(R.log_scale ? Math.exp(x) : x, 3);
+  // The subgroups are judged together, not one by one.
+  const sure = [...T.filter(x => !x.level && x.p < 0.05).map(x => x.name), ...(cats.length && (R.p_sub ?? cats[0].p) < 0.05 ? [N.subgroup] : [])], all = [...new Set(T.map(x => x.name))], say = x => ({ cov: x.name, level: x.level, ref: R.ref, scale, x: out(x.est), lo: out(x.lower), hi: out(x.upper), p: pText(x.p) });
+  return join([
+    t(sure.length ? 'The {measure} was related to {cov} across {k} studies.' : 'There was no clear evidence that the {measure} was related to {cov} across {k} studies.', { measure, cov: names(sure.length ? sure : all, h), k: R.k }),
+    all.length > 1 && t('One model included {covs}, so each result allows for the others.', { covs: names(all, h) }),
+    ...T.map(x => t(x.level ? (R.log_scale ? 'Compared with {ref}, it was multiplied by {x} in {level} (95% CI {lo} to {hi}; {p}).' : scale ? 'Compared with {ref}, it differed by {x} on the {scale} scale in {level} (95% CI {lo} to {hi}; {p}).' : 'Compared with {ref}, it differed by {x} in {level} (95% CI {lo} to {hi}; {p}).')
+      : R.log_scale ? 'For each 1-unit increase in {cov}, it was multiplied by {x} (95% CI {lo} to {hi}; {p}).' : scale ? 'For each 1-unit increase in {cov}, it changed by {x} on the {scale} scale (95% CI {lo} to {hi}; {p}).' : 'For each 1-unit increase in {cov}, it changed by {x} (95% CI {lo} to {hi}; {p}).', say(x))),
+    cats.length > 1 && R.p_sub != null && t('The test of all levels of {cov} together gave {p}.', { cov: N.subgroup, p: pText(R.p_sub) }),
+    R.R2 != null && t('Differences in {cov} accounted for about {r2}% of the variance between studies.', { cov: names(all, h), r2: fmt(R.R2, 0) }),
+    sure.length && t('This relationship is between studies: it does not show that {cov} causes the difference, or that it holds for individual people.', { cov: names(sure, h) }),
+    R.k < 10 * all.length && t(all.length > 1 ? 'With fewer than 10 studies for each covariate, the analysis had little power.' : 'With fewer than 10 studies, the analysis had little power.'),
+  ]);
+}
 // R: pooled_metareg(). scale: the name of the scale the coefficient is on, when it has no plain meaning.
 export function metaregText(R, cov, scale, h) {
   const { t, fmt, pText, measure } = h, i = R.term.findIndex(x => x !== 'intrcpt'), out = x => fmt(R.log_scale ? Math.exp(x) : x, 3), sure = R.p[i] < 0.05;

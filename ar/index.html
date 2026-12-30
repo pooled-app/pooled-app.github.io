@@ -295,6 +295,7 @@ translateHome();
           </div>
           <label class="f extra-sub"><span>Subgroup column name</span><input id="l-sub" type="text" autocomplete="off" placeholder="e.g. Study design"></label>
           <label class="f extra-cov"><span>Covariate name</span><input id="l-cov" type="text" autocomplete="off" placeholder="e.g. Publication year"></label>
+          <label class="f extra-cov2" hidden><span>Second covariate name</span><input id="l-cov2" type="text" autocomplete="off" placeholder="e.g. Mean age"></label>
           <label class="f wide"><span>Plot language</span><select id="s-plotlang"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="ar" lang="ar">العربية</option></select></label>
           <p class="hint wide" id="plotlang-hint">The words R draws in the plots (Study, Weight, Random effects model…) and in the R script. The labels you type above are used as written.</p>
         </div>
@@ -324,6 +325,7 @@ translateHome();
           </fieldset>
           <label class="f wide" id="w-tau"><span>Between-study variance (τ²) estimator</span><select id="s-tau"></select></label>
           <label class="chk wide" id="w-hk"><input type="checkbox" id="c-hk"> Hartung-Knapp adjustment for the confidence interval</label>
+          <label class="chk wide" id="w-tauc" hidden><input type="checkbox" id="c-tauc"> Share one τ² across subgroups (recommended when a subgroup has fewer than 5 studies)</label>
           <label class="chk wide" id="w-pred"><input type="checkbox" id="c-pred" checked> Prediction interval</label>
         </div>
       </details>
@@ -692,7 +694,7 @@ translateHome();
         <h2>Funnel plots and Egger’s test</h2>
         <p>A funnel plot shows each study’s estimate against its precision. Without bias, the points form a symmetrical funnel: small studies scatter widely, large ones cluster near the pooled effect. A missing corner, usually small studies with null results, can suggest publication bias, but asymmetry also has other causes, including genuine differences between small and large studies.</p>
         <p>Egger’s test checks for asymmetry statistically. It has very low power with few studies, so the Cochrane Handbook advises against funnel-plot tests with fewer than ten studies. Pooled shows the funnel plot for any number of studies but runs a test only from ten. The Handbook also advises against the original Egger test for odds ratios and standardised mean differences. These are linked to their own standard errors, so the plot can look asymmetric even when no studies are missing.</p>
-        <p class="do">What to do: name the test you report. It is on the Funnel plot tab, and Pooled picks it from the effect measure: Harbord’s test for odds ratios, Pustejovsky’s for standardised mean differences and Egger’s for the rest. It runs no test on odds ratios taken from papers, because Harbord’s needs the number of events in each group.</p>
+        <p class="do">What to do: name the test you report. It is on the Funnel plot tab, and Pooled picks it from the effect measure: Harbord’s test for odds ratios, Pustejovsky’s for standardised mean differences and Egger’s for the rest. For odds ratios you can choose Peters’ test instead. It runs no test on odds ratios taken from papers, because Harbord’s needs the number of events in each group.</p>
       </article>
 
       <article id="loo">

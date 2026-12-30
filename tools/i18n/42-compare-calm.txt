@@ -246,9 +246,9 @@ en: In Europe PMC this DOI is another article. Type the right one.
 tr: Bu DOI, Europe PMC’de başka bir makaleye ait. Doğrusunu yazın.
 ar: رقم DOI هذا يخص مقالة أخرى في Europe PMC. اكتب الرقم الصحيح.
 
-en: Europe PMC did not answer. Check your connection and try again.
-tr: Europe PMC yanıt vermedi. Bağlantınızı kontrol edip yeniden deneyin.
-ar: لم يستجب Europe PMC. تحقق من اتصالك وحاول مرة أخرى.
+en: Europe PMC did not answer. Check your connection, or try again later. Until then the tables of your file are used.
+tr: Europe PMC yanıt vermedi. Bağlantınızı kontrol edin ya da daha sonra yeniden deneyin. O zamana kadar dosyanızdaki tablolar kullanılır.
+ar: لم يستجب Europe PMC. تحقق من اتصالك أو حاول لاحقًا. وحتى ذلك الحين تُستخدم جداول ملفك.
 
 en: Add the articles above, and Pooled shows where each value is printed.
 tr: Makaleleri yukarıdan ekleyin; Pooled her değerin nerede yazdığını gösterir.

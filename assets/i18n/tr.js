@@ -4437,7 +4437,7 @@ export default {
  "{n} tables from Europe PMC are used too.": "Europe PMC’den alınan {n} tablo da kullanılıyor.",
  "Europe PMC has no open copy of this article with tables. The tables of your file are used.": "Europe PMC’de bu makalenin tabloları olan açık bir kopyası yok. Dosyanızdaki tablolar kullanılıyor.",
  "In Europe PMC this DOI is another article. Type the right one.": "Bu DOI, Europe PMC’de başka bir makaleye ait. Doğrusunu yazın.",
- "Europe PMC did not answer. Check your connection and try again.": "Europe PMC yanıt vermedi. Bağlantınızı kontrol edip yeniden deneyin.",
+ "Europe PMC did not answer. Check your connection, or try again later. Until then the tables of your file are used.": "Europe PMC yanıt vermedi. Bağlantınızı kontrol edin ya da daha sonra yeniden deneyin. O zamana kadar dosyanızdaki tablolar kullanılır.",
  "Add the articles above, and Pooled shows where each value is printed.": "Makaleleri yukarıdan ekleyin; Pooled her değerin nerede yazdığını gösterir.",
  "Two people extract the same studies, each in their own file. Open both, and see here how often they agree. In this example, two numbers were changed on purpose.": "İki kişi aynı çalışmaların verilerini ayrı dosyalara çıkarır. İkisini de açın; ne sıklıkta uyuştuklarını burada görün. Bu örnekte iki sayı bilerek değiştirildi.",
  "Every value that differs is in this list. Press one, look at the paper together, and choose the right value. Here a decimal point is in the wrong place.": "Farklı olan her değer bu listededir. Birine basın, makaleye birlikte bakın ve doğru değeri seçin. Burada ondalık noktası yanlış yerde.",

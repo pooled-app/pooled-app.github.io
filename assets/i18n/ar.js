@@ -4461,7 +4461,7 @@ export default {
  "{n} tables from Europe PMC are used too.": "تُستخدم أيضًا جداول من Europe PMC، وعددها {n}.",
  "Europe PMC has no open copy of this article with tables. The tables of your file are used.": "لا توجد في Europe PMC نسخة مفتوحة من هذه المقالة فيها جداول. تُستخدم جداول ملفك.",
  "In Europe PMC this DOI is another article. Type the right one.": "رقم DOI هذا يخص مقالة أخرى في Europe PMC. اكتب الرقم الصحيح.",
- "Europe PMC did not answer. Check your connection and try again.": "لم يستجب Europe PMC. تحقق من اتصالك وحاول مرة أخرى.",
+ "Europe PMC did not answer. Check your connection, or try again later. Until then the tables of your file are used.": "لم يستجب Europe PMC. تحقق من اتصالك أو حاول لاحقًا. وحتى ذلك الحين تُستخدم جداول ملفك.",
  "Add the articles above, and Pooled shows where each value is printed.": "أضف المقالات في الأعلى، فيعرض Pooled مكان طباعة كل قيمة.",
  "Two people extract the same studies, each in their own file. Open both, and see here how often they agree. In this example, two numbers were changed on purpose.": "يستخرج شخصان بيانات الدراسات نفسها، كلٌّ في ملفه. افتح الملفين لترى هنا نسبة اتفاقهما. في هذا المثال غُيّر رقمان عمدًا.",
  "Every value that differs is in this list. Press one, look at the paper together, and choose the right value. Here a decimal point is in the wrong place.": "كل قيمة مختلفة موجودة في هذه القائمة. اضغط على إحداها، وانظرا معًا في المقالة، ثم اختر القيمة الصحيحة. هنا الفاصلة العشرية في غير مكانها.",

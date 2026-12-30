@@ -43,9 +43,9 @@ en: R engine status
 tr: R motorunun durumu
 ar: حالة محرك R
 
-en: R not started
-tr: R başlatılmadı
-ar: لم يبدأ R
+en: R not running
+tr: R çalışmıyor
+ar: R لا يعمل
 
 en: Do your <span class="nb">meta-analysis</span> in the browser. <span class="nb">No R, no code.</span>
 tr: <span class="nb">Meta-analizinizi</span> tarayıcıda yapın. <span class="nb">R yok, kod yok.</span>

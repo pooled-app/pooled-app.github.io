@@ -1,4 +1,4 @@
-// Counts pages opened, the steps of starting R, and downloads, so that we know which tools people use. Live site only.
+// Counts pages opened, whether R started, and downloads, so that we know which tools people use. Live site only.
 // It sends the few words below to the counting service itself, so no outside script runs in the page. Never sent: anything
 // typed, file names, the account, or the address as it stands (after a sign-in it can hold a key).
 import { LIVE, COUNT_URL, COUNT_ID } from './config.js';
@@ -30,14 +30,14 @@ function send(name, data) {
 export function countPage(at) { if (at === page) return; if (page !== null) from = ''; page = at; send(); }
 export const countDownload = file => send('download', { type: file.split('.').pop().toLowerCase(), page });
 
-// R: which step each start reached. The last step anyone reached is where they left, or where it failed.
-const STEPS = { 1: 'R 1 download', 2: 'R 2 packages', 3: 'R 3 meta' };
+// R: that it was ready and after how long, or at which step it failed. It starts by itself on many computers (auto-start.js), so its
+// steps say nothing about what someone wants, and are not sent.
 export function engineCounter(tell = send, clock = () => performance.now()) {
   let last = '', t0 = 0;
   return ({ phase, step }) => {
-    const name = phase === 'loading' ? STEPS[step] : phase === 'ready' ? 'R 4 ready' : phase === 'error' ? 'R failed' : '';
-    if (!name || name === last) return;
-    if (name === STEPS[1]) t0 = clock();
-    last = name; tell(name, phase === 'ready' ? { seconds: Math.round((clock() - t0) / 1000) } : phase === 'error' ? { step } : undefined);
+    if (phase === 'loading' && last !== phase) t0 = clock();
+    if (phase === last) return;
+    last = phase;
+    if (phase === 'ready') tell('R 4 ready', { seconds: Math.round((clock() - t0) / 1000) }); else if (phase === 'error') tell('R failed', { step });
   };
 }

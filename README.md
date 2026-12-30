@@ -12,7 +12,8 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google sign-in is shown. Also the address and number of the counting service. |
 | `assets/plan.js` | What is free and what each paid plan opens, and the window that says so. |
 | `assets/runs.js` | The free analyses of Analyze: how many are left and what uses one. |
-| `assets/count.js` | Counts pages opened, the steps of starting R, and downloads by file type, on the live site only. See *Counting visits*. |
+| `assets/auto-start.js` | Decides whether R may start by itself once a page has loaded: only on a computer with 4 or more cores and 4 GB of memory and a line of about 16 Mbit/s (it times the first megabyte), or where R is already kept; phones wait the first time. The order is in `startAlone` in `app.js`: the page, its pictures and film, R, then the plots of closed tabs on Analyze (`drawRest`). |
+| `assets/count.js` | Counts pages opened, whether R started, and downloads by file type, on the live site only. See *Counting visits*. |
 | `.github/workflows/test-site.yml` | Sends a copy of every branch but `main` to the test site. |
 | `_headers` | Tells Cloudflare Pages to keep the test copies out of search engines. GitHub Pages ignores it. |
 | `supabase/schema.sql` | The database: tables, access rules (row-level security), per-plan limits, account deletion. Run once in Supabase (not uploaded). |
@@ -41,7 +42,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/practice.js` | The copy of a Convert tool or of Graph Reader that a tour shows, with a store of its own, so a tour never touches your table, figures or papers. |
 | `assets/viewer.js` | The full-size plot viewer (zoom and pan). |
 | `assets/learn.js` | The Learn page contents: numbered notes, *Next* links, and the side index (a *Contents* pill on narrow screens) that follows your reading. |
-| `assets/engine.js` | Starts webR, loads meta from `assets/r/`, runs R; fetches other packages (ggplot2, lme4, netmeta, RTSA) the first time they are needed. |
+| `assets/engine.js` | Starts webR, loads meta from `assets/r/`, runs R; fetches other packages (ggplot2, lme4, netmeta, RTSA) the first time they are needed. `restartEngine` ends R, also in the middle of a calculation, and starts it afresh (the R button at the top). |
 | `assets/pooled.R` | R helpers that return results as JSON and draw plots to SVG and PDF. |
 | `assets/preview.js` | Instant approximate results in JavaScript while R loads; R's exact numbers replace them. |
 | `assets/i18n.js` | Languages: picks English, Turkish or Arabic, translates the page and switches Arabic to right to left. |
@@ -419,7 +420,7 @@ Setting it up: run `supabase/feedback.sql`; deploy the function with **Verify JW
 
 ## Counting visits
 
-`assets/count.js` tells a counting service (made for Umami Cloud, free Hobby plan) which page was opened, how far R got when it started (`R 1 download`, `R 2 packages`, `R 3 meta`, `R 4 ready` or `R failed`) and that a file of some type was downloaded. No outside script runs in the page: it is one small message each time. It sends our own page names, never the address as it stands, which can hold a sign-in key, and never the kind of analysis: the Privacy page says that settings are not sent.
+`assets/count.js` tells a counting service (made for Umami Cloud, free Hobby plan) which page was opened, whether R started (`R 4 ready` and after how many seconds, or `R failed` and at which step; not that someone wanted it, because it starts by itself on many computers) and that a file of some type was downloaded. No outside script runs in the page: it is one small message each time. It sends our own page names, never the address as it stands, which can hold a sign-in key, and never the kind of analysis: the Privacy page says that settings are not sent.
 
 - **Setting it up:** put the address and Pooled's number there in `COUNT_URL` and `COUNT_ID` (`assets/config.js`), and the address in `connect-src` of the rule in `index.html`. While they are empty nothing is sent.
 - **Not counted:** test copies, hidden browsers (our own checks), browsers that ask not to be tracked, and a browser that once opened the site with `?count=off` (`?count=on` takes it back). Use that in your own browser, so that your visits do not blur the numbers.

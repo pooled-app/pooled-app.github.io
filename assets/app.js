@@ -2,7 +2,7 @@ import { defaultsFor, SCENARIOS, netColour, netWidth, netOrder, netRankCode, net
 import { DTA_GROUPS, ROC_GROUPS, dtaGroups, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle, deeksRead, dtaDeeksText, faganRead, dtaFaganText } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
-import { startEngine, onEngine, engineState, engineVersions, fitModel, results as runR, forestSVG, plotSVG, panelSVG, plotPDF, ensurePackages } from './engine.js';
+import { startEngine, restartEngine, onEngine, engineState, engineVersions, fitModel, results as runR, forestSVG, plotSVG, panelSVG, plotPDF, ensurePackages } from './engine.js';
 import { initFigure } from './figure-page.js';
 import { valid as validFigure, empty as emptyFigure, AXIS as FIG_AXIS } from './figure.js';
 import { initMore } from './more.js';
@@ -20,6 +20,7 @@ import { parseTable, isHeader, namedGroups, plainNumber, unclearComma, sameNames
 import { initAccount, saveToAccount, renderLibrary, renderProfile, renderFeedback, dataGate, accountsOn, accountKit, storedUser } from './account.js';
 import * as Own from './owner.js';
 import { countPage, countDownload, engineCounter } from './count.js';
+import { mayStart, keeperReady, strong } from './auto-start.js';
 
 {
 // ---------------------------------------------------------------- helpers
@@ -423,8 +424,18 @@ $('cv-old').addEventListener('click', e => {
 });
 onLang.push(offerNumbers);
 // Once the open page is ready, fetch the code of the other pages, so that going to one does not wait for the network.
-const fetchPages = () => { if (!navigator.connection?.saveData) for (const f of ['convert-page', 'extract-page', 'graph-page', 'compare-page', ...(accountsOn() ? ['project-page'] : [])]) import(`./${f}.js`).catch(() => {}); };
-const whenIdle = () => (window.requestIdleCallback || setTimeout)(fetchPages);
+const fetchPages = () => Promise.allSettled(navigator.connection?.saveData ? [] : ['convert-page', 'extract-page', 'graph-page', 'compare-page', ...(accountsOn() ? ['project-page'] : [])].map(f => import(`./${f}.js`)));
+// Then the rest of the open page (its pictures and film), then R, where that slows nobody down (auto-start.js). Not in a page inside another one, as in the tests.
+async function startAlone() {
+  if (window.top !== window || engineState().phase !== 'idle') return;
+  if (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true }));
+  if (!await mayStart()) return;
+  document.querySelectorAll('.view:not([hidden]) img[loading=lazy]').forEach(i => { i.loading = 'eager'; });
+  if (film.offsetParent && !filmHeld && film.readyState < 4) { film.preload = 'auto'; await new Promise(r => { ['canplaythrough', 'error'].forEach(e => film.addEventListener(e, r, { once: true })); setTimeout(r, 4000); }); }
+  await keeperReady();
+  startEngine().catch(() => {});
+}
+const whenIdle = () => (window.requestIdleCallback || setTimeout)(() => fetchPages().then(startAlone));
 if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true });
 // The site in two tabs: each takes over what the other saved, or its next save would undo it. Coming back to a tab checks again,
 // because a sleeping tab can miss the message.
@@ -1477,10 +1488,12 @@ function compare() {
 }
 function done(key, status) { ranWith = key; running = null; doneFn = status; compare(); }
 function blank() { clearTimeout(schedT); clearResults(); if (isNet()) warmNet(); else if (isDta()) ensurePackages(['lme4']).catch(() => {}); }
-// A table that has just been opened. An example shows its results at once; your own table waits for the button.
+// A table that has just been opened. An example shows its results at once, and so does a table whose result went because R was
+// started afresh (again); your own table waits for the button.
+let again = '';
 function begin() {
-  validate();
-  if (isExample()) schedule(0);
+  validate(); const same = again === input(); again = '';
+  if (isExample() || same) schedule(0);
   else if (isBlank(rows(), COLS())) blank();
   else { clearPlots(t('Press Run analysis to draw this plot.'), t('Press Run analysis to see these analyses.')); renderEmpty(); compare(); }
 }
@@ -1552,7 +1565,7 @@ async function run() {
     const vv = engineVersions();
     const secs = ((performance.now() - t0) / 1000).toFixed(1), k = lastFit.k;
     done(key, () => t('Computed by meta {v} in {s} s · {k} studies', { v: vv?.meta ?? '', s: secs, k }));
-    await renderVisiblePlot();
+    await renderVisiblePlot(); drawRest(id);
   } catch (err) {
     if (id !== runId) return;
     running = null; stale(false);
@@ -1582,7 +1595,7 @@ async function runNet(id, scn, m, v, t0, key) {
     renderSummary(); renderCode(); renderExport(); markDirty();
     const secs = ((performance.now() - t0) / 1000).toFixed(1), F = lastFit;
     done(key, () => t(dta ? 'Computed by lme4 {v} in {s} s · {k} studies' : 'Computed by netmeta {v} in {s} s · {k} studies, {n} treatments', { v: F.version ?? '', s: secs, k: F.k, n: F.n }));
-    await renderVisiblePlot();
+    await renderVisiblePlot(); drawRest(id);
   } catch (err) {
     if (id !== runId) return;
     running = null; stale(false);
@@ -2064,6 +2077,19 @@ async function renderVisiblePlot() {
   else if (t === 'netfunnel' && dirty.netfunnel) await drawNetFunnel();
   else if (t === 'split' && dirty.split) await drawSplit();
   else if (t === 'summary' && dirty.forest) { /* warm the most-used plot quietly */ drawForest(true); }
+}
+// Once the open tab is drawn, the plots of the closed ones are drawn one by one while nobody presses anything, so that a tab opens at
+// once. Not More analyses (slow in R), and not on a weak computer.
+let pressed = 0; for (const e of ['pointerdown', 'keydown', 'wheel']) addEventListener(e, () => { pressed = performance.now(); }, { capture: true, passive: true });
+async function drawRest(id) {
+  if (!strong()) return;
+  const rest = { forest: drawForest, funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit, netfunnel: drawNetFunnel, roc: drawRoc, deeks: drawDeeks, fagan: drawFagan };
+  for (const k in rest) {
+    if ($(`t-${k}`).hidden) continue;
+    do await new Promise(r => setTimeout(r, 500)); while (id === runId && (document.hidden || performance.now() - pressed < 1500));
+    if (id !== runId || !lastFit) return;
+    if (dirty[k]) await rest[k]();
+  }
 }
 async function drawForest(quiet = false) {
   dirty.forest = false;
@@ -2629,7 +2655,8 @@ function resultsCSV() {
 }
 
 // ---------------------------------------------------------------- engine status
-const PHASE_TEXT = { idle: 'R not started', loading: 'Starting R', ready: 'R ready', error: 'R failed' };
+const PHASE_TEXT = { idle: 'R not running', loading: 'Starting R', ready: 'R is running', error: 'R failed' };
+const PRESS = { idle: 'Press to start R.', ready: 'Press to restart R.', error: 'Press to try again.' };
 // The engine reports in English; these are the forms it uses.
 function engineDetail(d = '') {
   let m;
@@ -2641,7 +2668,7 @@ function showEngine(s) {
   const pill = $('eng-pill');
   pill.dataset.phase = s.phase;
   $('eng-pill-text').textContent = s.phase === 'loading' ? `${t(s.label)}…` : t(PHASE_TEXT[s.phase]);
-  pill.title = s.detail ? engineDetail(s.detail) : t(PHASE_TEXT[s.phase]);
+  pill.title = [s.detail ? engineDetail(s.detail) : t(PHASE_TEXT[s.phase]), PRESS[s.phase] && t(PRESS[s.phase])].filter(Boolean).join('\n');
   const boot = $('boot');
   boot.hidden = s.phase === 'ready' || s.phase === 'idle';
   if (s.phase === 'loading' || s.phase === 'error') {
@@ -2661,7 +2688,16 @@ function showEngine(s) {
 onEngine(showEngine);
 onEngine(engineCounter());
 onLang.push(() => showEngine(engineState()));
-$('eng-pill').addEventListener('click', () => { location.hash = 'analyze'; });
+// The button starts R, or starts it afresh, and stays on the page. R forgets everything then, so the result on Analyze is worked out
+// again (the same table never uses a second free analysis). A result of an older table goes instead: its plots could not be drawn any more.
+addEventListener('unhandledrejection', e => { if (e.reason?.name === 'Restarted') e.preventDefault(); });   // plots R was drawing just then are drawn again
+$('eng-pill').addEventListener('click', () => {
+  if (engineState().phase === 'loading') return;
+  const now = input(); again = ranWith === now || running === now ? now : '';
+  runId++; ranWith = running = null;
+  restartEngine(t('R was restarted. Try again.')).catch(() => {});
+  if (location.hash === '#analyze') begin();
+});
 
 // ---------------------------------------------------------------- languages
 // Site language: everything around the plots. Plot language: the words R draws (Labels card).

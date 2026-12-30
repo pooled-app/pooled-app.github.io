@@ -114,12 +114,13 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     const taken = new Set(), place = n => place_(c, n), out = {}, some = T0.id === 'cmat' ? 'rank' : 'any';
     // The same thing measured twice: two columns that share their first word (Pain before, Pain after), and for answers also the same two answers.
     const alike = (a, b, kind) => { const w = x => x.name.toLowerCase().match(/^\p{L}+/u)?.[0]; return w(a) && w(a) === w(b) && (kind !== 'grp' || a.levels.join('\n') === b.levels.join('\n')); };
-    for (const [k, kind] of Object.entries(T0.needs).sort(([a], [b]) => (['chi', 'fisher'].includes(T0.id) ? (b === 'g') - (a === 'g') : 0))) {   // both take groups: most people write down who was treated before what happened
+    const both = ['chi', 'fisher'].includes(T0.id);   // the groups and the outcome are the same kind of column: most people write down who was treated before what happened. Guessed anew until it runs, for while a table is typed its second column can be ready first
+    for (const [k, kind] of Object.entries(T0.needs).sort(([a], [b]) => (both ? (b === 'g') - (a === 'g') : 0))) {
       if (LISTS.includes(k)) {   // several columns in the order they were added; one that is gone stops the result, for the others would mean something else without it
         const l = names[k] || (k !== 'ms' ? [] : T0.id === 'rm' ? kin(card) : mates(card)), i = l.map(place); out[k] = i.filter(x => x !== undefined); const bad = l.findIndex((_, j) => i[j] === undefined || !fits(kind.replace('?', ''), c[i[j]])); if (bad >= 0) lost.push({ k, name: l[bad], kind: i[bad] !== undefined && (kind === 'answers' ? 'grp' : 'num') }); else out[k].forEach(x => taken.add(x)); continue;
       }
       if (kind === 'any') continue; const real = kind.replace('?', ''), was = place(names[k]), firm = card.done || card.by.has(k);
-      if (was !== undefined && fits(real, c[was])) { out[k] = was; taken.add(was); continue; }
+      if (was !== undefined && fits(real, c[was]) && (firm || !both)) { out[k] = was; taken.add(was); continue; }
       if (firm && names[k]) { lost.push({ k, name: names[k], kind: was !== undefined && real }); continue; }
       if (k === 's' || k === 'w' || (k === 'g' && T0.id === 'rm') || (kind.endsWith('?') && k in names)) continue;   // layers and counts are only what the person says
       const free = c.map((x, i) => i).filter(i => fits(real, c[i]) && !taken.has(i) && !c[i].personal && !counter(c[i])), best = 'before' in T0.needs ? free.find(i => (k === 'before' ? free : [out.before]).some(j => j !== undefined && (k === 'before' ? j > i : j < i) && alike(c[i], c[j], real))) : prefer(T0.id, k, free, c) ?? (T0.two && real === 'grp' ? free.find(i => c[i].levels.length === 2) : undefined) ?? free.find(i => real !== 'grp' || c[i].type === 'group') ?? free[0];

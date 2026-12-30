@@ -329,8 +329,12 @@ export const KINDS = { t2: ['box', 'violin', 'means', 'qq'], mw: ['box', 'violin
 export const LAYERS_OF = { box: ['box', 'points'], pbox: ['box', 'points'], box1: ['box', 'points'], violin: ['violin', 'box'], violin1: ['violin', 'box'] };
 export const kindsOf = (id, raw) => (raw || ['chi', 'fisher', 'mcnemar', 'binom', 'gof'].includes(id) ? KINDS[id] : ['t2', 'anova'].includes(id) ? ['means'] : []);
 // p: { kind, title, sub, x, y, colours, names: [before, after], n, mu, show: [violin, box, points] }
+// Labels under the axis, of up to 15 letters a line, that would run into each other are turned. xs: the labels; w: the width they share, in inches.
+// → how far the first one then reaches past the left of the axis, in points, or 0 when they fit.
+const turned = (xs, w) => { const line = (l, max = 16) => { let at = 0, most = 0; for (const x of String(l).split(/\s+/)) { at = at && at + 1 + x.length < max ? at + 1 + x.length : x.length; most = Math.max(most, at); } return most; }; return Math.max(0, ...xs.map(l => line(l))) * 0.078 > 0.95 * w / xs.length ? Math.max(10, Math.round(72 * (line(xs[0], 28) * 0.078 * 0.82 - 0.5 * w / xs.length) - 25)) : 0; };
 function plot(p) {
-  const many = p.n > 1500, pal = COLOURS[p.colours] || COLOURS.colour, fill = k => vec(Array.from({ length: k }, (_, i) => pal[i % pal.length]), q), wrap = 'scale_x_discrete(labels = scales::label_wrap(16))';
+  const many = p.n > 1500, pal = COLOURS[p.colours] || COLOURS.colour, fill = k => vec(Array.from({ length: k }, (_, i) => pal[i % pal.length]), q);
+  const across = p.kind === 'bars' && p.by ? Math.ceil(Math.sqrt(p.k)) + (p.k === 3) : 1, turn = turned(p.xs || [], (p.w - (p.kind === 'heat' ? 1.9 : 0.9)) / across), wrap = `scale_x_discrete(labels = scales::label_wrap(${turn ? 28 : 16}))`;
   const c1 = q(pal[0]), c2 = q(pal[1] || '#8c8c8c');
   const has = l => (p.show || LAYERS_OF[p.kind]).includes(l), box = (d, x, k) => lines(`ggplot(${d}, aes(${x}, y, colour = ${x}, fill = ${x})) +`, has('violin') && '  geom_violin(alpha = 0.18, linewidth = 0.6) +',
     has('box') && `  geom_boxplot(width = ${has('violin') ? 0.14 : 0.5}, fill = ${has('violin') ? '"white"' : 'NA'}, linewidth = 0.6${has('points') && many ? '' : has('points') || has('violin') ? ', outlier.shape = NA' : ''}) +`,
@@ -365,7 +369,7 @@ above <- with(pairs, data.frame(row = side(i), col = side(j), x = sapply(j, midd
     twice: () => [`shares <- data.frame(g = factor(1:2, labels = ${vec(p.names || [], q)}), share = 100 * c(sum(tab[1, ]), sum(tab[, 1])) / sum(tab))`, lines(`ggplot(shares, aes(g, share, fill = g)) + geom_col(width = 0.5) + geom_text(aes(label = sprintf("%.1f%%", share)), vjust = -0.5, size = 4) +`, `  scale_fill_manual(values = ${fill(2)}, guide = "none") + scale_y_continuous(limits = c(0, 108), breaks = seq(0, 100, 20), expand = c(0, 0)) + ${wrap}`)],
   }[p.kind]();
   const [before, main] = Array.isArray(g) ? g : ['', g], text = Object.entries({ title: p.title, subtitle: p.sub, x: p.x, y: p.y, ...(['dodge', 'stack'].includes(p.kind) && { fill: p.legend }) }).map(([k, v]) => `${k} = ${v ? q(v) : 'NULL'}`).join(', ');
-  return lines(THEME, before, `figure <- ${main} +\n  labs(${text}) + look${p.kind === 'pairs' ? ' + theme(panel.border = element_rect(fill = NA, colour = "#c8c8c8"), axis.line = element_blank(), axis.text = element_text(size = 8))' : p.kind === 'heat' ? ' + theme(axis.line = element_blank(), axis.ticks = element_blank(), legend.position = "right")' : ''}`);
+  return lines(THEME, before, `figure <- ${main} +\n  labs(${text}) + look${turn ? ` + theme(axis.text.x = element_text(angle = 35, hjust = 1), plot.margin = margin(10, 14, 10, ${turn}))` : ''}${p.kind === 'pairs' ? ' + theme(panel.border = element_rect(fill = NA, colour = "#c8c8c8"), axis.line = element_blank(), axis.text = element_text(size = 8))' : p.kind === 'heat' ? ' + theme(axis.line = element_blank(), axis.ticks = element_blank(), legend.position = "right")' : ''}`);
 }
 
 // ---- one test, ready to run
@@ -390,6 +394,14 @@ function widen(list) {
 const SHARED = () => [READ, NORMAL, SMD, PAIRS, PAIRS_T, DUNN, SHAPE, ONE_SAMPLE, GROUPS, 'library(ggplot2)', THEME];
 function once(texts) { let all = ''; return texts.map(x => { for (const k of SHARED()) if (all.includes(k) && k !== GROUPS) x = x.split(k).join(''); all += x; return x.replace(/\n{3,}/g, '\n\n').trim(); }); }
 const HEADER = (title, raw) => [`# ${title}`, '# Made with Pooled, https://pooled-app.github.io', ...(raw ? ['# Keep data.csv in the same folder as this script. It holds your table; this script does not.'] : []), ''].join('\n');
+// All results in one script. l: [{ title, text (its own script), file (the table it reads, or '') }].
+export function together(l) {
+  let at = ''; const files = [...new Set(l.map(x => x.file).filter(Boolean))], own = l.map(x => x.text.replace(/^# .*\n# Made with Pooled.*\n(# Keep data\.csv.*\n)?/, '')), body = once(own).map((x, i) => {
+    const { file, title } = l[i], read = file && file !== at ? `${READ.replace('data.csv', file)}\n` : ''; at = file || at;
+    return `# ---- ${i + 1}. ${title.replace(/\s+/g, ' ')}\n${read}${x.split(READ).join('').replace('ggsave("figure.png"', `ggsave("figure-${i + 1}.png"`).trim()}`;
+  });
+  return ['# Statistics', '# Made with Pooled, https://pooled-app.github.io', ...(files.length ? [`# Keep ${files.join(' and ')} in the same folder as this script.`] : []), '', body.join('\n\n\n'), ''].join('\n');
+}
 
 export function build(id, input) {
   const { pick = {}, cols, opts = {} } = input; if (!(pick.ys?.length > 1)) { const b = single(id, input); return b.stop ? b : { ...b, code: `local({\n${b.inner}\n})`, script: (title, p) => `${HEADER(title, b.facts.raw)}${once([b.say(p)])[0]}\n` }; }
@@ -469,7 +481,7 @@ function single(id, { cols = null, pick = {}, nums = null, opts = {} }) {
   } else {
     const made = paper[T.paper](nums, id); if (made.stop) return made; run = file = made.code; Object.assign(facts, made.facts); Object.assign(o, made.opts); if (id === 't1' && (o.mu === null || !Number.isFinite(o.mu))) return stop('Type the value to compare with.'); if (id === 'binom' && !known(o.share)) return stop(SHARE);
   }
-  const b = body[id](raw, o), fig = p => plot({ ...p, k: Math.max(facts.ys?.length || 0, facts.levels?.length || 1), names: facts.names, n: facts.used, middle: id === 'wilcox' ? 'median' : 'mean', share: o.share, ...(id === 't1' && { mu: o.mu }), ...(id === 'desc' && { by: !!o.by }) });
+  const b = body[id](raw, o), fig = p => plot({ ...p, k: Math.max(facts.ys?.length || 0, facts.levels?.length || 1), names: facts.names, n: facts.used, xs: { bars: facts.vars?.[p.at]?.levels, heat: facts.names, pbox: facts.names, lines: facts.names, twice: facts.names }[p.kind] || (['box', 'violin', 'violin1', 'box1', 'means', 'dodge', 'stack', 'fitted'].includes(p.kind) && facts.levels) || [], middle: id === 'wilcox' ? 'median' : 'mean', share: o.share, ...(id === 't1' && { mu: o.mu }), ...(id === 'desc' && { by: !!o.by }) });
   // Only one column is drawn for the descriptives: p.at, its place among the ticked ones.
   const one = p => (id === 'desc' ? `d <- data.frame(y = d$v${(p.at || 0) + 1}, g = d$g); d <- d[!is.na(d$y), ]` : '');
   const work = ['cmat', 'binom', 'gof'].includes(id) ? () => b.code : p => (p.kind === 'means' && raw ? GROUPS : '');   // the numbers that a plot needs

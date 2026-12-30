@@ -172,7 +172,7 @@ export function zip(files) {
   const enc = new TextEncoder(), parts = [], index = []; let at = 0;
   const bytes = (...f) => { const b = new Uint8Array(f.reduce((n, [s]) => n + s, 0)), d = new DataView(b.buffer); let i = 0; for (const [s, v] of f) { s === 2 ? d.setUint16(i, v, true) : d.setUint32(i, v, true); i += s; } return b; };
   for (const [name, text] of Object.entries(files)) {
-    const n = enc.encode(name), body = enc.encode(text), about = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 0x21], [4, crc32(body)], [4, body.length], [4, body.length], [2, n.length], [2, 0]];
+    const n = enc.encode(name), body = typeof text === 'string' ? enc.encode(text) : text, about = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 0x21], [4, crc32(body)], [4, body.length], [4, body.length], [2, n.length], [2, 0]];
     parts.push(bytes([4, 0x04034b50], ...about), n, body); index.push(bytes([4, 0x02014b50], [2, 20], ...about, [2, 0], [2, 0], [2, 0], [4, 0], [4, at]), n); at += 30 + n.length + body.length;
   }
   const size = index.reduce((s, b) => s + b.length, 0), all = [...parts, ...index, bytes([4, 0x06054b50], [2, 0], [2, 0], [2, index.length / 2], [2, index.length / 2], [4, size], [4, at], [2, 0])], out = new Uint8Array(all.reduce((s, b) => s + b.length, 0));

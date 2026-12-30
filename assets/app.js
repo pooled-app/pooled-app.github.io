@@ -339,11 +339,11 @@ function showGraph(key) {
   })).catch(() => { grapher = null; $('gr-host').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   grapher.then(x => x?.show(key));
 }
-// The Statistics page (stats-page.js): everyday tests on a table with one row for each person, or on a paper's numbers. The table is kept only in memory.
+// The Statistics page (stats-page.js): everyday tests on a table with one row for each person, or on a paper's numbers. The table is kept only in memory, unless the person asks to keep it (statsStore).
 let stats = null;
 function showStats(id) {
   startEngine().catch(() => {});
-  stats ??= import('./stats-page.js').then(m => m.initStats({ host: $('st-host'), t, lang: getLang, icon: ICON, save: saveFile, copy: copyText, toast, run: runR, packages: ensurePackages, svg: plotSVG, mount: mountSVG, download: downloadPlot, engine: engineState, highlight: highlightR, allow, has, paidMark }))
+  stats ??= import('./stats-page.js').then(m => m.initStats({ host: $('st-host'), t, lang: getLang, icon: ICON, save: saveFile, copy: copyText, toast, run: runR, packages: ensurePackages, svg: plotSVG, mount: mountSVG, download: downloadPlot, engine: engineState, highlight: highlightR, allow, has, paidMark, png: svgToPNG, send: fromStats, store: () => Own.statsStore(owner) }))
     .catch(() => { stats = null; $('st-host').innerHTML = `<p class="ph">${esc(t('This page could not load. Check your connection and reload.'))}</p>`; });
   stats.then(x => x?.show(id));
 }
@@ -748,6 +748,14 @@ $('b-clear').addEventListener('click', () => {
   cleanStart(st.scn, cur()); st.data[st.scn] = blankRows(st.scn, cur());
   renderGrid(); renderModel(); changed(); toast(t('Table cleared. Undo brings it back.'));
 });
+// A result with two groups, sent here by the Statistics page: a new study under your own ones, or in place of the example.
+function fromStats(scn, row, labels) {
+  setScenario(scn); pushHistory(); unlinkType(scn);
+  const m = cur(), example = isExample(scn); if (example) cleanStart(scn, m); const cols = colsOf(scn, m), own = example ? [] : st.data[scn].filter(r => !isBlank([r], cols));
+  if (!own.length) for (const [k, v] of Object.entries(labels)) if (!m.labels[k]) m.labels[k] = v;
+  st.data[scn] = [...own, Object.fromEntries(cols.map(c => [c.key, c.key === 'studlab' ? row.studlab || t('New study {n}', { n: own.length + 1 }) : row[c.key] ?? '']))];
+  renderGrid(); renderModel(); changed(); location.hash = 'analyze'; toast(t('1 study added from Statistics'));
+}
 // Load the example into the current table. Undo puts back what was there.
 // Rows sent here by the extraction table. Returns the number of studies already in that table, if they
 // are your own and replace is not set; then nothing changes.
@@ -2409,6 +2417,7 @@ $('export').addEventListener('click', async e => {
 // Asks before the plot is drawn.
 const mayDownload = fmt => allow(plotNeeds({ fmt, dpi: st.plot.export_dpi || 300 }));
 // Save a drawn plot as SVG, PDF (drawn again by R), PNG or TIFF.
+const svgToPNG = async (svg, w, h) => { const c = await svgToCanvas(svg, w, h), b = await new Promise(r => c.toBlob(r, 'image/png')); return new Uint8Array(await b.arrayBuffer()); };
 async function downloadPlot(P, name, fmtx, call = P.call) {
     if (!mayDownload(fmtx)) return;
     if (fmtx === 'svg') return saveFile(`${name}.svg`, P.svg, 'image/svg+xml');

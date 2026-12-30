@@ -93,7 +93,7 @@ const TOOLS = {
       { el: field('s-tau'), open: '#card-model', cap: 'This is how R estimates the spread of the true effects between studies (τ²). REML is the default here and in meta.' },
       { el: field('c-hk'), open: '#card-model', cap: 'Hartung-Knapp allows for the uncertainty in that spread. It often widens the interval, most of all with few studies.' },
       { el: field('c-pred'), open: '#card-model', cap: 'The prediction interval shows where the true effect of a new, similar study is likely to lie. Read it with caution when there are fewer than about five studies.' },
-      { el: '#p-summary', tab: 'summary', wait: true, cap: 'After a change, press Run analysis. Pooled explains the new result here.' },
+      { el: '#p-summary', tab: 'summary', wait: true, cap: 'After a change, the result updates by itself. Pooled explains it here.' },
     ],
   },
   forest: {

@@ -1381,6 +1381,10 @@ en: Check the numbers in the table.
 tr: Tablodaki sayıları kontrol edin.
 ar: تحقّق من الأرقام في الجدول.
 
+en: Updating the results…
+tr: Sonuçlar güncelleniyor…
+ar: جارٍ تحديث النتائج…
+
 en: Press Run analysis to update the results.
 tr: Sonuçları güncellemek için Analizi çalıştır düğmesine basın.
 ar: اضغط «شغّل التحليل» لتحديث النتائج.

@@ -3,7 +3,7 @@
 //   node tools/shot.mjs '#convert' '#graph' ar phone dark     only these: name languages (en tr ar), sizes (pc phone) and modes (light dark), or all
 //   node tools/shot.mjs live '#convert'             the live site instead of the files here
 // More words: signed-in (a made-up account; nothing reaches the real one), plans (the paid plans on, as on the test site), full (the whole page, not one screen), sharp (twice the pixels, for a picture someone will see)
-//   do="$('#b-example').click(); $('#t-forest').click()"   JavaScript (or a file of it) to run first; what it returns is printed
+//   do="$('#b-example').click(); $('#b-run').click(); $('#t-forest').click()"   JavaScript (or a file of it) to run first; what it returns is printed
 //   until="$('#forest-meta').textContent"   wait until this is true (here: R has drawn the forest plot, not the quick drawing)
 //   only="#results"                only this part of the page
 //   out=/tmp/somewhere             where the pictures go; sheet.png has all of them together

@@ -8,7 +8,7 @@
 //   made, fault, filters: columns worked out from others, and filters (stats-calc.js). off: the rows that the filters leave out.
 import { column, hasNames, onlyOnce, isBlank } from './stats.js';
 import { parseTable } from './table.js';
-import { derive, height, renamed } from './stats-calc.js';
+import { derive, height, renamed, typed } from './stats-calc.js';
 
 const ROWS = 20, COLS = 5, MOST = 300, STEPS = 50;
 const lasts = new WeakMap(), last = cells => { if (!lasts.has(cells)) lasts.set(cells, cells.findLastIndex(Boolean) + 1); return lasts.get(cells); };   // rows up to the last one that is not empty
@@ -64,7 +64,9 @@ export function columnsOf(s) {
   if (rows.length === seen.length && rows.every((r, i) => r === seen[i])) { /* the same rows as last time: what is known still holds */ } else seen = rows;
   const cols = s.cols.flatMap((c, at) => {
     if (!last(c.cells)) return []; const k = known.get(c); if (k?.rows === seen) { k.col.at = at; return [k.col]; }
-    const extra = c.keep ? [...new Set([...c.cells.filter(x => !isBlank(x) && !(c.missing || []).includes(x)), ...(c.extra || [])])] : [], col = Object.assign(column(c.name, seen.map(r => c.cells[r] ?? ''), { ...c, extra }), { at }); known.set(c, { rows: seen, col }); return [col];
+    const extra = c.keep ? [...new Set([...c.cells.filter(x => !isBlank(x) && !(c.missing || []).includes(x)), ...(c.extra || [])])] : [], all = out || off ? typed(c, n) : null, col = column(c.name, seen.map(r => c.cells[r] ?? ''), { ...c, ...(all && { type: all.type }), extra });
+    Object.assign(col, { at }, all && { auto: all.auto, personal: all.personal, answers: all.levels.length });   // leaving rows out does not change what kind of column it is
+    known.set(c, { rows: seen, col }); return [col];
   });
   return { cols, n: rows.length, out, off };
 }
@@ -74,8 +76,8 @@ export const SIGN = { number: '#', ordinal: '≡', group: '●', id: 'ID' }, KIN
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const NUM = 54;   // width of the row numbers
 
-// box: an empty element. fresh(): the sheet shows an example, which a pasted table replaces. changed(table, before): after every edit. head(i, button): a column's name was pressed. leave(): the way out for the keyboard. whole(rows): a table with all the names of this one was pasted.
-export function initSheet({ box, t, rtl, changed, fresh, whole, head, leave }) {
+// box: an empty element. fresh(): the sheet shows an example, which a pasted table replaces. changed(table, before): after every edit. head(i, button): a column's name was pressed. leave(): the way out for the keyboard. whole(rows): a table with all the names of this one was pasted. locked(): something was pasted over a worked-out column.
+export function initSheet({ box, t, rtl, changed, fresh, whole, locked, head, leave }) {
   const nameOf = i => t('Col {n}', { n: i + 1 }), T = (s, v) => esc(t(s, v));
   let now = empty(nameOf), past = [], next = [], at = { r: 0, c: 0 }, to = { r: 0, c: 0 }, typing = false, dirty = false, wide = [], start = [], view = columnsOf(now), drag = false;
   box.innerHTML = `<div class="sh-all" role="grid" aria-multiselectable="true"><div class="sh-head" role="row"></div><div class="sh-rows" role="rowgroup"></div><input class="sh-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></div>`;
@@ -132,6 +134,7 @@ export function initSheet({ box, t, rtl, changed, fresh, whole, head, leave }) {
     const block = cellsOf(text); if (!block.some(r => r.some(Boolean))) return false; const g = range();
     if (!height(now) || (fresh() && block.flat().length > 1)) { at = to = { r: 0, c: 0 }; commit(fromRows(block, nameOf)); box.scrollTop = 0; }
     else if (block.length > 1 && now.named && now.cols.every(c => c.made || !last(c.cells) || block[0].includes(c.from ?? c.name) || block[0].includes(c.name))) whole(block);   // the same table again, corrected in Excel
+    else if (now.cols.slice(g.c1, g.c1 + Math.max(...block.map(r => r.length))).some(c => c.made)) locked();
     else if (block.length === 1 && block[0].length === 1) commit(put(now, g.r1, g.c1, Array.from({ length: g.r2 - g.r1 + 1 }, () => Array(g.c2 - g.c1 + 1).fill(block[0][0])), nameOf));
     else {
       // A corrected table with its names, pasted over the first row: the names go to the names.

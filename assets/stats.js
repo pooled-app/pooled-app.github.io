@@ -59,7 +59,7 @@ export function column(name, raw, { type, labels = {}, order, missing = [], extr
 }
 export const retype = (col, type) => column(col.name, col.raw, { type });
 export const isBlank = c => BLANK.test(c);
-export const canGroup = c => ['group', 'ordinal'].includes(c.type) && c.levels.length > 1 && c.levels.length <= 20;
+export const canGroup = c => ['group', 'ordinal'].includes(c.type) && (c.answers ?? c.levels.length) > 1 && c.levels.length <= 20;   // answers: how many there are with the rows left out
 // Which group is compared with which: a control group stands second, so that the difference reads "treatment minus control".
 const CONTROL = /(?<!\p{L})(control|controls|non|normal|içmeyen|غير|طبيعي|طبيعية|placebo|no|none|usual|standard|sham|never|absent|negative|0|hayır|yok|kontrol|plasebo|standart|olağan|negatif|لا|ضابطة|الضابطة|المعتادة|وهمي|وهمية|سلبي)(?!\p{L})/iu;
 export function pair(levels) { const c = levels.find(l => CONTROL.test(l)) ?? levels[0]; return [levels.find(l => l !== c) ?? '', c]; }

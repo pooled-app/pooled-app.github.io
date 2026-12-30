@@ -1878,6 +1878,43 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 @media(max-width:720px){.cp-find{grid-template-columns:minmax(0,1fr)}.cp-find .btn{justify-self:start}}
 .ex-agreed{white-space:pre-line}
 .cp .cv-err{color:var(--acc)}
+/* Settling beside the table on a wide screen, under it on others. */
+.cp-work:has(>.cp-settle:not([hidden]))>.cp-wrap{scroll-padding-bottom:60px}
+@media(min-width:1100px){.cp-work:has(>.cp-settle:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:0 20px;align-items:start}.cp-work>.cp-settle{top:70px;bottom:auto;max-height:calc(100dvh - 90px);overflow:auto;box-shadow:none}.cp-work .cp-picks{max-height:none;grid-template-columns:1fr}.cp-work .cp-unit .cv-row{grid-template-columns:1fr}}
+.cp-why{max-width:76ch;margin:0 0 8px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.cp-keys{margin:10px 0 0}@media(hover:none){.cp-keys{display:none}}
+.cp-cell[data-mine] i{width:auto;min-width:12px;white-space:nowrap}
+.cp-gap{color:var(--mute);font-weight:400}
+.cp-cell em{padding:0 6px;border:1px dashed var(--warn);border-radius:4px;color:var(--warn);font-size:13px}
+.cp-cell.cp-near:not(.ok){background:var(--sheet)}
+.cp-queue p{margin:18px 0 8px;font-size:15px;color:var(--mute)}
+.cp-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.cp-strip button{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;max-width:260px;padding:6px 12px;border:1px solid var(--rule);border-radius:var(--r);background:transparent;color:var(--ink);font:500 14px/1.3 var(--sans);cursor:pointer}
+.cp-strip button:hover{border-color:var(--mute)}.cp-strip button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.cp-strip small{color:var(--acc);font-size:13px;font-weight:500;white-space:nowrap}
+.cp-hide{min-height:0;padding:4px 0}.cp-filter{max-width:560px}
+.cp-ai{margin-top:6px}.cp-ai+.cv-row{margin:4px 0 0}
+.cp textarea{width:100%;min-height:130px;font:14px/1.5 var(--mono);white-space:pre;overflow:auto}
+.cp-extra{margin:0 0 26px}.cp-extra .cp-card{max-width:560px}.cp-extra .f{max-width:420px;margin:10px 0 0}.cp-extra .hint{margin:8px 0 0}
+.cp-rel,.cp-effect,.cp-sample{margin:34px 0 0}
+.cp-rel .cp-see,.cp-effect .cp-see{max-height:none}.cp-rel .cp-see .cp-grid,.cp-effect .cp-see .cp-grid{width:100%;font-size:15px}
+.cp-rel .cp-grid td{vertical-align:middle}.cp-rel td small,.cp-effect td small{display:block}
+.cp-rel select{min-width:150px}
+.cp-cards{position:relative}   /* holds the hidden words of its buttons, which would widen a phone's page */
+@media(max-width:640px){.cp-cards>table,.cp-cards>table>tbody,.cp-cards>table>tbody>tr,.cp-cards>table>tbody>tr>*{display:block;max-width:none}.cp-cards>table>thead{display:none}
+.cp-cards>table>tbody>tr{padding:10px 14px;border-top:1px solid var(--rule-2)}.cp-cards>table>tbody>tr>*{position:static;min-width:0;padding:3px 0;border:0;background:none}.cp-cards>table>tbody>tr>td:empty{display:none}
+.cp-cards>table>tbody>tr>td[data-l]{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}.cp-cards td[data-l]::before{content:attr(data-l);margin-inline-end:auto;color:var(--mute);font-size:14px}.cp-cards>table>tbody>tr.cp-more{border:0;padding-top:0}.cp-cards>table>tbody>tr.cp-gh{background:var(--sheet)}}
+.cp-gh th{position:static;background:var(--sheet);font-weight:500}.cp-gh small{display:inline!important;margin-inline-start:8px}
+.cp-more td{max-width:none!important;border-top:0!important}.cp-more td>div{max-width:760px;padding:4px 0 12px}.cp-more p{margin:0 0 10px;font-size:15px;line-height:1.5}.cp-more .f{max-width:420px;margin:0 0 14px}
+.cp-mx{border-collapse:collapse;margin:0 0 12px;font-size:14.5px;font-variant-numeric:tabular-nums}.cp-mx caption{caption-side:top;padding:0 0 6px;color:var(--mute);font-size:13.5px;text-align:start}
+.cp-mx :is(td,th){min-width:44px;max-width:170px!important;padding:6px 12px!important;border:1px solid var(--rule-2)!important;text-align:center!important;font-weight:400!important;position:static!important;background:none!important;color:inherit}.cp-mx th[scope=row]{text-align:start!important}
+.cp-mx .cp-eq{background:var(--sheet)!important;font-weight:600!important}.cp-mx .cp-ne{background:var(--acc-soft)!important}
+.cp-levels{min-width:0;margin:0 0 12px;padding:0;border:0}.cp-levels legend{padding:0 0 4px;font-size:14px;font-weight:500;color:var(--mute)}.cp-levels ol{list-style:none;margin:0;padding:0}.cp-levels li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.cp-levels li>span{flex:1 1 140px;font-size:15px}.cp-levels .btn{min-width:40px}.cp-levels .cp-pick{align-items:center}.cp-levels .cp-pick input{margin:0}
+.cp-effect h3{margin:20px 0 6px}.cp-sample{margin-bottom:26px;padding-top:12px;border-top:1px solid var(--rule)}.cp-sample>summary{cursor:pointer}.cp-sample>summary h2{display:inline}
+.cp-draw{max-width:760px;align-items:end}.cp-marks{display:flex;flex-wrap:wrap;gap:0 18px}.cp-marks .f{flex:1 0 100%}.cp-sample h3{margin:14px 0 6px}
+.cp-beside{overflow:auto;padding:4px 18px;border-top:1px solid var(--rule)}.cp-beside .cp-picks,.cp-beside .cv-row{grid-template-columns:1fr}
+dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-side .cp-pf{order:3}.has-side .cp-beside{max-height:44dvh}
+@media(min-width:900px){dialog.pv.has-side[open]{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 372px}.has-side :is(.pv-head,.cp-pf){grid-column:1/-1}.has-side .cp-beside{max-height:none;border-top:0;border-inline-start:1px solid var(--rule)}}
 
 .nav-s{display:none}
 /* The menu on narrower screens: a line of its own under the name, which stays in sight while the name scrolls away.

@@ -131,11 +131,11 @@ export function initTour(h) {
     const mine = T;
     setTimeout(() => { if (!active || T !== mine) return; root.hidden = false; show(0); card.querySelector('[data-t="next"]').focus({ preventScroll: true }); }, 350);
   }
-  function close(next = false) {
+  function close(next = false, done = false) {
     if (!active) return; // restore only once
     active = false; playing = false; clearTimeout(timer); clearInterval(waitT);
     root.hidden = true; document.documentElement.classList.remove('touring');
-    h.restore();
+    h.restore(done);
     if (next || from?.y == null || location.hash !== page) return;
     const { y, id } = from; from = null;
     requestAnimationFrame(() => { scrollTo({ top: y }); [...document.querySelectorAll(`[data-tour="${id}"]`)].find(b => b.getClientRects().length)?.focus({ preventScroll: true }); });
@@ -145,7 +145,7 @@ export function initTour(h) {
     const a = b.dataset.t;
     if (a === 'close') close();
     else if (a === 'prev') { pause(); show(i - 1); }
-    else if (a === 'next') { if (i === steps.length - 1) close(); else { show(i + 1); } }
+    else if (a === 'next') { if (i === steps.length - 1) close(false, true); else { show(i + 1); } }
     else if (a === 'play') { if (playing) pause(); else play(); }
   });
   addEventListener('keydown', e => {

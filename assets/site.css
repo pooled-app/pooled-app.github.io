@@ -263,6 +263,9 @@ body.resizing,body.resizing *{cursor:col-resize!important;user-select:none!impor
 .hint{font-size:14px;color:var(--mute);margin:0 0 10px}
 .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .fields .wide{grid-column:1/-1}
+/* Left and right are sides of the plot, which is never mirrored: they keep their places in Arabic, and only their text runs from the right. */
+[dir=rtl] .sides{direction:ltr}
+[dir=rtl] .sides>*{direction:rtl}
 .checks-row{display:flex;flex-wrap:wrap;gap:4px 18px}
 .checks-row legend{margin-bottom:4px}
 .run-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule-2)}
@@ -589,6 +592,7 @@ dialog::backdrop{background:rgba(20,18,15,.45)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast{display:flex;align-items:center;gap:14px}
 .toast.act{pointer-events:auto}
+body:has(.view:not([hidden]) .res-chip:not([hidden])) .toast{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px)}   /* above the result at the foot of a narrow screen */
 .toast button{border:0;background:transparent;color:var(--paper);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px;min-height:32px}
 .file-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .file-tools .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:6px;vertical-align:-3px}
@@ -1368,7 +1372,7 @@ th:hover>.ex-ht,.ex-ht:focus-within{opacity:1}
 .gr-work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,2.4vw,32px);align-items:start}
 .gr-ask{margin:0 0 10px;font:500 19px/1.35 var(--serif);min-height:1.35em}
 .gr-view{position:relative;border:1px solid var(--rule);border-radius:var(--r);background:#fff;overflow:hidden}
-.gr-stage{overflow:auto;max-height:min(680px,76vh);outline-offset:-3px;scrollbar-width:thin}
+.gr-stage{overflow:auto;padding-inline:12px;max-height:min(680px,76vh);outline-offset:-3px;scrollbar-width:thin}
 .gr-stage.on{cursor:crosshair}
 .gr-stage.pen .gr-in{touch-action:none;user-select:none}
 .gr-stage.pen .gr-dot{pointer-events:none}
@@ -1812,6 +1816,7 @@ div.rd-f{margin-top:12px;padding:14px;border-radius:var(--r);background:var(--sh
 .cp-name{font-weight:500;overflow-wrap:anywhere}
 .cp-tag{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;font:500 14px/1 var(--sans)}
 .cp-drop{padding:20px;border:1.5px dashed color-mix(in srgb,var(--mute) 55%,transparent);border-radius:calc(var(--r) + 2px);transition:border-color .15s,background .15s}
+.cp-eg{align-items:center}.cp-eg .hint{margin:0;flex:1 1 260px}
 .cp-drop.on{border-color:var(--acc);background:var(--acc-soft)}
 .cp-drop .hint{margin:10px 0 0}.cp-drop .f{margin:14px 0 0}
 .cp-side details .cv-row{margin:10px 0 0}

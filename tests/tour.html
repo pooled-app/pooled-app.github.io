@@ -106,7 +106,7 @@ await step('the Convert tours', async () => {
     $('[data-t="next"]').click(); await wait(150); if (!$('.tour').hidden || !$('#practice').hidden || D.documentElement.classList.contains('practising')) lost.push(`${id} does not finish`); if (D.activeElement?.dataset.tour !== id) lost.push(`${id} loses your place`);
   }
   check('every step lights something up', lost, []); check('the calculator shows its sample', got.calculator, true);
-  check('the graph gives the two groups', got.graph, ['Beat the Blues 22 11', 'Usual care 24 8']); check('the curves give the hazard ratio', /^HR 0\.(69|70)/.test(got.curves), true); check('both differences are settled', got.compare, '2 of 2 settled');
+  check('the graph gives the two groups', got.graph, ['Beat the Blues 22 11', 'Usual care 24 8']); check('the curves give the hazard ratio', /^HR 0\.(69|70)/.test(got.curves), true); check('both differences are settled', got.compare, '2 of 2 settled');  check('after the last step the example stays on the page, to settle yourself', $('#cp-host .cp-done')?.textContent, '0 of 2 settled');
   await wait(500); check('your table is untouched', JSON.parse(localStorage.getItem(TABLE)).p.studies.map(s => s.name), ['Mine 2020']); check('and so are your figures and papers', await figures(), stored);
   check('nothing else is saved', Object.keys(localStorage).filter(k => /convert|compare/.test(k)), []);
   W.location.hash = 'data'; await wait(300); $('#tours-data [data-tour="extract"]').click(); await wait(600); W.location.hash = 'learn'; await wait(200); check('leaving the page ends it', [$('.tour').hidden, $('#practice').hidden], [true, true]);

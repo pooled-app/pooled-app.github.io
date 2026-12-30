@@ -1210,6 +1210,7 @@ export default {
  "± is how far off a reading by hand can be.": "±, elle okumanın ne kadar şaşabileceğidir.",
  "Mean: sheet {s}, graph {g}": "Ortalama: sayfa {s}, grafik {g}",
  "SD: sheet {s}, graph {g}": "SS: sayfa {s}, grafik {g}",
+ "Two sheets of the same published trials. Two numbers in the second one are changed on purpose.": "Yayımlanmış aynı çalışmaların iki sayfası. İkincideki iki sayı bilerek değiştirildi.",
  "Show me how": "Nasıl yapılır?",
  "(R is still working; the result appears here in a moment.)": "(R hâlâ çalışıyor; sonuç birazdan burada görünecek.)",
  "(R could not start, so this part stays empty. Check your connection and reload.)": "(R başlatılamadı, bu yüzden bu bölüm boş kalıyor. Bağlantınızı kontrol edip sayfayı yenileyin.)",

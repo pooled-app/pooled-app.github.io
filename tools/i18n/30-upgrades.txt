@@ -560,3 +560,209 @@ ar: صف لكل مقارنة: العلاج، وما قورن به، والنسب
 en: The funnel plot asks if small studies give different results. Put the treatments in order first, from the oldest to the newest.
 tr: Huni grafiği, küçük çalışmaların farklı sonuç verip vermediğini sorar. Önce tedavileri en eskiden en yeniye doğru sıralayın.
 ar: يسأل مخطط القمع إن كانت الدراسات الصغيرة تعطي نتائج مختلفة. رتّب العلاجات أولًا من الأقدم إلى الأحدث.
+
+# Diagnostic accuracy: Deeks' test, the nomogram and the comparison of subgroups.
+
+en: Nomogram
+tr: Nomogram
+ar: مخطط فاغان
+
+en: Deeks’ test
+tr: Deeks testi
+ar: اختبار ديكس
+
+en: Study circles
+tr: Çalışma daireleri
+ar: دوائر الدراسات
+
+en: Positive result
+tr: Pozitif sonuç
+ar: نتيجة إيجابية
+
+en: Negative result
+tr: Negatif sonuç
+ar: نتيجة سلبية
+
+en: Regression line of the test
+tr: Testin regresyon doğrusu
+ar: خط انحدار الاختبار
+
+en: Before the test
+tr: Testten önce
+ar: قبل الاختبار
+
+en: Probability of the condition before the test, in %
+tr: Testten önce hastalık olasılığı, %
+ar: احتمال الحالة قبل الاختبار، بالمئة
+
+en: How likely the condition is in the person tested. Empty: as under Model, or the median of the studies.
+tr: Test edilen kişide hastalığın ne kadar olası olduğu. Boşsa Model altındaki değer, o da yoksa çalışmaların ortancası kullanılır.
+ar: مدى احتمال الحالة لدى الشخص الذي يُختبر. إن تُرك فارغًا استُخدمت القيمة في قسم النموذج، أو وسيط الدراسات.
+
+en: Comparison of subgroups
+tr: Alt grupların karşılaştırılması
+ar: مقارنة المجموعات الفرعية
+
+en: To compare groups, the subgroup column needs at least 2 different names.
+tr: Grupları karşılaştırmak için alt grup sütununda en az 2 farklı ad gerekir.
+ar: لمقارنة المجموعات يحتاج عمود المجموعة الفرعية إلى اسمين مختلفين على الأقل.
+
+en: Each group needs at least 2 studies with people who have the condition and 2 with people who do not, so the groups were not compared.
+tr: Her grupta hastalığı olan kişilerin bulunduğu en az 2 ve olmayan kişilerin bulunduğu en az 2 çalışma gerekir; bu yüzden gruplar karşılaştırılmadı.
+ar: تحتاج كل مجموعة إلى دراستين على الأقل فيهما من لديهم الحالة ودراستين فيهما من ليست لديهم، لذلك لم تُقارن المجموعات.
+
+en: The groups could not be compared: the model could not be estimated from these studies.
+tr: Gruplar karşılaştırılamadı: model bu çalışmalardan tahmin edilemedi.
+ar: تعذّرت مقارنة المجموعات: لم يمكن تقدير النموذج من هذه الدراسات.
+
+en: <b>Likelihood ratio tests:</b> both together {a}; sensitivity {b}; specificity {c}.
+tr: <b>Olabilirlik oranı testleri:</b> ikisi birlikte {a}; duyarlılık {b}; özgüllük {c}.
+ar: <b>اختبارات نسبة الإمكان:</b> الاثنتان معًا {a}؛ الحساسية {b}؛ النوعية {c}.
+
+en: No clear evidence that sensitivity or specificity differs between the groups.
+tr: Duyarlılığın veya özgüllüğün gruplar arasında farklı olduğuna dair açık bir kanıt yok.
+ar: لا دليل واضح على أن الحساسية أو النوعية تختلف بين المجموعات.
+
+en: Sensitivity and specificity both differ between the groups more than chance would explain.
+tr: Hem duyarlılık hem özgüllük, gruplar arasında rastlantının açıklayacağından fazla farklı.
+ar: تختلف الحساسية والنوعية كلتاهما بين المجموعات أكثر مما تفسره الصدفة.
+
+en: Sensitivity differs between the groups more than chance would explain. For specificity there is no clear evidence.
+tr: Duyarlılık, gruplar arasında rastlantının açıklayacağından fazla farklı. Özgüllük için açık bir kanıt yok.
+ar: تختلف الحساسية بين المجموعات أكثر مما تفسره الصدفة. أما النوعية فلا دليل واضح على اختلافها.
+
+en: Specificity differs between the groups more than chance would explain. For sensitivity there is no clear evidence.
+tr: Özgüllük, gruplar arasında rastlantının açıklayacağından fazla farklı. Duyarlılık için açık bir kanıt yok.
+ar: تختلف النوعية بين المجموعات أكثر مما تفسره الصدفة. أما الحساسية فلا دليل واضح على اختلافها.
+
+en: Taken together, the two differ between the groups more than chance would explain, but neither does so clearly on its own.
+tr: İkisi birlikte ele alındığında gruplar arasında rastlantının açıklayacağından fazla fark var, ancak hiçbiri tek başına açıkça farklı değil.
+ar: عند النظر إليهما معًا يختلفان بين المجموعات أكثر مما تفسره الصدفة، لكن لا يختلف أي منهما وحده بوضوح.
+
+en: There was no clear evidence that sensitivity or specificity differed between the subgroups (likelihood ratio test for both together: {both}).
+tr: Duyarlılığın veya özgüllüğün alt gruplar arasında farklı olduğuna dair açık bir kanıt yoktu (ikisi birlikte olabilirlik oranı testi: {both}).
+ar: لم يكن هناك دليل واضح على أن الحساسية أو النوعية اختلفت بين المجموعات الفرعية (اختبار نسبة الإمكان للاثنتين معًا: {both}).
+
+en: Sensitivity ({sens}) and specificity ({spec}) both differed between the subgroups (likelihood ratio test for both together: {both}).
+tr: Hem duyarlılık ({sens}) hem özgüllük ({spec}) alt gruplar arasında farklıydı (ikisi birlikte olabilirlik oranı testi: {both}).
+ar: اختلفت الحساسية ({sens}) والنوعية ({spec}) كلتاهما بين المجموعات الفرعية (اختبار نسبة الإمكان للاثنتين معًا: {both}).
+
+en: Sensitivity differed between the subgroups ({sens}), with no clear evidence of a difference in specificity ({spec}; likelihood ratio test for both together: {both}).
+tr: Duyarlılık alt gruplar arasında farklıydı ({sens}); özgüllükte farka dair açık bir kanıt yoktu ({spec}; ikisi birlikte olabilirlik oranı testi: {both}).
+ar: اختلفت الحساسية بين المجموعات الفرعية ({sens})، دون دليل واضح على اختلاف النوعية ({spec}؛ اختبار نسبة الإمكان للاثنتين معًا: {both}).
+
+en: Specificity differed between the subgroups ({spec}), with no clear evidence of a difference in sensitivity ({sens}; likelihood ratio test for both together: {both}).
+tr: Özgüllük alt gruplar arasında farklıydı ({spec}); duyarlılıkta farka dair açık bir kanıt yoktu ({sens}; ikisi birlikte olabilirlik oranı testi: {both}).
+ar: اختلفت النوعية بين المجموعات الفرعية ({spec})، دون دليل واضح على اختلاف الحساسية ({sens}؛ اختبار نسبة الإمكان للاثنتين معًا: {both}).
+
+en: Sensitivity and specificity taken together differed between the subgroups (likelihood ratio test: {both}), but neither clearly did so on its own (sensitivity {sens}; specificity {spec}).
+tr: Duyarlılık ve özgüllük birlikte ele alındığında alt gruplar arasında farklıydı (olabilirlik oranı testi: {both}), ancak hiçbiri tek başına açıkça farklı değildi (duyarlılık {sens}; özgüllük {spec}).
+ar: اختلفت الحساسية والنوعية معًا بين المجموعات الفرعية (اختبار نسبة الإمكان: {both})، لكن لم تختلف أي منهما وحدها بوضوح (الحساسية {sens}؛ النوعية {spec}).
+
+en: The subgroups were formed by {name}.
+tr: Alt gruplar şuna göre oluşturuldu: {name}.
+ar: كُوّنت المجموعات الفرعية حسب {name}.
+
+en: The summary results were: {list}.
+tr: Özet sonuçlar şöyleydi: {list}.
+ar: كانت النتائج الملخِّصة: {list}.
+
+en: {group}: sensitivity {a} and specificity {b} (1 study)
+tr: {group}: duyarlılık {a}, özgüllük {b} (1 çalışma)
+ar: {group}: الحساسية {a} والنوعية {b} (دراسة واحدة)
+
+en: {group}: sensitivity {a} and specificity {b} ({k} studies)
+tr: {group}: duyarlılık {a}, özgüllük {b} ({k} çalışma)
+ar: {group}: الحساسية {a} والنوعية {b} (عدد الدراسات {k})
+
+en: The subgroups may contain different studies, so other differences between those studies may also explain this.
+tr: Alt gruplar farklı çalışmalardan oluşabilir; bu yüzden bu çalışmalar arasındaki başka farklar da bunu açıklayabilir.
+ar: قد تضم المجموعات الفرعية دراسات مختلفة، لذلك قد تفسر ذلك أيضًا فروق أخرى بين تلك الدراسات.
+
+en: At least one subgroup had fewer than 5 studies, so these estimates are uncertain.
+tr: En az bir alt grupta 5’ten az çalışma vardı; bu yüzden bu tahminler belirsizdir.
+ar: ضمت مجموعة فرعية واحدة على الأقل أقل من 5 دراسات، لذلك فهذه التقديرات غير مؤكدة.
+
+en: The variance between studies was assumed to be the same in every subgroup.
+tr: Çalışmalar arası varyansın her alt grupta aynı olduğu varsayıldı.
+ar: افتُرض أن التباين بين الدراسات متساوٍ في كل المجموعات الفرعية.
+
+en: Sensitivity and specificity were compared in separate models, with the same variance between studies in every subgroup.
+tr: Duyarlılık ve özgüllük ayrı modellerde, her alt grupta aynı çalışmalar arası varyansla karşılaştırıldı.
+ar: قورنت الحساسية والنوعية في نموذجين منفصلين، بالتباين نفسه بين الدراسات في كل المجموعات الفرعية.
+
+en: This test needs at least 10 studies, and this analysis has {k}.
+tr: Bu test en az 10 çalışma gerektirir; bu analizde {k} çalışma var.
+ar: يحتاج هذا الاختبار إلى 10 دراسات على الأقل، وفي هذا التحليل {k}.
+
+en: diagnostic odds ratio
+tr: tanısal odds oranı
+ar: نسبة الأرجحية التشخيصية
+
+en: If the condition is present in <b>{p}</b> of people like this one, a positive result raises the probability to <b>{a}</b> and a negative result lowers it to <b>{b}</b>.
+tr: Hastalık bu kişiye benzeyenlerin <b>{p}</b> kadarında varsa, pozitif sonuç olasılığı <b>{a}</b> düzeyine çıkarır, negatif sonuç <b>{b}</b> düzeyine indirir.
+ar: إذا كانت الحالة موجودة لدى <b>{p}</b> من أشخاص مثل هذا الشخص، فالنتيجة الإيجابية ترفع الاحتمال إلى <b>{a}</b> والسلبية تخفضه إلى <b>{b}</b>.
+
+en: If the condition is present in <b>{p}</b> of people like this one, the probability is <b>{a}</b> after a positive result and <b>{b}</b> after a negative result.
+tr: Hastalık bu kişiye benzeyenlerin <b>{p}</b> kadarında varsa, olasılık pozitif sonuçtan sonra <b>{a}</b>, negatif sonuçtan sonra <b>{b}</b> olur.
+ar: إذا كانت الحالة موجودة لدى <b>{p}</b> من أشخاص مثل هذا الشخص، فالاحتمال <b>{a}</b> بعد نتيجة إيجابية و<b>{b}</b> بعد نتيجة سلبية.
+
+en: At a pre-test probability of {p}, a positive result on {test} would raise the probability of {condition} to {a}, and a negative result would lower it to {b}.
+tr: Test öncesi olasılık {p} iken, {test} için pozitif sonuç {condition} olasılığını {a} düzeyine çıkarır, negatif sonuç {b} düzeyine indirir.
+ar: عند احتمال قبل الاختبار قدره {p}، ترفع النتيجة الإيجابية في {test} احتمال {condition} إلى {a}، وتخفضه النتيجة السلبية إلى {b}.
+
+en: At a pre-test probability of {p}, the probability of {condition} would be {a} after a positive result on {test} and {b} after a negative result.
+tr: Test öncesi olasılık {p} iken, {condition} olasılığı {test} için pozitif sonuçtan sonra {a}, negatif sonuçtan sonra {b} olur.
+ar: عند احتمال قبل الاختبار قدره {p}، يكون احتمال {condition} {a} بعد نتيجة إيجابية في {test} و{b} بعد نتيجة سلبية.
+
+en: These probabilities apply only to people whose pre-test probability is close to this value.
+tr: Bu olasılıklar yalnızca test öncesi olasılığı bu değere yakın olan kişiler için geçerlidir.
+ar: تنطبق هذه الاحتمالات فقط على من يكون احتمالهم قبل الاختبار قريبًا من هذه القيمة.
+
+en: They were calculated from the pooled positive likelihood ratio of {p} and negative likelihood ratio of {n}; the intervals do not include uncertainty about the pre-test probability.
+tr: Birleştirilmiş pozitif olabilirlik oranı {p} ve negatif olabilirlik oranı {n} kullanılarak hesaplandı; aralıklar test öncesi olasılıktaki belirsizliği içermez.
+ar: حُسبت من نسبة الإمكان الإيجابية المجمّعة {p} ونسبة الإمكان السلبية {n}؛ ولا تشمل الفترات عدم اليقين في الاحتمال قبل الاختبار.
+
+en: No study has people both with and without the condition, so there is nothing to draw.
+tr: Hiçbir çalışmada hem hastalığı olan hem olmayan kişiler yok; bu yüzden çizilecek bir şey yok.
+ar: لا توجد دراسة فيها من لديهم الحالة ومن ليست لديهم معًا، فلا شيء يُرسم.
+
+en: The likelihood ratios could not be worked out, so there is no nomogram. The Summary tab says why.
+tr: Olabilirlik oranları hesaplanamadı; bu yüzden nomogram yok. Nedeni Özet sekmesinde yazıyor.
+ar: تعذّر حساب نسبتي الإمكان، لذلك لا يوجد مخطط. تبويب الملخص يوضح السبب.
+
+en: From the probability before the test to the one after it.
+tr: Test öncesi olasılıktan test sonrası olasılığa.
+ar: من الاحتمال قبل الاختبار إلى الاحتمال بعده.
+
+en: The studies by effective sample size, with the line of Deeks’ test.
+tr: Etkin örneklem büyüklüğüne göre çalışmalar ve Deeks testinin doğrusu.
+ar: الدراسات حسب حجم العينة الفعّال، مع خط اختبار ديكس.
+
+en: “{name}” is in two groups. Pooled takes it as one study when it compares the groups.
+tr: “{name}” iki grupta yer alıyor. Pooled grupları karşılaştırırken onu tek çalışma sayar.
+ar: “{name}” موجودة في مجموعتين. يعدّها Pooled دراسة واحدة عند مقارنة المجموعات.
+
+en: Start on the left at the probability before the test and follow a line through the likelihood ratio to the probability after it. The bars on the right are confidence intervals.
+tr: Solda test öncesi olasılıktan başlayın ve bir çizgiyi olabilirlik oranından geçerek test sonrası olasılığa kadar izleyin. Sağdaki çubuklar güven aralıklarıdır.
+ar: ابدأ من اليسار عند الاحتمال قبل الاختبار واتبع أحد الخطين مرورًا بنسبة الإمكان إلى الاحتمال بعده. الأشرطة على اليمين هي فترات الثقة.
+
+en: Each point is one study: how well the test did, against how much the study can say. If the points lean to one side towards the bottom, small studies report other results than large ones.
+tr: Her nokta bir çalışmadır: testin başarısı ile çalışmanın ne kadar bilgi verdiği. Noktalar aşağıya doğru bir yana kayıyorsa, küçük çalışmalar büyüklerden farklı sonuç veriyordur.
+ar: كل نقطة دراسة: مدى نجاح الاختبار مقابل مقدار ما تقدمه الدراسة من معلومات. إذا مالت النقاط إلى جهة واحدة نحو الأسفل فالدراسات الصغيرة تعطي نتائج غير نتائج الكبيرة.
+
+en: The nomogram shows what one result means for one person. Type the probability before the test beside it, and the lines move.
+tr: Nomogram, bir sonucun bir kişi için ne anlama geldiğini gösterir. Yanına test öncesi olasılığı yazın, çizgiler yer değiştirir.
+ar: يبين المخطط ما تعنيه نتيجة واحدة لشخص واحد. اكتب بجانبه الاحتمال قبل الاختبار فيتحرك الخطان.
+
+en: The funnel plot asks if small studies report other results than large ones. Deeks’ test is the one made for test accuracy.
+tr: Huni grafiği, küçük çalışmaların büyüklerden farklı sonuç verip vermediğini sorar. Deeks testi, tanı testlerinin doğruluğu için geliştirilmiştir.
+ar: يسأل مخطط القمع إن كانت الدراسات الصغيرة تعطي نتائج غير نتائج الكبيرة. اختبار ديكس هو المصمم لدقة الاختبارات التشخيصية.
+
+en: A difference seen in one of them, but not in the test of both together, is weak evidence.
+tr: Birinde görülen ama ikisinin birlikte testinde görülmeyen bir fark zayıf bir kanıttır.
+ar: الفرق الذي يظهر في إحداهما ولا يظهر في اختبار الاثنتين معًا دليل ضعيف.
+
+en: Tested one at a time, the results were {sens} for sensitivity and {spec} for specificity; a difference seen only in this way is weak evidence.
+tr: Tek tek test edildiğinde sonuç duyarlılık için {sens}, özgüllük için {spec} oldu; yalnızca bu yolla görülen bir fark zayıf bir kanıttır.
+ar: عند اختبار كل منهما وحدها كانت النتيجة {sens} للحساسية و{spec} للنوعية؛ والفرق الذي يظهر بهذه الطريقة فقط دليل ضعيف.

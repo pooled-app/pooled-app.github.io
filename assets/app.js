@@ -1,5 +1,5 @@
-import { defaultsFor, SCENARIOS, netColour, netWidth, netOrder, netRankCode, netFunnelCode, netFunnelHeight, rankHeight, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
-import { DTA_GROUPS, ROC_GROUPS, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle } from './dta.js';
+import { defaultsFor, SCENARIOS, netColour, netWidth, netOrder, netRankCode, netFunnelCode, netFunnelHeight, rankHeight, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode, dtaDeeksCode, dtaFaganCode } from './scenarios.js';
+import { DTA_GROUPS, ROC_GROUPS, dtaGroups, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle, deeksRead, dtaDeeksText, faganRead, dtaFaganText } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
 import { startEngine, onEngine, engineState, engineVersions, fitModel, results as runR, forestSVG, plotSVG, panelSVG, plotPDF, ensurePackages } from './engine.js';
@@ -603,9 +603,9 @@ function setScenario(k, example = false) {
   undoStack.length = 0; updateUndo();
   renderScnTabs(); renderGrid(); renderModel(); renderCustom(); persist(); paintCloud();
   lastFit = noPool = null; plots = {}; markDirty();
-  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host', 'roc-host'].forEach(h => plotPlaceholder($(h), t('Drawing…')));
+  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host', 'roc-host', 'deeks-host', 'fagan-host'].forEach(h => plotPlaceholder($(h), t('Drawing…')));
   $('loo-read').textContent = ''; $('loo-table').innerHTML = ''; $('egger').textContent = ''; $('funnel-text').innerHTML = $('loo-text').innerHTML = ''; $('forest-meta').textContent = '';
-  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'forest-text', 'roc-text', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
+  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'deeks-read', 'fagan-read', 'forest-text', 'roc-text', 'deeks-text', 'fagan-text', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
   syncTabs(); selectTab(st.tab); renderExport();
   runId++; ranWith = running = null; begin();
 }
@@ -1111,7 +1111,8 @@ function validate() {
       if (c.type === 'int' && (v[c.key] < 0 || !Number.isInteger(v[c.key]))) { msgs.push(['err', t('{name}: “{col}” must be a whole number of 0 or more.', { name, col: t(c.label) })]); bad.add(`${i}|${c.key}`); okRow = false; }
     }
     if (!okRow) return;
-    if (!net && seen.has(name)) msgs.push(['warn', t('“{name}” appears twice. If these are different studies, give them different names (for example 2013a and 2013b).', { name })]);
+    if (dta && m.use_sub && seen.has(name) && plainNumber(rows()[seen.get(name)].subgroup) !== v.subgroup) msgs.push(['info', t('“{name}” is in two groups. Pooled takes it as one study when it compares the groups.', { name })]);
+    else if (!net && seen.has(name)) msgs.push(['warn', t('“{name}” appears twice. If these are different studies, give them different names (for example 2013a and 2013b).', { name })]);
     seen.set(name, i);
     const flag = (k, msg, sev = 'err') => { msgs.push([sev, t('{name}: {problem}', { name, problem: msg })]); if (sev === 'err') { bad.add(`${i}|${k}`); okRow = false; } };
     if (st.scn === 'binary') {
@@ -1432,7 +1433,7 @@ $('b-run').addEventListener('click', () => schedule(0));
 
 // ---------------------------------------------------------------- running
 let lastFit = null, noPool = null, ranWith = null, running = null, runId = 0, dirty = {}, plots = {};
-const markDirty = () => { dirty = { forest: true, funnel: true, loo: true, more: true, netgraph: true, split: true, rank: true, netfunnel: true, roc: true }; };
+const markDirty = () => { dirty = { forest: true, funnel: true, loo: true, more: true, netgraph: true, split: true, rank: true, netfunnel: true, roc: true, deeks: true, fagan: true }; };
 markDirty();
 // The reference treatment list follows the treatments typed into a network table.
 function refreshRef() {
@@ -1487,9 +1488,9 @@ function clearResults() {
 // Takes away the last result's plots and tables.
 function clearPlots(plotText, moreText) {
   lastFit = noPool = null; plots = {};
-  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host', 'roc-host'].forEach(h => plotPlaceholder($(h), plotText));
+  ['forest-host', 'funnel-host', 'loo-host', 'netgraph-host', 'split-host', 'roc-host', 'deeks-host', 'fagan-host'].forEach(h => plotPlaceholder($(h), plotText));
   $('loo-read').textContent = ''; $('loo-table').innerHTML = ''; $('egger').textContent = ''; $('funnel-text').innerHTML = $('loo-text').innerHTML = ''; $('forest-meta').textContent = '';
-  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'forest-text', 'roc-text', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table'].forEach(id => { $(id).innerHTML = ''; });
+  ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'deeks-read', 'fagan-read', 'forest-text', 'roc-text', 'deeks-text', 'fagan-text', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table'].forEach(id => { $(id).innerHTML = ''; });
   $('more').innerHTML = `<p class="ph">${esc(moreText)}</p>`;
 }
 async function run() {
@@ -1671,7 +1672,7 @@ function i2band(i2) {
   return t(p < 30 ? 'Might not be important' : p < 50 ? 'May be moderate' : p < 75 ? 'May be substantial' : 'Considerable');
 }
 // What dta.js needs from this page.
-const dtaKit = () => ({ t, fmt, esc, ltr, plot: st.plot, copyBox, noteLink });
+const dtaKit = () => ({ t, fmt, pText, esc, ltr, plot: st.plot, copyBox, noteLink });
 function renderDtaSummary() {
   $('p-summary').innerHTML = dtaSummary(lastFit, dtaKit());
   $('res-chip-v').textContent = dtaShort(lastFit, dtaKit()); $('res-chip').querySelector('.go').textContent = t('See results'); updateChip();
@@ -1964,7 +1965,7 @@ document.addEventListener('click', e => {
 // ---------------------------------------------------------------- tabs
 const PAIR_TABS = ['summary', 'forest', 'funnel', 'loo', 'more', 'code', 'export'];
 const NET_TABS = ['summary', 'netgraph', 'forest', 'league', 'split', 'netfunnel', 'code', 'export'];
-const DTA_TABS = ['summary', 'forest', 'roc', 'code', 'export'];
+const DTA_TABS = ['summary', 'forest', 'roc', 'fagan', 'deeks', 'code', 'export'];
 const ALL_TABS = [...new Set([...PAIR_TABS, ...NET_TABS, ...DTA_TABS])];
 const tabList = () => (isNet() ? NET_TABS : isDta() ? DTA_TABS : PAIR_TABS);
 // Show the tabs this kind of analysis has, in its order.
@@ -2039,6 +2040,8 @@ async function renderVisiblePlot() {
   else if (t === 'more' && dirty.more) { dirty.more = false; await more.render(); }
   else if (t === 'netgraph' && dirty.netgraph) await drawNetgraph();
   else if (t === 'roc' && dirty.roc) await drawRoc();
+  else if (t === 'deeks' && dirty.deeks) await drawDeeks();
+  else if (t === 'fagan' && dirty.fagan) await drawFagan();
   else if (t === 'league') { drawLeague(); if (dirty.rank) await drawRank(); }
   else if (t === 'netfunnel' && dirty.netfunnel) await drawNetFunnel();
   else if (t === 'split' && dirty.split) await drawSplit();
@@ -2069,6 +2072,18 @@ async function drawRoc() {
   $('roc-meta').textContent = t('{w} × {h} in', { w: r.size.w.toFixed(1), h: r.size.h.toFixed(1) }); $('roc-read').textContent = rocText(lastFit, dtaKit());
   $('roc-text').innerHTML = articleBox(dtaRocArticle(lastFit, dtaKit()));
 }
+// Deeks' funnel plot and the nomogram: one plot with a line above it and a text to copy under it. none: why there is no plot.
+async function drawDtaPlot(id, call, name, read, text, none) {
+  dirty[id] = false; const f = lastFit, host = $(`${id}-host`);
+  $(`${id}-read`).innerHTML = none || read(f, dtaKit()); $(`${id}-text`).innerHTML = none ? '' : articleBox(text(f, dtaKit()));
+  if (none) { plotPlaceholder(host, none); plots[id] = null; return; }
+  host.closest('.plate').classList.add('stale'); const r = await forestSVG(call); if (lastFit !== f) return;
+  host.closest('.plate').classList.remove('stale');
+  if (!r.ok) { plotPlaceholder(host, t('R could not draw the plot: {error}', { error: r.error })); plots[id] = null; return; }
+  plots[id] = { svg: mountSVG(host, r.value, r.size, name), size: r.size, call };
+}
+const drawDeeks = () => drawDtaPlot('deeks', dtaDeeksCode(drawn()), t('Funnel plot'), deeksRead, dtaDeeksText, lastFit.deeks.k ? '' : t('No study has people both with and without the condition, so there is nothing to draw.'));
+const drawFagan = () => drawDtaPlot('fagan', dtaFaganCode(drawn()), t('Nomogram'), faganRead, dtaFaganText, lastFit.lr_pos.est != null ? '' : t('The likelihood ratios could not be worked out, so there is no nomogram. The Summary tab says why.'));
 // ---- network plots and tables
 async function drawNetgraph() {
   dirty.netgraph = false;
@@ -2335,9 +2350,9 @@ function renderCustom() {
     numbers: `<div class="two">${sel('digits', 'Decimals', [0, 1, 2, 3, 4].map(n => [n, String(n)]))}${sel('digits_pval', 'p value decimals', [1, 2, 3, 4, 5].map(n => [n, String(n)]))}</div>`,
     advanced: `<label class="f"><span>${t('Extra forest() arguments')}</span><textarea id="p-extra" data-k="extra" rows="3" dir="ltr" placeholder='e.g. leftcols = c("studlab", "effect", "ci")'>${esc(p.extra)}</textarea></label>${hint('Added to the forest() call as written; see the meta documentation for all 283 arguments.')}`,
   };
-  const kit = { chk, sel, rng, col, hint }, panel = list => list.map((g, i) => groupHTML(g, i, dtaBody[g.id], g.keys.length > 0)).join(''), dtaBody = isDta() ? dtaCustom(kit, body.theme) : {};
+  const kit = { chk, sel, rng, col, txt, hint }, panel = list => list.map((g, i) => groupHTML(g, i, dtaBody[g.id], g.keys.length > 0)).join(''), dtaBody = isDta() ? dtaCustom(kit, body.theme, st.tab) : {};
   $('roc-custom').innerHTML = isDta() ? panel(ROC_GROUPS) : '';
-  $('custom').innerHTML = isNet() ? netCustom(body) : isDta() ? panel(DTA_GROUPS) : GROUPS.filter(g => !(gg && g.id === 'advanced')).map((g, i) => groupHTML(g, i, body[g.id], g.keys.length > 0)).join('');
+  $('custom').innerHTML = isNet() ? netCustom(body) : isDta() ? panel(dtaGroups(st.tab)) : GROUPS.filter(g => !(gg && g.id === 'advanced')).map((g, i) => groupHTML(g, i, body[g.id], g.keys.length > 0)).join('');
   $('funnel-custom').innerHTML = `<details open><summary>${t('Funnel plot')}</summary><div class="grp">${chk('funnel_contour', 'Contour-enhanced (90, 95, 99%)')}${chk('funnel_legend', 'Explain the shades (p values)')}${chk('funnel_studlab', 'Label studies')}<label class="col"><span>${t('Point colour')}</span><input type="color" id="p-funnel_col" data-k="funnel_col" value="${esc(p.funnel_col)}"></label>${sel('funnel_pch', 'Point shape', SHAPES)}${rng('funnel_cex', 'Point size', 0.5, 3, 0.1)}<button type="button" class="reset" data-reset="funnel">${t('Reset funnel plot')}</button></div></details>`;
   renderLooCustom(); more.panel();
 }
@@ -2376,9 +2391,9 @@ function netCustom(body) {
 }
 // The panel stands beside the plot it is about.
 function placeCustom() {
-  const home = $(`p-${isNet() && ['netgraph', 'split', 'netfunnel'].includes(st.tab) ? st.tab : 'forest'}`).querySelector('.plot-bench');
+  const home = $(`p-${(isNet() && ['netgraph', 'split', 'netfunnel'].includes(st.tab)) || (isDta() && ['deeks', 'fagan'].includes(st.tab)) ? st.tab : 'forest'}`).querySelector('.plot-bench');
   if ($('custom').parentElement !== home) home.append($('custom'));
-  if (isNet()) reopen(() => renderCustom());
+  if (isNet() || isDta()) reopen(() => renderCustom());
 }
 const replot = debounce(() => { refreshAxisNotes(); markDirty(); renderCode(); persist(); if (st.tab === 'more' && $('more-custom')) { dirty.more = false; more.restyle(); } else renderVisiblePlot(); figure.restyle(); if (lastFit?.dta) renderDtaSummary(); }, 350);
 // Several outcomes in one figure: a copy of the analysis on screen becomes a panel.
@@ -2388,7 +2403,7 @@ const figure = initFigure({
   may: () => Boolean(tourSaved) || allow('figure'), downloadPlot: (...a) => downloadPlot(...a),
 });
 onLang.push(() => figure.relabel());
-const unitOf = k => (/(plotwidth|colgap|dta_width)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize|point|line)$/.test(k) ? '×' : '');
+const unitOf = k => (/(plotwidth|colgap|dta_width|deeks_width)/.test(k) ? ' cm' : /fontsize|fs_/.test(k) ? ' pt' : /_(text|labsize|point|line)$/.test(k) ? '×' : '');
 function onPlotInput(e) {
   const t = e.target;
   if (t.id === 'p-smlab') { cur().labels.smlab = t.value; replot(); return; }
@@ -2463,9 +2478,9 @@ function onPlotInput(e) {
   });
 });
 function reopen(fn) {
-  const open = [...document.querySelectorAll('.custom details[open]')].map(d => d.dataset.g).filter(Boolean);
+  const was = new Map([...document.querySelectorAll('.custom details[data-g]')].map(d => [d.dataset.g, d.open]));
   fn();
-  document.querySelectorAll('.custom details[data-g]').forEach(d => { d.open = open.includes(d.dataset.g); });
+  document.querySelectorAll('.custom details[data-g]').forEach(d => { d.open = was.get(d.dataset.g) ?? d.open; });   // a group that was not there keeps its own start
 }
 function syncCustomToggles() {
   for (const [btn, panel, key] of [['b-custom', 'p-forest', 'customOpen'], ['b-loo-custom', 'p-loo', 'looCustomOpen']]) {
@@ -2513,7 +2528,7 @@ function renderExport() {
     <div class="ex-sec"><h3>${t('Plots')}</h3>
       ${dpiSel}
       ${row('Forest plot', 'At the size R gives it; PDF is drawn by R itself.', plotBtns('forest'))}
-      ${isDta() ? row('ROC plot', 'The studies, the summary point, the curve and the regions.', plotBtns('roc')) : `${row('Funnel plot', '7 × 5.6 inches.', plotBtns('funnel'))}
+      ${isDta() ? row('ROC plot', 'The studies, the summary point, the curve and the regions.', plotBtns('roc')) + row('Nomogram', 'From the probability before the test to the one after it.', plotBtns('fagan')) + row('Funnel plot', 'The studies by effective sample size, with the line of Deeks’ test.', plotBtns('deeks')) : `${row('Funnel plot', '7 × 5.6 inches.', plotBtns('funnel'))}
       ${row('Leave-one-out plot', 'Forest plot of the leave-one-out results.', plotBtns('loo'))}`}
     </div>
     <div class="ex-sec"><h3>${t('Numbers and code')}</h3>
@@ -2539,11 +2554,11 @@ $('export').addEventListener('click', async e => {
     if (!mayDownload(fmtx)) return;
     if (dirty[what] || !plots[what]) {
       toast(t('Drawing the plot first…'));
-      const draw = { forest: () => drawForest(true), funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit, rank: drawRank, netfunnel: drawNetFunnel, roc: drawRoc }[what];
+      const draw = { forest: () => drawForest(true), funnel: drawFunnel, loo: drawLoo, netgraph: drawNetgraph, split: drawSplit, rank: drawRank, netfunnel: drawNetFunnel, roc: drawRoc, deeks: drawDeeks, fagan: drawFagan }[what];
       if (draw) await draw();
     }
     const P = plots[what]; if (!P) { toast(t('That plot is not available.')); return; }
-    const name = `pooled-${{ loo: 'leave-one-out', netgraph: 'network-graph', split: 'direct-indirect', rank: 'ranking', netfunnel: 'funnel' }[what] || what}`;
+    const name = `pooled-${{ loo: 'leave-one-out', netgraph: 'network-graph', split: 'direct-indirect', rank: 'ranking', netfunnel: 'funnel', deeks: 'funnel', fagan: 'nomogram' }[what] || what}`;
     await downloadPlot(P, name, fmtx, what === 'loo' ? `${looCode(drawn())}\n${looForestCode(drawn())}` : P.call);
   } finally { btn.disabled = false; }
 });

@@ -348,6 +348,26 @@ en: The analysis used O’Brien-Fleming type monitoring boundaries, a two-sided 
 tr: Analizde O’Brien-Fleming tipi izleme sınırları, iki yönlü %{alpha} alfa, %{power} güç ve saptanmaya değer en küçük etki olarak {effect} kullanıldı.
 ar: استخدم التحليل حدود مراقبة من نوع أوبراين-فليمنغ، ومستوى ألفا ثنائي الجانب {alpha}%، وقوة {power}%، و{effect} كأصغر تأثير يستحق الكشف.
 
+en: An effect as large as {effect} is unlikely: in a trial sequential analysis, the cumulative Z-curve was between the futility boundaries before the required information size was reached.
+tr: {effect} kadar büyük bir etki olası değildir: ardışık deneme analizinde kümülatif Z-eğrisi, gerekli bilgi büyüklüğüne ulaşılmadan yararsızlık sınırlarının arasındaydı.
+ar: وجود تأثير بحجم {effect} غير مرجّح: في تحليل التجارب المتتابعة، كان منحنى Z التراكمي بين حدود انعدام الجدوى قبل بلوغ حجم المعلومات المطلوب.
+
+en: The futility boundaries were non-binding.
+tr: Yararsızlık sınırları bağlayıcı değildi.
+ar: كانت حدود انعدام الجدوى غير ملزمة.
+
+en: The futility boundaries were binding.
+tr: Yararsızlık sınırları bağlayıcıydı.
+ar: كانت حدود انعدام الجدوى ملزمة.
+
+en: The required size was worked out with a standard deviation of {sd}, pooled from the studies.
+tr: Gerekli büyüklük, çalışmalardan birleştirilen {sd} standart sapma ile hesaplandı.
+ar: حُسب الحجم المطلوب بانحراف معياري قدره {sd}، مجمَّع من الدراسات.
+
+en: The event rate of the control group was set to {pc}%.
+tr: Kontrol grubunun olay oranı %{pc} olarak alındı.
+ar: ضُبط معدّل الأحداث في المجموعة الضابطة على {pc}%.
+
 en: {b} had the most influence on the pooled {measure}.
 tr: Havuzlanmış sonucu ({measure}) en çok etkileyen çalışma: {b}.
 ar: كانت {b} الأكثر تأثيرًا في النتيجة المجمّعة ({measure}).

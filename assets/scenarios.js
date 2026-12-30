@@ -420,7 +420,7 @@ export const PLOT_DEFAULTS = {
   bau_col: '#8c1c24', bau_pch: 21, bau_cex: 1.2, bau_names: 'most', bau_labsize: 0.8, bau_grid: true, bau_text: 1,
   gal_col: '#8c1c24', gal_pch: 21, gal_cex: 1.2, gal_names: 'outside', gal_labsize: 0.8, gal_band: true, gal_text: 1,
   lab_col: '#8c1c24', lab_cex: 1, lab_studlab: false, lab_labsize: 0.8, lab_col_line: '#000000', lab_lwd: 1.5, lab_ref: true, lab_text: 1,
-  tsa_col_z: '#000000', tsa_col_bound: '#ff0000', tsa_col_naive: '#006400', tsa_lwd: 0.25, tsa_text: 1, tsa_head: true, tsa_note: true,
+  tsa_col_z: '#000000', tsa_col_bound: '#ff0000', tsa_col_naive: '#006400', tsa_col_fut: '#0000ff', tsa_lwd: 0.25, tsa_text: 1, tsa_head: true, tsa_note: true,
   // Network meta-analysis: the plots of netmeta, or those of network.R ("colour"). net_n: people under each treatment, in both.
   net_look: 'meta', net_n: true, net_dashes: true,
   // Diagnostic accuracy: its forest plot, then its ROC plot. Fonts, sizes and the page colour are those of the forest plot above.
@@ -508,6 +508,7 @@ export function moreLook(p) {
     bub_col: pg ? p.col_diamond : d.bub_col, bub_col_line: pg ? pg.ink : d.bub_col_line,
     ...Object.fromEntries(['bau_col', 'gal_col', 'lab_col'].map(k => [k, pg ? p.col_diamond : d[k]])), lab_col_line: pg ? pg.ink : d.lab_col_line,
     tsa_col_z: pg ? pg.ink : d.tsa_col_z, tsa_col_bound: pg ? p.col_diamond : d.tsa_col_bound, tsa_col_naive: pg ? pg.mute : d.tsa_col_naive,
+    tsa_col_fut: pg ? p.col_predict : d.tsa_col_fut,
   };
 }
 
@@ -1083,24 +1084,27 @@ export const cumSort = st => { const v = st.plot?.cum_sort; return v === 'precis
 export function cumCode(st) { const by = cumSort(st); return `m.cum <- metacum(m, pooled = "${st.random ? 'random' : 'common'}"${by ? `, sortvar = ${by}` : ''})`; }
 export const cumForestCode = st => resultsForestCode(st, 'cum_', 'm.cum', 'Adding', 'cum');
 // Trial sequential analysis settings, with defaults.
-export const TSA_DEFAULTS = { alpha: 0.05, power: 0.9, mc: '', adj: 'D2', ran: false };
-export const tsaAvailable = (scn, sm) => (scn === 'binary' && ['RR', 'OR', 'RD'].includes(sm)) || (scn === 'continuous' && sm === 'MD');
+// pc: the event rate of the control group in %, '' for the one of the studies.
+export const TSA_DEFAULTS = { alpha: 0.05, power: 0.9, mc: '', adj: 'D2', futility: 'non-binding', pc: '', ran: false };
+// An analysis run before there were futility boundaries goes on without them.
+export const tsaOf = st => ({ ...TSA_DEFAULTS, ...(st.tsa?.ran ? { futility: 'none' } : {}), ...(st.tsa || {}) });
+// RTSA 0.2.2 also lists the risk difference, but stops there with an error whatever it is given.
+export const tsaAvailable = (scn, sm) => (scn === 'binary' && ['RR', 'OR'].includes(sm)) || (scn === 'continuous' && sm === 'MD');
 // The smallest effect worth detecting: the one entered, else a conventional default for ratios
-// (a 20% relative reduction) and risk differences (5 percentage points). Mean differences depend
-// on the outcome's units, so they have no default: null means the user must enter one.
+// (a 20% relative reduction). Mean differences depend on the outcome's units, so they have no default: null means the user must enter one.
 export function tsaMC(scn, st) {
-  const T = { ...TSA_DEFAULTS, ...(st.tsa || {}) };
+  const T = tsaOf(st);
   if (T.mc !== '' && T.mc != null && Number.isFinite(+T.mc)) return +T.mc;
-  return st.sm === 'RD' ? -0.05 : st.sm === 'MD' ? null : 0.8;
+  return st.sm === 'MD' ? null : 0.8;
 }
 export function tsaCode(scn, st) {
-  const T = { ...TSA_DEFAULTS, ...(st.tsa || {}) };
+  const T = tsaOf(st), pc = scn === 'binary' && +T.pc > 0 && +T.pc < 100 ? +(T.pc / 100).toFixed(6) : null;
   const mc = tsaMC(scn, st);
   const data = scn === 'binary'
     ? 'tsa_dat <- data.frame(study = dat$studlab, eI = dat$event.e, nI = dat$n.e, eC = dat$event.c, nC = dat$n.c)'
-    : 'tsa_dat <- data.frame(study = dat$studlab, mI = dat$mean.e, sdI = dat$sd.e, nI = dat$n.e, mC = dat$mean.c, sdC = dat$sd.c, nC = dat$n.c)';
-  const a = ['type = "analysis"', 'data = tsa_dat', `outcome = ${rStr(st.sm)}`, `mc = ${mc}`, 'side = 2',
-    `alpha = ${+T.alpha}`, `beta = ${+(1 - T.power).toFixed(3)}`, 'futility = "none"', 'es_alpha = "esOF"',
+    : 'tsa_dat <- data.frame(study = dat$studlab, mI = dat$mean.e, sdI = dat$sd.e, nI = dat$n.e, mC = dat$mean.c, sdC = dat$sd.c, nC = dat$n.c)\n# The patients’ standard deviation, pooled over the studies. Left to itself, RTSA 0.2.2 puts the standard error of the pooled result here.\nsd_mc <- with(dat, sqrt(sum((n.e - 1) * sd.e^2 + (n.c - 1) * sd.c^2) / sum(n.e + n.c - 2)))';
+  const a = ['type = "analysis"', 'data = tsa_dat', `outcome = ${rStr(st.sm)}`, `mc = ${mc}`, ...(pc ? [`pC = ${pc}`] : []), ...(scn === 'binary' ? [] : ['sd_mc = sd_mc']), 'side = 2',
+    `alpha = ${+T.alpha}`, `beta = ${+(1 - T.power).toFixed(3)}`, `futility = ${rStr(T.futility)}`, 'es_alpha = "esOF"', ...(T.futility === 'none' ? [] : ['es_beta = "esOF"']),
     `random_adj = ${rStr(T.adj)}`, `fixed = ${st.random ? 'FALSE' : 'TRUE'}`];
   return `${data}\ntsa <- RTSA(${a.join(', ')})`;
 }
@@ -1179,8 +1183,8 @@ x.axis$breaks <- at[keep]; x.axis$labels <- words[keep]   # numbers that would r
 // RTSA draws with ggplot2 and has no settings for its look, so they are changed on the finished plot.
 export function tsaPlotCode(st) {
   const d = PLOT_DEFAULTS, pg = pageOf(st.plot), p = onTheme(st.plot, pg), g = 'ggplot2::', x = +p.tsa_text || 1, add = [];
-  const cols = ['tsa_col_bound', 'tsa_col_naive', 'tsa_col_z'], own = pg || cols.some(k => p[k] !== d[k]);
-  if (own) add.push(`${g}scale_colour_manual(name = "", values = c(aline = ${rStr(p.tsa_col_bound)}, naiveline = ${rStr(p.tsa_col_naive)}, zline = ${rStr(p.tsa_col_z)}),\n    labels = c("alpha boundaries", "naive boundaries", "z scores"))`);
+  const fut = tsaOf(st).futility !== 'none', cols = ['tsa_col_bound', ...(fut ? ['tsa_col_fut'] : []), 'tsa_col_naive', 'tsa_col_z'], own = pg || cols.some(k => p[k] !== d[k]);
+  if (own) add.push(`${g}scale_colour_manual(name = "", values = c(aline = ${rStr(p.tsa_col_bound)}, ${fut ? `bline = ${rStr(p.tsa_col_fut)}, ` : ''}naiveline = ${rStr(p.tsa_col_naive)}, zline = ${rStr(p.tsa_col_z)}),\n    labels = c("alpha boundaries", ${fut ? '"beta boundaries", ' : ''}"naive boundaries", "z scores"))`);
   if (x !== 1) add.push(`${g}theme(${[['axis.title.x', 10], ['axis.title.y', 10], ['axis.text.x', 9], ['axis.text.y', 9], ['legend.text', 9], ['plot.tag', 9], ['plot.caption', 8]].map(([k, n]) => `${k} = ${g}element_text(size = ${+(n * x).toFixed(1)})`).join(', ')}, plot.margin = ${g}margin(${(1.4 * x - 0.4).toFixed(2)}, 0.1, 0.1, 0.1, "cm"))`);   // room above for the heading
   const off = [...(p.tsa_head ? [] : ['tag = NULL']), ...(p.tsa_note ? [] : ['caption = NULL'])]; if (off.length) add.push(`${g}labs(${off.join(', ')})`);
   const lwd = +p.tsa_lwd !== d.tsa_lwd ? `for (i in which(vapply(p.tsa$layers, function(l) inherits(l$geom, "GeomLine") && grepl("zline", deparse(l$mapping$colour)[1]), NA))) p.tsa$layers[[i]]$aes_params$linewidth <- ${+p.tsa_lwd}\n` : '';

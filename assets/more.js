@@ -3,7 +3,7 @@
 // metafor (meta-regression) or RTSA (trial sequential analysis).
 import { subgroupText, metaregText, trimfillText, cumulativeText, settledAt, tsaText, baujatTop, baujatText, galbraithText, labbeText } from './article.js';
 import { paidMark } from './plan.js';
-import { ONE_GROUP, metaregCode, bubbleCode, trimfillCode, trimfillFunnelCode, cumCode, cumForestCode, tsaCode, tsaPlotCode, tsaMC, tsaAvailable, cumSort, baujatCode, galbraithCode, labbeCode, pooledBy, TSA_DEFAULTS } from './scenarios.js';
+import { ONE_GROUP, metaregCode, bubbleCode, trimfillCode, trimfillFunnelCode, cumCode, cumForestCode, tsaCode, tsaPlotCode, tsaMC, tsaAvailable, cumSort, baujatCode, galbraithCode, labbeCode, pooledBy, tsaOf } from './scenarios.js';
 
 export function initMore(h) {
   const { $, t, esc, fmt, fmtP, pText, ltr, smName } = h;
@@ -42,9 +42,9 @@ export function initMore(h) {
   function frame() {
     const f = h.fit(), m = h.ran(), scn = h.scn();
     const tsaOk = tsaAvailable(scn, m.sm);
-    const T = { ...TSA_DEFAULTS, ...(m.tsa || {}) };
+    const T = tsaOf(m);
     const ratio = ['RR', 'OR'].includes(m.sm);
-    const mcPh = ratio ? '0.8' : m.sm === 'RD' ? '-0.05' : '5';
+    const mcPh = ratio ? '0.8' : '5';
     const cards = KINDS.map(([k, title, d]) => `<button type="button" class="mp" data-pick="${k}" aria-pressed="${pick === k}"${paidMark(need(k))}>${h.glyphs[k] || ''}<span class="mp-t">${esc(t(title))}</span><span class="mp-d">${esc(t(d))}</span></button>`);
     // The test is part of the Funnel plot tab. People look for it here too, so this card opens it there.
     cards.splice(3, 0, `<button type="button" class="mp" data-act="funnel">${h.glyphs.egg}<span class="mp-t">${esc(t('Egger’s test'))}</span><span class="mp-d">${esc(t('Is the funnel plot lopsided? Opens the Funnel plot tab.'))}</span></button>`);
@@ -58,15 +58,17 @@ export function initMore(h) {
       tsa: () => sec('tsa', 'Trial sequential analysis', tsaOk ? `
         <p>${t('Asks whether the meta-analysis has enough participants to be conclusive, allowing for repeated testing as trials accumulate. It needs the smallest effect worth detecting.')}</p>
         <div class="fields tsa-f">
-          <label class="f"><span>${esc(t(ratio ? 'Smallest effect worth detecting ({sm})' : 'Smallest effect worth detecting ({sm})', { sm: m.sm }))}</span><input id="tsa-mc" type="text" inputmode="decimal" autocomplete="off" value="${esc(T.mc)}" placeholder="${mcPh}"></label>
+          <label class="f"><span>${esc(t('Smallest effect worth detecting ({sm})', { sm: m.sm }))}</span><input id="tsa-mc" type="text" inputmode="decimal" autocomplete="off" value="${esc(T.mc)}" placeholder="${mcPh}"></label>
           <label class="f"><span>${esc(t('Type I error (alpha)'))}</span><select id="tsa-alpha">${[[0.05, '5%'], [0.01, '1%']].map(([v, l]) => `<option value="${v}"${+T.alpha === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
           <label class="f"><span>${esc(t('Power'))}</span><select id="tsa-power">${[[0.8, '80%'], [0.9, '90%']].map(([v, l]) => `<option value="${v}"${+T.power === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
           <label class="f"><span>${esc(t('Heterogeneity correction'))}</span><select id="tsa-adj">${[['D2', 'D² (diversity)'], ['I2', 'I²'], ['tau2', 'τ²']].map(([v, l]) => `<option value="${v}"${T.adj === v ? ' selected' : ''}>${esc(t(l))}</option>`).join('')}</select></label>
+          <label class="f"><span>${esc(t('Futility boundaries'))}</span><select id="tsa-fut">${[['non-binding', 'Non-binding'], ['binding', 'Binding'], ['none', 'None']].map(([v, l]) => `<option value="${v}"${T.futility === v ? ' selected' : ''}>${esc(t(l))}</option>`).join('')}</select></label>
+          ${ratio ? `<label class="f"><span>${esc(t('Control group event rate (%)'))}</span><input id="tsa-pc" type="text" inputmode="decimal" autocomplete="off" value="${esc(T.pc)}" placeholder="${esc(t('from the studies'))}"></label>` : ''}
         </div>
-        <p class="hint">${esc(ratio ? t('For example 0.8 for a 20% relative reduction. Leave empty to use {d}.', { d: mcPh }) : m.sm === 'RD' ? t('As a proportion: -0.05 is 5 fewer events per 100 patients. Leave empty to use {d}.', { d: mcPh }) : t('Required: the smallest difference that matters to patients, in the units of the outcome.'))}</p>
+        <p class="hint">${esc(ratio ? t('For example 0.8 for a 20% relative reduction. Leave empty to use {d}.', { d: mcPh }) : t('Required: the smallest difference that matters to patients, in the units of the outcome.'))} ${esc(t('Futility boundaries show when an effect that large has become unlikely. Non-binding ones only inform; binding ones assume the trials would have stopped there.'))}</p>
         <button class="btn primary" type="button" data-act="tsa">${esc(t(tsaOn ? 'Run again' : 'Run trial sequential analysis'))}</button>
         <div id="more-tsa-body"></div><div id="more-tsa-plot" hidden>${plate('tsa')}</div>` :
-        `<p>${t('Trial sequential analysis needs two-group data with a risk ratio, odds ratio, risk difference or mean difference.')}</p>`),
+        `<p>${t('Trial sequential analysis needs two-group data with a risk ratio, odds ratio or mean difference.')}${m.sm === 'RD' ? ` ${t('For a risk difference, choose the risk ratio as the effect measure and run it with that.')}` : ''}</p>`),
       bau: () => sec('bau', 'Baujat plot', `<div id="more-bau-body"><p class="ph">${esc(t('Running in R…'))}</p></div>${plate('bau')}`),
       gal: () => sec('gal', 'Galbraith plot', `<div id="more-gal-body"><p class="ph">${esc(t('Running in R…'))}</p></div>${plate('gal')}`),
       lab: () => sec('lab', 'L’Abbé plot', scn === 'binary' ? `<div id="more-lab-body"><p class="ph">${esc(t('Running in R…'))}</p></div>${plate('lab')}` :
@@ -174,7 +176,13 @@ export function initMore(h) {
     if (tsaMC(scn, h.cfg()) == null) { box.innerHTML = `<p class="err-box">${esc(t('Enter the smallest difference worth detecting first. Trial sequential analysis needs it, and only you can judge it for this outcome.'))}</p>`; $('tsa-mc').focus(); return; }
     box.innerHTML = `<p class="ph">${esc(t('Loading the RTSA package (first time only) and running…'))}</p>`;
     try { await h.ensurePackages(['RTSA']); } catch (e) { box.innerHTML = `<p class="err-box">${esc(t('The RTSA package could not be loaded: {error}', { error: String(e?.message || e) }))}</p>`; return; }
-    const r = await h.runR(`${tsaCode(scn, h.cfg())}\ntsa <<- tsa\npooled_tsa(tsa, random = ${m.random ? 'TRUE' : 'FALSE'})`);
+    const go = () => h.runR(`${tsaCode(scn, h.cfg())}\ntsa <<- tsa\npooled_tsa(tsa, random = ${m.random ? 'TRUE' : 'FALSE'})`);
+    let r = await go(), left = '';
+    // RTSA cannot place futility boundaries for every set of studies. The rest of the analysis does not need them.
+    if (!r.ok && tsaOf(m).futility !== 'none') {
+      const c = h.cur(), was = c.tsa; m.tsa = c.tsa = { ...tsaOf(m), futility: 'none' }; r = await go();
+      if (r.ok) { left = t('RTSA could not work out these futility boundaries for your studies, so this result is without them.'); if ($('tsa-fut')) $('tsa-fut').value = 'none'; h.persist(); } else m.tsa = c.tsa = was;
+    }
     if (!box.isConnected) return;
     if (!r.ok) {
       const why = /opposite sign/.test(r.error) ? t('RTSA could not work out a required information size for this effect. The smallest effect worth detecting is probably too small for these data; try a larger one.')
@@ -187,6 +195,7 @@ export function initMore(h) {
     const verdict = T.crossed ? t('The cumulative Z-curve <b>crossed the monitoring boundary</b>: the evidence supports an effect, even allowing for repeated testing. That does not settle risk of bias or differences between the studies.')
       : T.ais >= T.ris ? t('The required information size is reached without crossing the boundary: an effect as large as the one you set is unlikely.')
       : t('The Z-curve has not crossed the boundary and only <b>{pct}%</b> of the required information is in, so the evidence is <b>not yet conclusive</b>; more trials are needed.', { pct });
+    const out = T.futile && T.ais < T.ris && !T.crossed ? t('The Z-curve is <b>between the futility boundaries</b>: an effect as large as the one you set is unlikely, although only <b>{pct}%</b> of the required information is in. A smaller effect is not ruled out.', { pct }) : verdict;
     const ci = T.lower == null ? '' : t(T.unadjusted
       ? '95% CI: {est} [{lo}; {hi}], not adjusted for repeated testing, because there is already more information than required. RTSA estimates this with its own model, so it can differ slightly from the main result.'
       : 'TSA-adjusted 95% CI: {est} [{lo}; {hi}]. RTSA estimates this with its own model, so it can differ slightly from the main result.', { est: fmt(T.est, 2), lo: fmt(T.lower, 2), hi: fmt(T.upper, 2) });
@@ -194,9 +203,9 @@ export function initMore(h) {
         <div class="stat"><div class="t">${esc(t('Required information size'))}</div><div class="n">${ltr(Math.round(T.ris).toLocaleString())}</div><p>${esc(t('Participants needed, adjusted for heterogeneity and repeated testing.'))}</p></div>
         <div class="stat"><div class="t">${esc(t('Accrued information'))}</div><div class="n">${ltr(Math.round(T.ais).toLocaleString())}</div><p>${esc(t('{pct}% of the required size.', { pct: pct ?? '—' }))}</p></div>
       </div>
-      <p class="readout">${verdict} ${ci}</p>
-      ${T.warnings?.length ? `<div class="notes"><p><b>${esc(t('Notes from RTSA'))}</b></p>${T.warnings.map(w => `<p dir="ltr">${esc(w)}</p>`).join('')}</div>` : ''}`;
-    const set = { ...TSA_DEFAULTS, ...m.tsa };
+      <p class="readout">${out} ${ci}</p>
+      ${left ? `<p class="hint">${esc(left)}</p>` : ''}      ${T.warnings?.length ? `<div class="notes"><p><b>${esc(t('Notes from RTSA'))}</b></p>${T.warnings.map(w => `<p dir="ltr">${esc(w)}</p>`).join('')}</div>` : ''}`;
+    const set = tsaOf(m);
     say(tsaText(T, { ...set, effect: `${m.sm} ${tsaMC(scn, h.cfg())}`, adj: m.random ? t({ D2: 'D² (diversity)', I2: 'I²', tau2: 'τ²' }[set.adj]) : '' }, h.words()));
     $('more-tsa-plot').hidden = false;
     await drawTsa();
@@ -252,10 +261,11 @@ export function initMore(h) {
 
   // ---- events
   const saveTsa = () => {
-    const m = h.cur(); m.tsa = { ...TSA_DEFAULTS, ...(m.tsa || {}) };
+    const m = h.cur(); m.tsa = tsaOf(m);
     const mc = $('tsa-mc').value.trim().replace(',', '.');
     m.tsa.mc = mc === '' || !Number.isFinite(+mc) ? '' : +mc;
-    m.tsa.alpha = +$('tsa-alpha').value; m.tsa.power = +$('tsa-power').value; m.tsa.adj = $('tsa-adj').value;
+    m.tsa.alpha = +$('tsa-alpha').value; m.tsa.power = +$('tsa-power').value; m.tsa.adj = $('tsa-adj').value; m.tsa.futility = $('tsa-fut').value;
+    const pc = +($('tsa-pc')?.value.trim().replace(',', '.') || 0); m.tsa.pc = pc > 0 && pc < 100 ? pc : ''; if ($('tsa-pc')) $('tsa-pc').value = m.tsa.pc;   // one that cannot be used does not stay in the box
     h.persist(); h.renderCode();
   };
   $('more').addEventListener('change', e => { if (e.target.closest('.tsa-f')) saveTsa(); });

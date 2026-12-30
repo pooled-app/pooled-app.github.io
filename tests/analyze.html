@@ -16,7 +16,8 @@ let pass = 0; const fails = [];
 const check = (label, got, want, ok = JSON.stringify(got) === JSON.stringify(want)) => { ok ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
 const near = (label, got, want, tol = 1e-6) => check(label, got, want, typeof got === 'number' && Math.abs(got - want) <= tol);
 const part = +new URLSearchParams(location.search).get('part'); let skip = false;
-const step = async (label, fn) => { if (skip) return; try { await fn(); } catch (e) { check(label, `crashed: ${e.message}`, 'no crash'); } };
+const only = new URLSearchParams(location.search).get('only');   // ?only=sequential runs just the steps with that word in their name
+const step = async (label, fn) => { if (skip || (only && label !== 'with R' && !label.includes(only))) return; try { await fn(); } catch (e) { check(label, `crashed: ${e.message}`, 'no crash'); } };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const until = async (fn, ms = 120000) => { for (const t0 = Date.now(); Date.now() - t0 < ms; await wait(100)) { const v = fn(); if (v) return v; } throw new Error(`waited too long for ${fn}`); };
 const kept = { ...localStorage };
@@ -222,6 +223,7 @@ await step('translations', async () => {
 
 // ---- 2. with R: the page and these checks share one R
 if (!new URLSearchParams(location.search).has('quick')) await step('with R', async () => {
+  if (!W) await open();
   const N = await W.eval(`import(${JSON.stringify(new URL('../assets/engine.js', location.href).href)})`);
   await N.startEngine();
   const fit = async (scn, rows, over) => { const st = setup(scn, over), r = await N.fitModel(S.dataFrameCode(scn, table(scn, rows), st), S.modelCode(scn, st)); if (!r.ok) throw new Error(r.error); return r.value; };
@@ -495,6 +497,11 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     const made = (overrun, lo, hi) => R(`{ d <- data.frame(z_random = c(-3, -4), upper = c(5, 2), lower = c(-5, -2), outcome_random = c(0.7, 0.6), TSAadjCIrandom_lower = c(NA, ${lo}), TSAadjCIrandom_upper = c(NA, ${hi}), naiveCIrandom_lower = c(0.5, 0.45), naiveCIrandom_upper = c(0.9, 0.8)); P <- pooled_tsa(list(results = list(results_df = d, AIS = 10, SMA_RIS = 9, seq_inf = list(overrun = ${overrun}))), TRUE); list(unadjusted = P$unadjusted, ci = c(P$lower, P$upper)) }`);
     check('information still needed: the adjusted interval', await made('FALSE', 0.4, 0.85), { unadjusted: false, ci: [0.4, 0.85] });
     check('more information than needed: the ordinary interval, as RTSA gives', await made('TRUE', 0.62, 0.9), { unadjusted: true, ci: [0.45, 0.8] });
+    const fut = (z, kind) => R(`pooled_tsa(list(settings = list(futility = "${kind}"), results = list(AIS = 5, SMA_RIS = 9, results_df = data.frame(z_random = c(${z}, NA), upper = c(5, 3, 2.5, 2), lower = -c(5, 3, 2.5, 2), fut_upper = c(NA, 0.5, 1, 2), outcome_random = 1))))$futile`);
+    check('futility: inside now, inside before, inside before and binding, crossed, never', [await fut('1, 1, -0.4', 'non-binding'), await fut('1, 0.2, -1.4', 'non-binding'), await fut('1, 0.2, -1.4', 'binding'), await fut('1, -3.2, 0.4', 'binding'), await fut('0.1, 1, 1.2', 'binding')].flat(), [true, false, true, false, false]);
+    const code = (tsa, sm = 'RR') => S.tsaCode('binary', setup('binary', { sm, tsa }));
+    check('futility and event rate in the script', [/futility = "non-binding".*es_beta = "esOF"/.test(code({})), /futility = "none"/.test(code({ ran: true })), /es_beta/.test(code({ futility: 'none' })), code({ pc: 12.5 }).match(/pC = [\d.]+/)?.[0], /pC/.test(code({ pc: 100 }))], [true, true, false, 'pC = 0.125', false]);
+    check('not offered for a risk difference, where RTSA stops with an error', [S.tsaAvailable('binary', 'RD'), S.tsaAvailable('binary', 'OR')], [false, true]);
   });
   if (new URLSearchParams(location.search).has('net')) for (const [name, rows, random, mc, unadjusted] of [['BCG', BCG, true, 0.7, false], ['BCG', BCG, true, 0.8, false], ['BCG, common effect', BCG, false, 0.7, true], ['aspirin', ASPIRIN, true, 0.8, true]]) await step(`trial sequential, ${name}, ${mc}`, async () => {
     const at = `${name}, ${mc}:`;
@@ -506,6 +513,22 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     check(`${at} the interval is named for what it is`, [/TSA-adjusted 95% CI/.test(text), /not adjusted/.test(text)], [!unadjusted, unadjusted]);
     const heading = [...D.querySelectorAll('#more-tsa-host svg text')].map(x => x.textContent).find(x => /Pooled effect/.test(x)) || '';
     check(`${at} the plot's heading gives the same three numbers`, heading.match(/\d+\.\d+/g)?.slice(0, 3).map(Number), said);
+  });
+  // Made-up tables: in the first the curve stays near zero, in the second RTSA 0.2.2 stops while it places the futility boundaries.
+  const NEAR = [40, 90, 150, 220].map((n, i) => [`F${i + 1}`, Math.round(n * 0.4), n, Math.round(n * 0.4), n]), STOPS = [[103, 353, 148], [64, 196, 77], [47, 158, 63], [117, 328, 121], [98, 299, 97], [57, 216, 92], [112, 336, 123], [40, 114, 39], [100, 306, 117], [115, 391, 158], [113, 359, 140]].map(([a, n, b], i) => [`S${i + 1}`, a, n, b, n]);
+  if (new URLSearchParams(location.search).has('net')) for (const [name, rows, says, kind] of [['futility reached', NEAR, /between the futility boundaries/, 'non-binding'], ['no futility boundaries possible', STOPS, /this result is without them/, 'none']]) await step(`trial sequential, ${name}`, async () => {
+    await tab('summary'); await choose('binary', 'RR'); tick('c-random', true); tick('c-common', false); await show(rows);
+    await tab('more'); D.querySelector('[data-pick="tsa"]').click(); await until(() => $('tsa-mc')); $('tsa-mc').value = '0.8'; $('tsa-fut').value = 'non-binding'; $('tsa-mc').dispatchEvent(new W.Event('change', { bubbles: true }));
+    D.querySelector('[data-act="tsa"]').click(); await until(() => D.querySelector('#more-tsa-body .err-box, #more-tsa-host svg'), 180000);
+    check(`${name}: said`, says.test($('more-tsa-body').textContent) || $('more-tsa-body').textContent, true); check(`${name}: the choice shown`, $('tsa-fut').value, kind);
+    check(`${name}: the plot has them, or not`, /beta boundaries/.test($('more-tsa-host').textContent), kind !== 'none');
+  });
+  // The sample size formula for a mean difference, 4 (1.96 + 1.28)² SD² / difference², with the SD of the patients, not the standard error of the result.
+  if (new URLSearchParams(location.search).has('net')) await step('trial sequential, mean difference', async () => {
+    await N.ensurePackages(['RTSA']);
+    const rows = [38, 42, 36, 44, 40, 40].map((n, i) => [`M${i + 1}`, 10.2 + i / 10, 5, n, 10, 5, n]), s = setup('continuous', { sm: 'MD', common: true, random: false, tsa: { mc: 1 } }), T = table('continuous', rows);
+    const v = await R(`{ ${S.dataFrameCode('continuous', T, s)}; ${S.tsaCode('continuous', s)}; P <- pooled_tsa(tsa, FALSE); list(sd = P$sd, size = tsa$results$RIS, ris = P$ris) }`);
+    near('the standard deviation is the patients’', +v.sd, 5); near('the sample size is the formula’s', +v.size, Math.ceil(4 * 10.5074 * 25)); near('and the required size is a little above it', +v.ris / +v.size, 1.05, 0.05);
   });
   if (new URLSearchParams(location.search).has('net')) await step('networks: the text for an article', async () => {
     await N.ensurePackages(['netmeta']);
@@ -548,7 +571,7 @@ if (!new URLSearchParams(location.search).has('quick')) await step('with R', asy
     }
   });
   if (new URLSearchParams(location.search).has('net')) await step('trial sequential: every setting', async () => {
-    const all = { tsa_col_z: '#224466', tsa_col_bound: '#224466', tsa_col_naive: '#224466', tsa_lwd: 1.5, tsa_text: 1.4, tsa_head: false, tsa_note: false }, draw = over => N.plotSVG(S.tsaPlotCode(setup('binary', { plot: { ...S.PLOT_DEFAULTS, ...over } })), 9, 5.5);
+    const all = { tsa_col_z: '#224466', tsa_col_bound: '#224466', tsa_col_fut: '#224466', tsa_col_naive: '#224466', tsa_lwd: 1.5, tsa_text: 1.4, tsa_head: false, tsa_note: false }, draw = over => N.plotSVG(S.tsaPlotCode(setup('binary', { plot: { ...S.PLOT_DEFAULTS, ...over } })), 9, 5.5);
     check('every setting is tried', Object.keys(S.PLOT_DEFAULTS).filter(k => k.startsWith('tsa_') && !(k in all)), []);
     const before = (await draw({})).value; check('the word Cumulative is spelled right', [/Cumulative Z-score/.test(before), /Cummulative/.test(before)], [true, false]);
     for (const [k, v] of Object.entries(all)) { const r = await draw({ [k]: v }); check(`${k}: drawn`, r.ok ? '' : r.error, ''); check(`${k}: changes the plot`, r.ok && r.value !== before, true); }

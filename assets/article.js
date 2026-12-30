@@ -110,19 +110,23 @@ export function cumulativeText(C, order, cov, nullEffect, h) {
   ]);
 }
 
-// T: pooled_tsa(). set: { alpha, power, effect: "RR 0.8", adj: "D² (diversity)" or '' }
+// T: pooled_tsa(). set: { alpha, power, futility, pc, effect: "RR 0.8", adj: "D² (diversity)" or '' }
 export function tsaText(T, set, h) {
   const { t, fmt, measure } = h, n = x => Math.round(x).toLocaleString(), v = { alpha: fmt(set.alpha * 100, 0), power: fmt(set.power * 100, 0), effect: set.effect, adj: set.adj };
   const size = { ris: n(T.ris), ais: n(T.ais), pct: Math.round(100 * T.ais / T.ris), more: n(T.ris - T.ais), effect: set.effect };
   return join([
     t(T.crossed ? 'The evidence for an effect held after allowing for repeated testing: in a trial sequential analysis, the cumulative Z-curve crossed the monitoring boundary.'
       : T.ais >= T.ris ? 'An effect as large as {effect} is unlikely: in a trial sequential analysis, the required information size was reached and the cumulative Z-curve did not cross the monitoring boundary.'
+      : T.futile ? 'An effect as large as {effect} is unlikely: in a trial sequential analysis, the cumulative Z-curve was between the futility boundaries before the required information size was reached.'
       : 'The evidence is not yet conclusive: in a trial sequential analysis, the cumulative Z-curve did not cross the monitoring boundary and the required information size was not reached.', size),
     T.lower != null && t(T.unadjusted ? 'The pooled {measure} was {est} (95% CI {lo} to {hi}, not adjusted for repeated testing because there was more information than required).' : 'The pooled {measure} was {est} (TSA-adjusted 95% CI {lo} to {hi}).', { measure, est: fmt(T.est, 2), lo: fmt(T.lower, 2), hi: fmt(T.upper, 2) }),
     t('The studies included {ais} participants, {pct}% of the {ris} required.', size),
-    !T.crossed && T.ais < T.ris && t('About {more} more participants would be needed to confirm or rule out an effect of {effect}.', size),
+    !T.crossed && !T.futile && T.ais < T.ris && t('About {more} more participants would be needed to confirm or rule out an effect of {effect}.', size),
     t(set.adj ? 'The analysis used O’Brien-Fleming type monitoring boundaries, a two-sided alpha of {alpha}%, {power}% power, {effect} as the smallest effect worth detecting, and a heterogeneity correction by {adj}.'
       : 'The analysis used O’Brien-Fleming type monitoring boundaries, a two-sided alpha of {alpha}%, {power}% power and {effect} as the smallest effect worth detecting.', v),
+    set.futility && set.futility !== 'none' && t(set.futility === 'binding' ? 'The futility boundaries were binding.' : 'The futility boundaries were non-binding.'),
+    T.sd != null && t('The required size was worked out with a standard deviation of {sd}, pooled from the studies.', { sd: fmt(T.sd, 2) }),
+    set.pc && t('The event rate of the control group was set to {pc}%.', { pc: set.pc }),
   ]);
 }
 

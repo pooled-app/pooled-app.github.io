@@ -1,4 +1,4 @@
-import { defaultsFor, SCENARIOS, netColour, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
+import { defaultsFor, SCENARIOS, netColour, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode } from './scenarios.js';
 import { DTA_GROUPS, ROC_GROUPS, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
@@ -958,7 +958,9 @@ function readAnalysis(j) {
   if (S.dta) { if (LEVELS.includes(M.level)) model.level = M.level; if (typeof M.prev === 'string') model.prev = M.prev.slice(0, 100); }
   if (M.tsa && typeof M.tsa === 'object') for (const k of Object.keys(TSA_DEFAULTS)) {
     const v = M.tsa[k];
-    if (k === 'adj') { if (['D2', 'tau2', 'I2'].includes(v)) model.tsa.adj = v; }
+    if (k === 'futility') model.tsa.futility = ['none', 'non-binding', 'binding'].includes(v) ? v : tsaOf({ tsa: { ran: M.tsa.ran === true } }).futility;
+    else if (k === 'pc') { if (v === '' || (typeof v === 'number' && v > 0 && v < 100)) model.tsa.pc = v; }
+    else if (k === 'adj') { if (['D2', 'tau2', 'I2'].includes(v)) model.tsa.adj = v; }
     else if (k === 'ran') { if (typeof v === 'boolean') model.tsa.ran = v; }
     else if (k === 'mc') { if (v === '' || (typeof v === 'number' && Number.isFinite(v))) model.tsa.mc = v; }
     else if (typeof v === 'number' && v > 0 && v < 1) model.tsa[k] = v;
@@ -2154,7 +2156,7 @@ const MORE_GROUPS = {
     { id: 'bub-axis', title: 'Axis', keys: ['bub_ylab', 'bub_xlim_lo', 'bub_xlim_hi', 'bub_ylim_lo', 'bub_ylim_hi', 'bub_text'] },
   ],
   tsa: [
-    { id: 'tsa-colours', title: 'Colours', keys: ['tsa_col_z', 'tsa_col_bound', 'tsa_col_naive'] },
+    { id: 'tsa-colours', title: 'Colours', keys: ['tsa_col_z', 'tsa_col_bound', 'tsa_col_fut', 'tsa_col_naive'] },
     { id: 'tsa-text', title: 'Lines and text', keys: ['tsa_lwd', 'tsa_text', 'tsa_head', 'tsa_note'] },
   ],
   bau: [
@@ -2205,7 +2207,7 @@ function moreCustom(kind) {
     'bub-points': col('bub_col', 'Bubble colour') + rng('bub_max', 'Largest bubble', 2, 12, 0.5) + chk('bub_studlab', 'Label studies') + sel('bub_pos', 'Place of the labels', [[2, 'Left'], [3, 'Above'], [4, 'Right'], [1, 'Below']]) + rng('bub_labsize', 'Size of the labels', 0.4, 1.5, 0.1, '×'),
     'bub-lines': chk('bub_regline', 'Regression line') + col('bub_col_line', 'Colour of the regression line') + rng('bub_lwd', 'Line width', 0.5, 5, 0.5) + chk('bub_ref', 'No-effect line'),
     'bub-axis': txt('bub_ylab', 'Label of the vertical axis', smName(m.sm)) + two('bub_xlim', ['Horizontal axis from', 'Horizontal axis to']) + two('bub_ylim', ['Vertical axis from', 'Vertical axis to']) + rng('bub_text', 'Size of the axis text', 0.6, 2, 0.1, '×'),
-    'tsa-colours': col('tsa_col_z', 'Z-curve') + col('tsa_col_bound', 'Monitoring boundaries') + col('tsa_col_naive', 'Conventional limits'),
+    'tsa-colours': col('tsa_col_z', 'Z-curve') + col('tsa_col_bound', 'Monitoring boundaries') + (tsaOf(cur()).futility === 'none' ? '' : col('tsa_col_fut', 'Futility boundaries')) + col('tsa_col_naive', 'Conventional limits'),
     'tsa-text': rng('tsa_lwd', 'Width of the Z-curve', 0.25, 2, 0.25) + rng('tsa_text', 'Text size', 0.6, 1.6, 0.1, '×') + chk('tsa_head', 'Result above the plot') + chk('tsa_note', 'Settings below the plot'),
     'bau-points': col('bau_col', 'Point colour') + sel('bau_pch', 'Point shape', SHAPES) + rng('bau_cex', 'Point size', 0.5, 3, 0.1) + sel('bau_names', 'Label studies', [['most', 'Only those that stand out'], ['all', 'All studies'], ['none', 'No studies']]) + rng('bau_labsize', 'Size of the labels', 0.4, 1.5, 0.1, '×'),
     'bau-plot': chk('bau_grid', 'Grid lines') + rng('bau_text', 'Size of the axis text', 0.6, 2, 0.1, '×'),

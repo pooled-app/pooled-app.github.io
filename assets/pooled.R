@@ -281,13 +281,16 @@ pooled_tsa <- function(x, random = TRUE) {
   # fewer of them than the estimate. Its own plot and print() then give the ordinary interval, and so does this.
   over <- isTRUE(r$seq_inf$overrun)
   if (over) { lo <- if (random) df$naiveCIrandom_lower else df$naiveCIfixed_lower; up <- if (random) df$naiveCIrandom_upper else df$naiveCIfixed_upper }
+  # Futility boundaries: where the curve is now, or, if they are binding, whether it was ever between them.
+  inside <- (abs(z) < df$fut_upper)[!is.na(z) & !is.na(df$fut_upper)]   # none without them: the column is not there
+  futile <- !crossed && isTRUE(if (identical(x$settings$futility, "binding")) any(inside) else utils::tail(inside, 1))
   list(
     ais = .pooled_num(r$AIS),
     ris = .pooled_num(if (!is.null(r$SMA_HARIS)) r$SMA_HARIS else r$SMA_RIS),
     ris_unadj = .pooled_num(r$SMA_RIS),
-    crossed = crossed, last_z = last(z),
+    crossed = crossed, futile = futile, last_z = last(z),
     est = last(est), lower = last(lo), upper = last(up), unadjusted = over,
-    D2 = .pooled_num(x$ris$settings$D2), warnings = unname(unlist(x$warnings))
+    sd = .pooled_num(x$settings$sd_mc), D2 = .pooled_num(x$ris$settings$D2), warnings = unname(unlist(x$warnings))
   )
 }
 

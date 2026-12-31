@@ -233,7 +233,8 @@ if (accountsOn()) { try { Own.settleAnalyze(); } catch { /* storage unavailable 
 // The tools need an account (REQUIRE_SIGN_IN in config.js). These pages are open to everyone; locked: nobody is signed in; shut: this page has to wait for that.
 const OPEN = ['home', 'convert', 'learn', 'about', 'privacy'];
 const signedOut = () => accountsOn() && !owner, locked = () => REQUIRE_SIGN_IN && signedOut(), shut = v => locked() && !OPEN.includes(v);
-frameMenu(locked());   // menu.js
+const paintMenu = () => self.frameMenu?.(locked());   // menu.js; for some minutes after an update a browser can still hold an index.html without it
+paintMenu();
 let st = loadSaved(window.claude?.hot?.data?.pooled || Own.analyzeStore(owner).read()) || freshState();
 // While a guided tour shows its example, your own table is kept here, and it is what gets saved: a reload in the middle of
 // a tour must bring back your data, not the example.
@@ -348,7 +349,7 @@ function arrive() {
 function switchOwner() {
   const was = owner, now = accountKit.user()?.id || ''; if (was === now) return;
   if (tour.active) tour.close();   // it holds the table of the person who started it
-  saveNow(); owner = now; frameMenu(locked()); if (!was) Own.bring(owner);
+  saveNow(); owner = now; paintMenu(); if (!was) Own.bring(owner);
   if (!was) countSignIn(accountKit.user().isNew ? 'signed up' : 'signed in');
   st = (!locked() && loadSaved(Own.analyzeStore(owner).read())) || freshState(); showState();
   extractor = comparer = null; for (const id of ['extract', 'cp-host']) $(id).replaceWith($(id).cloneNode(false));

@@ -772,7 +772,7 @@ translateHome();
       <article id="reading">
         <h2>Reading a forest plot</h2>
         <p>Each row is one study. The square is that study’s estimate, and its size shows how much weight the study gets in the pooled result: bigger studies with tighter estimates get bigger squares. The horizontal line through the square is the study’s 95% confidence interval.</p>
-        <p>The vertical line marks no effect: 1 for ratios (odds, risk and hazard ratios), 0 for differences. The diamond at the bottom is the pooled estimate; its centre is the estimate and its width is the 95% confidence interval. If the diamond does not touch the no-effect line, the pooled result is statistically significant at the 5% level.</p>
+        <p>The vertical line marks no effect: 1 for ratios (odds, risk and hazard ratios), 0 for differences. The diamond at the bottom is the pooled estimate; its centre is the estimate and its width is the 95% confidence interval. If the diamond does not touch the no-effect line, the whole interval lies on one side of it, which is the same as a p value below 0.05.</p>
         <p class="do">What to do: read the diamond first, then check whether the studies roughly agree with each other. If the squares scatter widely, look at the heterogeneity statistics before you trust the diamond. The size of the effect and the width of its interval matter more than which side of 5% the p value falls.</p>
       </article>
 
@@ -793,7 +793,7 @@ translateHome();
 
       <article id="pi">
         <h2>Prediction intervals</h2>
-        <p>The confidence interval around the diamond describes uncertainty about the <i>average</i> effect. The prediction interval describes where the true effect in a <i>new</i> study, similar to these, would probably fall. When studies differ, it is much wider than the confidence interval, and it can cross the no-effect line even when the pooled result is significant.</p>
+        <p>The confidence interval around the diamond describes uncertainty about the <i>average</i> effect. The prediction interval describes where the true effect in a <i>new</i> study, similar to these, would probably fall. When studies differ, it is much wider than the confidence interval, and it can cross the no-effect line even when the confidence interval does not.</p>
         <p class="do">What to do: show the prediction interval with random-effects results, but rely on it only when you have about five or more studies and the funnel plot is not clearly lopsided. Pooled draws it from three studies, but with so few it can be far too wide or too narrow.</p>
       </article>
       <article id="per-1000">
@@ -851,7 +851,7 @@ translateHome();
 
       <article id="loo">
         <h2>Leave-one-out analysis</h2>
-        <p>Leave-one-out repeats the meta-analysis once for each study, leaving that study out. If one study changes the pooled estimate, its significance or the heterogeneity a lot, your conclusion depends on it, and you should say so and examine why that study is different.</p>
+        <p>Leave-one-out repeats the meta-analysis once for each study, leaving that study out. If one study changes the pooled estimate, its interval or the heterogeneity a lot, your conclusion depends on it, and you should say so and examine why that study is different.</p>
         <p class="do">What to do: report the lowest and highest pooled estimate, and name any study that changes your conclusion. Do not drop a study only because it changes the result. Leave one out of the main analysis only for a reason that has nothing to do with its result, such as a high risk of bias.</p>
       </article>
       <article id="baujat">
@@ -884,7 +884,7 @@ translateHome();
         <h2>Subgroup analysis</h2>
         <p>Subgroup analysis pools the studies in each group separately, for example trials against observational studies, and then asks whether the pooled effects differ by more than chance would explain (the test for subgroup differences). Add a subgroup column to the table to run it. When a subgroup has fewer than 5 studies, let all subgroups share one τ², because so few studies cannot show how much they differ.</p>
         <p>Read it with care: subgroups are observational comparisons across studies, a difference can come from anything else that differs between the groups, and many subgroup tests will find something by chance. Plan subgroups in your protocol and report every one you looked at.</p>
-        <p class="do">What to do: judge a difference by the test for subgroup differences, not by one subgroup being significant and another not. Treat a difference you did not plan to look for as an idea for later research, not as a finding.</p>
+        <p class="do">What to do: judge a difference by the test for subgroup differences, not by one interval lying on one side of no effect while another crosses it. Treat a difference you did not plan to look for as an idea for later research, not as a finding.</p>
       </article>
       <article id="metareg">
         <h2>Meta-regression</h2>
@@ -900,7 +900,7 @@ translateHome();
       <article id="cumulative">
         <h2>Cumulative meta-analysis</h2>
         <p>A cumulative meta-analysis adds the studies one at a time and recomputes the pooled estimate at each step. Sorted by year, it shows how the evidence grew, and how much each new study changed the result. Pooled adds the studies in the order of your table, so sort it first.</p>
-        <p class="do">What to do: use it to describe how the evidence grew, not to decide when it became conclusive. Every added study is another look at the data, so the result can become significant by chance along the way. Trial sequential analysis, the next note, allows for this.</p>
+        <p class="do">What to do: use it to describe how the evidence grew, not to decide when it became conclusive. Every added study is another look at the data, so along the way the interval can end up on one side of no effect by chance alone. Trial sequential analysis, the next note, allows for this.</p>
       </article>
       <article id="tsa">
         <h2>Trial sequential analysis</h2>
@@ -1098,7 +1098,7 @@ translateHome();
       <article id="two-ranks">
         <h2>Comparing two groups by ranks</h2>
         <p>The Mann-Whitney U test puts all the values of both groups in one order and asks whether one group tends to stand higher. Because it uses only the order, one extreme value cannot pull the result. That suits scores, and small groups with skewed values.</p>
-        <p>It is often called a test of medians, but it is not one. Two groups can have the same median and still differ. So Pooled also gives the typical difference: the middle of all differences between a person in one group and a person in the other.</p>
+        <p>It is often called a test of medians, but it is not one. Two groups can have the same median and still differ. So Pooled also gives the typical difference, called the Hodges-Lehmann estimate: the middle of all differences between a person in one group and a person in the other.</p>
         <p class="do">What to do: report the median and the quartiles of each group, and the typical difference with its interval. Do not switch to this test only because the t test gave a p value you did not like.</p>
       </article>
       <article id="three-groups">
@@ -1110,7 +1110,7 @@ translateHome();
       <article id="percentages">
         <h2>Comparing percentages</h2>
         <p>When the outcome is an answer such as yes or no, you compare how often it was seen in each group. The chi-square test compares the counts you have with the counts you would expect if the groups did not differ. It also works with more than two groups or answers.</p>
-        <p>The chi-square test is an approximation. When expected counts fall below 5, Pooled says so and offers Fisher’s exact test. Give the size of the difference too: as percentage points, a risk ratio or an odds ratio. In a study that picked people because they had the outcome, only the odds ratio has a meaning.</p>
+        <p>The chi-square test is an approximation. When more than a fifth of the expected counts are below 5, or one is below 1, Pooled says so and offers Fisher’s exact test. That classic rule is on the safe side. For two groups and two answers, Campbell found a close relative of this test, the “N − 1” chi-square test, accurate down to expected counts of 1. Give the size of the difference too: as percentage points, a risk ratio or an odds ratio. In a study that picked people because they had the outcome, only the odds ratio has a meaning.</p>
         <p class="do">What to do: give the counts with every percentage, such as 30 of 74 (41%). Do not read an odds ratio of 2 as twice as likely when the outcome is common. Do not turn a number such as age into two groups only to use this test.</p>
       </article>
       <article id="before-after">
@@ -1153,7 +1153,7 @@ translateHome();
         <h2>Several factors, a yes or no outcome</h2>
         <p>When the outcome is yes or no, a straight line would run below 0% and above 100%. Logistic regression uses a curve that stays between them. Its results are odds ratios, each adjusted for the other things in the model: above 1 the outcome is more likely, below 1 less likely.</p>
         <p>An odds ratio is not a ratio of risks. When the outcome is common, it looks larger than the risks themselves would, as the picture shows. The number that limits you is not the number of people but the number of events: with few events the odds ratios become too extreme.</p>
-        <p class="do">What to do: count your events before you choose what goes into the model. About 10 events for each estimate is a common rule of thumb, and Pooled warns below that. Write the odds of, not times more likely.</p>
+        <p class="do">What to do: count your events before you choose what goes into the model. About 10 events for each estimate is a common rule of thumb, and Pooled warns below that. Take it as the least you need: a model that should predict what happens to new people often needs many more. Write the odds of, not times more likely.</p>
       </article>
       <article id="survival-curves">
         <h2>Time until an event</h2>
@@ -1165,7 +1165,7 @@ translateHome();
         <h2>Several factors, time until an event</h2>
         <p>Cox regression does for the time until an event what the last notes did for numbers and for yes or no. It relates several things at once to how quickly the event comes. Each result is a hazard ratio, adjusted for the others: 2 means that at any moment the event comes twice as fast.</p>
         <p>The model assumes that each ratio stays about the same during the whole follow-up. Pooled tests this and says when a ratio changes over time. It is then only an average, which can hide a treatment that helps early and harms later.</p>
-        <p class="do">What to do: use only what was known when the follow-up began. Whether someone answered the treatment later is not such a thing, because people had to live long enough to answer. Count events, not people: about 10 for each estimate.</p>
+        <p class="do">What to do: use only what was known when the follow-up began. Whether someone answered the treatment later is not such a thing, because people had to live long enough to answer. Count events, not people: at least about 10 for each estimate, and often many more for a model that should predict.</p>
       </article>
       <article id="raters-answers">
         <h2>Do raters give the same answer?</h2>
@@ -1182,12 +1182,12 @@ translateHome();
       <article id="two-devices">
         <h2>Can one device replace the other?</h2>
         <p>A new, cheaper device should give nearly the same value as the standard one. A high correlation does not show that. So measure each person with both, and look at the difference between the two. The Bland-Altman plot draws that difference against the mean of the two values.</p>
-        <p>The middle line is the bias: how much one device reads higher on average. The limits of agreement show where about 95% of the differences lie. Look for a pattern too. If the differences grow with the value, one pair of limits does not fit everyone.</p>
+        <p>The middle line is the bias: how much one device reads higher on average. The limits of agreement show where about 95% of the differences lie. They are estimates too, so Pooled gives each its own interval. Measure about 100 people or more to keep those narrow. Look for a pattern too. If the differences grow with the value, one pair of limits does not fit everyone.</p>
         <p class="do">What to do: decide before the study how large a difference would still be harmless for patients. Then see whether both limits lie within it. No p value can answer that for you.</p>
       </article>
       <article id="scale">
         <h2>Do the questions belong together?</h2>
-        <p>A questionnaire often measures one thing, such as anxiety, with several questions and adds up the answers. Cronbach’s alpha says how well the answers go together, up to 1. A value of 0.70 or more is often asked for. Omega answers the same question without assuming that every question counts the same.</p>
+        <p>A questionnaire often measures one thing, such as anxiety, with several questions and adds up the answers. Cronbach’s alpha says how well the answers go together, up to 1. A value of 0.70 or more is often asked for. McDonald’s omega answers the same question without assuming that every question counts the same.</p>
         <p>Some questions ask the opposite of the others on purpose. Their answers have to be turned around first, or alpha becomes far too low, even negative. The table also shows how well each question goes together with the rest, and what alpha would be without it.</p>
         <p class="do">What to do: work out alpha for each scale on its own, not for the whole questionnaire at once. Do not drop a question only to raise alpha. A high alpha does not prove that the questions measure a single thing, and many questions make it high by themselves.</p>
       </article>

@@ -97,9 +97,9 @@ en: What to do: report the lowest and highest pooled estimate, and name any stud
 tr: Ne yapmalı: en düşük ve en yüksek havuzlanmış tahmini bildirin ve sonucunuzu değiştiren her çalışmanın adını verin. Bir çalışmayı yalnızca sonucu değiştirdiği için çıkarmayın. Ana analizden ancak sonucuyla ilgisi olmayan bir nedenle, örneğin yüksek yanlılık riski nedeniyle çıkarın.
 ar: ما العمل: اذكر أدنى تقدير مجمّع وأعلاه، وسمِّ أي دراسة تغيّر استنتاجك. ولا تحذف دراسة لمجرد أنها تغيّر النتيجة. ولا تستبعد دراسة من التحليل الرئيسي إلا لسبب لا علاقة له بنتيجتها، مثل ارتفاع خطر التحيز.
 
-en: What to do: judge a difference by the test for subgroup differences, not by one subgroup being significant and another not. Treat a difference you did not plan to look for as an idea for later research, not as a finding.
-tr: Ne yapmalı: farkı, bir alt grubun anlamlı olup diğerinin olmamasına göre değil, alt gruplar arası fark testine göre değerlendirin. Önceden planlamadığınız bir farkı bulgu olarak değil, sonraki araştırmalar için bir fikir olarak görün.
-ar: ما العمل: احكم على الفرق باختبار الفروق بين المجموعات الفرعية، لا بكون إحدى المجموعات دالة إحصائيًا والأخرى غير دالة. وتعامل مع أي فرق لم تخطط للبحث عنه على أنه فكرة لأبحاث لاحقة، لا على أنه نتيجة.
+en: What to do: judge a difference by the test for subgroup differences, not by one interval lying on one side of no effect while another crosses it. Treat a difference you did not plan to look for as an idea for later research, not as a finding.
+tr: Ne yapmalı: farkı, bir aralığın etkisizliğin bir yanında kalıp diğerinin onu geçmesine göre değil, alt gruplar arası fark testine göre değerlendirin. Önceden planlamadığınız bir farkı bulgu olarak değil, sonraki araştırmalar için bir fikir olarak görün.
+ar: ما العمل: احكم على الفرق باختبار الفروق بين المجموعات الفرعية، لا بأن فترةً تقع على أحد جانبي انعدام التأثير وأخرى تعبره. وتعامل مع أي فرق لم تخطط للبحث عنه على أنه فكرة لأبحاث لاحقة، لا على أنه نتيجة.
 
 en: What to do: choose one or two covariates in your protocol, with a reason for each. Be careful with averages such as mean age: a pattern across studies may not hold for the patients within them.
 tr: Ne yapmalı: protokolünüzde bir veya iki kovaryat seçin ve her birinin nedenini yazın. Ortalama yaş gibi ortalamalarda dikkatli olun: çalışmalar arasında görülen bir örüntü, çalışmaların içindeki hastalar için geçerli olmayabilir.
@@ -109,9 +109,9 @@ en: What to do: report it beside your main result, never in its place. If the tw
 tr: Ne yapmalı: bunu ana sonucunuzun yerine değil, her zaman yanında bildirin. İkisi çok farklıysa, eksik çalışmalar gibi küçük çalışma etkilerinin sonucunuzu değiştirmiş olabileceğini belirtin.
 ar: ما العمل: اذكره إلى جانب نتيجتك الرئيسية، لا بدلًا منها أبدًا. وإذا اختلف الاثنان كثيرًا، فاذكر أن تأثيرات الدراسات الصغيرة، مثل الدراسات المفقودة، ربما غيّرت نتيجتك.
 
-en: What to do: use it to describe how the evidence grew, not to decide when it became conclusive. Every added study is another look at the data, so the result can become significant by chance along the way. Trial sequential analysis, the next note, allows for this.
-tr: Ne yapmalı: bunu kanıtın nasıl biriktiğini anlatmak için kullanın, ne zaman kesinleştiğine karar vermek için değil. Eklenen her çalışma verilere yeni bir bakıştır; bu yüzden sonuç bu süreçte şans eseri anlamlı çıkabilir. Bir sonraki notta anlatılan deneme ardışık analizi bunu hesaba katar.
-ar: ما العمل: استخدمه لوصف كيف تراكم الدليل، لا لتقرير متى أصبح حاسمًا. فكل دراسة تُضاف هي نظرة أخرى إلى البيانات، وقد تصبح النتيجة دالة إحصائيًا بالصدفة في أثناء ذلك. ويراعي تحليل التجارب التتابعي، في الملاحظة التالية، هذا الأمر.
+en: What to do: use it to describe how the evidence grew, not to decide when it became conclusive. Every added study is another look at the data, so along the way the interval can end up on one side of no effect by chance alone. Trial sequential analysis, the next note, allows for this.
+tr: Ne yapmalı: bunu kanıtın nasıl biriktiğini anlatmak için kullanın, ne zaman kesinleştiğine karar vermek için değil. Eklenen her çalışma verilere yeni bir bakıştır; bu yüzden aralık bu süreçte yalnızca şans eseri etkisizliğin bir yanında kalabilir. Bir sonraki notta anlatılan deneme ardışık analizi bunu hesaba katar.
+ar: ما العمل: استخدمه لوصف كيف تراكم الدليل، لا لتقرير متى أصبح حاسمًا. فكل دراسة تُضاف هي نظرة أخرى إلى البيانات، فقد تقع الفترة كلها في أثناء ذلك على أحد جانبي انعدام التأثير بالصدفة وحدها. ويراعي تحليل التجارب التتابعي، في الملاحظة التالية، هذا الأمر.
 
 en: It also assumes transitivity: apart from the treatments they compare, the trials should be alike, on average, in everything that could change the effect. Ask whether the patients in any one trial could have been in any of the others.
 tr: Ayrıca geçişlilik varsayılır: karşılaştırdıkları tedaviler dışında çalışmalar, etkiyi değiştirebilecek her konuda ortalama olarak benzer olmalıdır. Bir çalışmadaki hastaların diğerlerinden herhangi birinde de yer alıp alamayacağını sorun.

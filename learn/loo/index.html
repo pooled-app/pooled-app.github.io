@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave-one-out analysis · Learn · Pooled</title>
+<meta name="description" content="Does one study drive the result? Leave-one-out repeats the meta-analysis once for each study, leaving that study out. If one study changes the pooled…">
+<meta property="og:title" content="Leave-one-out analysis · Learn · Pooled">
+<meta property="og:description" content="Does one study drive the result? Leave-one-out repeats the meta-analysis once for each study, leaving that study out. If one study changes the pooled…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/loo/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/loo/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/loo/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/loo/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/loo/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/loo/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Leave-one-out analysis","description":"Does one study drive the result? Leave-one-out repeats the meta-analysis once for each study, leaving that study out. If one study changes the pooled…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/loo/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Checking the result","item":"https://pooled-app.github.io/learn/#3"},{"@type":"ListItem","position":4,"name":"Leave-one-out analysis"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/loo/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/loo/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/loo/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#3">Checking the result</a></nav>
+<article>
+<h1>Leave-one-out analysis</h1>
+<p class="lede">Does one study drive the result?</p>
+<figure class="lf" aria-label="Leave-one-out"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 194" aria-hidden="true"><line class="null" x1="304.0" y1="6.0" x2="304.0" y2="190.0"/><text class="nm" x="28" y="22">− DEXA-COVID 19</text><line class="ci" x1="188.2" y1="18.0" x2="288.1" y2="18.0"/><rect class="sq" x="234.1" y="14.0" width="8.0" height="8.0"/><text class="nm" x="28" y="45">− CoDEX</text><line class="ci" x1="167.7" y1="41.0" x2="263.5" y2="41.0"/><rect class="sq" x="211.6" y="37.0" width="8.0" height="8.0"/><text class="nm" x="28" y="68">− RECOVERY</text><line class="ci" x1="214.6" y1="64.0" x2="318.3" y2="64.0"/><rect class="sq" x="262.5" y="60.0" width="8.0" height="8.0"/><text class="nm" x="28" y="91">− CAPE COVID</text><line class="ci" x1="195.7" y1="87.0" x2="301.8" y2="87.0"/><rect class="sq" x="244.8" y="83.0" width="8.0" height="8.0"/><text class="nm" x="28" y="114">− COVID STEROID</text><line class="ci" x1="186.0" y1="110.0" x2="284.2" y2="110.0"/><rect class="sq" x="231.1" y="106.0" width="8.0" height="8.0"/><text class="nm" x="28" y="137">− REMAP-CAP</text><line class="ci" x1="183.9" y1="133.0" x2="302.4" y2="133.0"/><rect class="sq" x="239.1" y="129.0" width="8.0" height="8.0"/><text class="nm" x="28" y="160">− Steroids-SARI</text><line class="ci" x1="181.0" y1="156.0" x2="289.7" y2="156.0"/><rect class="sq" x="231.4" y="152.0" width="8.0" height="8.0"/><path class="dia" d="M190.4 180L240.3 173L290.2 180L240.3 187Z"/><g class="nb"><circle cx="12" cy="18" r="10"/><text x="12" y="22">1</text></g><g class="nb"><circle cx="328" cy="50" r="10"/><text x="328" y="54">2</text></g><g class="nb"><circle cx="172.36765214346406" cy="180" r="10"/><text x="172.36765214346406" y="184">3</text></g></svg></div><div class="lf-t"><ol><li>Each row is the pooled result with one study left out. In the first row it is DEXA-COVID 19.</li><li>Without RECOVERY, the largest trial, the interval crosses the no-effect line, so the conclusion depends on that trial.</li><li>The diamond is the result with all seven studies.</li></ol><p>Deaths in critically ill COVID-19 patients, steroids vs no steroids, seven trials, random-effects risk ratio (WHO REACT, JAMA 2020).</p></div></figure>
+<p>Leave-one-out repeats the meta-analysis once for each study, leaving that study out. If one study changes the pooled estimate, its interval or the heterogeneity a lot, your conclusion depends on it, and you should say so and examine why that study is different.</p>
+<p class="do">What to do: report the lowest and highest pooled estimate, and name any study that changes your conclusion. Do not drop a study only because it changes the result. Leave one out of the main analysis only for a reason that has nothing to do with its result, such as a high risk of bias.</p>
+<p class="try"><a class="btn" href="/?lang=en#analyze/binary/example">Try it with published data</a> <a href="/?lang=en#learn/loo">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane Handbook, 10.14</a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/influence/">Influence of each study</a> <a href="/learn/baujat/">Baujat plot</a> <a href="/learn/het/">I², τ² and Q</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/funnel/"><span>Previous</span> Funnel plots and Egger’s test</a><a class="on" href="/learn/baujat/"><span>Next</span> Baujat plot</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

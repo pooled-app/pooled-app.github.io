@@ -17,6 +17,7 @@ README.md says what each file is. Open only the section you need; it is long.
 - `assets/i18n/*.js`: edit `tools/i18n/*.txt`, then run `tools/build_i18n.py`
 - `tr/index.html`, `ar/index.html`: edit `index.html`, then run `tools/build_i18n.py`
 - `sitemap.xml` and the guide pages (`forest-plot-maker/`, `tr/`, `ar/` and the like): edit `tools/guides/text.py`, then run `tools/guides/build.py`
+- `learn/`, `tr/learn/`, `ar/learn/`, `assets/guides/learn.css`: edit the note (`assets/learn-articles.html`, `tools/i18n`), then run `node tools/guides/build-learn.mjs`
 - `assets/ggforest.js`: edit `tools/ggforest/ggforest.R`, then run `tools/ggforest/build.py`
 - `assets/r/*`: run `tools/rfiles/build.mjs` (it also moves to newer R packages, so run the full check after it)
 - `tests/convert/*.json`, `tests/graph/*`, `tests/pdf/*`

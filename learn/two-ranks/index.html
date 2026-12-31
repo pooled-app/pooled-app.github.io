@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing two groups by ranks · Learn · Pooled</title>
+<meta name="description" content="The Mann-Whitney U test, for scores and skewed numbers. The Mann-Whitney U test puts all the values of both groups in one order and asks whether one…">
+<meta property="og:title" content="Comparing two groups by ranks · Learn · Pooled">
+<meta property="og:description" content="The Mann-Whitney U test, for scores and skewed numbers. The Mann-Whitney U test puts all the values of both groups in one order and asks whether one…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/two-ranks/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/two-ranks/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/two-ranks/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/two-ranks/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/two-ranks/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/two-ranks/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Comparing two groups by ranks","description":"The Mann-Whitney U test, for scores and skewed numbers. The Mann-Whitney U test puts all the values of both groups in one order and asks whether one…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/two-ranks/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: comparing groups","item":"https://pooled-app.github.io/learn/#8"},{"@type":"ListItem","position":4,"name":"Comparing two groups by ranks"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/two-ranks/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/two-ranks/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/two-ranks/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#8">Your own data: comparing groups</a></nav>
+<article>
+<h1>Comparing two groups by ranks</h1>
+<p class="lede">The Mann-Whitney U test, for scores and skewed numbers.</p>
+<figure class="lf" aria-label="Comparing two groups by ranks"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 148" aria-hidden="true"><text class="nm" x="20" y="14">Low weight</text><line class="ci" x1="20.0" y1="36.0" x2="226.4" y2="36.0"/><rect class="bx" x="61.3" y="23.0" width="44.7" height="26.0"/><line class="fit" x1="88.8" y1="23.0" x2="88.8" y2="49.0"/><text class="nm" x="20" y="76">Normal weight</text><line class="ci" x1="28.6" y1="98.0" x2="312.4" y2="98.0"/><rect class="bx" x="76.8" y="85.0" width="58.5" height="26.0"/><line class="fit" x1="94.8" y1="85.0" x2="94.8" y2="111.0"/><line class="ax" x1="20.0" y1="126.0" x2="295.2" y2="126.0"/><line class="ax" x1="20.0" y1="126.0" x2="20.0" y2="130.0"/><text class="tk" x="20.0" y="142">80</text><line class="ax" x1="88.8" y1="126.0" x2="88.8" y2="130.0"/><text class="tk" x="88.8" y="142">120</text><line class="ax" x1="157.6" y1="126.0" x2="157.6" y2="130.0"/><text class="tk" x="157.6" y="142">160</text><line class="ax" x1="226.4" y1="126.0" x2="226.4" y2="130.0"/><text class="tk" x="226.4" y="142">200</text><line class="ax" x1="295.2" y1="126.0" x2="295.2" y2="130.0"/><text class="tk" x="295.2" y="142">240</text><g class="nb"><circle cx="92.8" cy="12" r="10"/><text x="92.8" y="16">1</text></g><g class="nb"><circle cx="119.76" cy="74" r="10"/><text x="119.76" y="78">2</text></g><g class="nb"><circle cx="295.2" cy="80" r="10"/><text x="295.2" y="84">3</text></g></svg></div><div class="lf-t"><ol><li>The line in the box is the median: 120 lb for the mothers of babies with a low weight, and 124 lb for the others.</li><li>The box holds the middle half of the mothers. The two boxes differ more than the two medians do.</li><li>The thin line reaches the lightest and the heaviest mother. One of 250 lb would pull a mean, but not the ranks.</li></ol><p>Mother’s weight in pounds. The typical difference is 10 lb, 95% CI 2 to 17 lb (p = 0.013). 189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, 1989).</p></div></figure>
+<p>The Mann-Whitney U test puts all the values of both groups in one order and asks whether one group tends to stand higher. Because it uses only the order, one extreme value cannot pull the result. That suits scores, and small groups with skewed values.</p>
+<p>It is often called a test of medians, but it is not one. Two groups can have the same median and still differ. So Pooled also gives the typical difference, called the Hodges-Lehmann estimate: the middle of all differences between a person in one group and a person in the other.</p>
+<p class="do">What to do: report the median and the quartiles of each group, and the typical difference with its interval. Do not switch to this test only because the t test gave a p value you did not like.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats/mw">Try it: Mann-Whitney U test</a> <a href="/?lang=en#learn/two-ranks">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1136/bmj.323.7309.391"><bdi>Hart 2001</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/two-means/">Comparing two means</a> <a href="/learn/before-after/">The same people, before and after</a> <a href="/learn/three-groups/">Three groups or more</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/two-means/"><span>Previous</span> Comparing two means</a><a class="on" href="/learn/three-groups/"><span>Next</span> Three groups or more</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

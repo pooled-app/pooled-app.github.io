@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ثلاثة قياسات أو أكثر للأشخاص أنفسهم · تعلّم · Pooled</title>
+<meta name="description" content="تحليل التباين للقياسات المتكررة عبر الزمن وبين المجموعات. إذا قيس الأشخاص في عدة زيارات يسأل تحليل التباين للقياسات المتكررة هل يتغيّر المتوسط مع الزمن.…">
+<meta property="og:title" content="ثلاثة قياسات أو أكثر للأشخاص أنفسهم · تعلّم · Pooled">
+<meta property="og:description" content="تحليل التباين للقياسات المتكررة عبر الزمن وبين المجموعات. إذا قيس الأشخاص في عدة زيارات يسأل تحليل التباين للقياسات المتكررة هل يتغيّر المتوسط مع الزمن.…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/ar/learn/repeated/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/ar/learn/repeated/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/repeated/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/repeated/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/repeated/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/repeated/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;family=Noto+Naskh+Arabic:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"ثلاثة قياسات أو أكثر للأشخاص أنفسهم","description":"تحليل التباين للقياسات المتكررة عبر الزمن وبين المجموعات. إذا قيس الأشخاص في عدة زيارات يسأل تحليل التباين للقياسات المتكررة هل يتغيّر المتوسط مع الزمن.…","inLanguage":"ar","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/ar/learn/repeated/","isPartOf":{"@type":"CollectionPage","name":"تعلّم · Pooled","url":"https://pooled-app.github.io/ar/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/ar/"},{"@type":"ListItem","position":2,"name":"تعلّم","item":"https://pooled-app.github.io/ar/learn/"},{"@type":"ListItem","position":3,"name":"بياناتك أنت: مقارنة المجموعات","item":"https://pooled-app.github.io/ar/learn/#8"},{"@type":"ListItem","position":4,"name":"ثلاثة قياسات أو أكثر للأشخاص أنفسهم"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/ar/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="اللغة"><a href="/learn/repeated/" lang="en" hreflang="en">English</a><a href="/tr/learn/repeated/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/repeated/" lang="ar" hreflang="ar" aria-current="page">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="المحتويات"><a href="/ar/learn/">تعلّم</a> <a href="/ar/learn/#8">بياناتك أنت: مقارنة المجموعات</a></nav>
+<article>
+<h1>ثلاثة قياسات أو أكثر للأشخاص أنفسهم</h1>
+<p class="lede">تحليل التباين للقياسات المتكررة عبر الزمن وبين المجموعات.</p>
+<figure class="lf" aria-label="ثلاثة قياسات أو أكثر للأشخاص أنفسهم"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 192" aria-hidden="true"><line class="ax" x1="40.0" y1="172.0" x2="292.0" y2="172.0"/><line class="ax" x1="40.0" y1="172.0" x2="40.0" y2="176.0"/><text class="tk" x="40.0" y="188">8</text><line class="ax" x1="124.0" y1="172.0" x2="124.0" y2="176.0"/><text class="tk" x="124.0" y="188">10</text><line class="ax" x1="208.0" y1="172.0" x2="208.0" y2="176.0"/><text class="tk" x="208.0" y="188">12</text><line class="ax" x1="292.0" y1="172.0" x2="292.0" y2="176.0"/><text class="tk" x="292.0" y="188">14</text><line class="ax" x1="34.0" y1="12.0" x2="34.0" y2="172.0"/><line class="ax" x1="30.0" y1="172.0" x2="34.0" y2="172.0"/><text class="tk" x="16" y="176">20</text><line class="ax" x1="30.0" y1="135.0" x2="34.0" y2="135.0"/><text class="tk" x="16" y="139">22</text><line class="ax" x1="30.0" y1="98.0" x2="34.0" y2="98.0"/><text class="tk" x="16" y="102">24</text><line class="ax" x1="30.0" y1="61.0" x2="34.0" y2="61.0"/><text class="tk" x="16" y="65">26</text><line class="ax" x1="30.0" y1="24.0" x2="34.0" y2="24.0"/><text class="tk" x="16" y="28">28</text><path class="cv" d="M40.0 118.7L124.0 101.5L208.0 66.2L292.0 33.8"/><line class="ci" x1="40.0" y1="130.0" x2="40.0" y2="107.4"/><circle class="pt" cx="40.0" cy="118.7" r="4"/><line class="ci" x1="124.0" y1="111.3" x2="124.0" y2="91.7"/><circle class="pt" cx="124.0" cy="101.5" r="4"/><line class="ci" x1="208.0" y1="78.4" x2="208.0" y2="54.0"/><circle class="pt" cx="208.0" cy="66.2" r="4"/><line class="ci" x1="292.0" y1="43.4" x2="292.0" y2="24.2"/><circle class="pt" cx="292.0" cy="33.8" r="4"/><path class="zz" d="M40.0 150.2L124.0 130.7L208.0 114.8L292.0 96.3"/><line class="ci" x1="40.0" y1="162.0" x2="40.0" y2="138.3"/><circle class="pa" cx="40.0" cy="150.2" r="4"/><line class="ci" x1="124.0" y1="141.3" x2="124.0" y2="120.2"/><circle class="pa" cx="124.0" cy="130.7" r="4"/><line class="ci" x1="208.0" y1="128.0" x2="208.0" y2="101.7"/><circle class="pa" cx="208.0" cy="114.8" r="4"/><line class="ci" x1="292.0" y1="109.8" x2="292.0" y2="82.8"/><circle class="pa" cx="292.0" cy="96.3" r="4"/><text class="nm sm" style="text-anchor:end" x="338" y="17.805000000000007">أولاد</text><text class="nm sm" style="text-anchor:end" x="338" y="118.33500000000001">بنات</text><g class="nb"><circle cx="82" cy="158.55" r="10"/><text x="82" y="162.55">1</text></g><g class="nb"><circle cx="318" cy="64.69999999999999" r="10"/><text x="318" y="68.69999999999999">2</text></g><g class="nb"><circle cx="208" cy="42.18000000000002" r="10"/><text x="208" y="46.18000000000002">3</text></g></svg></div><div class="lf-t"><ol><li>يرتفع الخطان: تزداد المسافة مع العمر (⁦p &lt; 0.001⁩).</li><li>تتسع الفجوة بين الأولاد والبنات من 1.7 إلى 3.4 مم. ويسأل اختبار الزمن × المجموعة هل تستطيع الصدفة ذلك. وهنا لا يمكن استبعادها (p = 0.09).</li><li>تبيّن الأعمدة خطأً معياريًا واحدًا على كل من جانبي المتوسط.</li></ol><p>مسافة في الوجه بالمليمتر لدى 16 ولدًا و11 بنتًا، قيست في أعمار 8 و10 و12 و14 سنة (Potthoff وRoy، Biometrika 1964).</p></div></figure>
+<p>إذا قيس الأشخاص في عدة زيارات يسأل تحليل التباين للقياسات المتكررة هل يتغيّر المتوسط مع الزمن. وإن وُجدت مجموعات سأل سؤالًا ثانيًا هو الأهم غالبًا: هل تتغيّر المجموعات بشكل مختلف؟ وهذا في النتائج سطر الزمن × المجموعة.</p>
+<p>ويتوقع الاختبار أن تتشتت التغيّرات بين الأوقات بالتساوي، وهذا يسمى الكروية. وكثيرًا ما تخالفه البيانات الحقيقية، لذلك يتحقق منه Pooled ويمكنه التصحيح (جرينهاوس-جايسر). ولا يُستخدم إلا من لديه قيمة في كل وقت، فزيارة فائتة واحدة تُخرج الشخص.</p>
+<p class="do">ما العمل: ضع كل وقت في عمود خاص به، مع صف واحد لكل شخص. واذكر كم شخصًا استُبعد ولماذا. وإن فات كثيرين موعد زيارة فاسأل إحصائيًا عن نموذج مختلط يستطيع الاستفادة من الزيارات التي حضروها.</p>
+<p class="try"><a class="btn" href="/ar/#stats/rm">جرّبه: ⁨تحليل التباين للقياسات المتكررة⁩</a> <a href="/ar/#learn/repeated">اقرأ هذه الملاحظة في Pooled</a></p>
+<p class="fine">مجاني بحساب في Pooled. تبقى بياناتك في متصفحك.</p>
+<p class="src"><b>المصادر</b> <a href="https://doi.org/10.1007/BF02289823"><bdi>Greenhouse, Geisser 1959</bdi></a></p>
+<p class="rel"><b>ملاحظات ذات صلة</b> <a href="/ar/learn/before-after/">الأشخاص أنفسهم قبل وبعد</a> <a href="/ar/learn/three-groups/">ثلاث مجموعات أو أكثر</a> <a href="/ar/learn/linear/">عدة عوامل ورقم واحد</a></p>
+</article>
+<nav class="turn" aria-label="الملاحظة السابقة والتالية"><a class="back" href="/ar/learn/yes-no-twice/"><span>السابق</span> السؤال نفسه مرتين</a><a class="on" href="/ar/learn/relation/"><span>التالي</span> هل يتغيّر قياسان معًا؟</a></nav>
+</main>
+<footer><a href="/ar/">Pooled: تحليل تلوي مجاني في متصفحك</a><a href="/ar/#about">كيف نتحقق من Pooled؟</a></footer>
+</body>
+</html>

@@ -4,6 +4,7 @@ LABELS = {
     'free_in': ('Free, with a Pooled account. Your data stays in your browser.', 'Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.', 'مجاني بحساب في Pooled. تبقى بياناتك في متصفحك.'),   # guides that open a tool behind the sign-in
     'how': ('How to do it', 'Nasıl yapılır?', 'كيف تفعل ذلك؟'),
     'more': ('More guides', 'Diğer kılavuzlar', 'أدلة أخرى'),
+    'notes': ('Read more about it', 'Bu konuda daha fazlası', 'اقرأ المزيد عن الموضوع'),
     'lang': ('Language', 'Dil', 'اللغة'),
     'foot': ('Pooled: free meta-analysis in your browser', 'Pooled: tarayıcınızda ücretsiz meta-analiz', 'Pooled: تحليل تلوي مجاني في متصفحك'),
     'about': ('How Pooled is checked', 'Pooled nasıl kontrol ediliyor?', 'كيف نتحقق من Pooled؟'),

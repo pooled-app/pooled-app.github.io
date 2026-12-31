@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing percentages · Learn · Pooled</title>
+<meta name="description" content="The chi-square test, and Fisher’s test for small numbers. When the outcome is an answer such as yes or no, you compare how often it was seen in each…">
+<meta property="og:title" content="Comparing percentages · Learn · Pooled">
+<meta property="og:description" content="The chi-square test, and Fisher’s test for small numbers. When the outcome is an answer such as yes or no, you compare how often it was seen in each…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/percentages/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/percentages/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/percentages/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/percentages/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/percentages/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/percentages/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Comparing percentages","description":"The chi-square test, and Fisher’s test for small numbers. When the outcome is an answer such as yes or no, you compare how often it was seen in each…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/percentages/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: comparing groups","item":"https://pooled-app.github.io/learn/#8"},{"@type":"ListItem","position":4,"name":"Comparing percentages"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/percentages/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/percentages/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/percentages/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#8">Your own data: comparing groups</a></nav>
+<article>
+<h1>Comparing percentages</h1>
+<p class="lede">The chi-square test, and Fisher’s test for small numbers.</p>
+<figure class="lf" aria-label="Comparing percentages"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 166" aria-hidden="true"><text class="nm" x="4" y="28">Smoker</text><rect class="sq" x="84.0" y="12.0" width="178.2" height="24.0"/><text class="tv" x="292" y="29">30/74</text><text class="nm" x="4" y="62">Non-smoker</text><rect class="sq" x="84.0" y="46.0" width="110.9" height="24.0"/><text class="tv" x="292" y="63">29/115</text><line class="fit" x1="221.3" y1="6.0" x2="221.3" y2="78.0"/><line class="ax" x1="84.0" y1="82.0" x2="304.0" y2="82.0"/><line class="ax" x1="84.0" y1="82.0" x2="84.0" y2="86.0"/><text class="tk" x="84.0" y="98">0%</text><line class="ax" x1="128.0" y1="82.0" x2="128.0" y2="86.0"/><text class="tk" x="128.0" y="98">10%</text><line class="ax" x1="172.0" y1="82.0" x2="172.0" y2="86.0"/><text class="tk" x="172.0" y="98">20%</text><line class="ax" x1="216.0" y1="82.0" x2="216.0" y2="86.0"/><text class="tk" x="216.0" y="98">30%</text><line class="ax" x1="260.0" y1="82.0" x2="260.0" y2="86.0"/><text class="tk" x="260.0" y="98">40%</text><line class="ax" x1="304.0" y1="82.0" x2="304.0" y2="86.0"/><text class="tk" x="304.0" y="98">50%</text><text class="nm" x="4" y="134">Difference</text><line class="null" x1="84.0" y1="112.0" x2="84.0" y2="144.0"/><line class="ci" x1="91.0" y1="130.0" x2="211.6" y2="130.0"/><rect class="sq" x="147.3" y="126.0" width="8.0" height="8.0"/><line class="ax" x1="84.0" y1="146.0" x2="304.0" y2="146.0"/><line class="ax" x1="84.0" y1="146.0" x2="84.0" y2="150.0"/><text class="tk" x="84.0" y="162">0</text><line class="ax" x1="128.0" y1="146.0" x2="128.0" y2="150.0"/><text class="tk" x="128.0" y="162">10</text><line class="ax" x1="172.0" y1="146.0" x2="172.0" y2="150.0"/><text class="tk" x="172.0" y="162">20</text><line class="ax" x1="216.0" y1="146.0" x2="216.0" y2="150.0"/><text class="tk" x="216.0" y="162">30</text><line class="ax" x1="260.0" y1="146.0" x2="260.0" y2="150.0"/><text class="tk" x="260.0" y="162">40</text><line class="ax" x1="304.0" y1="146.0" x2="304.0" y2="150.0"/><text class="tk" x="304.0" y="162">50</text><g class="nb"><circle cx="328" cy="24" r="10"/><text x="328" y="28">1</text></g><g class="nb"><circle cx="221.28" cy="112" r="10"/><text x="221.28" y="116">2</text></g><g class="nb"><circle cx="239.60000000000002" cy="130" r="10"/><text x="239.60000000000002" y="134">3</text></g></svg></div><div class="lf-t"><ol><li>41% of the smokers had a baby with a low weight, and 25% of the others.</li><li>If smoking made no difference, both bars would end near this line, 31%. The chi-square test measures how far the counts are from that.</li><li>The difference is 15 percentage points, 95% CI 2 to 29 (p = 0.026). The odds ratio is 2.02, but the risk ratio only 1.61.</li></ol><p>189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, Applied Logistic Regression, 1989).</p></div></figure>
+<p>When the outcome is an answer such as yes or no, you compare how often it was seen in each group. The chi-square test compares the counts you have with the counts you would expect if the groups did not differ. It also works with more than two groups or answers.</p>
+<p>The chi-square test is an approximation. When more than a fifth of the expected counts are below 5, or one is below 1, Pooled says so and offers Fisher’s exact test. That classic rule is on the safe side. For two groups and two answers, Campbell found a close relative of this test, the “N − 1” chi-square test, accurate down to expected counts of 1. Give the size of the difference too: as percentage points, a risk ratio or an odds ratio. In a study that picked people because they had the outcome, only the odds ratio has a meaning.</p>
+<p class="do">What to do: give the counts with every percentage, such as 30 of 74 (41%). Do not read an odds ratio of 2 as twice as likely when the outcome is common. Do not turn a number such as age into two groups only to use this test.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats/chi">Try it: Chi-square test</a> <a class="btn" href="/?lang=en#stats/fisher">Try it: Fisher’s exact test</a> <a href="/?lang=en#learn/percentages">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.2307/3001616"><bdi>Cochran 1954</bdi></a> <a href="https://doi.org/10.1002/sim.2832"><bdi>Campbell 2007</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/logistic/">Several factors, a yes or no outcome</a> <a href="/learn/yes-no-twice/">The same answer, asked twice</a> <a href="/learn/measures/">Choosing an effect measure</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/three-groups/"><span>Previous</span> Three groups or more</a><a class="on" href="/learn/before-after/"><span>Next</span> The same people, before and after</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

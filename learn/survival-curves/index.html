@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time until an event · Learn · Pooled</title>
+<meta name="description" content="Survival curves and the log-rank test. Some studies follow people until something happens, such as death or relapse. At the end, some people have not had…">
+<meta property="og:title" content="Time until an event · Learn · Pooled">
+<meta property="og:description" content="Survival curves and the log-rank test. Some studies follow people until something happens, such as death or relapse. At the end, some people have not had…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/survival-curves/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/survival-curves/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/survival-curves/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/survival-curves/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/survival-curves/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/survival-curves/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Time until an event","description":"Survival curves and the log-rank test. Some studies follow people until something happens, such as death or relapse. At the end, some people have not had…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/survival-curves/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: relations and prediction","item":"https://pooled-app.github.io/learn/#9"},{"@type":"ListItem","position":4,"name":"Time until an event"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/survival-curves/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/survival-curves/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/survival-curves/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#9">Your own data: relations and prediction</a></nav>
+<article>
+<h1>Time until an event</h1>
+<p class="lede">Survival curves and the log-rank test.</p>
+<figure class="lf" aria-label="Time until an event"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 210" aria-hidden="true"><line class="ax" x1="46.0" y1="150.0" x2="316.0" y2="150.0"/><line class="ax" x1="46.0" y1="150.0" x2="46.0" y2="154.0"/><text class="tk" x="46.0" y="166">0</text><line class="ax" x1="113.5" y1="150.0" x2="113.5" y2="154.0"/><text class="tk" x="113.5" y="166">250</text><line class="ax" x1="181.0" y1="150.0" x2="181.0" y2="154.0"/><text class="tk" x="181.0" y="166">500</text><line class="ax" x1="248.5" y1="150.0" x2="248.5" y2="154.0"/><text class="tk" x="248.5" y="166">750</text><line class="ax" x1="316.0" y1="150.0" x2="316.0" y2="154.0"/><text class="tk" x="316.0" y="166">1000</text><line class="ax" x1="46.0" y1="12.0" x2="46.0" y2="150.0"/><line class="ax" x1="42.0" y1="150.0" x2="46.0" y2="150.0"/><text class="tk" x="22" y="154">0%</text><line class="ax" x1="42.0" y1="81.0" x2="46.0" y2="81.0"/><text class="tk" x="22" y="85">50%</text><line class="ax" x1="42.0" y1="12.0" x2="46.0" y2="12.0"/><text class="tk" x="22" y="16">100%</text><line class="null" x1="46.0" y1="81.0" x2="161.0" y2="81.0"/><line class="null" x1="118.9" y1="81.0" x2="118.9" y2="150.0"/><line class="null" x1="161.0" y1="81.0" x2="161.0" y2="150.0"/><path class="km" d="M46.0 12.0H49.0V15.0H49.5V17.9H54.1V21.0H60.3V24.0H62.2V27.0H65.2V29.9H69.8V33.0H71.7V36.0H75.7V39.0H81.4V41.9H82.5V45.0H85.7V48.0H90.0V53.0H93.3V56.0H94.3V60.0H94.9V63.1H99.2V66.2H102.7V69.4H105.9V72.7H108.1V76.0H118.1V79.5H118.9V81.3H122.4V83.1H123.2V86.7H127.3V90.4H129.7V94.4H137.0V98.4H144.0V102.3H150.5V106.3H161.6V110.4H165.3V113.2H169.4V116.1H174.8V119.2H187.5V122.3H196.7V125.3H201.0V128.5H211.5V131.5H219.6V134.5H232.0V137.7H259.6V140.8H284.4V145.0H321.9V145.0"/><path class="zz" d="M46.0 12.0H62.2V15.0H62.7V18.1H67.9V21.2H74.9V24.3H85.2V29.0H90.8V32.1H95.1V35.3H98.4V38.6H100.3V43.6H107.0V47.2H112.2V50.8H123.0V54.8H128.4V59.1H137.8V63.6H140.0V68.2H140.8V72.7H144.0V77.4H161.0V82.5H165.9V87.9H173.7V93.3H186.4V96.3H187.5V99.2H194.5V102.7H219.1V106.9H222.6V111.2H231.5V115.5H236.4V119.9H242.6V124.2H243.4V128.5H244.5V132.8H252.6V138.5H306.6V138.5"/><text class="nm" x="197.20000000000002" y="92.03999999999999">Women</text><text class="nm" x="78.4" y="100.32">Men</text><text class="nm sm" x="2" y="188">Men</text><text class="tk" x="54" y="188">138</text><text class="tk" x="113.5" y="188">62</text><text class="tk" x="181" y="188">20</text><text class="tk" x="248.5" y="188">7</text><text class="nm sm" x="2" y="204">Women</text><text class="tk" x="54" y="204">90</text><text class="tk" x="113.5" y="204">53</text><text class="tk" x="181" y="204">21</text><text class="tk" x="248.5" y="204">3</text><g class="nb"><circle cx="104.9" cy="138" r="10"/><text x="104.9" y="142">1</text></g><g class="nb"><circle cx="175.02" cy="138" r="10"/><text x="175.02" y="142">2</text></g><g class="nb"><circle cx="289" cy="192" r="10"/><text x="289" y="196">3</text></g></svg></div><div class="lf-t"><ol><li>Half the men had died after 270 days.</li><li>Half the women had died after 426 days. Over the whole time, their hazard of death was 0.59 times that of men, 95% CI 0.42 to 0.82 (log-rank test, p = 0.001).</li><li>The numbers at risk. After 750 days only 10 people were left, so the end of both curves is unsure.</li></ol><p>Days since the start of the study. 228 people with advanced lung cancer (Loprinzi et al., Journal of Clinical Oncology 1994).</p></div></figure>
+<p>Some studies follow people until something happens, such as death or relapse. At the end, some people have not had the event, and others left early. You only know that they were free of it until then. That is called censored. Leaving them out, or counting them as cured, would be wrong.</p>
+<p>The Kaplan-Meier curve uses everyone for as long as they were followed. It starts at 100% and steps down at each event. The log-rank test compares whole curves, not one point in time. The hazard ratio says how quickly the event comes in one group against the other.</p>
+<p class="do">What to do: make one column with the time and one that says whether the event happened. Show the numbers at risk under the curve, and do not read much into its right-hand end, where few people are left. If the curves cross, the log-rank test can miss a real difference.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats/km">Try it: Survival curves</a> <a href="/?lang=en#learn/survival-curves">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1136/bmj.317.7172.1572"><bdi>Bland, Altman 1998</bdi></a> <a href="https://doi.org/10.1136/bmj.328.7447.1073"><bdi>Bland, Altman 2004</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/cox-model/">Several factors, time until an event</a> <a href="/learn/hazard/">Hazard ratios from papers and curves</a> <a href="/learn/risk-numbers/">Numbers at risk under a curve</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/logistic/"><span>Previous</span> Several factors, a yes or no outcome</a><a class="on" href="/learn/cox-model/"><span>Next</span> Several factors, time until an event</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

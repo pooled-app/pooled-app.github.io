@@ -144,7 +144,7 @@ await step('the example opens at the button, on the tab of its plot', async () =
 await step('guide pages', async () => {
   const read = async u => { const r = await fetch(u); check(`${u} is there`, r.ok, true); return new DOMParser().parseFromString(await r.text(), u.endsWith('.xml') ? 'text/xml' : 'text/html'); };
   for (const l of ['en', 'tr', 'ar']) {
-    await open('', l); const links = $$('#foot-guides a'); check(`${l}: six guides in the footer`, links.length, 6);
+    await open('', l); const links = $$('#foot-guides a'); check(`${l}: the notes and six guides in the footer`, links.length, 7);
     for (const a of links) {
       const p = await read(a.href), at = a.getAttribute('href');
       check(`${at} speaks ${l}`, [p.documentElement.lang, p.documentElement.dir, p.querySelectorAll('h1').length], [l, l === 'ar' ? 'rtl' : 'ltr', 1]);
@@ -153,7 +153,7 @@ await step('guide pages', async () => {
     }
   }
   const locs = [...(await read(new URL('../sitemap.xml', location.href).href)).querySelectorAll('loc')].map(x => new URL(x.textContent).pathname);
-  check('the sitemap has the home page and every guide, in three languages', locs.length, 21); check('each address in it opens', (await Promise.all(locs.map(p => fetch(p).then(r => r.ok)))).every(Boolean), true);
+  check('the sitemap has the home page and every guide and note, in three languages', locs.length, 225); check('each address in it opens', (await Promise.all(locs.map(p => fetch(p).then(r => r.ok)))).every(Boolean), true);
 });
 await step('/tr/ and /ar/, the home page for search engines', async () => {   // made by tools/build_i18n.py from index.html
   const SITE = 'https://pooled-app.github.io/', parts = '.skip, .mast nav, [data-view=home] h1, [data-view=home] .lede, [data-view=home] h2, [data-view=home] .conv-list, [data-view=home] .ticks, [data-view=home] .trust-grid, .foot';

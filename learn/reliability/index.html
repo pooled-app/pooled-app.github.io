@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How well two people agree · Learn · Pooled</title>
+<meta name="description" content="Agreement, kappa and checking a sample. Before you settle the differences, Pooled counts how often both people had the same value, in every column. For…">
+<meta property="og:title" content="How well two people agree · Learn · Pooled">
+<meta property="og:description" content="Agreement, kappa and checking a sample. Before you settle the differences, Pooled counts how often both people had the same value, in every column. For…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/reliability/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/reliability/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/reliability/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/reliability/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/reliability/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/reliability/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How well two people agree","description":"Agreement, kappa and checking a sample. Before you settle the differences, Pooled counts how often both people had the same value, in every column. For…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/reliability/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"From paper to table","item":"https://pooled-app.github.io/learn/#5"},{"@type":"ListItem","position":4,"name":"How well two people agree"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/reliability/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/reliability/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/reliability/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#5">From paper to table</a></nav>
+<article>
+<h1>How well two people agree</h1>
+<p class="lede">Agreement, kappa and checking a sample.</p>
+<figure class="lf" aria-label="How well two people agree"><div class="lf-d" dir="ltr"><div><p dir="auto">Mixed answers</p><svg viewBox="0 0 160 150" aria-hidden="true"><text class="bk" x="104" y="15">Person B</text><text class="tk" x="84" y="32">Low</text><text class="tk" x="130" y="32">High</text><text class="nm sm" x="4" y="60">Low</text><text class="nm sm" x="4" y="96">High</text><rect class="bx hot" x="62" y="38" width="44" height="34"/><text class="nl" x="84" y="61">9</text><rect class="bx" x="108" y="38" width="44" height="34"/><text class="nl" x="130" y="61">1</text><rect class="bx" x="62" y="74" width="44" height="34"/><text class="nl" x="84" y="97">2</text><rect class="bx hot" x="108" y="74" width="44" height="34"/><text class="nl" x="130" y="97">8</text><g class="nb"><circle cx="104" cy="128" r="10"/><text x="104" y="132">1</text></g></svg></div><div><p dir="auto">Nearly all low</p><svg viewBox="0 0 160 150" aria-hidden="true"><text class="bk" x="104" y="15">Person B</text><text class="tk" x="84" y="32">Low</text><text class="tk" x="130" y="32">High</text><text class="nm sm" x="4" y="60">Low</text><text class="nm sm" x="4" y="96">High</text><rect class="bx hot" x="62" y="38" width="44" height="34"/><text class="nl" x="84" y="61">16</text><rect class="bx" x="108" y="38" width="44" height="34"/><text class="nl" x="130" y="61">1</text><rect class="bx" x="62" y="74" width="44" height="34"/><text class="nl" x="84" y="97">2</text><rect class="bx hot" x="108" y="74" width="44" height="34"/><text class="nl" x="130" y="97">1</text><g class="nb"><circle cx="104" cy="128" r="10"/><text x="104" y="132">2</text></g></svg></div></div><div class="lf-t"><ol><li>Two people agree in 17 of 20 studies, which is 85%. Chance alone would give about half, so kappa is high: 0.70.</li><li>Again they agree in 17 of 20. But both say low nearly always, so chance alone would give much agreement, and kappa is only 0.32.</li></ol><p>How each person judged the risk of bias of 20 studies, with person A in the rows. Drawn to show the idea.</p></div></figure>
+<p>Before you settle the differences, Pooled counts how often both people had the same value, in every column. For judgements such as risk of bias it adds kappa, which takes out the agreement that chance alone would give. For numbers, lead with the percentage and the largest difference.</p>
+<p>The same percentage can give a very different kappa. If nearly every answer is “low risk”, two people agree often by chance, so kappa is small. That is why the page shows both. It takes up to five people, and it also writes the paragraph for your article.</p>
+<p class="do">What to do: compare your first few studies, and make your instructions clearer before you extract the rest. If one person extracts and another only checks, use Check a random sample, and check values you agree on too: both can make the same mistake.</p>
+<p class="try"><a class="btn" href="/?lang=en#compare">Open Extraction Comparison</a> <a href="/?lang=en#learn/reliability">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05">Cochrane Handbook, 5.5.2</a> <a href="https://doi.org/10.1136/bmj.j4008"><bdi>AMSTAR 2</bdi></a> <a href="https://doi.org/10.11613/BM.2012.031"><bdi>McHugh 2012</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/two-people/">Comparing two people’s extraction</a> <a href="/learn/raters-answers/">Do raters give the same answer?</a> <a href="/learn/raters-numbers/">Do raters give the same number?</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/two-people/"><span>Previous</span> Comparing two people’s extraction</a><a class="on" href="/learn/in-articles/"><span>Next</span> Checking a sheet against the articles</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

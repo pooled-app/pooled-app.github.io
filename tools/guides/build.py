@@ -3,6 +3,8 @@
     python3 tools/guides/build.py           write them
     python3 tools/guides/build.py --check   only say whether they are up to date
 """
+import json
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -13,6 +15,11 @@ ROOT, SITE = Path(__file__).resolve().parents[2], 'https://pooled-app.github.io'
 LANGS = [('en', 'English', ''), ('tr', 'Türkçe', 'tr/'), ('ar', 'العربية', 'ar/')]
 FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap'
 FONTS_AR = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Naskh+Arabic:wght@500&display=swap'
+
+# The Learn notes have pages of their own (build-learn.mjs). notes.json says which notes belong to which guide.
+TOC = dict(re.findall(r'data-to="([^"]+)">.*?class="tt">(.*?)</span>', (ROOT / 'index.html').read_text('utf-8')))
+WORDS = [{}] + [json.loads((ROOT / f'assets/i18n/{c}.js').read_text('utf-8').split('export default ', 1)[1].rstrip().rstrip(';')) for c in ('tr', 'ar')]
+NOTES = json.loads((ROOT / 'tools/guides/notes.json').read_text('utf-8'))
 
 for g in GUIDES:   # a missing translation or step stops the build
     for v in [g[k] for k in ('link', 'title', 'desc', 'h1', 'lede', 'steps')] + [g['go'][1], g['out'][1]] + [x for m in g['more'] for x in m]:
@@ -37,6 +44,7 @@ def page(g, i):
     langs = ''.join(f'<a href="/{d}{slug}/" lang="{c}" hreflang="{c}"{here(n)}>{name}</a>' for n, (c, name, d) in enumerate(LANGS))
     steps = '\n'.join(f'<li>{s}</li>' for s in g['steps'][i])
     more = '\n'.join(f'<h2>{h[i]}</h2>\n<p>{p[i].replace("/?lang={L}", home).replace("{G}", "/" + folder)}</p>' for h, p in g['more'])
+    notes = ''.join(f'<li><a href="/{folder}learn/{n}/">{WORDS[i].get(TOC[n], TOC[n])}</a></li>' for n in NOTES[g['slug']])
     others = ''.join(f'<li><a href="/{folder}{o["slug"]}/">{o["link"][i]}</a></li>' for o in GUIDES if o is not g)
     return f'''<!DOCTYPE html>
 <!-- Written by tools/guides/build.py from tools/guides/text.py: do not edit by hand. -->
@@ -84,6 +92,8 @@ def page(g, i):
 {steps}
 </ol>
 {more}
+<h2>{L['notes']}</h2>
+<ul class="next">{notes}</ul>
 <h2>{L['more']}</h2>
 <ul class="next">{others}</ul>
 </main>
@@ -95,7 +105,7 @@ def page(g, i):
 
 def sitemap():
     tag = '<xhtml:link rel="alternate" hreflang="{}" href="{}"/>'
-    urls = [f'<url><loc>{SITE}/{d}{p}</loc>\n{alternates(p, tag)}</url>' for p in [''] + [g['slug'] + '/' for g in GUIDES] for _, _, d in LANGS]
+    urls = [f'<url><loc>{SITE}/{d}{p}</loc>\n{alternates(p, tag)}</url>' for p in [''] + [g['slug'] + '/' for g in GUIDES] + ['learn/'] + [f'learn/{n}/' for n in TOC] for _, _, d in LANGS]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n'
 
 

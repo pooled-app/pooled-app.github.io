@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cumulative meta-analysis · Learn · Pooled</title>
+<meta name="description" content="How did the evidence build up, study by study? A cumulative meta-analysis adds the studies one at a time and recomputes the pooled estimate at each step.…">
+<meta property="og:title" content="Cumulative meta-analysis · Learn · Pooled">
+<meta property="og:description" content="How did the evidence build up, study by study? A cumulative meta-analysis adds the studies one at a time and recomputes the pooled estimate at each step.…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/cumulative/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/cumulative/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/cumulative/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/cumulative/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/cumulative/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/cumulative/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Cumulative meta-analysis","description":"How did the evidence build up, study by study? A cumulative meta-analysis adds the studies one at a time and recomputes the pooled estimate at each step.…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/cumulative/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Further analyses","item":"https://pooled-app.github.io/learn/#4"},{"@type":"ListItem","position":4,"name":"Cumulative meta-analysis"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/cumulative/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/cumulative/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/cumulative/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#4">Further analyses</a></nav>
+<article>
+<h1>Cumulative meta-analysis</h1>
+<p class="lede">How did the evidence build up, study by study?</p>
+<figure class="lf" aria-label="Cumulative meta-analysis"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 178" aria-hidden="true"><line class="null" x1="306.0" y1="6.0" x2="306.0" y2="172.0"/><text class="nm" x="28" y="20">MRC-1 1974</text><line class="ci" x1="137.9" y1="16.0" x2="319.5" y2="16.0"/><rect class="sq" x="224.7" y="12.0" width="8.0" height="8.0"/><text class="nm" x="28" y="43">+ CDP 1976</text><line class="ci" x1="157.2" y1="39.0" x2="287.5" y2="39.0"/><rect class="sq" x="218.3" y="35.0" width="8.0" height="8.0"/><text class="nm" x="28" y="66">+ MRC-2 1979</text><line class="ci" x1="191.8" y1="62.0" x2="284.4" y2="62.0"/><rect class="sq" x="234.1" y="58.0" width="8.0" height="8.0"/><text class="nm" x="28" y="89">+ GASP 1979</text><line class="ci" x1="197.2" y1="85.0" x2="283.3" y2="85.0"/><rect class="sq" x="236.2" y="81.0" width="8.0" height="8.0"/><text class="nm" x="28" y="112">+ PARIS 1980</text><line class="ci" x1="204.2" y1="108.0" x2="281.2" y2="108.0"/><rect class="sq" x="238.7" y="104.0" width="8.0" height="8.0"/><text class="nm" x="28" y="135">+ AMIS 1980</text><line class="ci" x1="252.5" y1="131.0" x2="311.0" y2="131.0"/><rect class="sq" x="277.8" y="127.0" width="8.0" height="8.0"/><text class="nm" x="28" y="158">+ ISIS-2 1988</text><path class="dia" d="M265.2 154L280.4 147L295.7 154L280.4 161Z"/><g class="nb"><circle cx="12" cy="16" r="10"/><text x="12" y="20">1</text></g><g class="nb"><circle cx="12" cy="62" r="10"/><text x="12" y="66">2</text></g><g class="nb"><circle cx="247.16679335863535" cy="154" r="10"/><text x="247.16679335863535" y="158">3</text></g></svg></div><div class="lf-t"><ol><li>The first row is the first study alone.</li><li>Each row adds one more study. The interval usually gets narrower.</li><li>The last row is the result with all the studies.</li></ol><p>Aspirin after a heart attack, odds ratios of death from seven trials (Fleiss, Statistical Methods in Medical Research 1993).</p></div></figure>
+<p>A cumulative meta-analysis adds the studies one at a time and recomputes the pooled estimate at each step. Sorted by year, it shows how the evidence grew, and how much each new study changed the result. Pooled adds the studies in the order of your table, so sort it first.</p>
+<p class="do">What to do: use it to describe how the evidence grew, not to decide when it became conclusive. Every added study is another look at the data, so along the way the interval can end up on one side of no effect by chance alone. Trial sequential analysis, the next note, allows for this.</p>
+<p class="try"><a class="btn" href="/?lang=en#analyze/binary/example">Try it with published data</a> <a href="/?lang=en#learn/cumulative">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1056/NEJM199207233270406"><bdi>Lau 1992</bdi></a> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane Handbook, 10.15.1</a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/tsa/">Trial sequential analysis</a> <a href="/learn/loo/">Leave-one-out</a> <a href="/learn/wording/">Wording the result for your article</a></p><p class="rel"><b>Step-by-step guide</b> <a href="/trial-sequential-analysis/">Trial sequential analysis</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/trimfill/"><span>Previous</span> Trim-and-fill</a><a class="on" href="/learn/tsa/"><span>Next</span> Trial sequential analysis</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

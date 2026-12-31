@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل التجارب المتتابعة · تعلّم · Pooled</title>
+<meta name="description" content="هل الأدلة كافية للوصول إلى نتيجة حاسمة؟ في كل مرة تُضاف فيها تجربة جديدة ويُحدَّث التحليل التلوي، تنشأ فرصة أخرى لنتيجة إيجابية كاذبة. يحسب تحليل التجارب…">
+<meta property="og:title" content="تحليل التجارب المتتابعة · تعلّم · Pooled">
+<meta property="og:description" content="هل الأدلة كافية للوصول إلى نتيجة حاسمة؟ في كل مرة تُضاف فيها تجربة جديدة ويُحدَّث التحليل التلوي، تنشأ فرصة أخرى لنتيجة إيجابية كاذبة. يحسب تحليل التجارب…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/ar/learn/tsa/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/ar/learn/tsa/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/tsa/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/tsa/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/tsa/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/tsa/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;family=Noto+Naskh+Arabic:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"تحليل التجارب المتتابعة","description":"هل الأدلة كافية للوصول إلى نتيجة حاسمة؟ في كل مرة تُضاف فيها تجربة جديدة ويُحدَّث التحليل التلوي، تنشأ فرصة أخرى لنتيجة إيجابية كاذبة. يحسب تحليل التجارب…","inLanguage":"ar","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/ar/learn/tsa/","isPartOf":{"@type":"CollectionPage","name":"تعلّم · Pooled","url":"https://pooled-app.github.io/ar/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/ar/"},{"@type":"ListItem","position":2,"name":"تعلّم","item":"https://pooled-app.github.io/ar/learn/"},{"@type":"ListItem","position":3,"name":"تحليلات إضافية","item":"https://pooled-app.github.io/ar/learn/#4"},{"@type":"ListItem","position":4,"name":"تحليل التجارب المتتابعة"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/ar/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="اللغة"><a href="/learn/tsa/" lang="en" hreflang="en">English</a><a href="/tr/learn/tsa/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/tsa/" lang="ar" hreflang="ar" aria-current="page">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="المحتويات"><a href="/ar/learn/">تعلّم</a> <a href="/ar/learn/#4">تحليلات إضافية</a></nav>
+<article>
+<h1>تحليل التجارب المتتابعة</h1>
+<p class="lede">هل الأدلة كافية للوصول إلى نتيجة حاسمة؟</p>
+<figure class="lf" aria-label="تحليل التجارب المتتابعة"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 188" aria-hidden="true"><line class="ax" x1="30.0" y1="178.0" x2="326.0" y2="178.0"/><line class="ax" x1="30.0" y1="8.0" x2="30.0" y2="178.0"/><line class="null" x1="30.0" y1="127.0" x2="326.0" y2="127.0"/><path class="cv" d="M66.5 12.1L70.4 27.6L74.4 36.8L78.3 43.1L82.3 48.7L86.2 53.6L90.2 58.0L94.2 62.0L98.1 65.6L102.1 69.0L106.0 72.1L110.0 74.9L114.0 77.6L117.9 80.1L121.9 82.4L125.8 84.6L129.8 86.6L133.7 88.6L137.7 90.4L141.7 92.1L145.6 93.8L149.6 95.3L153.5 96.8L157.5 98.3L161.5 99.6L165.4 100.9L169.4 102.2L173.3 103.4L177.3 104.5L181.2 105.6L185.2 106.7L189.2 107.7L193.1 108.7L197.1 109.7L201.0 110.6L205.0 111.5L209.0 112.4L212.9 113.2L216.9 114.1L220.8 114.9L224.8 115.6L228.7 116.4L232.7 117.1L236.7 117.8L240.6 118.5L244.6 119.2L248.5 119.8L252.5 120.5L256.5 121.1L260.4 121.7L264.4 122.3L268.3 122.9L272.3 123.4L276.2 124.0L280.2 124.5L284.2 125.0L288.1 125.6L292.1 126.1L296.0 126.6L300.0 127.0"/><line class="ci" x1="300.0" y1="14.0" x2="300.0" y2="178.0"/><path class="zz" d="M30.0 178.0L40.3 134.6L52.7 112.7L66.5 103.4L71.6 100.3L81.6 94.3L118.6 135.6"/><circle class="pt" cx="40.3" cy="134.6" r="3.4"/><circle class="pt" cx="52.7" cy="112.7" r="3.4"/><circle class="pt" cx="66.5" cy="103.4" r="3.4"/><circle class="pt" cx="71.6" cy="100.3" r="3.4"/><circle class="pt" cx="81.6" cy="94.3" r="3.4"/><circle class="pt" cx="118.6" cy="135.6" r="3.4"/><g class="nb"><circle cx="134.56" cy="147.62" r="10"/><text x="134.56" y="151.62">1</text></g><g class="nb"><circle cx="197.4" cy="141.04" r="10"/><text x="197.4" y="145.04">2</text></g><g class="nb"><circle cx="127.2" cy="67.3214251638448" r="10"/><text x="127.2" y="71.3214251638448">3</text></g><g class="nb"><circle cx="316" cy="30" r="10"/><text x="316" y="34">4</text></g></svg></div><div class="lf-t"><ol><li>تُضاف نقطة إلى منحنى Z كلما أُضيفت دراسة.</li><li>الخط المتقطع هو الحد المعتاد، ⁦p = 0.05⁩. هنا يتجاوزه المنحنى ثم يعود إلى ما دونه.</li><li>حد المراقبة صارم في البداية، ثم يخفّ كلما تراكمت المعلومات. ولم يبلغه هذا المنحنى.</li><li>حجم المعلومات المطلوب: عدد المشاركين اللازم للوصول إلى إجابة حاسمة. وهو هنا نحو 33,000.</li></ol><p>الأسبرين بعد النوبة القلبية، التجارب الست المنشورة حتى عام 1980 (Fleiss، Statistical Methods in Medical Research 1993). ضُبط التحليل لاكتشاف انخفاض خطر الوفاة بنسبة 10%.</p></div></figure>
+<p>في كل مرة تُضاف فيها تجربة جديدة ويُحدَّث التحليل التلوي، تنشأ فرصة أخرى لنتيجة إيجابية كاذبة. يحسب تحليل التجارب المتتابعة عدد المشاركين الذي يحتاجه تحليل تلوي حاسم (حجم المعلومات المطلوب، معدّلًا لعدم التجانس)، ويرسم حدود مراقبة تراعي النظرات المتكررة.</p>
+<p>إذا تجاوز منحنى Z التراكمي حدًّا، فالدليل يدعم وجود تأثير حتى بعد مراعاة النظرات المتكررة. لكن ذلك لا يحسم خطر التحيّز ولا الاختلافات بين الدراسات. وإن لم يتجاوزه ولم يُبلغ حجم المعلومات بعد، فالدليل لا يكفي حتى الآن. وإن دخل بين حدود انعدام الجدوى، فإن تأثيرًا بالحجم الذي حددته غير مرجّح، وإن بقي تأثير أصغر ممكنًا. تعتمد الإجابة كثيرًا على أصغر تأثير يستحق الكشف، فاختره بالاستدلال السريري قبل النظر في البيانات. يستخدم Pooled حزمة RTSA من Anne Lyngholm Soerensen وMarkus Harboe Olsen، التي تطبّق طريقة تحليل التجارب المتتابعة لـ Wetterslev وThorlund وBrok وGluud.</p>
+<p class="do">ما العمل: خطّط لهذا التحليل في بروتوكولك وأبلغ عنه بوصفه تحليلًا ثانويًا. لا يشجّع دليل كوكرين على استخدامه في معظم المراجعات، ويوصي بألا تبني عليه استنتاجاتك الرئيسية.</p>
+<p class="try"><a class="btn" href="/ar/#analyze/binary/example">جرّبه ببيانات منشورة</a> <a href="/ar/#learn/tsa">اقرأ هذه الملاحظة في Pooled</a></p>
+<p class="fine">مجاني بحساب في Pooled. تبقى بياناتك في متصفحك.</p>
+<p class="src"><b>المصادر</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">دليل كوكرين، ⁨10.15.3⁩</a> <a href="https://doi.org/10.1186/s12874-017-0315-7"><bdi>Wetterslev 2017</bdi></a></p>
+<p class="rel"><b>ملاحظات ذات صلة</b> <a href="/ar/learn/cumulative/">التحليل التلوي التراكمي</a> <a href="/ar/learn/sample-size/">كم شخصًا تحتاج</a> <a href="/ar/learn/wording/">صياغة النتيجة لمقالك</a></p><p class="rel"><b>دليل خطوة بخطوة</b> <a href="/ar/trial-sequential-analysis/">تحليل التجارب المتتابعة</a></p>
+</article>
+<nav class="turn" aria-label="الملاحظة السابقة والتالية"><a class="back" href="/ar/learn/cumulative/"><span>السابق</span> التحليل التلوي التراكمي</a><a class="on" href="/ar/learn/nma/"><span>التالي</span> التحليل التلوي الشبكي</a></nav>
+</main>
+<footer><a href="/ar/">Pooled: تحليل تلوي مجاني في متصفحك</a><a href="/ar/#about">كيف نتحقق من Pooled؟</a></footer>
+</body>
+</html>

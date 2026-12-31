@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking the treatments of a network · Learn · Pooled</title>
+<meta name="description" content="What a P-score says, and what it leaves out. The P-score puts the treatments in order. It runs from 0 to 1 and says how sure the network is, on average…">
+<meta property="og:title" content="Ranking the treatments of a network · Learn · Pooled">
+<meta property="og:description" content="What a P-score says, and what it leaves out. The P-score puts the treatments in order. It runs from 0 to 1 and says how sure the network is, on average…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/net-ranking/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/net-ranking/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/net-ranking/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/net-ranking/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/net-ranking/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/net-ranking/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ranking the treatments of a network","description":"What a P-score says, and what it leaves out. The P-score puts the treatments in order. It runs from 0 to 1 and says how sure the network is, on average…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/net-ranking/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Further analyses","item":"https://pooled-app.github.io/learn/#4"},{"@type":"ListItem","position":4,"name":"Ranking the treatments of a network"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/net-ranking/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/net-ranking/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/net-ranking/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#4">Further analyses</a></nav>
+<article>
+<h1>Ranking the treatments of a network</h1>
+<p class="lede">What a P-score says, and what it leaves out.</p>
+<figure class="lf" aria-label="Ranking the treatments of a network"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 200" aria-hidden="true"><text class="bk" x="113.87407676057117" y="14">Odds ratio</text><text class="bk" x="270" y="14">P-score</text><text class="nm" x="4" y="40">Group counselling</text><line class="null" x1="81.0" y1="43.0" x2="81.0" y2="66.0"/><line class="ci" x1="89.6" y1="52.0" x2="180.0" y2="52.0"/><rect class="sq" x="130.7" y="48.0" width="8.0" height="8.0"/><rect class="pa" x="220" y="45" width="85" height="14"/><text class="tk" x="321" y="56">0.85</text><text class="nm" x="4" y="78">Individual counselling</text><line class="null" x1="81.0" y1="81.0" x2="81.0" y2="104.0"/><line class="ci" x1="101.4" y1="90.0" x2="148.7" y2="90.0"/><rect class="sq" x="120.9" y="86.0" width="8.0" height="8.0"/><rect class="sq" x="220" y="83" width="72" height="14"/><text class="tk" x="308" y="94">0.72</text><text class="nm" x="4" y="116">Self-help</text><line class="null" x1="81.0" y1="119.0" x2="81.0" y2="142.0"/><line class="ci" x1="65.6" y1="128.0" x2="145.5" y2="128.0"/><rect class="sq" x="101.7" y="124.0" width="8.0" height="8.0"/><rect class="sq" x="220" y="121" width="40" height="14"/><text class="tk" x="276" y="132">0.40</text><text class="nm" x="4" y="154">No contact</text><line class="null" x1="81.0" y1="157.0" x2="81.0" y2="180.0"/><rect class="sq" x="77.0" y="162.0" width="8.0" height="8.0"/><rect class="sq" x="220" y="159" width="4" height="14"/><text class="tk" x="240" y="170">0.04</text><line class="ax" x1="38.0" y1="180.0" x2="166.9" y2="180.0"/><line class="ax" x1="38.0" y1="180.0" x2="38.0" y2="184.0"/><text class="tk" x="38.0" y="196">0.5</text><line class="ax" x1="81.0" y1="180.0" x2="81.0" y2="184.0"/><text class="tk" x="81.0" y="196">1</text><line class="ax" x1="124.0" y1="180.0" x2="124.0" y2="184.0"/><text class="tk" x="124.0" y="196">2</text><line class="ax" x1="166.9" y1="180.0" x2="166.9" y2="184.0"/><text class="tk" x="166.9" y="196">4</text><line class="ax" x1="220.0" y1="180.0" x2="320.0" y2="180.0"/><line class="ax" x1="220.0" y1="180.0" x2="220.0" y2="184.0"/><text class="tk" x="220.0" y="196">0</text><line class="ax" x1="270.0" y1="180.0" x2="270.0" y2="184.0"/><text class="tk" x="270.0" y="196">0.5</text><line class="ax" x1="320.0" y1="180.0" x2="320.0" y2="184.0"/><text class="tk" x="320.0" y="196">1</text><g class="nb"><circle cx="262" cy="52" r="10"/><text x="262" y="56">1</text></g><g class="nb"><circle cx="193.01177572910615" cy="52" r="10"/><text x="193.01177572910615" y="56">2</text></g><g class="nb"><circle cx="161.67436982679" cy="90" r="10"/><text x="161.67436982679" y="94">3</text></g></svg></div><div class="lf-t"><ol><li>Group counselling has the highest P-score, 0.85.</li><li>Its interval is wide, 1.15 to 4.94, because fewer studies tried it.</li><li>Individual counselling ranks second, but its interval lies inside that one. The network cannot say which of the two is better.</li></ol><p>Odds ratio of stopping smoking against no contact, 24 studies (Hasselblad, Medical Decision Making 1998).</p></div></figure>
+<p>The P-score puts the treatments in order. It runs from 0 to 1 and says how sure the network is, on average, that a treatment is better than the others. A treatment that is surely the best gets 1, and one that is surely the worst gets 0.</p>
+<p>The score does not say how large a difference is. The first and the second can be almost equal, and a first place can rest on one small trial. That is why the chart is a companion to the forest plot and the league table, not a replacement.</p>
+<p class="do">What to do: say whether a higher or a lower value is better before you read the ranks, because Pooled cannot know. Report the estimates with their intervals first, and the ranking after them.</p>
+<p class="try"><a class="btn" href="/?lang=en#analyze/netbin/example">Try it with published data</a> <a href="/?lang=en#learn/net-ranking">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1186/s12874-015-0060-8"><bdi>Rücker, Schwarzer 2015</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/nma/">Network meta-analysis</a> <a href="/learn/net-funnel/">Funnel plot of a network</a> <a href="/learn/wording/">Wording the result for your article</a></p><p class="rel"><b>Step-by-step guide</b> <a href="/network-meta-analysis/">Network meta-analysis online</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/net-ratios/"><span>Previous</span> Networks from published ratios</a><a class="on" href="/learn/net-funnel/"><span>Next</span> Funnel plot of a network</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

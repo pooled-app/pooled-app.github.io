@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converting many studies the same way · Learn · Pooled</title>
+<meta name="description" content="The same rule for every row, and which rows to check. When several studies report medians, or standard errors, convert them all by the same method.…">
+<meta property="og:title" content="Converting many studies the same way · Learn · Pooled">
+<meta property="og:description" content="The same rule for every row, and which rows to check. When several studies report medians, or standard errors, convert them all by the same method.…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/many-studies/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/many-studies/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/many-studies/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/many-studies/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/many-studies/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/many-studies/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Converting many studies the same way","description":"The same rule for every row, and which rows to check. When several studies report medians, or standard errors, convert them all by the same method.…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/many-studies/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"From paper to table","item":"https://pooled-app.github.io/learn/#5"},{"@type":"ListItem","position":4,"name":"Converting many studies the same way"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/many-studies/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/many-studies/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/many-studies/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#5">From paper to table</a></nav>
+<article>
+<h1>Converting many studies the same way</h1>
+<p class="lede">The same rule for every row, and which rows to check.</p>
+<figure class="lf" aria-label="Converting many studies the same way"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 194" aria-hidden="true"><rect class="hl" x="206" y="2" width="112" height="160" rx="5"/><text class="bk" x="124" y="29">Median (IQR)</text><text class="bk" x="180" y="29">n</text><text class="bk" x="236" y="29">Mean</text><text class="bk" x="291" y="29">SD</text><line class="ax" x1="4.0" y1="36.0" x2="316.0" y2="36.0"/><text class="nm" x="4" y="58">Persoons 2001</text><text class="tv" x="124" y="58">5 (2–9)</text><text class="tv" x="180" y="58">173</text><text class="bk" x="236" y="58">5.4</text><text class="bk" x="291" y="58">5.2</text><line class="rl" x1="4.0" y1="69.0" x2="316.0" y2="69.0"/><text class="nm" x="4" y="88">Henkel 2004</text><text class="tv" x="124" y="88">5 (3–10)</text><text class="tv" x="180" y="88">430</text><text class="bk" x="236" y="88">6.1</text><text class="bk" x="291" y="88">5.2</text><line class="rl" x1="4.0" y1="99.0" x2="316.0" y2="99.0"/><text class="nm" x="4" y="118">Grafe 2004</text><text class="tv" x="124" y="118">7 (3–12)</text><text class="tv" x="180" y="118">494</text><text class="bk" x="236" y="118">7.4</text><text class="bk" x="291" y="118">6.7</text><line class="rl" x1="4.0" y1="129.0" x2="316.0" y2="129.0"/><text class="nm" x="4" y="148">Hahn 2006</text><text class="tv" x="124" y="148">9 (5.5–14)</text><text class="tv" x="180" y="148">211</text><text class="bk" x="236" y="148">9.5</text><text class="bk" x="291" y="148">6.3</text><g class="nb"><circle cx="124" cy="180" r="10"/><text x="124" y="184">1</text></g><g class="nb"><circle cx="262" cy="180" r="10"/><text x="262" y="184">2</text></g><g class="nb"><circle cx="330" cy="84" r="10"/><text x="330" y="88">3</text></g></svg></div><div class="lf-t"><ol><li>What the papers report, one row per study.</li><li>The mean and SD, worked out in the same way for every row.</li><li>A row to check. These numbers look skewed, so a mean and SD describe them poorly.</li></ol><p>Depression scores (PHQ-9) in four of the studies in McGrath et al., Statistical Methods in Medical Research 2020.</p></div></figure>
+<p>When several studies report medians, or standard errors, convert them all by the same method. Otherwise part of the difference between the studies can come from how you converted them.</p>
+<p>Every calculator on the Convert page can work on many studies at once. Choose Many at once, paste one row per study from Excel, and the result appears beside each row. The choices above the table, such as the method, count for every row. Use one table for each kind of number: one for medians, one for standard errors.</p>
+<p class="do">What to do: look at every row that Pooled marks before you copy the results. Download the CSV too, because it names the method used in each row. Then repeat the analysis without the studies whose mean or SD is only an estimate.</p>
+<p class="try"><a class="btn" href="/?lang=en#convert/calc/iqr">Try it in the calculator</a> <a href="/?lang=en#learn/many-studies">Read this note in Pooled</a></p>
+<p class="fine">Free, with no account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06">Cochrane Handbook, 6.5.2</a> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane Handbook, 10.14</a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/medians/">Medians, standard errors and confidence intervals</a> <a href="/learn/from-paper/">Finding results in a paper</a> <a href="/learn/baseline/">Change from baseline</a></p><p class="rel"><b>Step-by-step guide</b> <a href="/median-iqr-to-mean-sd/">Median to mean and SD</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/medians/"><span>Previous</span> Medians, standard errors and confidence intervals</a><a class="on" href="/learn/baseline/"><span>Next</span> Change from baseline</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

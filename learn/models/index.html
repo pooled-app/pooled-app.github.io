@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common-effect vs random-effects models · Learn · Pooled</title>
+<meta name="description" content="Which model to choose, and why. A common-effect model (also called fixed-effect) assumes every study estimates one true effect, and differences between…">
+<meta property="og:title" content="Common-effect vs random-effects models · Learn · Pooled">
+<meta property="og:description" content="Which model to choose, and why. A common-effect model (also called fixed-effect) assumes every study estimates one true effect, and differences between…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/models/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/models/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/models/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/models/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/models/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/models/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Common-effect vs random-effects models","description":"Which model to choose, and why. A common-effect model (also called fixed-effect) assumes every study estimates one true effect, and differences between…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/models/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Reading the result","item":"https://pooled-app.github.io/learn/#1"},{"@type":"ListItem","position":4,"name":"Common-effect vs random-effects models"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/models/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/models/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/models/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#1">Reading the result</a></nav>
+<article>
+<h1>Common-effect vs random-effects models</h1>
+<p class="lede">Which model to choose, and why.</p>
+<figure class="lf" aria-label="Common vs random effects"><div class="lf-d" dir="ltr"><div><p dir="auto">Common effect</p><svg viewBox="0 0 160 184" aria-hidden="true"><line class="null" x1="80.0" y1="16.0" x2="80.0" y2="150.0"/><line class="ci" x1="5.1" y1="34.0" x2="107.2" y2="34.0"/><rect class="sq" x="51.6" y="29.5" width="9.0" height="9.0"/><line class="ci" x1="44.2" y1="58.0" x2="146.2" y2="58.0"/><rect class="sq" x="90.7" y="53.5" width="9.0" height="9.0"/><line class="ci" x1="20.3" y1="82.0" x2="122.4" y2="82.0"/><rect class="sq" x="66.8" y="77.5" width="9.0" height="9.0"/><line class="ci" x1="55.0" y1="106.0" x2="157.1" y2="106.0"/><rect class="sq" x="101.5" y="101.5" width="9.0" height="9.0"/><line class="ci" x1="26.8" y1="130.0" x2="128.9" y2="130.0"/><rect class="sq" x="73.3" y="125.5" width="9.0" height="9.0"/><g class="nb"><circle cx="80" cy="10" r="10"/><text x="80" y="14">1</text></g></svg></div><div><p dir="auto">Random effects</p><svg viewBox="0 0 160 184" aria-hidden="true"><path class="cv" d="M5.6 176.8L8.1 176.6L10.7 176.3L13.2 175.9L15.7 175.5L18.3 175.1L20.8 174.6L23.3 174.0L25.9 173.3L28.4 172.6L30.9 171.8L33.4 170.9L36.0 170.0L38.5 169.0L41.0 167.9L43.6 166.8L46.1 165.7L48.6 164.5L51.2 163.3L53.7 162.1L56.2 160.9L58.8 159.8L61.3 158.7L63.8 157.7L66.4 156.8L68.9 156.0L71.4 155.3L74.0 154.8L76.5 154.4L79.0 154.1L81.6 154.0L84.1 154.1L86.6 154.3L89.1 154.7L91.7 155.2L94.2 155.8L96.7 156.6L99.3 157.5L101.8 158.5L104.3 159.5L106.9 160.7L109.4 161.8L111.9 163.0L114.5 164.2L117.0 165.4L119.5 166.5L122.1 167.6L124.6 168.7L127.1 169.7L129.7 170.7L132.2 171.6L134.7 172.4L137.2 173.1L139.8 173.8L142.3 174.4L144.8 175.0L147.4 175.4L149.9 175.8L152.4 176.2L155.0 176.5L157.5 176.8"/><line class="ax" x1="6.0" y1="178.0" x2="154.0" y2="178.0"/><line class="ci" x1="4.2" y1="34.0" x2="106.2" y2="34.0"/><rect class="sq" x="50.7" y="29.5" width="9.0" height="9.0"/><circle class="ring" cx="41.6" cy="34.0" r="5"/><line class="ci" x1="42.6" y1="58.0" x2="144.7" y2="58.0"/><rect class="sq" x="89.1" y="53.5" width="9.0" height="9.0"/><circle class="ring" cx="106.0" cy="58.0" r="5"/><line class="ci" x1="-4.5" y1="82.0" x2="97.6" y2="82.0"/><rect class="sq" x="42.0" y="77.5" width="9.0" height="9.0"/><circle class="ring" cx="61.4" cy="82.0" r="5"/><line class="ci" x1="74.8" y1="106.0" x2="176.9" y2="106.0"/><rect class="sq" x="121.4" y="101.5" width="9.0" height="9.0"/><circle class="ring" cx="116.0" cy="106.0" r="5"/><line class="ci" x1="35.2" y1="130.0" x2="137.2" y2="130.0"/><rect class="sq" x="81.7" y="125.5" width="9.0" height="9.0"/><circle class="ring" cx="73.8" cy="130.0" r="5"/><g class="nb"><circle cx="117.96000000000001" cy="88" r="10"/><text x="117.96000000000001" y="92">2</text></g><g class="nb"><circle cx="80" cy="168" r="10"/><text x="80" y="172">3</text></g></svg></div></div><div class="lf-t"><ol><li>Every study aims at the same true effect. They differ only by chance.</li><li>Each study has a true effect of its own, shown by a ring.</li><li>The curve shows how those true effects spread. The model estimates their average.</li></ol><p>A drawing of the idea. True effects cannot be seen in real data.</p></div></figure>
+<p>A common-effect model (also called fixed-effect) assumes every study estimates one true effect, and differences between studies are only chance. A random-effects model assumes the true effect varies from study to study, for example with different patients, doses or settings, and estimates the average of those effects.</p>
+<p>In clinical reviews the studies almost always differ in some way, so random effects is the usual choice and is Pooled’s default. When the studies agree closely, the two models give nearly the same answer. When they disagree, random effects gives small studies relatively more weight and a wider confidence interval.</p>
+<p class="do">What to do: choose the model before you look at the results, say which one you used in your methods, and keep random effects unless you have a specific reason to believe all studies share one true effect.</p>
+<p class="try"><a class="btn" href="/?lang=en#analyze/binary/example">Try it with published data</a> <a href="/?lang=en#learn/models">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane Handbook, 10.10.4</a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/het/">I², τ² and Q</a> <a href="/learn/tau/">τ² estimators and Hartung-Knapp</a> <a href="/learn/pi/">Prediction intervals</a></p><p class="rel"><b>Step-by-step guide</b> <a href="/forest-plot-maker/">Forest plot maker</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/reading/"><span>Previous</span> Reading a forest plot</a><a class="on" href="/learn/het/"><span>Next</span> I², τ² and Q</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

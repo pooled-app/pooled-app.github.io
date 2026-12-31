@@ -48,6 +48,9 @@ export function search(q, notes) {
   }).filter(Boolean).sort((a, b) => b.score - a.score || a.i - b.i);
 }
 
+// The inside of a picture. tools/guides/build-learn.mjs draws it too, for the pages search engines find.
+export const pictureOf = ({ svg, two, lines, foot }, t, esc) => `<div class="lf-d" dir="ltr">${two ? two.map(([x, d]) => `<div><p dir="auto">${esc(t(x))}</p>${d}</div>`).join('') : svg}</div><div class="lf-t"><ol>${lines.map(x => `<li>${esc(t(x).replace(/ ([=<]) (?=\d)/g, '\u00a0$1\u00a0'))}</li>`).join('')}</ol><p>${esc(t(foot))}</p></div>`;
+
 export function initLearn({ $, t, esc, hero, translate }) {
   const toc = $('learn-toc'), rail = $('learn-rail'), pill = $('learn-pill'), box = $('learn-notes'), q = $('learn-q'), found = $('learn-found'), wait = $('learn-wait');
   const links = [...toc.querySelectorAll('a[data-to]')], ids = links.map(a => a.dataset.to), groups = [...toc.querySelectorAll('.tg')];
@@ -80,7 +83,7 @@ export function initLearn({ $, t, esc, hero, translate }) {
     const art = $(id); if (!art) return;
     const el = part(art, 'figure', 'lf', art.querySelector(':scope > p:not(.eyebrow)'));
     el.setAttribute('aria-label', title ? t(title) : name(id));
-    el.innerHTML = `<div class="lf-d" dir="ltr">${two ? two.map(([x, d]) => `<div><p dir="auto">${esc(t(x))}</p>${d}</div>`).join('') : svg}</div><div class="lf-t"><ol>${lines.map(x => `<li>${esc(t(x).replace(/ ([=<]) (?=\d)/g, '\u00a0$1\u00a0'))}</li>`).join('')}</ol><p>${esc(t(foot))}</p></div>`;
+    el.innerHTML = pictureOf({ svg, two, lines, foot }, t, esc);
   }
   function extras(art) {
     const id = art.id, src = more.SOURCES[id] || [];

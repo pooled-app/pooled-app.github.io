@@ -445,6 +445,10 @@ en: With an account
 tr: Hesapla
 ar: مع حساب
 
+en: To count the free analyses of an account, we keep one more thing, also when you do not save: for each analysis you run, its date and short codes made from the names of its studies (or from their numbers, where a name says nothing). The names and your table are not sent. The codes stay when you delete the table or a saved analysis, so that the same analysis is not counted twice. They are removed with your account.
+tr: Bir hesabın ücretsiz analizlerini saymak için, siz kaydetmeseniz de bir şey daha saklarız: çalıştırdığınız her analizin tarihi ve çalışma adlarından (ad bir şey söylemiyorsa sayılarından) üretilen kısa kodlar. Adlar ve tablonuz gönderilmez. Tabloyu veya kayıtlı bir analizi sildiğinizde kodlar kalır; böylece aynı analiz iki kez sayılmaz. Hesabınızla birlikte silinirler.
+ar: لعدّ التحليلات المجانية لكل حساب، نحتفظ بشيء آخر حتى إن لم تحفظ: تاريخ كل تحليل تشغّله ورموز قصيرة مشتقة من أسماء دراساته (أو من أرقامها إن كان الاسم لا يدل على شيء). لا تُرسل الأسماء ولا جدولك. تبقى الرموز عند حذف الجدول أو تحليل محفوظ، كي لا يُحسب التحليل نفسه مرتين، وتُحذف مع حسابك.
+
 en: We store your email address, your password in hashed form (never readable, even by us), the analyses and projects you choose to save to your account, and your plan. What you do not save stays only in your browser, where each account has its own My Data, Analyze page and calculators.
 tr: E-posta adresinizi, parolanızı karma (hash) biçiminde (bizim tarafımızdan bile okunamaz), hesabınıza kaydetmeyi seçtiğiniz analizleri ve projeleri ve planınızı saklarız. Kaydetmedikleriniz yalnızca tarayıcınızda kalır; orada her hesabın kendi Verilerim ve Analiz sayfaları ve hesaplayıcıları vardır.
 ar: نخزّن بريدك الإلكتروني، وكلمة مرورك بصيغة مُعمّاة (hash) لا يمكن قراءتها حتى من قِبلنا، والتحليلات والمشاريع التي تختار حفظها في حسابك، وخطتك. أما ما لا تحفظه فيبقى في متصفحك فقط، حيث لكل حساب صفحة بياناتي وصفحة تحليل وحاسبات خاصة به.

@@ -2854,5 +2854,5 @@ addEventListener('claude:export', e => {
 
 // ---------------------------------------------------------------- another plan: after signing in or out, or when it was read again
 onPlan.push(() => { if (location.hash.startsWith('#compare')) showCompare(); if (st.tab === 'more') { dirty.more = true; renderVisiblePlot(); } renderCode(); runs.sync(); });
-onLang.push(paintRuns); runs.sync();
+onLang.push(paintRuns); runs.sync(); $('priv-runs')?.toggleAttribute('hidden', !PLANS);
 }

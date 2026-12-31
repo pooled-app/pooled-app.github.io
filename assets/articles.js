@@ -172,7 +172,7 @@ export function initArticles({ host, t, T, B, draw, rows, save, today, names, gr
   function exact(l) {
     errors = []; return queue = queue.then(async () => {
       for (const [i, a] of l.entries()) {
-        if (!list.includes(a) || a.exact) continue; status(t('Asking Europe PMC, article {k} of {n}…', { k: i + 1, n: l.length }));
+        if (!list.includes(a) || a.exact) continue; status(t('Asking Europe PMC, article {k} of {n}. It can take a minute or two…', { k: i + 1, n: l.length }));
         try { a.exact = await fetchTables(a.doi, a.pages.slice(0, 2).flatMap(p => p.runs.map(r => r.str)).join(' ')); a.no = ''; a.turn++; } catch (e) { a.no = e?.why || 'net'; }
       }
       busy = ''; draw();

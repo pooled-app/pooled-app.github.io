@@ -4539,7 +4539,7 @@ export default {
  "Only its DOI is sent: {doi}. It works for open-access articles.": "Yalnızca DOI’si gönderilir: {doi}. Açık erişimli makalelerde çalışır.",
  "Only the DOI is sent. It works for open-access articles.": "Yalnızca DOI gönderilir. Açık erişimli makalelerde çalışır.",
  "DOI of the article": "Makalenin DOI’si",
- "Asking Europe PMC, article {k} of {n}…": "Europe PMC’ye soruluyor: {n} makalenin {k}. makalesi…",
+ "Asking Europe PMC, article {k} of {n}. It can take a minute or two…": "Europe PMC’ye soruluyor: {n} makalenin {k}. makalesi. Bir iki dakika sürebilir…",
  "1 table from Europe PMC is used too.": "Europe PMC’den alınan 1 tablo da kullanılıyor.",
  "{n} tables from Europe PMC are used too.": "Europe PMC’den alınan {n} tablo da kullanılıyor.",
  "Europe PMC has no open copy of this article with tables. The tables of your file are used.": "Europe PMC’de bu makalenin tabloları olan açık bir kopyası yok. Dosyanızdaki tablolar kullanılıyor.",

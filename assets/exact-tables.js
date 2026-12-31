@@ -16,8 +16,9 @@ export function doiOf(pages) {
 // Whether the answer is the article people added: most words of its title stand on the first pages of the file.
 export function sameArticle(title, text) { const plain = s => tidy(s).normalize('NFKD').replace(/<[^>]*>|\p{M}/gu, '').toLowerCase(), all = plain(text).replace(/[-‐]\s/g, ''), l = [...new Set(plain(title).match(/[\p{L}\d]{4,}/gu) || [])]; return !l.length || l.filter(w => all.includes(w)).length >= .6 * l.length; }
 
+// Two minutes: on 2026-12-31 the full text took 28 to 64 seconds to begin.
 async function ask(path) {
-  let r; try { r = await fetch(`${API}/${path}`, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(30000) }); } catch { throw stop('net'); }
+  let r; try { r = await fetch(`${API}/${path}`, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(120000) }); } catch { throw stop('net'); }
   if (r.status === 404) throw stop('none'); if (!r.ok) throw stop('net'); return r;
 }
 export async function fetchTables(doi, text) {

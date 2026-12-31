@@ -67,6 +67,13 @@ await step('asked over the page you are on', async () => {
   }
   check('every example, tour and link on Learn that needs a tool asks', wrong, []); $('[data-try=hazard]').click(); await until(() => W.location.hash === '#convert/calc/hr'); check('an example for Convert opens it', $('#dlg-auth').open, false);
 });
+await step('the menu says which pages need it', async () => {
+  const menu = () => $$('.mast nav [data-nav]').map(a => a.dataset.nav).join(' '), framed = () => $$('#nav-in [data-nav]').map(a => a.dataset.nav).join(' '), tags = () => $$('.conv-list a').filter(a => seen(a.querySelector('.needs-in'))).map(a => a.hash).join(' '), all = 'analyze convert graph compare stats learn about';
+  await open('#'); check('signed out', [menu(), framed(), seen('#nav-in'), words('#b-nav-in'), tags()], ['convert learn about analyze graph compare stats', 'analyze graph compare stats', true, 'Sign in', '#graph #compare #data']);
+  $('#b-nav-in').click(); await enter(); check('signed in, the usual order without a frame', [menu(), framed(), seen('#nav-in'), tags()], [all, '', false, '']);
+  await signOut(); check('and out again', [framed(), seen('#nav-in')], ['analyze graph compare stats', true]);
+  await open('#', { signed: true }); check('signed in from the start', [menu(), seen('#nav-in'), tags()], [all, false, '']);
+});
 await step('and then on to it', async () => {
   await open('#stats/chi'); $('#gate-root [data-auth=signin]').click(); await enter(); await until(() => seen('#st-host .ws-card, #st-host .ws-start')); check('a shared link', [W.location.hash, shown(), next(), D.documentElement.classList.contains('signed-out')], ['#stats/chi', ['stats'], null, false]); await until(() => code().length >= 5); check('the code of the other pages comes now', code().includes('graph-page'), true);
   await open('#'); $('[data-intent=example]').click(); await enter(); await until(() => shown()[0] === 'analyze' && $('#grid input')?.value); check('the example is there', [W.location.hash, $('#grid input').value !== ''], ['#analyze', true]);

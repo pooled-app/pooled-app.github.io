@@ -78,6 +78,7 @@ translateHome();
       <a href="#stats" data-nav="stats"><span class="nav-l">Statistics</span><span class="nav-s">Stats</span></a>
       <a href="#learn" data-nav="learn">Learn</a>
       <a href="#about" data-nav="about">About</a>
+      <div class="nav-in" id="nav-in" hidden><button type="button" id="b-nav-in" aria-haspopup="dialog"><svg viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="6.6" rx="1.4"/><path d="M3.6 6V4.2a2.4 2.4 0 0 1 4.8 0V6"/></svg><span>Sign in</span></button></div>
     </nav>
     <div class="lang" id="lang">
       <button class="lang-btn" id="b-lang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Language" title="Language">
@@ -120,6 +121,7 @@ translateHome();
     </button>
   </div>
 </header>
+<script src="/assets/menu.js"></script>
 
 <main id="main" tabindex="-1">
 
@@ -186,10 +188,10 @@ translateHome();
         <p>Papers rarely give every number ready to use. These tools get the numbers out, turn them into the form you need and check them. Each one has its own page.</p>
       </div>
       <ul class="conv-list">
-        <li><a href="#graph"><b>Graph Reader</b><span>Get means and SDs from a plot, or a hazard ratio from survival curves.</span></a></li>
+        <li><a href="#graph"><b>Graph Reader <i class="needs-in">Sign in</i></b><span>Get means and SDs from a plot, or a hazard ratio from survival curves.</span></a></li>
         <li><a href="#convert"><b>Convert</b><span>Turn medians into means, and standard errors, confidence intervals or p values into SDs.</span></a></li>
-        <li><a href="#compare"><b>Extraction Comparison</b><span>See every value that differs between two people’s sheets, and check the sheets against the articles.</span></a></li>
-        <li><a href="#data"><b>My Data</b><span>Keep all your studies in one table, with where each number came from.</span></a></li>
+        <li><a href="#compare"><b>Extraction Comparison <i class="needs-in">Sign in</i></b><span>See every value that differs between two people’s sheets, and check the sheets against the articles.</span></a></li>
+        <li><a href="#data"><b>My Data <i class="needs-in">Sign in</i></b><span>Keep all your studies in one table, with where each number came from.</span></a></li>
       </ul>
     </div>
   </div>

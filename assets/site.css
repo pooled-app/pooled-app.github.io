@@ -543,9 +543,10 @@ dialog.pv[open]{display:grid}
 .lf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 28px;align-items:center;margin:20px 0 24px;padding:20px;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet)}
 @media (max-width:640px){.lf{grid-template-columns:minmax(0,1fr);padding:16px}}
 .lf-d{display:flex;gap:14px}
-.lf-d>*{flex:1}
+.lf-d>*{flex:1}.lf-d>:has(.sm){flex:1.5}
 .doc .lf-d p{margin:0 0 8px;font-size:13.5px;font-weight:600;text-align:center}
 .lf svg{display:block;width:100%;height:auto}
+.lf svg text{unicode-bidi:plaintext}
 .lf ol{list-style:none;counter-reset:lf;margin:0;padding:0;display:grid;gap:9px}
 .lf li{counter-increment:lf;position:relative;padding-inline-start:30px;font-size:14.5px;line-height:1.4}
 .lf li::before{content:counter(lf);position:absolute;inset-inline-start:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:600 12px/20px var(--sans);text-align:center}
@@ -568,6 +569,7 @@ dialog.pv[open]{display:grid}
 .lf-tab{width:100%;margin:0 0 10px;border-collapse:collapse;font-size:13px;text-align:center}
 .lf-tab th{padding:6px 2px;font-weight:500;color:var(--mute)}.lf-tab tbody td{padding:9px 2px;border:1px solid var(--rule);background:var(--paper);font-size:16px;font-variant-numeric:tabular-nums}
 .lf-tab .hot{color:var(--acc);font-weight:600;box-shadow:inset 0 0 0 1px var(--acc)}
+.lf-tab.sm{table-layout:fixed;font-size:12px}.lf-tab.sm tbody td{padding:6px 2px;font-size:12px}.lf-tab.sm th{overflow-wrap:break-word}.doc .try{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 /* links from a result or a calculator to its note */
 .note-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px;font-size:14px;color:var(--mute)}
 .note-links a{padding-block:3px}

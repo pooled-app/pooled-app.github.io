@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birini dışarıda bırakma analizi · Öğren · Pooled</title>
+<meta name="description" content="Sonucu tek bir çalışma mı belirliyor? Birini dışarıda bırakma, meta-analizi her çalışma için bir kez, o çalışmayı dışarıda bırakarak tekrarlar. Bir…">
+<meta property="og:title" content="Birini dışarıda bırakma analizi · Öğren · Pooled">
+<meta property="og:description" content="Sonucu tek bir çalışma mı belirliyor? Birini dışarıda bırakma, meta-analizi her çalışma için bir kez, o çalışmayı dışarıda bırakarak tekrarlar. Bir…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/loo/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/loo/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/loo/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/loo/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/loo/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/loo/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Birini dışarıda bırakma analizi","description":"Sonucu tek bir çalışma mı belirliyor? Birini dışarıda bırakma, meta-analizi her çalışma için bir kez, o çalışmayı dışarıda bırakarak tekrarlar. Bir…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/loo/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Sonucu sınamak","item":"https://pooled-app.github.io/tr/learn/#3"},{"@type":"ListItem","position":4,"name":"Birini dışarıda bırakma analizi"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/loo/" lang="en" hreflang="en">English</a><a href="/tr/learn/loo/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/loo/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#3">Sonucu sınamak</a></nav>
+<article>
+<h1>Birini dışarıda bırakma analizi</h1>
+<p class="lede">Sonucu tek bir çalışma mı belirliyor?</p>
+<figure class="lf" aria-label="Birini dışarıda bırakma"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 194" aria-hidden="true"><line class="null" x1="304.0" y1="6.0" x2="304.0" y2="190.0"/><text class="nm" x="28" y="22">− DEXA-COVID 19</text><line class="ci" x1="188.2" y1="18.0" x2="288.1" y2="18.0"/><rect class="sq" x="234.1" y="14.0" width="8.0" height="8.0"/><text class="nm" x="28" y="45">− CoDEX</text><line class="ci" x1="167.7" y1="41.0" x2="263.5" y2="41.0"/><rect class="sq" x="211.6" y="37.0" width="8.0" height="8.0"/><text class="nm" x="28" y="68">− RECOVERY</text><line class="ci" x1="214.6" y1="64.0" x2="318.3" y2="64.0"/><rect class="sq" x="262.5" y="60.0" width="8.0" height="8.0"/><text class="nm" x="28" y="91">− CAPE COVID</text><line class="ci" x1="195.7" y1="87.0" x2="301.8" y2="87.0"/><rect class="sq" x="244.8" y="83.0" width="8.0" height="8.0"/><text class="nm" x="28" y="114">− COVID STEROID</text><line class="ci" x1="186.0" y1="110.0" x2="284.2" y2="110.0"/><rect class="sq" x="231.1" y="106.0" width="8.0" height="8.0"/><text class="nm" x="28" y="137">− REMAP-CAP</text><line class="ci" x1="183.9" y1="133.0" x2="302.4" y2="133.0"/><rect class="sq" x="239.1" y="129.0" width="8.0" height="8.0"/><text class="nm" x="28" y="160">− Steroids-SARI</text><line class="ci" x1="181.0" y1="156.0" x2="289.7" y2="156.0"/><rect class="sq" x="231.4" y="152.0" width="8.0" height="8.0"/><path class="dia" d="M190.4 180L240.3 173L290.2 180L240.3 187Z"/><g class="nb"><circle cx="12" cy="18" r="10"/><text x="12" y="22">1</text></g><g class="nb"><circle cx="328" cy="50" r="10"/><text x="328" y="54">2</text></g><g class="nb"><circle cx="172.36765214346406" cy="180" r="10"/><text x="172.36765214346406" y="184">3</text></g></svg></div><div class="lf-t"><ol><li>Her satır, bir çalışma çıkarıldığındaki birleşik sonuçtur. İlk satırda çıkarılan çalışma DEXA-COVID 19’dur.</li><li>En büyük çalışma olan RECOVERY çıkarılınca aralık etkisizlik çizgisini kesiyor; demek ki sonuç bu çalışmaya bağlı.</li><li>Elmas, yedi çalışmanın tümüyle elde edilen sonuçtur.</li></ol><p>Kritik durumdaki COVID-19 hastalarında ölüm, steroid verilen ve verilmeyenler, yedi çalışma, rastgele etkiler risk oranı (WHO REACT, JAMA 2020).</p></div></figure>
+<p>Birini dışarıda bırakma, meta-analizi her çalışma için bir kez, o çalışmayı dışarıda bırakarak tekrarlar. Bir çalışma havuzlanmış tahmini, aralığını veya heterojenliği çok değiştiriyorsa sonucunuz ona bağlıdır; bunu belirtmeli ve o çalışmanın neden farklı olduğunu incelemelisiniz.</p>
+<p class="do">Ne yapmalı: en düşük ve en yüksek havuzlanmış tahmini bildirin ve sonucunuzu değiştiren her çalışmanın adını verin. Bir çalışmayı yalnızca sonucu değiştirdiği için çıkarmayın. Ana analizden ancak sonucuyla ilgisi olmayan bir nedenle, örneğin yüksek yanlılık riski nedeniyle çıkarın.</p>
+<p class="try"><a class="btn" href="/tr/#analyze/binary/example">Yayımlanmış verilerle deneyin</a> <a href="/tr/#learn/loo">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane El Kitabı, 10.14</a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/influence/">Her çalışmanın etkisi</a> <a href="/tr/learn/baujat/">Baujat grafiği</a> <a href="/tr/learn/het/">I², τ² ve Q</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/funnel/"><span>Önceki</span> Huni grafikleri ve Egger testi</a><a class="on" href="/tr/learn/baujat/"><span>İleri</span> Baujat grafiği</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

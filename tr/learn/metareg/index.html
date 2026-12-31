@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta-regresyon · Öğren · Pooled</title>
+<meta name="description" content="Çalışma düzeyindeki bir sayı farklılıkları açıklıyor mu? Meta-regresyon, yayın yılı, ortalama yaş veya doz gibi her çalışmayı tanımlayan bir sayının…">
+<meta property="og:title" content="Meta-regresyon · Öğren · Pooled">
+<meta property="og:description" content="Çalışma düzeyindeki bir sayı farklılıkları açıklıyor mu? Meta-regresyon, yayın yılı, ortalama yaş veya doz gibi her çalışmayı tanımlayan bir sayının…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/metareg/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/metareg/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/metareg/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/metareg/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/metareg/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/metareg/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Meta-regresyon","description":"Çalışma düzeyindeki bir sayı farklılıkları açıklıyor mu? Meta-regresyon, yayın yılı, ortalama yaş veya doz gibi her çalışmayı tanımlayan bir sayının…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/metareg/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"İleri analizler","item":"https://pooled-app.github.io/tr/learn/#4"},{"@type":"ListItem","position":4,"name":"Meta-regresyon"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/metareg/" lang="en" hreflang="en">English</a><a href="/tr/learn/metareg/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/metareg/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#4">İleri analizler</a></nav>
+<article>
+<h1>Meta-regresyon</h1>
+<p class="lede">Çalışma düzeyindeki bir sayı farklılıkları açıklıyor mu?</p>
+<figure class="lf" aria-label="Meta-regresyon"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 196" aria-hidden="true"><line class="ax" x1="24.0" y1="176.0" x2="324.0" y2="176.0"/><line class="ax" x1="24.0" y1="6.0" x2="24.0" y2="176.0"/><line class="null" x1="24.0" y1="46.0" x2="324.0" y2="46.0"/><line class="ax" x1="39.6" y1="176.0" x2="39.6" y2="180.0"/><text class="tk" x="39.6" y="192">10°</text><line class="ax" x1="97.6" y1="176.0" x2="97.6" y2="180.0"/><text class="tk" x="97.6" y="192">20°</text><line class="ax" x1="155.6" y1="176.0" x2="155.6" y2="180.0"/><text class="tk" x="155.6" y="192">30°</text><line class="ax" x1="213.6" y1="176.0" x2="213.6" y2="180.0"/><text class="tk" x="213.6" y="192">40°</text><line class="ax" x1="271.6" y1="176.0" x2="271.6" y2="180.0"/><text class="tk" x="271.6" y="192">50°</text><circle class="bub" cx="236.8" cy="110.0" r="5.848555377185036"/><circle class="bub" cx="300.6" cy="160.1" r="6.556950510717616"/><circle class="bub" cx="225.2" cy="143.1" r="5.478539951483424"/><circle class="bub" cx="283.2" cy="149.8" r="8.097653981246667"/><circle class="bub" cx="57.0" cy="61.7" r="7.743461758154424"/><circle class="bub" cx="236.8" cy="102.6" r="8.262929262676765"/><circle class="bub" cx="91.8" cy="162.7" r="6.384575162060511"/><circle class="bub" cx="57.0" cy="45.1" r="8.299662643746432"/><circle class="bub" cx="138.2" cy="79.8" r="7.6865076595291315"/><circle class="bub" cx="225.2" cy="144.7" r="7.522047593574506"/><circle class="bub" cx="86.0" cy="70.4" r="8.19309465342614"/><circle class="bub" cx="173.0" cy="13.9" r="5.081653274279937"/><circle class="bub" cx="173.0" cy="47.2" r="7.535515908018509"/><line class="fit" x1="39.6" y1="48.8" x2="312.2" y2="147.3"/><g class="nb"><circle cx="263.2" cy="163.7952" r="10"/><text x="263.2" y="167.7952">1</text></g><g class="nb"><circle cx="318.2" cy="131.3184" r="10"/><text x="318.2" y="135.3184">2</text></g><g class="nb"><circle cx="91.8" cy="142.7048" r="10"/><text x="91.8" y="146.7048">3</text></g></svg></div><div class="lf-t"><ol><li>Her balon bir çalışmadır. Büyük balonun ağırlığı daha fazladır.</li><li>Çizgi, alttaki çalışma düzeyindeki sayı arttıkça etkinin nasıl değiştiğini gösterir. Burada bu sayı ekvatora uzaklıktır: aşı, uzaklaştıkça daha iyi korumuş.</li><li>Balonlar çizgiden ne kadar uzaksa, bu sayı o kadar az şey açıklar.</li></ol><p>Vereme karşı BCG aşısı, 13 çalışma, log risk oranları (Colditz ve ark., JAMA 1994).</p></div></figure>
+<p>Meta-regresyon, yayın yılı, ortalama yaş veya doz gibi her çalışmayı tanımlayan bir sayının, çalışmaların etkilerinin neden farklı olduğunu açıklayıp açıklamadığını sorar. Pooled, meta’dan metareg() çalıştırır; bu da ana analizinizle aynı τ² tahmincisiyle metafor’un karma etkiler modelini kullanır.</p>
+<p>Eğim, ortak değişkendeki her bir birimlik artışta etkinin ne kadar değiştiğini; R² ise çalışmalar arası varyansın ne kadarını açıkladığını söyler. Ortak değişken başına yaklaşık 10’dan az çalışmayla testin gücü düşüktür ve alt gruplar gibi gözlemseldir: nedensellik gösteremez. Aynı modele ikinci bir ortak değişken ve alt grupları da koyabilirsiniz; o zaman her sonuç diğerlerini hesaba katar.</p>
+<p class="do">Ne yapmalı: protokolünüzde bir veya iki kovaryat seçin ve her birinin nedenini yazın. Ortalama yaş gibi ortalamalarda dikkatli olun: çalışmalar arasında görülen bir örüntü, çalışmaların içindeki hastalar için geçerli olmayabilir.</p>
+<p class="try"><a class="btn" href="/tr/#analyze/mean/example">Yayımlanmış verilerle deneyin</a> <a href="/tr/#learn/metareg">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane El Kitabı, 10.11.4</a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/subgroups/">Alt grup analizi</a> <a href="/tr/learn/het/">I², τ² ve Q</a> <a href="/tr/learn/labbe/">L’Abbé grafiği</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/subgroups/"><span>Önceki</span> Alt grup analizi</a><a class="on" href="/tr/learn/trimfill/"><span>İleri</span> Kırp-ve-doldur</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

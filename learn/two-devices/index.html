@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can one device replace the other? · Learn · Pooled</title>
+<meta name="description" content="The Bland-Altman plot and its limits of agreement. A new, cheaper device should give nearly the same value as the standard one. A high correlation does…">
+<meta property="og:title" content="Can one device replace the other? · Learn · Pooled">
+<meta property="og:description" content="The Bland-Altman plot and its limits of agreement. A new, cheaper device should give nearly the same value as the standard one. A high correlation does…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/two-devices/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/two-devices/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/two-devices/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/two-devices/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/two-devices/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/two-devices/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Can one device replace the other?","description":"The Bland-Altman plot and its limits of agreement. A new, cheaper device should give nearly the same value as the standard one. A high correlation does…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/two-devices/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: measuring well","item":"https://pooled-app.github.io/learn/#10"},{"@type":"ListItem","position":4,"name":"Can one device replace the other?"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/two-devices/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/two-devices/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/two-devices/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#10">Your own data: measuring well</a></nav>
+<article>
+<h1>Can one device replace the other?</h1>
+<p class="lede">The Bland-Altman plot and its limits of agreement.</p>
+<figure class="lf" aria-label="Can one device replace the other?"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 198" aria-hidden="true"><line class="ax" x1="44.0" y1="178.0" x2="268.0" y2="178.0"/><line class="ax" x1="44.0" y1="178.0" x2="44.0" y2="182.0"/><text class="tk" x="44.0" y="194">200</text><line class="ax" x1="100.0" y1="178.0" x2="100.0" y2="182.0"/><text class="tk" x="100.0" y="194">300</text><line class="ax" x1="156.0" y1="178.0" x2="156.0" y2="182.0"/><text class="tk" x="156.0" y="194">400</text><line class="ax" x1="212.0" y1="178.0" x2="212.0" y2="182.0"/><text class="tk" x="212.0" y="194">500</text><line class="ax" x1="268.0" y1="178.0" x2="268.0" y2="182.0"/><text class="tk" x="268.0" y="194">600</text><line class="ax" x1="44.0" y1="8.0" x2="44.0" y2="178.0"/><line class="ax" x1="40.0" y1="131.0" x2="44.0" y2="131.0"/><text class="tk" x="24" y="135">−50</text><line class="ax" x1="40.0" y1="90.0" x2="44.0" y2="90.0"/><text class="tk" x="24" y="94">0</text><line class="ax" x1="40.0" y1="49.0" x2="44.0" y2="49.0"/><text class="tk" x="24" y="53">50</text><line class="fit" x1="44.0" y1="91.7" x2="312.0" y2="91.7"/><line class="null" x1="44.0" y1="154.0" x2="312.0" y2="154.0"/><line class="null" x1="44.0" y1="29.4" x2="312.0" y2="29.4"/><circle class="pt" cx="213.7" cy="104.8" r="4"/><circle class="pt" cx="163.0" cy="118.7" r="4"/><circle class="pt" cx="222.1" cy="93.3" r="4"/><circle class="pt" cx="173.4" cy="85.1" r="4"/><circle class="pt" cx="205.3" cy="109.7" r="4"/><circle class="pt" cx="256.0" cy="125.3" r="4"/><circle class="pt" cx="149.6" cy="49.8" r="4"/><circle class="pt" cx="162.2" cy="39.2" r="4"/><circle class="pt" cx="298.2" cy="96.6" r="4"/><circle class="pt" cx="177.8" cy="99.8" r="4"/><circle class="pt" cx="169.7" cy="102.3" r="4"/><circle class="pt" cx="291.0" cy="65.4" r="4"/><circle class="pt" cx="79.6" cy="84.3" r="4"/><circle class="pt" cx="199.4" cy="89.2" r="4"/><circle class="pt" cx="54.4" cy="156.4" r="4"/><circle class="pt" cx="148.4" cy="30.1" r="4"/><circle class="pt" cx="177.8" cy="109.7" r="4"/><g class="nb"><circle cx="326" cy="91.722" r="10"/><text x="326" y="95.722">1</text></g><g class="nb"><circle cx="326" cy="29.402" r="10"/><text x="326" y="33.402">2</text></g><g class="nb"><circle cx="326" cy="154.04199999999997" r="10"/><text x="326" y="158.04199999999997">2</text></g><g class="nb"><circle cx="70.36" cy="168.42000000000002" r="10"/><text x="70.36" y="172.42000000000002">3</text></g></svg></div><div class="lf-t"><ol><li>On average the two devices differ by only 2 L/min.</li><li>The limits of agreement: for a single person, one device can read 78 lower or 74 higher than the other. That is too much to swap them, although their correlation is 0.94.</li><li>One person, measured at 178 with one device and at 259 with the other.</li></ol><p>Left to right: the mean of the two values. Up and down: their difference. Peak flow in L/min with a large and a small meter, 17 people (Bland and Altman, Lancet 1986).</p></div></figure>
+<p>A new, cheaper device should give nearly the same value as the standard one. A high correlation does not show that. So measure each person with both, and look at the difference between the two. The Bland-Altman plot draws that difference against the mean of the two values.</p>
+<p>The middle line is the bias: how much one device reads higher on average. The limits of agreement show where about 95% of the differences lie. They are estimates too, so Pooled gives each its own interval. Measure about 100 people or more to keep those narrow. Look for a pattern too. If the differences grow with the value, one pair of limits does not fit everyone.</p>
+<p class="do">What to do: decide before the study how large a difference would still be harmless for patients. Then see whether both limits lie within it. No p value can answer that for you.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats/ba">Try it: Bland-Altman</a> <a href="/?lang=en#learn/two-devices">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1016/S0140-6736(86)90837-8"><bdi>Bland, Altman 1986</bdi></a> <a href="https://doi.org/10.1177/096228029900800204"><bdi>Bland, Altman 1999</bdi></a> <a href="https://www-users.york.ac.uk/~mb55/meas/sizemeth.htm"><bdi>Bland, sample size</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/relation/">Do two measurements go together?</a> <a href="/learn/raters-numbers/">Do raters give the same number?</a> <a href="/learn/before-after/">The same people, before and after</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/raters-numbers/"><span>Previous</span> Do raters give the same number?</a><a class="on" href="/learn/scale/"><span>Next</span> Do the questions belong together?</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

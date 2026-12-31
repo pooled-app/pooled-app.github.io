@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İki kişi ne kadar uyuşuyor? · Öğren · Pooled</title>
+<meta name="description" content="Uyum, kappa ve bir örneği kontrol etmek. Farkları karara bağlamadan önce Pooled, iki kişinin her sütunda ne sıklıkta aynı değeri yazdığını sayar.…">
+<meta property="og:title" content="İki kişi ne kadar uyuşuyor? · Öğren · Pooled">
+<meta property="og:description" content="Uyum, kappa ve bir örneği kontrol etmek. Farkları karara bağlamadan önce Pooled, iki kişinin her sütunda ne sıklıkta aynı değeri yazdığını sayar.…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/reliability/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/reliability/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/reliability/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/reliability/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/reliability/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/reliability/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"İki kişi ne kadar uyuşuyor?","description":"Uyum, kappa ve bir örneği kontrol etmek. Farkları karara bağlamadan önce Pooled, iki kişinin her sütunda ne sıklıkta aynı değeri yazdığını sayar.…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/reliability/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Makaleden tabloya","item":"https://pooled-app.github.io/tr/learn/#5"},{"@type":"ListItem","position":4,"name":"İki kişi ne kadar uyuşuyor?"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/reliability/" lang="en" hreflang="en">English</a><a href="/tr/learn/reliability/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/reliability/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#5">Makaleden tabloya</a></nav>
+<article>
+<h1>İki kişi ne kadar uyuşuyor?</h1>
+<p class="lede">Uyum, kappa ve bir örneği kontrol etmek.</p>
+<figure class="lf" aria-label="İki kişi ne kadar uyuşuyor?"><div class="lf-d" dir="ltr"><div><p dir="auto">Karışık yanıtlar</p><svg viewBox="0 0 160 150" aria-hidden="true"><text class="bk" x="104" y="15">B kişisi</text><text class="tk" x="84" y="32">Düşük</text><text class="tk" x="130" y="32">Yüksek</text><text class="nm sm" x="4" y="60">Düşük</text><text class="nm sm" x="4" y="96">Yüksek</text><rect class="bx hot" x="62" y="38" width="44" height="34"/><text class="nl" x="84" y="61">9</text><rect class="bx" x="108" y="38" width="44" height="34"/><text class="nl" x="130" y="61">1</text><rect class="bx" x="62" y="74" width="44" height="34"/><text class="nl" x="84" y="97">2</text><rect class="bx hot" x="108" y="74" width="44" height="34"/><text class="nl" x="130" y="97">8</text><g class="nb"><circle cx="104" cy="128" r="10"/><text x="104" y="132">1</text></g></svg></div><div><p dir="auto">Neredeyse hepsi düşük</p><svg viewBox="0 0 160 150" aria-hidden="true"><text class="bk" x="104" y="15">B kişisi</text><text class="tk" x="84" y="32">Düşük</text><text class="tk" x="130" y="32">Yüksek</text><text class="nm sm" x="4" y="60">Düşük</text><text class="nm sm" x="4" y="96">Yüksek</text><rect class="bx hot" x="62" y="38" width="44" height="34"/><text class="nl" x="84" y="61">16</text><rect class="bx" x="108" y="38" width="44" height="34"/><text class="nl" x="130" y="61">1</text><rect class="bx" x="62" y="74" width="44" height="34"/><text class="nl" x="84" y="97">2</text><rect class="bx hot" x="108" y="74" width="44" height="34"/><text class="nl" x="130" y="97">1</text><g class="nb"><circle cx="104" cy="128" r="10"/><text x="104" y="132">2</text></g></svg></div></div><div class="lf-t"><ol><li>İki kişi 20 çalışmanın 17’sinde uyuşuyor: %85. Yalnızca şans yaklaşık yarısını verirdi; bu yüzden kappa yüksek: 0,70.</li><li>Yine 20’de 17’sinde uyuşuyorlar. Ama ikisi de neredeyse hep düşük diyor; şans tek başına çok uyum verirdi ve kappa yalnızca 0,32.</li></ol><p>Her kişinin 20 çalışmanın yanlılık riskine verdiği yanıt; A kişisi satırlardadır. Fikri göstermek için çizilmiştir.</p></div></figure>
+<p>Farkları karara bağlamadan önce Pooled, iki kişinin her sütunda ne sıklıkta aynı değeri yazdığını sayar. Yanlılık riski gibi yargılar için, yalnızca şansla oluşacak uyumu çıkaran kappa’yı da ekler. Sayılarda öne yüzdeyi ve en büyük farkı koyun.</p>
+<p>Aynı yüzde çok farklı bir kappa verebilir. Yanıtların neredeyse hepsi “düşük risk” ise iki kişi şansla da sık uyuşur; bu yüzden kappa küçük çıkar. Sayfa bu nedenle ikisini de gösterir. En çok beş kişiyi karşılaştırır ve makaleniz için paragrafı da yazar.</p>
+<p class="do">Ne yapmalı: ilk birkaç çalışmanızı karşılaştırın ve kalanını çıkarmadan önce yönergenizi netleştirin. Bir kişi çıkarıp diğeri yalnızca kontrol ediyorsa Rastgele bir örneği kontrol et seçeneğini kullanın ve uyuştuğunuz değerleri de kontrol edin: ikiniz de aynı hatayı yapabilirsiniz.</p>
+<p class="try"><a class="btn" href="/tr/#compare">Veri Çıkarma Karşılaştırması sayfasını aç</a> <a href="/tr/#learn/reliability">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05">Cochrane El Kitabı, 5.5.2</a> <a href="https://doi.org/10.1136/bmj.j4008"><bdi>AMSTAR 2</bdi></a> <a href="https://doi.org/10.11613/BM.2012.031"><bdi>McHugh 2012</bdi></a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/two-people/">İki kişinin çıkardığı verileri karşılaştırmak</a> <a href="/tr/learn/raters-answers/">Değerlendiriciler aynı yanıtı mı veriyor?</a> <a href="/tr/learn/raters-numbers/">Değerlendiriciler aynı sayıyı mı veriyor?</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/two-people/"><span>Önceki</span> İki kişinin çıkardığı verileri karşılaştırmak</a><a class="on" href="/tr/learn/in-articles/"><span>İleri</span> Tabloyu makalelerle karşılaştırmak</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

@@ -71,6 +71,7 @@ export default {
  "Statistics": "İstatistik",
  "Stats": "Testler",
  "none": "yok",
+ "Notes on every analysis and test": "Her analiz ve test için notlar",
  "Trial sequential analysis": "Ardışık deneme analizi",
  "Twelve kinds of data, from two-arm trials to whole networks": "On iki tür veri, iki kollu denemelerden tüm ağlara kadar",
  "Subgroups, meta-regression, trim-and-fill, cumulative and trial sequential analysis": "Alt gruplar, meta-regresyon, kırp-ve-doldur, kümülatif ve ardışık deneme analizi",

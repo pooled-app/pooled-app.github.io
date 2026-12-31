@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birçok çalışmayı aynı yolla dönüştürmek · Öğren · Pooled</title>
+<meta name="description" content="Her satır için aynı kural ve kontrol edilecek satırlar. Birkaç çalışma medyan ya da standart hata bildiriyorsa hepsini aynı yöntemle dönüştürün. Yoksa…">
+<meta property="og:title" content="Birçok çalışmayı aynı yolla dönüştürmek · Öğren · Pooled">
+<meta property="og:description" content="Her satır için aynı kural ve kontrol edilecek satırlar. Birkaç çalışma medyan ya da standart hata bildiriyorsa hepsini aynı yöntemle dönüştürün. Yoksa…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/many-studies/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/many-studies/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/many-studies/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/many-studies/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/many-studies/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/many-studies/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Birçok çalışmayı aynı yolla dönüştürmek","description":"Her satır için aynı kural ve kontrol edilecek satırlar. Birkaç çalışma medyan ya da standart hata bildiriyorsa hepsini aynı yöntemle dönüştürün. Yoksa…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/many-studies/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Makaleden tabloya","item":"https://pooled-app.github.io/tr/learn/#5"},{"@type":"ListItem","position":4,"name":"Birçok çalışmayı aynı yolla dönüştürmek"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/many-studies/" lang="en" hreflang="en">English</a><a href="/tr/learn/many-studies/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/many-studies/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#5">Makaleden tabloya</a></nav>
+<article>
+<h1>Birçok çalışmayı aynı yolla dönüştürmek</h1>
+<p class="lede">Her satır için aynı kural ve kontrol edilecek satırlar.</p>
+<figure class="lf" aria-label="Birçok çalışmayı aynı yolla dönüştürmek"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 194" aria-hidden="true"><rect class="hl" x="206" y="2" width="112" height="160" rx="5"/><text class="bk" x="124" y="29">Medyan (IQR)</text><text class="bk" x="180" y="29">n</text><text class="bk" x="236" y="29">Ortalama</text><text class="bk" x="291" y="29">SS</text><line class="ax" x1="4.0" y1="36.0" x2="316.0" y2="36.0"/><text class="nm" x="4" y="58">Persoons 2001</text><text class="tv" x="124" y="58">5 (2–9)</text><text class="tv" x="180" y="58">173</text><text class="bk" x="236" y="58">5.4</text><text class="bk" x="291" y="58">5.2</text><line class="rl" x1="4.0" y1="69.0" x2="316.0" y2="69.0"/><text class="nm" x="4" y="88">Henkel 2004</text><text class="tv" x="124" y="88">5 (3–10)</text><text class="tv" x="180" y="88">430</text><text class="bk" x="236" y="88">6.1</text><text class="bk" x="291" y="88">5.2</text><line class="rl" x1="4.0" y1="99.0" x2="316.0" y2="99.0"/><text class="nm" x="4" y="118">Grafe 2004</text><text class="tv" x="124" y="118">7 (3–12)</text><text class="tv" x="180" y="118">494</text><text class="bk" x="236" y="118">7.4</text><text class="bk" x="291" y="118">6.7</text><line class="rl" x1="4.0" y1="129.0" x2="316.0" y2="129.0"/><text class="nm" x="4" y="148">Hahn 2006</text><text class="tv" x="124" y="148">9 (5.5–14)</text><text class="tv" x="180" y="148">211</text><text class="bk" x="236" y="148">9.5</text><text class="bk" x="291" y="148">6.3</text><g class="nb"><circle cx="124" cy="180" r="10"/><text x="124" y="184">1</text></g><g class="nb"><circle cx="262" cy="180" r="10"/><text x="262" y="184">2</text></g><g class="nb"><circle cx="330" cy="84" r="10"/><text x="330" y="88">3</text></g></svg></div><div class="lf-t"><ol><li>Makalelerin bildirdiği, çalışma başına bir satır.</li><li>Her satır için aynı yolla hesaplanan ortalama ve SS.</li><li>Kontrol edilecek bir satır. Bu sayılar çarpık görünüyor, bu yüzden ortalama ve SS onları iyi anlatmaz.</li></ol><p>McGrath ve ark.nın (Statistical Methods in Medical Research 2020) çalışmalarından dördünde depresyon puanları (PHQ-9).</p></div></figure>
+<p>Birkaç çalışma medyan ya da standart hata bildiriyorsa hepsini aynı yöntemle dönüştürün. Yoksa çalışmalar arasındaki farkın bir kısmı, onları nasıl dönüştürdüğünüzden kaynaklanabilir.</p>
+<p>Dönüştür sayfasındaki her hesaplayıcı aynı anda birçok çalışmayla çalışabilir. Toplu seçeneğini seçin, Excel’den çalışma başına bir satır yapıştırın; sonuç her satırın yanında görünür. Tablonun üstündeki seçimler, örneğin yöntem, her satır için geçerlidir. Her sayı türü için ayrı bir tablo kullanın: biri medyanlar, biri standart hatalar için.</p>
+<p class="do">Ne yapmalı: sonuçları kopyalamadan önce Pooled’un işaretlediği her satıra bakın. CSV’yi de indirin, çünkü her satırda kullanılan yöntemi yazar. Sonra analizi, ortalaması ya da SS’si yalnızca tahmin olan çalışmalar olmadan tekrarlayın.</p>
+<p class="try"><a class="btn" href="/tr/#convert/calc/iqr">Hesaplayıcıda dene</a> <a href="/tr/#learn/many-studies">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Ücretsiz, hesap gerekmez. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06">Cochrane El Kitabı, 6.5.2</a> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane El Kitabı, 10.14</a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/medians/">Medyanlar, standart hatalar ve güven aralıkları</a> <a href="/tr/learn/from-paper/">Makalede sonuçları bulmak</a> <a href="/tr/learn/baseline/">Başlangıca göre değişim</a></p><p class="rel"><b>Adım adım kılavuz</b> <a href="/tr/median-iqr-to-mean-sd/">Medyandan ortalama ve SS’ye</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/medians/"><span>Önceki</span> Medyanlar, standart hatalar ve güven aralıkları</a><a class="on" href="/tr/learn/baseline/"><span>İleri</span> Başlangıca göre değişim</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

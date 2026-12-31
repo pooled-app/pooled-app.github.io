@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subgroup analysis · Learn · Pooled</title>
+<meta name="description" content="Does the effect differ between groups of studies? Subgroup analysis pools the studies in each group separately, for example trials against observational…">
+<meta property="og:title" content="Subgroup analysis · Learn · Pooled">
+<meta property="og:description" content="Does the effect differ between groups of studies? Subgroup analysis pools the studies in each group separately, for example trials against observational…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/subgroups/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/subgroups/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/subgroups/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/subgroups/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/subgroups/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/subgroups/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Subgroup analysis","description":"Does the effect differ between groups of studies? Subgroup analysis pools the studies in each group separately, for example trials against observational…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/subgroups/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Further analyses","item":"https://pooled-app.github.io/learn/#4"},{"@type":"ListItem","position":4,"name":"Subgroup analysis"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/subgroups/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/subgroups/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/subgroups/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#4">Further analyses</a></nav>
+<article>
+<h1>Subgroup analysis</h1>
+<p class="lede">Does the effect differ between groups of studies?</p>
+<figure class="lf" aria-label="Subgroup analysis"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 226" aria-hidden="true"><line class="null" x1="190.0" y1="6.0" x2="190.0" y2="192.0"/><line class="ci" x1="114.8" y1="16.0" x2="167.0" y2="16.0"/><rect class="sq" x="136.9" y="12.0" width="8.0" height="8.0"/><line class="ci" x1="42.1" y1="34.0" x2="193.2" y2="34.0"/><rect class="sq" x="113.6" y="30.0" width="8.0" height="8.0"/><line class="ci" x1="150.2" y1="52.0" x2="328.0" y2="52.0"/><rect class="sq" x="313.5" y="48.0" width="8.0" height="8.0"/><path class="sq" d="M331 52l-7-4v8z"/><line class="ci" x1="101.7" y1="70.0" x2="216.6" y2="70.0"/><rect class="sq" x="155.1" y="66.0" width="8.0" height="8.0"/><path class="dia" d="M122.3 92L144.8 85L167.3 92L144.8 99Z"/><line class="ci" x1="48.2" y1="116.0" x2="328.0" y2="116.0"/><rect class="sq" x="249.8" y="112.0" width="8.0" height="8.0"/><path class="sq" d="M331 116l-7-4v8z"/><line class="ci" x1="123.9" y1="134.0" x2="215.0" y2="134.0"/><rect class="sq" x="165.5" y="130.0" width="8.0" height="8.0"/><line class="ci" x1="75.4" y1="152.0" x2="287.1" y2="152.0"/><rect class="sq" x="177.2" y="148.0" width="8.0" height="8.0"/><path class="dia" d="M133.6 174L174.6 167L215.6 174L174.6 181Z"/><path class="br" d="M144.8 195V200H174.6V195"/><g class="nb"><circle cx="104.34967320323406" cy="92" r="10"/><text x="104.34967320323406" y="96">1</text></g><g class="nb"><circle cx="235.6120691558269" cy="174" r="10"/><text x="235.6120691558269" y="178">2</text></g><g class="nb"><circle cx="159.70339435353813" cy="213" r="10"/><text x="159.70339435353813" y="217">3</text></g></svg></div><div class="lf-t"><ol><li>The pooled effect in the four trials that gave low doses.</li><li>The pooled effect in the three trials that gave high doses.</li><li>The test for subgroup differences asks whether chance alone could explain this gap. Here it could (p = 0.21).</li></ol><p>Steroids for critically ill COVID-19 patients, odds ratios of death (WHO REACT, JAMA 2020).</p></div></figure>
+<p>Subgroup analysis pools the studies in each group separately, for example trials against observational studies, and then asks whether the pooled effects differ by more than chance would explain (the test for subgroup differences). Add a subgroup column to the table to run it. When a subgroup has fewer than 5 studies, let all subgroups share one τ², because so few studies cannot show how much they differ.</p>
+<p>Read it with care: subgroups are observational comparisons across studies, a difference can come from anything else that differs between the groups, and many subgroup tests will find something by chance. Plan subgroups in your protocol and report every one you looked at.</p>
+<p class="do">What to do: judge a difference by the test for subgroup differences, not by one interval lying on one side of no effect while another crosses it. Treat a difference you did not plan to look for as an idea for later research, not as a finding.</p>
+<p class="try"><a class="btn" href="/?lang=en#analyze/binary/example">Try it with published data</a> <a href="/?lang=en#learn/subgroups">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane Handbook, 10.11.3</a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/metareg/">Meta-regression</a> <a href="/learn/het/">I², τ² and Q</a> <a href="/learn/test-groups/">Comparing two tests</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/influence/"><span>Previous</span> Influence of each study</a><a class="on" href="/learn/metareg/"><span>Next</span> Meta-regression</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

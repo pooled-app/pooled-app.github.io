@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do raters give the same number? · Learn · Pooled</title>
+<meta name="description" content="The intraclass correlation (ICC). The ICC asks how much of the variation in the scores comes from real differences between the people, and how much from…">
+<meta property="og:title" content="Do raters give the same number? · Learn · Pooled">
+<meta property="og:description" content="The intraclass correlation (ICC). The ICC asks how much of the variation in the scores comes from real differences between the people, and how much from…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/raters-numbers/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/raters-numbers/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/raters-numbers/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/raters-numbers/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/raters-numbers/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/raters-numbers/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Do raters give the same number?","description":"The intraclass correlation (ICC). The ICC asks how much of the variation in the scores comes from real differences between the people, and how much from…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/raters-numbers/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: measuring well","item":"https://pooled-app.github.io/learn/#10"},{"@type":"ListItem","position":4,"name":"Do raters give the same number?"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/raters-numbers/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/raters-numbers/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/raters-numbers/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#10">Your own data: measuring well</a></nav>
+<article>
+<h1>Do raters give the same number?</h1>
+<p class="lede">The intraclass correlation (ICC).</p>
+<figure class="lf" aria-label="Do raters give the same number?"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 192" aria-hidden="true"><line class="ax" x1="60.0" y1="172.0" x2="280.0" y2="172.0"/><line class="ax" x1="60.0" y1="172.0" x2="60.0" y2="176.0"/><text class="tk" x="60.0" y="188">1</text><line class="ax" x1="104.0" y1="172.0" x2="104.0" y2="176.0"/><text class="tk" x="104.0" y="188">2</text><line class="ax" x1="148.0" y1="172.0" x2="148.0" y2="176.0"/><text class="tk" x="148.0" y="188">3</text><line class="ax" x1="192.0" y1="172.0" x2="192.0" y2="176.0"/><text class="tk" x="192.0" y="188">4</text><line class="ax" x1="236.0" y1="172.0" x2="236.0" y2="176.0"/><text class="tk" x="236.0" y="188">5</text><line class="ax" x1="280.0" y1="172.0" x2="280.0" y2="176.0"/><text class="tk" x="280.0" y="188">6</text><line class="ax" x1="34.0" y1="12.0" x2="34.0" y2="172.0"/><line class="ax" x1="30.0" y1="172.0" x2="34.0" y2="172.0"/><text class="tk" x="18" y="176">0</text><line class="ax" x1="30.0" y1="94.5" x2="34.0" y2="94.5"/><text class="tk" x="18" y="98.5">5</text><line class="ax" x1="30.0" y1="17.0" x2="34.0" y2="17.0"/><text class="tk" x="18" y="21">10</text><path class="cv" d="M60.0 32.5L104.0 79.0L148.0 48.0L192.0 63.5L236.0 17.0L280.0 79.0"/><circle class="pt" cx="60.0" cy="32.5" r="4"/><circle class="pt" cx="104.0" cy="79.0" r="4"/><circle class="pt" cx="148.0" cy="48.0" r="4"/><circle class="pt" cx="192.0" cy="63.5" r="4"/><circle class="pt" cx="236.0" cy="17.0" r="4"/><circle class="pt" cx="280.0" cy="79.0" r="4"/><path class="gh" d="M60.0 48.0L104.0 141.0L148.0 48.0L192.0 79.0L236.0 32.5L280.0 63.5"/><circle class="bub" cx="60.0" cy="48.0" r="4"/><circle class="bub" cx="104.0" cy="141.0" r="4"/><circle class="bub" cx="148.0" cy="48.0" r="4"/><circle class="bub" cx="192.0" cy="79.0" r="4"/><circle class="bub" cx="236.0" cy="32.5" r="4"/><circle class="bub" cx="280.0" cy="63.5" r="4"/><path class="gh" d="M60.0 94.5L104.0 125.5L148.0 79.0L192.0 141.0L236.0 79.0L280.0 110.0"/><circle class="bub" cx="60.0" cy="94.5" r="4"/><circle class="bub" cx="104.0" cy="125.5" r="4"/><circle class="bub" cx="148.0" cy="79.0" r="4"/><circle class="bub" cx="192.0" cy="141.0" r="4"/><circle class="bub" cx="236.0" cy="79.0" r="4"/><circle class="bub" cx="280.0" cy="110.0" r="4"/><path class="zz" d="M60.0 141.0L104.0 156.5L148.0 110.0L192.0 156.5L236.0 94.5L280.0 141.0"/><circle class="pa" cx="60.0" cy="141.0" r="4"/><circle class="pa" cx="104.0" cy="156.5" r="4"/><circle class="pa" cx="148.0" cy="110.0" r="4"/><circle class="pa" cx="192.0" cy="156.5" r="4"/><circle class="pa" cx="236.0" cy="94.5" r="4"/><circle class="pa" cx="280.0" cy="141.0" r="4"/><text class="nm sm" x="290" y="93">Judge 1</text><text class="nm sm" x="290" y="145">Judge 2</text><g class="nb"><circle cx="212" cy="154.5" r="10"/><text x="212" y="158.5">1</text></g><g class="nb"><circle cx="250" cy="15" r="10"/><text x="250" y="19">2</text></g></svg></div><div class="lf-t"><ol><li>Judge 2 gives everyone a low score. If you count that as disagreement, the ICC is only 0.29: ICC(2,1).</li><li>The judges put the people in nearly the same order. If only that matters, the ICC is 0.71: ICC(3,1).</li></ol><p>Six people, left to right, each scored by the same four judges. With so few people the intervals are very wide: 0.02 to 0.76 and 0.34 to 0.95 (Shrout and Fleiss, Psychological Bulletin 1979).</p></div></figure>
+<p>The ICC asks how much of the variation in the scores comes from real differences between the people, and how much from the raters. Near 1, it hardly matters who does the rating. A plain correlation cannot show this: a rater who always gives 5 points less still has a perfect correlation.</p>
+<p>There are several ICCs, and they can give very different numbers from the same scores. One kind counts a strict rater as disagreement, and another looks only at whether the raters put people in the same order. Another choice is whether you will use one rating or the mean of several.</p>
+<p class="do">What to do: choose the kind before you see the numbers, and name it in full in your article, such as ICC(2,1), two-way random effects, absolute agreement. Report its interval, which is wide with few people.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats/icc">Try it: Intraclass correlation (ICC)</a> <a href="/?lang=en#learn/raters-numbers">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1016/j.jcm.2016.02.012"><bdi>Koo, Li 2016</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/raters-answers/">Do raters give the same answer?</a> <a href="/learn/two-devices/">Can one device replace the other?</a> <a href="/learn/reliability/">How well two people agree</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/raters-answers/"><span>Previous</span> Do raters give the same answer?</a><a class="on" href="/learn/two-devices/"><span>Next</span> Can one device replace the other?</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

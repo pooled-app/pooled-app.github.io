@@ -17,7 +17,9 @@ console.log(`Would go live:\n  ${commits}\n  ${files.length} files: ${files.slic
 if (git(['status', '--porcelain'])) stop('Some changes are not committed: git status');
 if (git(['merge-base', 'origin/main', 'HEAD']) !== main) stop(`main has moved on:\n  ${git(['log', '--format=%x20 %h %s', '--no-merges', 'HEAD..origin/main'])}\n  Run: git merge origin/main && ${process.platform === 'win32' ? 'py -3' : 'python3'} tools/build_i18n.py   (when only assets/i18n/*.js clash, that rebuild is the answer), commit, and start again`);
 execFileSync(...(process.platform === 'win32' ? ['py', ['-3', 'tools/build_i18n.py']] : ['python3', ['tools/build_i18n.py']]), { cwd: root, stdio: 'pipe' });
-if (git(['status', '--porcelain'])) stop('The translations were not built. They are now: commit assets/i18n, tr/index.html and ar/index.html, and start again');
+execFileSync(process.execPath, ['tools/guides/build-learn.mjs'], { cwd: root, stdio: 'pipe' });
+if (git(['status', '--porcelain'])) stop('The translations or the pages of the notes were not built. They are now: commit assets/i18n, tr, ar and learn, and start again');
+const notes = spawnSync(process.execPath, ['tools/validate/learn-check.mjs'], { cwd: root, encoding: 'utf8' }); if (notes.status) stop(notes.stdout + notes.stderr);
 console.log('✓ committed, on top of main, translations built');
 if (fs.existsSync(passedFile()) && fs.readFileSync(passedFile(), 'utf8') === filesNow()) console.log('✓ the quick tests passed on exactly these files');
 else {

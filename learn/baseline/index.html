@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change from baseline · Learn · Pooled</title>
+<meta name="description" content="What the correlation r does, and what to do without it. Some papers give the mean and SD at the start and at the end, but not the SD of the change. That…">
+<meta property="og:title" content="Change from baseline · Learn · Pooled">
+<meta property="og:description" content="What the correlation r does, and what to do without it. Some papers give the mean and SD at the start and at the end, but not the SD of the change. That…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/baseline/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/baseline/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/baseline/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/baseline/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/baseline/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/baseline/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Change from baseline","description":"What the correlation r does, and what to do without it. Some papers give the mean and SD at the start and at the end, but not the SD of the change. That…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/baseline/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"From paper to table","item":"https://pooled-app.github.io/learn/#5"},{"@type":"ListItem","position":4,"name":"Change from baseline"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/baseline/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/baseline/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/baseline/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#5">From paper to table</a></nav>
+<article>
+<h1>Change from baseline</h1>
+<p class="lede">What the correlation r does, and what to do without it.</p>
+<figure class="lf" aria-label="Change from baseline"><div class="lf-d" dir="ltr"><div><p dir="auto">High r</p><svg viewBox="0 0 160 160" aria-hidden="true"><line class="ax" x1="34.0" y1="10.0" x2="34.0" y2="150.0"/><line class="ax" x1="126.0" y1="10.0" x2="126.0" y2="150.0"/><line class="ci" x1="34.0" y1="40.0" x2="126.0" y2="60.0"/><circle class="pt" cx="34.0" cy="40.0" r="4"/><circle class="pa" cx="126.0" cy="60.0" r="4"/><line class="ci" x1="34.0" y1="58.0" x2="126.0" y2="80.0"/><circle class="pt" cx="34.0" cy="58.0" r="4"/><circle class="pa" cx="126.0" cy="80.0" r="4"/><line class="ci" x1="34.0" y1="76.0" x2="126.0" y2="95.0"/><circle class="pt" cx="34.0" cy="76.0" r="4"/><circle class="pa" cx="126.0" cy="95.0" r="4"/><line class="ci" x1="34.0" y1="94.0" x2="126.0" y2="114.0"/><circle class="pt" cx="34.0" cy="94.0" r="4"/><circle class="pa" cx="126.0" cy="114.0" r="4"/><line class="ci" x1="34.0" y1="112.0" x2="126.0" y2="131.0"/><circle class="pt" cx="34.0" cy="112.0" r="4"/><circle class="pa" cx="126.0" cy="131.0" r="4"/><line class="ci" x1="34.0" y1="126.0" x2="126.0" y2="147.0"/><circle class="pt" cx="34.0" cy="126.0" r="4"/><circle class="pa" cx="126.0" cy="147.0" r="4"/><g class="nb"><circle cx="80" cy="14" r="10"/><text x="80" y="18">1</text></g></svg></div><div><p dir="auto">Low r</p><svg viewBox="0 0 160 160" aria-hidden="true"><line class="ax" x1="34.0" y1="10.0" x2="34.0" y2="150.0"/><line class="ax" x1="126.0" y1="10.0" x2="126.0" y2="150.0"/><line class="ci" x1="34.0" y1="40.0" x2="126.0" y2="116.0"/><circle class="pt" cx="34.0" cy="40.0" r="4"/><circle class="pa" cx="126.0" cy="116.0" r="4"/><line class="ci" x1="34.0" y1="58.0" x2="126.0" y2="62.0"/><circle class="pt" cx="34.0" cy="58.0" r="4"/><circle class="pa" cx="126.0" cy="62.0" r="4"/><line class="ci" x1="34.0" y1="76.0" x2="126.0" y2="140.0"/><circle class="pt" cx="34.0" cy="76.0" r="4"/><circle class="pa" cx="126.0" cy="140.0" r="4"/><line class="ci" x1="34.0" y1="94.0" x2="126.0" y2="82.0"/><circle class="pt" cx="34.0" cy="94.0" r="4"/><circle class="pa" cx="126.0" cy="82.0" r="4"/><line class="ci" x1="34.0" y1="112.0" x2="126.0" y2="100.0"/><circle class="pt" cx="34.0" cy="112.0" r="4"/><circle class="pa" cx="126.0" cy="100.0" r="4"/><line class="ci" x1="34.0" y1="126.0" x2="126.0" y2="52.0"/><circle class="pt" cx="34.0" cy="126.0" r="4"/><circle class="pa" cx="126.0" cy="52.0" r="4"/><g class="nb"><circle cx="80" cy="14" r="10"/><text x="80" y="18">2</text></g></svg></div></div><div class="lf-t"><ol><li>Each line is one person, from the start to the end. Here everyone changes by about the same amount, so the SD of the change is small.</li><li>Here the changes differ a lot from person to person, so the SD of the change is large.</li></ol><p>Drawn to show the idea.</p></div></figure>
+<p>Some papers give the mean and SD at the start and at the end, but not the SD of the change. That SD depends on the correlation, r: how closely each person’s two measurements go together. The higher r is, the smaller the SD of the change, and the more weight the study gets.</p>
+<p>If a study gives the SD at the start, at the end and of the change, Pooled can work out its r, and you can use it for similar studies. Otherwise r is an assumption. Pooled starts at 0.5, a common choice, but no single value is right for every outcome. An r of 0 treats the start and the end as unrelated, which usually makes the SD of the change too large.</p>
+<p class="do">What to do: in a randomised trial, you can often avoid the problem by comparing the final values instead. If you assume r, say so and repeat the analysis with 0.2, 0.5 and 0.8; the R script you download from My Data does this for you. You can pool changes and final values together as mean differences, but not as standardised mean differences.</p>
+<p class="try"><a class="btn" href="/?lang=en#convert/calc/change">Try it in the calculator</a> <a href="/?lang=en#learn/baseline">Read this note in Pooled</a></p>
+<p class="fine">Free, with no account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06">Cochrane Handbook, 6.5.2.8</a> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane Handbook, 10.5.2</a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/medians/">Medians, standard errors and confidence intervals</a> <a href="/learn/crossovers/">Cross-over trials</a> <a href="/learn/before-after/">The same people, before and after</a></p><p class="rel"><b>Step-by-step guide</b> <a href="/median-iqr-to-mean-sd/">Median to mean and SD</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/many-studies/"><span>Previous</span> Converting many studies the same way</a><a class="on" href="/learn/hazard/"><span>Next</span> Hazard ratios from papers and curves</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

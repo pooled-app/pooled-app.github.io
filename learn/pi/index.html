@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction intervals · Learn · Pooled</title>
+<meta name="description" content="Where a new study’s effect might fall. The confidence interval around the diamond describes uncertainty about the average effect. The prediction interval…">
+<meta property="og:title" content="Prediction intervals · Learn · Pooled">
+<meta property="og:description" content="Where a new study’s effect might fall. The confidence interval around the diamond describes uncertainty about the average effect. The prediction interval…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/pi/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/pi/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/pi/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/pi/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/pi/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/pi/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Prediction intervals","description":"Where a new study’s effect might fall. The confidence interval around the diamond describes uncertainty about the average effect. The prediction interval…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/pi/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Reading the result","item":"https://pooled-app.github.io/learn/#1"},{"@type":"ListItem","position":4,"name":"Prediction intervals"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/pi/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/pi/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/pi/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#1">Reading the result</a></nav>
+<article>
+<h1>Prediction intervals</h1>
+<p class="lede">Where a new study’s effect might fall.</p>
+<figure class="lf" aria-label="Prediction intervals"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 202" aria-hidden="true"><line class="null" x1="278.0" y1="6.0" x2="278.0" y2="196.0"/><text class="nm" x="4" y="20">ELIXA</text><line class="ci" x1="245.2" y1="16.0" x2="321.8" y2="16.0"/><rect class="sq" x="279.5" y="12.0" width="8.0" height="8.0"/><text class="nm" x="4" y="38">LEADER</text><line class="ci" x1="208.5" y1="34.0" x2="269.5" y2="34.0"/><rect class="sq" x="235.0" y="30.0" width="8.0" height="8.0"/><text class="nm" x="4" y="56">SUSTAIN-6</text><line class="ci" x1="124.6" y1="52.0" x2="262.8" y2="52.0"/><rect class="sq" x="189.7" y="48.0" width="8.0" height="8.0"/><text class="nm" x="4" y="74">EXSCEL</text><line class="ci" x1="225.5" y1="70.0" x2="277.7" y2="70.0"/><rect class="sq" x="247.6" y="66.0" width="8.0" height="8.0"/><text class="nm" x="4" y="92">Harmony Outcomes</text><line class="ci" x1="169.2" y1="88.0" x2="247.7" y2="88.0"/><rect class="sq" x="204.4" y="84.0" width="8.0" height="8.0"/><text class="nm" x="4" y="110">REWIND</text><line class="ci" x1="210.6" y1="106.0" x2="273.8" y2="106.0"/><rect class="sq" x="238.2" y="102.0" width="8.0" height="8.0"/><text class="nm" x="4" y="128">PIONEER 6</text><line class="ci" x1="118.7" y1="124.0" x2="305.3" y2="124.0"/><rect class="sq" x="208.0" y="120.0" width="8.0" height="8.0"/><text class="nm" x="4" y="146">AMPLITUDE-O</text><line class="ci" x1="125.3" y1="142.0" x2="254.5" y2="142.0"/><rect class="sq" x="185.9" y="138.0" width="8.0" height="8.0"/><path class="dia" d="M210.9 164L236.1 157L261.3 164L236.1 171Z"/><line class="pi" x1="185.2" y1="186.0" x2="287.6" y2="186.0"/><g class="nb"><circle cx="192.93243144187454" cy="164" r="10"/><text x="192.93243144187454" y="168">1</text></g><g class="nb"><circle cx="169.24000121850437" cy="186" r="10"/><text x="169.24000121850437" y="190">2</text></g><g class="nb"><circle cx="304" cy="186" r="10"/><text x="304" y="190">3</text></g></svg></div><div class="lf-t"><ol><li>The diamond shows where the average effect probably lies.</li><li>The bar shows where the true effect in a new study would probably fall. It is wider because the studies differ.</li><li>Here the bar crosses the no-effect line and the diamond does not. The average effect is clear, but a new study could still show no effect.</li></ol><p>GLP-1 drugs for diabetes and major cardiovascular events, hazard ratios from eight trials (Giugliano et al., Cardiovascular Diabetology 2021).</p></div></figure>
+<p>The confidence interval around the diamond describes uncertainty about the <i>average</i> effect. The prediction interval describes where the true effect in a <i>new</i> study, similar to these, would probably fall. When studies differ, it is much wider than the confidence interval, and it can cross the no-effect line even when the confidence interval does not.</p>
+<p class="do">What to do: show the prediction interval with random-effects results, but rely on it only when you have about five or more studies and the funnel plot is not clearly lopsided. Pooled draws it from three studies, but with so few it can be far too wide or too narrow.</p>
+<p class="try"><a class="btn" href="/?lang=en#analyze/binary/example">Try it with published data</a> <a href="/?lang=en#learn/pi">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane Handbook, 10.10.4.3</a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/het/">I², τ² and Q</a> <a href="/learn/models/">Common vs random effects</a> <a href="/learn/tau/">τ² estimators and Hartung-Knapp</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/het/"><span>Previous</span> I², τ² and Q</a><a class="on" href="/learn/per-1000/"><span>Next</span> What it means for 1,000 people</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

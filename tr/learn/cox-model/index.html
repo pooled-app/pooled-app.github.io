@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birkaç etken, bir olaya kadar geçen süre · Öğren · Pooled</title>
+<meta name="description" content="Cox regresyonu ve hazard oranları. Cox regresyonu, önceki notların sayılar ve evet-hayır sonuçları için yaptığını bir olaya kadar geçen süre için yapar.…">
+<meta property="og:title" content="Birkaç etken, bir olaya kadar geçen süre · Öğren · Pooled">
+<meta property="og:description" content="Cox regresyonu ve hazard oranları. Cox regresyonu, önceki notların sayılar ve evet-hayır sonuçları için yaptığını bir olaya kadar geçen süre için yapar.…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/cox-model/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/cox-model/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/cox-model/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/cox-model/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/cox-model/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/cox-model/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Birkaç etken, bir olaya kadar geçen süre","description":"Cox regresyonu ve hazard oranları. Cox regresyonu, önceki notların sayılar ve evet-hayır sonuçları için yaptığını bir olaya kadar geçen süre için yapar.…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/cox-model/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Kendi verileriniz: ilişkiler ve öngörü","item":"https://pooled-app.github.io/tr/learn/#9"},{"@type":"ListItem","position":4,"name":"Birkaç etken, bir olaya kadar geçen süre"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/cox-model/" lang="en" hreflang="en">English</a><a href="/tr/learn/cox-model/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/cox-model/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#9">Kendi verileriniz: ilişkiler ve öngörü</a></nav>
+<article>
+<h1>Birkaç etken, bir olaya kadar geçen süre</h1>
+<p class="lede">Cox regresyonu ve hazard oranları.</p>
+<figure class="lf" aria-label="Birkaç etken, bir olaya kadar geçen süre"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 208" aria-hidden="true"><line class="null" x1="196.0" y1="8.0" x2="196.0" y2="186.0"/><text class="nm" x="4" y="18">Erkeklere göre kadınlar</text><line class="ci" x1="114.5" y1="34.0" x2="176.2" y2="34.0"/><rect class="sq" x="140.3" y="29.5" width="9.0" height="9.0"/><text class="nm" x="4" y="62">Performans durumu 1, 0’a göre</text><line class="ci" x1="197.9" y1="78.0" x2="271.4" y2="78.0"/><rect class="sq" x="230.2" y="73.5" width="9.0" height="9.0"/><text class="nm" x="4" y="106">Performans durumu 2, 0’a göre</text><line class="ci" x1="239.0" y1="122.0" x2="323.0" y2="122.0"/><rect class="sq" x="276.5" y="117.5" width="9.0" height="9.0"/><text class="nm" x="4" y="150">Her 10 yaş için</text><line class="ci" x1="189.2" y1="166.0" x2="222.8" y2="166.0"/><rect class="sq" x="202.2" y="161.5" width="9.0" height="9.0"/><line class="ax" x1="130.8" y1="188.0" x2="326.3" y2="188.0"/><line class="ax" x1="130.8" y1="188.0" x2="130.8" y2="192.0"/><text class="tk" x="130.8" y="204">0.5</text><line class="ax" x1="196.0" y1="188.0" x2="196.0" y2="192.0"/><text class="tk" x="196.0" y="204">1</text><line class="ax" x1="261.2" y1="188.0" x2="261.2" y2="192.0"/><text class="tk" x="261.2" y="204">2</text><line class="ax" x1="326.3" y1="188.0" x2="326.3" y2="192.0"/><text class="tk" x="326.3" y="204">4</text><g class="nb"><circle cx="98.45494663575602" cy="34" r="10"/><text x="98.45494663575602" y="38">1</text></g><g class="nb"><circle cx="220.99793562165428" cy="122" r="10"/><text x="220.99793562165428" y="126">2</text></g><g class="nb"><circle cx="238.80682056996426" cy="166" r="10"/><text x="238.80682056996426" y="170">3</text></g></svg></div><div class="lf-t"><ol><li>Kadınlar, aynı yaş ve performans durumundaki erkeklerin 0,58 katı hızla öldü.</li><li>Günün bir bölümünü yatakta geçirenler, yakınması olmayanlardan 2,5 kat hızlı öldü.</li><li>Diğer ikisi modeldeyken yaş açık bir ilişki göstermiyor.</li></ol><p>Logaritmik ölçekte ölüm hazard oranları, hepsi tek modelde. İleri evre akciğer kanseri olan kişiler (Loprinzi ve ark., Journal of Clinical Oncology 1994).</p></div></figure>
+<p>Cox regresyonu, önceki notların sayılar ve evet-hayır sonuçları için yaptığını bir olaya kadar geçen süre için yapar. Birkaç şeyi birden, olayın ne kadar hızlı geldiğiyle ilişkilendirir. Her sonuç, diğerlerine göre düzeltilmiş bir hazard oranıdır: 2, olayın her an iki kat hızlı geldiği anlamına gelir.</p>
+<p>Model, her oranın bütün izlem boyunca yaklaşık aynı kaldığını varsayar. Pooled bunu sınar ve bir oran zamanla değişiyorsa söyler. O zaman oran yalnızca bir ortalamadır ve başta yarar, sonra zarar veren bir tedaviyi gizleyebilir.</p>
+<p class="do">Ne yapmalı: yalnızca izlem başladığında bilinenleri kullanın. Birinin sonradan tedaviye yanıt vermesi bunlardan değildir, çünkü yanıt verebilmek için yeterince uzun yaşaması gerekirdi. Kişileri değil olayları sayın: her tahmin için en az yaklaşık 10, tahmin yapacak bir model için çoğu zaman çok daha fazla.</p>
+<p class="try"><a class="btn" href="/tr/#stats/cox">Deneyin: Cox regresyonu</a> <a href="/tr/#learn/cox-model">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://doi.org/10.1038/sj.bjc.6601119"><bdi>Bradburn 2003</bdi></a> <a href="https://doi.org/10.1136/bmj.m441"><bdi>Riley 2020</bdi></a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/survival-curves/">Bir olaya kadar geçen süre</a> <a href="/tr/learn/logistic/">Birkaç etken, evet ya da hayır sonucu</a> <a href="/tr/learn/hazard/">Makalelerden ve eğrilerden hazard oranları</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/survival-curves/"><span>Önceki</span> Bir olaya kadar geçen süre</a><a class="on" href="/tr/learn/raters-answers/"><span>İleri</span> Değerlendiriciler aynı yanıtı mı veriyor?</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

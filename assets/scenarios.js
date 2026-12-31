@@ -1348,9 +1348,9 @@ export function tsaPlotCode(st) {
   return `${TSA_HEADING}\np.tsa <- plot(tsa)\ny.axis <- p.tsa$scales$get_scales("y"); y.axis$name <- "Cumulative Z-score"   # RTSA writes Cummulative\n${TSA_AXIS(x)}${lwd}${add.length ? `p.tsa <- p.tsa + ${add.join(' +\n  ')}\n` : ''}` + onPage(p, 'print(p.tsa)', p.tsa_col_bound, cols.map(k => p[k]));
 }
 const NET_TXT = {
-  en: ['Network meta-analysis script written by Pooled on {date}', '{name}: netmeta(){ver}', 'Run it in R or RStudio to get the same results and plots.', 'once', 'Arm-level data to one row per comparison, then the network model', 'Network graph: line width is the number of studies', 'Forest plot against the reference, best P-score first', 'League table of every pair of treatments', 'Ranking by P-score', 'Consistency: direct against indirect evidence, and the design-by-treatment decomposition', 'Estimates and standard errors on the scale of the analysis, then the network model', 'Comparison-adjusted funnel plot, with the treatments in your order, and Egger’s test (10 studies or more)'],
-  tr: ['Pooled tarafından {date} tarihinde yazılan ağ meta-analizi betiği', '{name}: netmeta(){ver}', 'Aynı sonuçları ve grafikleri almak için R veya RStudio’da çalıştırın.', 'bir kez', 'Kol düzeyindeki veriler karşılaştırma başına bir satıra, ardından ağ modeli', 'Ağ grafiği: çizgi kalınlığı çalışma sayısıdır', 'Referansa karşı orman grafiği, en yüksek P-skoru önce', 'Her tedavi çiftinin lig tablosu', 'P-skoruna göre sıralama', 'Tutarlılık: doğrudan ve dolaylı kanıt, tasarım-tedavi ayrıştırması', 'Analiz ölçeğinde tahminler ve standart hatalar, ardından ağ modeli', 'Karşılaştırmaya göre düzeltilmiş huni grafiği (tedaviler sizin sıranızla) ve Egger testi (en az 10 çalışma)'],
-  ar: ['نص تحليل تلوي شبكي كتبه Pooled بتاريخ {date}', '{name}: الدالة netmeta(){ver}', 'شغّله في R أو RStudio للحصول على النتائج والرسوم نفسها.', 'مرة واحدة', 'بيانات الأذرع إلى صف لكل مقارنة، ثم نموذج الشبكة', 'مخطط الشبكة: عرض الخط هو عدد الدراسات', 'مخطط الغابة مقابل العلاج المرجعي، الأعلى في درجة P أولًا', 'جدول الدوري لكل زوج من العلاجات', 'الترتيب حسب درجة P', 'الاتساق: الدليل المباشر مقابل غير المباشر، وتفكيك التصميم والعلاج', 'التقديرات والأخطاء المعيارية على مقياس التحليل، ثم نموذج الشبكة', 'مخطط القمع المعدّل حسب المقارنة، بترتيبك للعلاجات، واختبار Egger (10 دراسات أو أكثر)'],
+  en: ['Network meta-analysis script written by Pooled on {date}', '{name}: netmeta(){ver}', 'Run it in R or RStudio to get the same results and plots.', 'once', 'Arm-level data to one row per comparison, then the network model', 'Network graph: line width is the number of studies', 'Forest plot against the reference, best P-score first', 'League table of every pair of treatments', 'Ranking by P-score', 'Consistency: direct against indirect evidence, and the design-by-treatment decomposition', 'Estimates and standard errors on the scale of the analysis, then the network model', 'Comparison-adjusted funnel plot, with the treatments in your order, and Egger’s test (10 studies or more)', 'Use netmeta 3.9-0 or newer: with studies of three or more groups, older versions give a slightly different tau2 for each reference'],
+  tr: ['Pooled tarafından {date} tarihinde yazılan ağ meta-analizi betiği', '{name}: netmeta(){ver}', 'Aynı sonuçları ve grafikleri almak için R veya RStudio’da çalıştırın.', 'bir kez', 'Kol düzeyindeki veriler karşılaştırma başına bir satıra, ardından ağ modeli', 'Ağ grafiği: çizgi kalınlığı çalışma sayısıdır', 'Referansa karşı orman grafiği, en yüksek P-skoru önce', 'Her tedavi çiftinin lig tablosu', 'P-skoruna göre sıralama', 'Tutarlılık: doğrudan ve dolaylı kanıt, tasarım-tedavi ayrıştırması', 'Analiz ölçeğinde tahminler ve standart hatalar, ardından ağ modeli', 'Karşılaştırmaya göre düzeltilmiş huni grafiği (tedaviler sizin sıranızla) ve Egger testi (en az 10 çalışma)', 'netmeta 3.9-0 veya daha yenisini kullanın: üç veya daha çok gruplu çalışmalarda eski sürümler her referans için biraz farklı bir tau2 verir'],
+  ar: ['نص تحليل تلوي شبكي كتبه Pooled بتاريخ {date}', '{name}: الدالة netmeta(){ver}', 'شغّله في R أو RStudio للحصول على النتائج والرسوم نفسها.', 'مرة واحدة', 'بيانات الأذرع إلى صف لكل مقارنة، ثم نموذج الشبكة', 'مخطط الشبكة: عرض الخط هو عدد الدراسات', 'مخطط الغابة مقابل العلاج المرجعي، الأعلى في درجة P أولًا', 'جدول الدوري لكل زوج من العلاجات', 'الترتيب حسب درجة P', 'الاتساق: الدليل المباشر مقابل غير المباشر، وتفكيك التصميم والعلاج', 'التقديرات والأخطاء المعيارية على مقياس التحليل، ثم نموذج الشبكة', 'مخطط القمع المعدّل حسب المقارنة، بترتيبك للعلاجات، واختبار Egger (10 دراسات أو أكثر)', 'استخدم netmeta 3.9-0 أو أحدث: في الدراسات ذات الثلاث مجموعات أو أكثر تعطي الإصدارات الأقدم قيمة tau2 مختلفة قليلًا لكل علاج مرجعي'],
 };
 function netScript(scn, rows, st, versions) {
   const S = SCENARIOS[scn], lang = st.plot?.plot_lang;
@@ -1363,7 +1363,7 @@ function netScript(scn, rows, st, versions) {
     c(0, { date }),
     c(1, { name, ver: versions ? ` (${versions.netmeta ? `netmeta ${versions.netmeta}, ` : ''}meta ${versions.meta}, ${versions.R})` : '' }),
     c(2), '',
-    `# install.packages("netmeta")   ${c(3)}`,
+    `# install.packages("netmeta")   ${c(3)}`, ...(scn === 'netgen' && st.random && st.method_tau !== 'DL' && new Set(rows.map(r => r.studlab)).size < rows.length ? [c(12)] : []),
     'library(netmeta)', KEEP_META8, '', ...(netModern(st.plot) ? [NETWORK, ''] : pageOf(st.plot) ? [ON_PAGE, ''] : []),
     dataFrameCode(scn, rows, st), '',
     c(scn === 'netgen' ? 10 : 4),
@@ -1496,3 +1496,17 @@ export function defaultsFor(scn) {
     ...(S.dta ? { level: 95, prev: '', prediction: false } : {}),
   };
 }
+
+// The plot of the home page and of the first Learn note: the binary example (WHO REACT Working Group, JAMA 2020), as meta pools it: estimate, 95% CI and random-effects weight.
+export const HERO = {
+  studies: [
+    ['DEXA-COVID 19', 1.7143, 0.3057, 9.6129, 0.92],
+    ['CoDEX', 0.9079, 0.7323, 1.1256, 33.36],
+    ['RECOVERY', 0.7076, 0.5845, 0.8567, 37.76],
+    ['CAPE COVID', 0.5353, 0.2763, 1.0372, 5.83],
+    ['COVID STEROID', 2.8000, 0.6735, 11.6414, 1.34],
+    ['REMAP-CAP', 0.7856, 0.5012, 1.2311, 11.59],
+    ['Steroids-SARI', 0.9583, 0.5733, 1.6019, 9.20],
+  ],
+  pooled: [0.8086, 0.6847, 0.9549], pi: [0.5891, 1.1099],
+};

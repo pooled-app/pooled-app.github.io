@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kesim noktası bulmak · Öğren · Pooled</title>
+<meta name="description" content="Tek bir ölçümün ROC eğrisi. Bir kan değeri ya da puan, bir durumu olan kişileri olmayanlardan ayırmaya yardım edebilir. Olası her kesim noktası, durumu…">
+<meta property="og:title" content="Kesim noktası bulmak · Öğren · Pooled">
+<meta property="og:description" content="Tek bir ölçümün ROC eğrisi. Bir kan değeri ya da puan, bir durumu olan kişileri olmayanlardan ayırmaya yardım edebilir. Olası her kesim noktası, durumu…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/roc-curve/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/roc-curve/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/roc-curve/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/roc-curve/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/roc-curve/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/roc-curve/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Kesim noktası bulmak","description":"Tek bir ölçümün ROC eğrisi. Bir kan değeri ya da puan, bir durumu olan kişileri olmayanlardan ayırmaya yardım edebilir. Olası her kesim noktası, durumu…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/roc-curve/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Kendi verileriniz: ilişkiler ve öngörü","item":"https://pooled-app.github.io/tr/learn/#9"},{"@type":"ListItem","position":4,"name":"Kesim noktası bulmak"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/roc-curve/" lang="en" hreflang="en">English</a><a href="/tr/learn/roc-curve/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/roc-curve/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#9">Kendi verileriniz: ilişkiler ve öngörü</a></nav>
+<article>
+<h1>Kesim noktası bulmak</h1>
+<p class="lede">Tek bir ölçümün ROC eğrisi.</p>
+<figure class="lf" aria-label="Kesim noktası bulmak"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 206" aria-hidden="true"><path class="tx" d="M74.0 184.0L74.0 181.1L75.4 178.2L75.4 175.2L79.5 175.2L79.5 166.5L86.1 163.5L86.1 157.7L87.6 157.7L91.6 152.0L91.6 143.2L94.2 140.3L97.1 125.7L101.1 125.7L102.5 122.8L111.8 111.1L115.9 108.1L120.1 108.1L126.8 102.3L129.4 99.4L136.3 99.4L152.5 84.9L156.5 82.0L158.0 79.1L164.6 79.1L167.5 76.2L170.1 73.2L171.5 73.2L179.6 52.8L183.6 49.8L197.2 49.8L198.6 46.9L203.9 46.9L203.9 41.1L206.7 38.3L210.8 32.5L213.4 29.5L216.2 26.6L221.5 23.7L239.1 23.7L239.1 17.8L241.9 14.9L241.9 12.0L250.0 12.0L250 184Z"/><line class="ax" x1="74.0" y1="184.0" x2="250.0" y2="184.0"/><line class="ax" x1="74.0" y1="184.0" x2="74.0" y2="188.0"/><text class="tk" x="74.0" y="200">0%</text><line class="ax" x1="118.0" y1="184.0" x2="118.0" y2="188.0"/><text class="tk" x="118.0" y="200">25%</text><line class="ax" x1="162.0" y1="184.0" x2="162.0" y2="188.0"/><text class="tk" x="162.0" y="200">50%</text><line class="ax" x1="206.0" y1="184.0" x2="206.0" y2="188.0"/><text class="tk" x="206.0" y="200">75%</text><line class="ax" x1="250.0" y1="184.0" x2="250.0" y2="188.0"/><text class="tk" x="250.0" y="200">100%</text><line class="ax" x1="74.0" y1="12.0" x2="74.0" y2="184.0"/><line class="ax" x1="70.0" y1="184.0" x2="74.0" y2="184.0"/><line class="ax" x1="70.0" y1="141.0" x2="74.0" y2="141.0"/><text class="nm sm" style="text-anchor:end" x="67" y="145">25%</text><line class="ax" x1="70.0" y1="98.0" x2="74.0" y2="98.0"/><text class="nm sm" style="text-anchor:end" x="67" y="102">50%</text><line class="ax" x1="70.0" y1="55.0" x2="74.0" y2="55.0"/><text class="nm sm" style="text-anchor:end" x="67" y="59">75%</text><line class="ax" x1="70.0" y1="12.0" x2="74.0" y2="12.0"/><text class="nm sm" style="text-anchor:end" x="67" y="16">100%</text><line class="null" x1="74.0" y1="184.0" x2="250.0" y2="12.0"/><path class="cv" d="M74.0 184.0L74.0 181.1L75.4 178.2L75.4 175.2L79.5 175.2L79.5 166.5L86.1 163.5L86.1 157.7L87.6 157.7L91.6 152.0L91.6 143.2L94.2 140.3L97.1 125.7L101.1 125.7L102.5 122.8L111.8 111.1L115.9 108.1L120.1 108.1L126.8 102.3L129.4 99.4L136.3 99.4L152.5 84.9L156.5 82.0L158.0 79.1L164.6 79.1L167.5 76.2L170.1 73.2L171.5 73.2L179.6 52.8L183.6 49.8L197.2 49.8L198.6 46.9L203.9 46.9L203.9 41.1L206.7 38.3L210.8 32.5L213.4 29.5L216.2 26.6L221.5 23.7L239.1 23.7L239.1 17.8L241.9 14.9L241.9 12.0L250.0 12.0"/><circle class="pa" cx="111.8" cy="111.1" r="5.5"/><g class="nb"><circle cx="97.84" cy="97.072" r="10"/><text x="97.84" y="101.072">1</text></g><g class="nb"><circle cx="183.12" cy="135.84" r="10"/><text x="183.12" y="139.84">2</text></g><g class="nb"><circle cx="236.4" cy="49.19999999999999" r="10"/><text x="236.4" y="53.19999999999999">3</text></g></svg></div><div class="lf-t"><ol><li>Duyarlılık ile özgüllüğün birlikte en yüksek olduğu kesim noktası: 110 lb ya da altı. Düşük ağırlıklı bebeklerin %42’sini buluyor, diğerlerinin %22’sine yanlış alarm veriyor.</li><li>Eğrinin altındaki alan 0,61, %95 GA 0,52 – 0,70. Bu, yazı tura atmaktan yalnızca biraz iyidir.</li><li>Kesikli çizgi üzerindeki bir ölçüm şanstan iyi değildir.</li></ol><p>Yukarı doğru: duyarlılık. Sağa doğru: yanlış alarmlar, yani %100 eksi özgüllük. Annenin ağırlığı, hangi bebeklerin düşük ağırlıklı olacağını söyler mi? 1986’da Springfield’de (ABD) 189 doğum (Hosmer ve Lemeshow, 1989).</p></div></figure>
+<p>Bir kan değeri ya da puan, bir durumu olan kişileri olmayanlardan ayırmaya yardım edebilir. Olası her kesim noktası, durumu olanların belli bir payını bulur (duyarlılık) ve diğerlerinin belli bir payını doğru biçimde temize çıkarır (özgüllük). ROC eğrisi hepsini bir arada gösterir.</p>
+<p>Eğrinin altındaki alan bunu özetler: 0,5 yazı tura atmaktan iyi değildir, 1 kusursuzdur. Bu alan, durumu olan bir kişinin değerinin olmayan bir kişininkinden daha şüpheli olması olasılığıdır. Pooled, duyarlılık ile özgüllüğün birlikte en yüksek olduğu kesim noktasını işaretler; başka birini de yazabilirsiniz.</p>
+<p class="do">Ne yapmalı: hangisinin daha kötü olduğuna karar verin: hasta birini kaçırmak mı, sağlıklı birini telaşlandırmak mı? Kesim noktasını buna göre seçin. Kendi verilerinizde seçilen bir kesim noktası orada, yeni kişilerde olacağından daha iyi görünür; başka kişilerde sınanması gerektiğini belirtin.</p>
+<p class="try"><a class="btn" href="/tr/#stats/roc">Deneyin: ROC eğrisi</a> <a href="/tr/#learn/roc-curve">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://doi.org/10.1136/bmj.309.6948.188"><bdi>Altman, Bland 1994</bdi></a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/accuracy/">Tanı doğruluğu</a> <a href="/tr/learn/logistic/">Birkaç etken, evet ya da hayır sonucu</a> <a href="/tr/learn/nomogram/">Test sonucundan olasılığa</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/relation/"><span>Önceki</span> İki ölçüm birlikte mi değişiyor?</a><a class="on" href="/tr/learn/linear/"><span>İleri</span> Birkaç etken, tek bir sayı</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

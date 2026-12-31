@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eğrinin altındaki risk sayıları · Öğren · Pooled</title>
+<meta name="description" content="Ne kattıkları ve Pooled’ın okuduklarını nasıl kontrol edeceğiniz. Kaplan-Meier eğrisinin altındaki küçük sayılar, her zaman noktasında kaç kişinin hâlâ…">
+<meta property="og:title" content="Eğrinin altındaki risk sayıları · Öğren · Pooled">
+<meta property="og:description" content="Ne kattıkları ve Pooled’ın okuduklarını nasıl kontrol edeceğiniz. Kaplan-Meier eğrisinin altındaki küçük sayılar, her zaman noktasında kaç kişinin hâlâ…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/risk-numbers/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/risk-numbers/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/risk-numbers/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/risk-numbers/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/risk-numbers/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/risk-numbers/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Eğrinin altındaki risk sayıları","description":"Ne kattıkları ve Pooled’ın okuduklarını nasıl kontrol edeceğiniz. Kaplan-Meier eğrisinin altındaki küçük sayılar, her zaman noktasında kaç kişinin hâlâ…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/risk-numbers/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Makaleden tabloya","item":"https://pooled-app.github.io/tr/learn/#5"},{"@type":"ListItem","position":4,"name":"Eğrinin altındaki risk sayıları"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/risk-numbers/" lang="en" hreflang="en">English</a><a href="/tr/learn/risk-numbers/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/risk-numbers/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#5">Makaleden tabloya</a></nav>
+<article>
+<h1>Eğrinin altındaki risk sayıları</h1>
+<p class="lede">Ne kattıkları ve Pooled’ın okuduklarını nasıl kontrol edeceğiniz.</p>
+<figure class="lf" aria-label="Eğrinin altındaki risk sayıları"><div class="lf-d" dir="ltr"><div><p dir="auto">Risk altındaki kişi sayıları</p><svg viewBox="0 0 160 176" aria-hidden="true"><rect class="hl" x="99.48" y="137" width="26" height="18" rx="3"/><line class="ax" x1="16.0" y1="12.0" x2="16.0" y2="112.0"/><line class="ax" x1="16.0" y1="112.0" x2="144.6" y2="112.0"/><line class="ax" x1="16.0" y1="112.0" x2="16.0" y2="116.0"/><text class="tk" x="16" y="128">0</text><line class="ax" x1="48.2" y1="112.0" x2="48.2" y2="116.0"/><text class="tk" x="48.160000000000004" y="128">24</text><line class="ax" x1="80.3" y1="112.0" x2="80.3" y2="116.0"/><text class="tk" x="80.32000000000001" y="128">48</text><line class="ax" x1="112.5" y1="112.0" x2="112.5" y2="116.0"/><text class="tk" x="112.48" y="128">72</text><line class="ax" x1="144.6" y1="112.0" x2="144.6" y2="116.0"/><text class="tk" x="144.64000000000001" y="128">96</text><path class="km" d="M16.0 12.0H20.0V13.6H24.0V15.0H28.1V16.3H32.1V20.2H36.1V22.5H40.1V24.8H44.1V28.4H48.2V31.7H52.2V33.7H56.2V36.0H60.2V37.3H64.2V37.7H68.3V38.6H72.3V40.9H76.3V42.3H80.3V43.9H84.3V45.3H88.4V46.3H92.4V46.9H96.4V48.6H100.4V49.3H104.4V49.7H108.5V50.4H112.5V51.3H116.5V51.8H120.5V52.3H124.5V52.3H128.6V54.3H132.6V54.3H136.6V55.9H140.6V55.9H144.6V55.9"/><line class="null" x1="112.5" y1="51.3" x2="112.5" y2="112.0"/><circle class="pa" cx="112.5" cy="51.3" r="3.6"/><text class="tk" x="16" y="150">304</text><text class="tk" x="48.160000000000004" y="150">244</text><text class="tk" x="80.32000000000001" y="150">205</text><text class="tk" x="112.48" y="150">128</text><text class="tk" x="144.64000000000001" y="150">12</text><g class="nb"><circle cx="112.48" cy="34.300000000000004" r="10"/><text x="112.48" y="38.300000000000004">1</text></g><g class="nb"><circle cx="112.48" cy="166" r="10"/><text x="112.48" y="170">2</text></g></svg></div><div><p dir="auto">Atlayan bir çizgi</p><svg viewBox="0 0 160 176" aria-hidden="true"><line class="ax" x1="16.0" y1="12.0" x2="16.0" y2="112.0"/><line class="ax" x1="16.0" y1="112.0" x2="144.6" y2="112.0"/><line class="ax" x1="16.0" y1="112.0" x2="16.0" y2="116.0"/><text class="tk" x="16" y="128">0</text><line class="ax" x1="48.2" y1="112.0" x2="48.2" y2="116.0"/><text class="tk" x="48.160000000000004" y="128">24</text><line class="ax" x1="80.3" y1="112.0" x2="80.3" y2="116.0"/><text class="tk" x="80.32000000000001" y="128">48</text><line class="ax" x1="112.5" y1="112.0" x2="112.5" y2="116.0"/><text class="tk" x="112.48" y="128">72</text><line class="ax" x1="144.6" y1="112.0" x2="144.6" y2="116.0"/><text class="tk" x="144.64000000000001" y="128">96</text><path class="km" d="M16.0 12.0H20.0V13.6H24.0V15.0H28.1V16.3H32.1V20.2H36.1V22.5H40.1V24.8H44.1V28.4H48.2V31.7H52.2V33.7H56.2V36.0H60.2V37.3H64.2V37.7H68.3V38.6H72.3V40.9H76.3V42.3H80.3V43.9H84.3V45.3H88.4V46.3H92.4V46.9H96.4V48.6H100.4V49.3H104.4V49.7H108.5V50.4H112.5V51.3H116.5V51.8H120.5V52.3H124.5V52.3H128.6V54.3H132.6V54.3H136.6V55.9H140.6V55.9H144.6V55.9"/><path class="gh" d="M16.0 12.0H20.0V12.0H24.0V13.6H28.1V17.4H32.1V19.6H36.1V24.1H40.1V28.2H44.1V31.7H48.2V35.9H52.2V38.4H56.2V41.6H60.2V44.8H64.2V46.7H68.3V49.2H72.3V52.1H76.3V54.3H80.3V55.6H84.3V56.6H88.4V56.6H92.4V57.8H96.4V59.4H100.4V61.1H104.4V61.5H108.5V62.6H112.5V63.5H116.5V64.6H120.5V66.5H124.5V66.5H128.6V68.5H132.6V68.5H136.6V68.5H140.6V71.2H144.6V71.2"/><path class="zz" d="M16.0 12.0H20.0V12.0H24.0V13.6H28.1V17.4H32.1V19.6H36.1V22.5H40.1V24.8H44.1V28.4H48.2V31.7H52.2V33.7H56.2V36.0H60.2V37.3H64.2V37.7H68.3V38.6H72.3V40.9H76.3V42.3H80.3V43.9H84.3V45.3H88.4V56.6H92.4V57.8H96.4V59.4H100.4V61.1H104.4V61.5H108.5V62.6H112.5V63.5H116.5V64.6H120.5V66.5H124.5V66.5H128.6V68.5H132.6V68.5H136.6V68.5H140.6V71.2H144.6V71.2"/><g class="nb"><circle cx="60.220000000000006" cy="18" r="10"/><text x="60.220000000000006" y="22">3</text></g><g class="nb"><circle cx="64.24000000000001" cy="66" r="10"/><text x="64.24000000000001" y="70">4</text></g></svg></div></div><div class="lf-t"><ol><li>72. ayda kemoterapiyle sağkalım %61.</li><li>304 kişiden yalnızca 128’i, yani %42’si kaldı. Diğerlerinin bir kısmı ölmüştü, geri kalanı ise izlemleri bittiğinde hayattaydı.</li><li>İki çizgi başta birbirine değiyor ve renkli olan yanlış eğriye atladı. Bunu bilerek yaptık.</li><li>Doğru çizgi, kesikli. “Bir bölümü yeniden çiz” renkli olanı ona geri getirir.</li></ol><p>Kolon kanseri ameliyatından sonra ay olarak sağkalım. Sol: kemoterapiyle. Sağ: kemoterapiyle (üst eğri) ve kemoterapisiz (Moertel ve ark., N Engl J Med 1990).</p></div></figure>
+<p>Kaplan-Meier eğrisinin altındaki küçük sayılar, her zaman noktasında kaç kişinin hâlâ izlendiğini söyler. Bunlar sağkalım değildir. Biri olayı yaşadığında da, birinin izlemi olay olmadan bittiğinde de azalırlar.</p>
+<p>Bir eğriden hazard oranı hesaplarken önemlidirler. Yaygın yöntemi tanıtan çalışmada, makale risk altındaki kişi sayılarını verdiğinde yeniden oluşturulan oranlar gerçek oranlara yakındı. Ne bu sayılar ne de toplam olay sayısı verildiğinde ise kullanılamayacak kadar uzaktılar.</p>
+<p>Grafik Okuyucu’da iki eğriye de tıkladığınızda Pooled risk altındaki kişi sayılarını resimden okur. Her çizgiyi renginden izler. İkisi de yanlış gidebilir: bir satır yanlış grubun yanına düşebilir, bir çizgi de ikisinin değdiği yerde ötekine atlayabilir. İlkini “İki satırın yerini değiştir”, ikincisini “Bu çizgiyi düzelt” giderir.</p>
+<p class="do">Ne yapmalı: risk altındaki her sayıyı makaleyle karşılaştırın ve her satırın kendi grubunun yanında olduğunu kontrol edin. Sonra iki çizgiye baştan sona, özellikle değdikleri yerlere bakın. Makale risk altındaki kişi sayılarını vermiyorsa analizi o çalışma olmadan tekrarlayın. Makale hazard oranını aralığıyla veriyorsa onu kullanın.</p>
+<p class="try"><a class="btn" href="/tr/#graph">Grafik Okuyucu sayfasını aç</a> <a href="/tr/#learn/risk-numbers">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://doi.org/10.1186/1471-2288-12-9"><bdi>Guyot 2012</bdi></a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/hazard/">Makalelerden ve eğrilerden hazard oranları</a> <a href="/tr/learn/survival-at/">Belirli bir andaki sağkalım</a> <a href="/tr/learn/survival-curves/">Bir olaya kadar geçen süre</a></p><p class="rel"><b>Adım adım kılavuz</b> <a href="/tr/hazard-ratio-from-kaplan-meier-curve/">Sağkalım eğrisinden hazard oranı</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/hazard/"><span>Önceki</span> Makalelerden ve eğrilerden hazard oranları</a><a class="on" href="/tr/learn/survival-at/"><span>İleri</span> Belirli bir andaki sağkalım</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

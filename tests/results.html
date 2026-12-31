@@ -51,17 +51,31 @@ await step('one group', async () => {
 });
 
 await step('every note on Learn', async () => {
+  W.location.hash = 'learn'; await until(() => D.querySelector('#scale .lf svg'));
   const L = D.querySelector('[data-view="learn"]'), ids = [...L.querySelectorAll('#learn-toc a[data-to]')].map(a => a.dataset.to), all = [...D.querySelectorAll('[id]')].map(e => e.id);
   check('an address that nothing else on the site uses', ids.filter(i => all.filter(x => x === i).length !== 1), []);
   check('the contents, the side list and the notes have the same order', [[...L.querySelectorAll('#learn-rail a')].map(a => a.dataset.to), [...L.querySelectorAll('.doc article')].map(a => a.id)], [ids, ids]);
+  const M = await import('../assets/learn-more.js'), { PATHS, search, fold } = await import('../assets/learn.js'), near = Object.entries(M.RELATED);
+  check('three other notes to read next, other names, and paths that lead to notes', [near.map(x => x[0]).sort().join() === [...ids].sort().join(), near.filter(([id, x]) => new Set(x.split(' ')).size !== 3 || x.split(' ').some(y => y === id || !ids.includes(y))), ids.filter(i => !M.ALIASES[i]), Object.keys(M.ALIASES).length, PATHS.flatMap(x => x[2].split(' ')).filter(i => !ids.includes(i))], [true, [], [], ids.length, []]);
+  check('one spelling for each word', ['I²', 'İSTATİSTİK', 'إحصاء', 'Bland-Altman'].map(fold), ['i2', 'istatistik', 'احصاء', 'bland altman']);
   check('numbered in order', [...L.querySelectorAll('#learn-toc .tn')].map(x => +x.textContent), ids.map((_, i) => i + 1)); check('the number on the phone button', L.querySelector('.pl-of').textContent, `/ ${ids.length}`);
   check('a picture with its words, what to do, and sources', ids.filter(i => { const a = $(i); return !a.querySelector('.lf svg') || !a.querySelector('.lf li') || !a.querySelector('.do') || !a.querySelector('.src a'); }), []);
   const { TESTS, testOf } = await import('../assets/stats.js'), tries = Object.values((await import('../assets/learn.js')).TRY).filter(x => x[0] === 'stats').flatMap(x => Object.entries(x[1]));
   check('every test of the Statistics page has a note, under its own name', [TESTS.map(x => x.id).filter(id => !tries.some(([x]) => x === id)), tries.filter(([id, name]) => testOf(id)?.name !== name)], [[], []]);
   check('the links to other pages lead somewhere', [...L.querySelectorAll('.try a.btn')].filter(a => !D.querySelector(`[data-view="${a.hash.slice(1).split('/')[0]}"]`)).length, 0);
 });
+await step('search on Learn', async () => {
+  const q = $('learn-q'), type = x => { q.value = x; q.dispatchEvent(new W.Event('input')); return [...D.querySelectorAll('#learn-found a')].map(a => a.dataset.to); }, key = (el, k) => el.dispatchEvent(new W.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+  check('a name finds its note first', ['hodges-lehmann', 'I²', 'EPV', 'NNT', 'bland altman', 'Cohen’s kappa', 'publication bias', 'how to compare two means', 'forest plots', 'table 1', 'mcdonald'].map(x => type(x)[0]), ['two-ranks', 'het', 'logistic', 'per-1000', 'two-devices', 'reliability', 'funnel', 'two-means', 'reading', 'describing', 'scale']);
+  check('OR is a name here, not a word', type('OR').includes('wording'), false); check('nothing found says so', [type('qwerty').length, /qwerty/.test($('learn-n').textContent), $('learn-toc').hidden], [0, true, true]);
+  type('<img src=x>'); check('what you type stays text', [D.querySelectorAll('#learn-n img, #learn-found img').length], [0]);
+  type('kappa'); D.querySelector('#learn-tracks [data-k=stats]').click(); check('one track', [...D.querySelectorAll('#learn-found a')].map(a => a.dataset.to), ['raters-answers']);
+  key(q, 'Escape'); check('Escape clears', [q.value, $('learn-found').hidden, [...D.querySelectorAll('.tg:not([hidden])')].length], ['', true, 4]); D.querySelector('#learn-tracks [data-k=""]').click(); q.blur(); key(D.body, '/'); check('/ goes to the search', D.activeElement === q, true);
+  type('funnel'); key(q, 'Enter'); await until(() => W.location.hash === '#learn/funnel' && $('funnel').offsetHeight); check('Enter opens the first, alone', [...D.querySelectorAll('.doc article')].filter(a => a.offsetHeight).map(a => a.id), ['funnel']);
+  D.querySelector('#funnel .next:not(.back)').click(); await until(() => $('loo').offsetHeight); check('and Next the one after it', [W.location.hash, W.scrollY, D.activeElement === $('loo').querySelector('h2')], ['#learn/loo', 0, true]); type('');
+});
 await step('the side list on Learn', async () => {
-  frame.style.width = '1366px'; frame.style.height = '650px'; W.location.hash = '#learn'; const rail = $('learn-rail'); await until(() => rail.offsetHeight);
+  frame.style.width = '1366px'; frame.style.height = '650px'; W.location.hash = '#learn/all'; const rail = $('learn-rail'); await until(() => rail.offsetHeight && $('scale').offsetHeight);
   W.scrollTo({ top: D.documentElement.scrollHeight, behavior: 'instant' }); await until(() => rail.classList.contains('on')); await wait(500);
   const r = rail.getBoundingClientRect(), foot = D.querySelector('.foot').getBoundingClientRect(), now = rail.querySelector('[aria-current]')?.getBoundingClientRect();
   check('the footer is on screen, and the list ends above it', [foot.top < W.innerHeight, r.bottom <= foot.top], [true, true]);

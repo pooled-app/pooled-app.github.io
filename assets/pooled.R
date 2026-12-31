@@ -319,13 +319,43 @@ pooled_once <- function(expr) {
   fits <- function(metagen) { asked <- got <- list(); function(...) {
     a <- list(...)
     for (i in seq_along(asked)) if (identical(asked[[i]], a)) return(got[[i]])
-    fit <- metagen(...); n <- length(asked) + 1; asked[[n]] <<- a; got[[n]] <<- fit; fit
+    # A few pairs of treatments have no REML result of their own, which netmeta before 3.9-0 lets stop the whole network. That
+    # tau2 is not shown anywhere, so it is left empty, as 3.9-0 does.
+    fit <- tryCatch(metagen(...), error = function(e) { a$method.tau <- "DL"; f <- do.call(metagen, a); f$tau2 <- f$tau <- NA; f })
+    n <- length(asked) + 1; asked[[n]] <<- a; got[[n]] <<- fit; fit
   } }
   back <- list(); on.exit(for (f in back) f())
   meta <- asNamespace("meta"); net <- parent.env(asNamespace("netmeta"))   # netmeta sees meta through its imports
   back[[1]] <- swap("gs", settings, meta); back[[2]] <- swap("gs", settings, net); back[[3]] <- swap("metagen", fits, net)
   expr
 }
+
+# netmeta before 3.8 takes the rows of a study with three or more treatments as unrelated when it only knows each estimate and its
+# error (ratios typed from papers), so with REML or ML tau2 depends on the reference. netmeta 3.9-0 mends that, but needs meta 9.0
+# and a package that is not made for the browser. Only that one line is replaced here, as netmeta loads: V, the variances of the rows
+# of each study against its reference, gets the covariances they imply. netmeta gives the same from 3.9-0 on.
+pooled_net_V <- function(d, studlab, treat1, treat2, seTE) {
+  if (!anyDuplicated(d$studlab)) return(d$seTE^2)
+  V <- diag(d$seTE^2)
+  for (i in seq_len(nrow(d))) for (j in which(d$studlab == d$studlab[i] & seq_len(nrow(d)) < i)) {
+    two <- c(d$treat1[i], d$treat1[j])
+    between <- seTE[studlab == d$studlab[i] & treat1 %in% two & treat2 %in% two]^2
+    V[i, j] <- V[j, i] <- (V[i, i] + V[j, j] - between) / 2
+  }
+  V
+}
+setHook(packageEvent("netmeta", "onLoad"), function(...) {
+  if (utils::packageVersion("netmeta") >= "3.8") return()
+  done <- 0
+  mend <- function(e) {
+    if (identical(e, quote(V <- dat.tau$seTE^2))) { done <<- done + 1; return(bquote(V <- .(pooled_net_V)(dat.tau, studlab, treat1, treat2, seTE))) }
+    for (i in seq_along(e)) if (is.call(e[[i]])) e[[i]] <- mend(e[[i]])
+    e
+  }
+  ns <- asNamespace("netmeta"); f <- ns$netmeta; body(f) <- mend(body(f)); stopifnot(done == 1)
+  locked <- bindingIsLocked("netmeta", ns); if (locked) unlockBinding("netmeta", ns)
+  assign("netmeta", f, ns); if (locked) lockBinding("netmeta", ns)
+}, "replace")
 
 pooled_net <- function(nm) {
   rnd <- isTRUE(nm$random[1])

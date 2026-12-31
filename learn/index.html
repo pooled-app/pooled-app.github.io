@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta-analysis and statistics in plain words · Pooled</title>
+<meta name="description" content="67 short notes with pictures: forest plots, heterogeneity, funnel plots, networks, diagnostic accuracy, and everyday tests from the t test to Cox regression.">
+<meta property="og:title" content="Meta-analysis and statistics in plain words · Pooled">
+<meta property="og:description" content="67 short notes with pictures: forest plots, heterogeneity, funnel plots, networks, diagnostic accuracy, and everyday tests from the t test to Cox regression.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Meta-analysis and statistics in plain words","description":"67 short notes with pictures: forest plots, heterogeneity, funnel plots, networks, diagnostic accuracy, and everyday tests from the t test to Cox regression.","inLanguage":"en","url":"https://pooled-app.github.io/learn/","publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<h1>Meta-analysis and statistics in plain words</h1>
+<p class="lede">67 short notes with pictures: forest plots, heterogeneity, funnel plots, networks, diagnostic accuracy, and everyday tests from the t test to Cox regression.</p>
+<a class="btn" href="/?lang=en#learn">Search the notes in Pooled</a>
+<h2 id="1">Reading the result</h2>
+<ul class="next"><li><a href="/learn/reading/">Reading a forest plot<small>Squares, lines and the diamond.</small></a></li><li><a href="/learn/models/">Common vs random effects<small>Which model to choose, and why.</small></a></li><li><a href="/learn/het/">I², τ² and Q<small>How much the studies disagree.</small></a></li><li><a href="/learn/pi/">Prediction intervals<small>Where a new study’s effect might fall.</small></a></li><li><a href="/learn/per-1000/">What it means for 1,000 people<small>From a ratio to numbers of people.</small></a></li></ul>
+<h2 id="2">Model choices</h2>
+<ul class="next"><li><a href="/learn/tau/">τ² estimators and Hartung-Knapp<small>REML, DerSimonian-Laird and safer intervals.</small></a></li><li><a href="/learn/measures/">Choosing an effect measure<small>Odds, risks, means and proportions.</small></a></li><li><a href="/learn/correlations/">Pooling correlations<small>How strongly two things go together, and why Fisher’s z.</small></a></li><li><a href="/learn/rates/">Event rates and time at risk<small>When people are followed for different lengths of time.</small></a></li><li><a href="/learn/zero/">Zero cells<small>Studies with no events in one arm.</small></a></li></ul>
+<h2 id="3">Checking the result</h2>
+<ul class="next"><li><a href="/learn/funnel/">Funnel plots and Egger’s test<small>Looking for small-study effects.</small></a></li><li><a href="/learn/loo/">Leave-one-out<small>Does one study drive the result?</small></a></li><li><a href="/learn/baujat/">Baujat plot<small>Which studies cause the differences?</small></a></li><li><a href="/learn/galbraith/">Galbraith plot<small>Which studies lie outside what chance explains?</small></a></li><li><a href="/learn/labbe/">L’Abbé plot<small>Does the effect change with the event rate?</small></a></li><li><a href="/learn/influence/">Influence of each study<small>Which study pulls the result, and how strongly.</small></a></li></ul>
+<h2 id="4">Further analyses</h2>
+<ul class="next"><li><a href="/learn/subgroups/">Subgroup analysis<small>Does the effect differ between groups of studies?</small></a></li><li><a href="/learn/metareg/">Meta-regression<small>Does a study-level number explain the differences?</small></a></li><li><a href="/learn/trimfill/">Trim-and-fill<small>What if small studies are missing?</small></a></li><li><a href="/learn/cumulative/">Cumulative meta-analysis<small>How did the evidence build up, study by study?</small></a></li><li><a href="/learn/tsa/">Trial sequential analysis<small>Is there enough evidence to be conclusive?</small></a></li><li><a href="/learn/nma/">Network meta-analysis<small>Three or more treatments compared at once.</small></a></li><li><a href="/learn/net-ratios/">Networks from published ratios<small>When the papers give hazard ratios, not events.</small></a></li><li><a href="/learn/net-ranking/">Ranking the treatments of a network<small>What a P-score says, and what it leaves out.</small></a></li><li><a href="/learn/net-funnel/">Funnel plot of a network<small>Do small studies in the network tell another story?</small></a></li><li><a href="/learn/accuracy/">Diagnostic accuracy<small>How well does a test find a condition?</small></a></li><li><a href="/learn/nomogram/">From a test result to a probability<small>The nomogram: what one result means for one person.</small></a></li><li><a href="/learn/test-groups/">Comparing two tests<small>Is one test, or one group of studies, more accurate?</small></a></li><li><a href="/learn/deeks/">Small studies of a test<small>Deeks’ funnel plot and its test.</small></a></li></ul>
+<h2 id="5">From paper to table</h2>
+<ul class="next"><li><a href="/learn/from-paper/">Finding results in a paper<small>Tables, sentences and figures, and what to check.</small></a></li><li><a href="/learn/from-graph/">Reading numbers off a graph<small>Points, error bars, and how exact a reading is.</small></a></li><li><a href="/learn/medians/">Medians, standard errors and confidence intervals<small>Turning what a paper prints into a mean and SD.</small></a></li><li><a href="/learn/many-studies/">Converting many studies the same way<small>The same rule for every row, and which rows to check.</small></a></li><li><a href="/learn/baseline/">Change from baseline<small>What the correlation r does, and what to do without it.</small></a></li><li><a href="/learn/hazard/">Hazard ratios from papers and curves<small>Which numbers to trust most.</small></a></li><li><a href="/learn/risk-numbers/">Numbers at risk under a curve<small>What they add, and how to check what Pooled read.</small></a></li><li><a href="/learn/survival-at/">Survival at one point in time<small>Reading any month off a curve, and when not to trust it.</small></a></li><li><a href="/learn/several/">One study, several results<small>Time points, extra groups and counting people once.</small></a></li><li><a href="/learn/clusters/">Cluster trials<small>When schools or practices were randomised, not people.</small></a></li><li><a href="/learn/crossovers/">Cross-over trials<small>When the same people took both treatments.</small></a></li><li><a href="/learn/two-people/">Comparing two people’s extraction<small>Finding the slips before they reach your analysis.</small></a></li><li><a href="/learn/reliability/">How well two people agree<small>Agreement, kappa and checking a sample.</small></a></li><li><a href="/learn/in-articles/">Checking a sheet against the articles<small>Is each number really in the paper?</small></a></li></ul>
+<h2 id="6">Showing the result</h2>
+<ul class="next"><li><a href="/learn/figure-data/">Choosing what a figure shows<small>Columns, lines, and several outcomes in one figure.</small></a></li><li><a href="/learn/wording/">Wording the result for your article<small>What a confidence interval lets you say.</small></a></li></ul>
+<h2 id="7">Your own data: first steps</h2>
+<ul class="next"><li><a href="/learn/data-sheet/">Preparing your table<small>One row for each person, one column for each thing you measured.</small></a></li><li><a href="/learn/which-test/">Choosing a test<small>Two questions lead you to the right one.</small></a></li><li><a href="/learn/describing/">Describing the people in your study<small>Mean or median, and Table 1.</small></a></li><li><a href="/learn/sample-size/">How many people you need<small>Sample size and power, before the study starts.</small></a></li></ul>
+<h2 id="8">Your own data: comparing groups</h2>
+<ul class="next"><li><a href="/learn/one-group/">One group against a known value<small>A mean, a percentage or several counts against what you expected.</small></a></li><li><a href="/learn/two-means/">Comparing two means<small>The t test, and why the difference matters more than p.</small></a></li><li><a href="/learn/two-ranks/">Comparing two groups by ranks<small>The Mann-Whitney U test, for scores and skewed numbers.</small></a></li><li><a href="/learn/three-groups/">Three groups or more<small>ANOVA, Kruskal-Wallis, and then the pairs.</small></a></li><li><a href="/learn/percentages/">Comparing percentages<small>The chi-square test, and Fisher’s test for small numbers.</small></a></li><li><a href="/learn/before-after/">The same people, before and after<small>The paired t test and the Wilcoxon test.</small></a></li><li><a href="/learn/yes-no-twice/">The same answer, asked twice<small>McNemar’s test looks only at the people who changed.</small></a></li><li><a href="/learn/repeated/">Three measurements or more of the same people<small>Repeated-measures ANOVA, over time and between groups.</small></a></li></ul>
+<h2 id="9">Your own data: relations and prediction</h2>
+<ul class="next"><li><a href="/learn/relation/">Do two measurements go together?<small>Correlation, a whole matrix, and allowing for a third.</small></a></li><li><a href="/learn/roc-curve/">Finding a cut-off<small>The ROC curve of one measurement.</small></a></li><li><a href="/learn/linear/">Several factors, one number<small>Linear regression, and what adjusted means.</small></a></li><li><a href="/learn/logistic/">Several factors, a yes or no outcome<small>Logistic regression and its odds ratios.</small></a></li><li><a href="/learn/survival-curves/">Time until an event<small>Survival curves and the log-rank test.</small></a></li><li><a href="/learn/cox-model/">Several factors, time until an event<small>Cox regression and its hazard ratios.</small></a></li></ul>
+<h2 id="10">Your own data: measuring well</h2>
+<ul class="next"><li><a href="/learn/raters-answers/">Do raters give the same answer?<small>Kappa, for judgements in words.</small></a></li><li><a href="/learn/raters-numbers/">Do raters give the same number?<small>The intraclass correlation (ICC).</small></a></li><li><a href="/learn/two-devices/">Can one device replace the other?<small>The Bland-Altman plot and its limits of agreement.</small></a></li><li><a href="/learn/scale/">Do the questions belong together?<small>Cronbach’s alpha and omega, for a questionnaire.</small></a></li></ul>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

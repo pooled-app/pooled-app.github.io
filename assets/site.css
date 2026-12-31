@@ -2063,7 +2063,10 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-cb .cv-note{margin:0 0 16px}.ws-cb .rtext{margin:0 0 20px}
 @media (prefers-reduced-motion:no-preference){.ws-cb .hit{animation:hit .6s ease-out}}
 /* what the last choice added to a result (stats-mark.js): new parts on amber, changed ones with a dotted line under them */
-.ws-out{--new:#e0a030}
+.ws-out,.sta-marks{--new:#e0a030}
+/* after ten seconds (glow in stats-page.js) all of it fades but the line above the result; nothing moves. Registered as a colour, so that it can fade */
+@property --new{syntax:'<color>';inherits:true;initial-value:#e0a030}
+.ws-cb.dim{--new:#e0a03000;transition:--new 1.5s}.ws-cb.dim .sta-tag{visibility:hidden;opacity:0;transition:opacity 1.5s,visibility 1.5s}
 .sta-marks{order:-3;position:sticky;top:-18px;z-index:3;display:flex;align-items:flex-start;gap:8px;margin:0 0 16px;padding-block:10px;padding-inline:14px 8px;background:linear-gradient(color-mix(in srgb,var(--new) 12%,transparent) 0 0),var(--paper);border:1px solid color-mix(in srgb,var(--new) 55%,var(--rule));border-radius:var(--r);font-size:14.5px;line-height:1.45}
 .sta-marks>div{flex:1}.sta-marks p{margin:0}.sta-marks p+p{margin-top:5px}
 .sta-go{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px}

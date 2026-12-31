@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baujat plot · Learn · Pooled</title>
+<meta name="description" content="Which studies cause the differences? When I² is high, the Baujat plot helps you find out where the heterogeneity comes from. Each dot is a study. The…">
+<meta property="og:title" content="Baujat plot · Learn · Pooled">
+<meta property="og:description" content="Which studies cause the differences? When I² is high, the Baujat plot helps you find out where the heterogeneity comes from. Each dot is a study. The…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/baujat/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/baujat/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/baujat/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/baujat/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/baujat/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/baujat/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Baujat plot","description":"Which studies cause the differences? When I² is high, the Baujat plot helps you find out where the heterogeneity comes from. Each dot is a study. The…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/baujat/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Checking the result","item":"https://pooled-app.github.io/learn/#3"},{"@type":"ListItem","position":4,"name":"Baujat plot"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/baujat/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/baujat/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/baujat/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#3">Checking the result</a></nav>
+<article>
+<h1>Baujat plot</h1>
+<p class="lede">Which studies cause the differences?</p>
+<figure class="lf" aria-label="Baujat plot"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 186" aria-hidden="true"><line class="ax" x1="24.0" y1="178.0" x2="326.0" y2="178.0"/><line class="ax" x1="24.0" y1="8.0" x2="24.0" y2="178.0"/><circle class="bub" cx="30.7" cy="171.4" r="5"/><circle class="bub" cx="132.4" cy="164.6" r="5"/><circle class="bub" cx="155.7" cy="57.1" r="5"/><circle class="bub" cx="55.8" cy="26.7" r="5"/><circle class="bub" cx="38.8" cy="166.8" r="5"/><circle class="bub" cx="305.6" cy="160.8" r="5"/><circle class="bub" cx="38.9" cy="148.9" r="5"/><circle class="bub" cx="35.1" cy="170.7" r="5"/><circle class="bub" cx="60.5" cy="151.8" r="5"/><text class="nm" x="167.7112" y="61.113600000000005">Orpington-Moderate</text><text class="nm" x="67.792" y="30.744799999999998">Orpington-Severe</text><text class="nm" x="201.5528" y="164.8408">Montreal-Transfer</text><g class="nb"><circle cx="323.5528" cy="160.8408" r="10"/><text x="323.5528" y="164.8408">1</text></g><g class="nb"><circle cx="175.792" cy="26.744799999999998" r="10"/><text x="175.792" y="30.744799999999998">2</text></g><g class="nb"><circle cx="287.71119999999996" cy="57.113600000000005" r="10"/><text x="287.71119999999996" y="61.113600000000005">3</text></g></svg></div><div class="lf-t"><ol><li>This study adds almost half of the heterogeneity, because it is very precise. Leaving it out changes little.</li><li>Leaving out this study changes the pooled result the most.</li><li>This study does both: it adds a lot to the heterogeneity and moves the result. Look at it first.</li></ol><p>Left to right: what the study adds to the heterogeneity. Bottom to top: how much the result changes without it. Days in hospital after a stroke, nine studies (Normand, Statistics in Medicine 1999).</p></div></figure>
+<p>When I² is high, the Baujat plot helps you find out where the heterogeneity comes from. Each dot is a study. The further right it is, the more it adds to the heterogeneity. The higher it is, the more the pooled result changes when you leave that study out.</p>
+<p>A study can be far to the right for two reasons: its result is far from the pooled one, or it is so precise that even a modest difference counts. A study near the top right does both things, so look at it first. Some study is always the furthest out, so the plot alone does not show that anything is wrong with it.</p>
+<p class="do">What to do: open the papers of the studies that stand out. Check the numbers you entered, then compare the patients, doses, follow-up and risk of bias with the other studies. Do not remove a study only because of this plot. If you have another reason to leave it out, show the result with and without it.</p>
+<p class="try"><a class="btn" href="/?lang=en#analyze/continuous/example">Try it with published data</a> <a href="/?lang=en#learn/baujat">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1002/sim.1221"><bdi>Baujat 2002</bdi></a> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane Handbook, 10.10.3</a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/influence/">Influence of each study</a> <a href="/learn/loo/">Leave-one-out</a> <a href="/learn/galbraith/">Galbraith plot</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/loo/"><span>Previous</span> Leave-one-out</a><a class="on" href="/learn/galbraith/"><span>Next</span> Galbraith plot</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

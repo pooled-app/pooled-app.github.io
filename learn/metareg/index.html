@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta-regression · Learn · Pooled</title>
+<meta name="description" content="Does a study-level number explain the differences? Meta-regression asks whether a number that describes each study, such as publication year, mean age or…">
+<meta property="og:title" content="Meta-regression · Learn · Pooled">
+<meta property="og:description" content="Does a study-level number explain the differences? Meta-regression asks whether a number that describes each study, such as publication year, mean age or…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/metareg/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/metareg/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/metareg/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/metareg/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/metareg/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/metareg/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Meta-regression","description":"Does a study-level number explain the differences? Meta-regression asks whether a number that describes each study, such as publication year, mean age or…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/metareg/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Further analyses","item":"https://pooled-app.github.io/learn/#4"},{"@type":"ListItem","position":4,"name":"Meta-regression"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/metareg/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/metareg/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/metareg/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#4">Further analyses</a></nav>
+<article>
+<h1>Meta-regression</h1>
+<p class="lede">Does a study-level number explain the differences?</p>
+<figure class="lf" aria-label="Meta-regression"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 196" aria-hidden="true"><line class="ax" x1="24.0" y1="176.0" x2="324.0" y2="176.0"/><line class="ax" x1="24.0" y1="6.0" x2="24.0" y2="176.0"/><line class="null" x1="24.0" y1="46.0" x2="324.0" y2="46.0"/><line class="ax" x1="39.6" y1="176.0" x2="39.6" y2="180.0"/><text class="tk" x="39.6" y="192">10°</text><line class="ax" x1="97.6" y1="176.0" x2="97.6" y2="180.0"/><text class="tk" x="97.6" y="192">20°</text><line class="ax" x1="155.6" y1="176.0" x2="155.6" y2="180.0"/><text class="tk" x="155.6" y="192">30°</text><line class="ax" x1="213.6" y1="176.0" x2="213.6" y2="180.0"/><text class="tk" x="213.6" y="192">40°</text><line class="ax" x1="271.6" y1="176.0" x2="271.6" y2="180.0"/><text class="tk" x="271.6" y="192">50°</text><circle class="bub" cx="236.8" cy="110.0" r="5.848555377185036"/><circle class="bub" cx="300.6" cy="160.1" r="6.556950510717616"/><circle class="bub" cx="225.2" cy="143.1" r="5.478539951483424"/><circle class="bub" cx="283.2" cy="149.8" r="8.097653981246667"/><circle class="bub" cx="57.0" cy="61.7" r="7.743461758154424"/><circle class="bub" cx="236.8" cy="102.6" r="8.262929262676765"/><circle class="bub" cx="91.8" cy="162.7" r="6.384575162060511"/><circle class="bub" cx="57.0" cy="45.1" r="8.299662643746432"/><circle class="bub" cx="138.2" cy="79.8" r="7.6865076595291315"/><circle class="bub" cx="225.2" cy="144.7" r="7.522047593574506"/><circle class="bub" cx="86.0" cy="70.4" r="8.19309465342614"/><circle class="bub" cx="173.0" cy="13.9" r="5.081653274279937"/><circle class="bub" cx="173.0" cy="47.2" r="7.535515908018509"/><line class="fit" x1="39.6" y1="48.8" x2="312.2" y2="147.3"/><g class="nb"><circle cx="263.2" cy="163.7952" r="10"/><text x="263.2" y="167.7952">1</text></g><g class="nb"><circle cx="318.2" cy="131.3184" r="10"/><text x="318.2" y="135.3184">2</text></g><g class="nb"><circle cx="91.8" cy="142.7048" r="10"/><text x="91.8" y="146.7048">3</text></g></svg></div><div class="lf-t"><ol><li>Each bubble is a study. A bigger bubble carries more weight.</li><li>The line shows how the effect changes as the study-level number, along the bottom, goes up. Here it is the distance from the equator: the vaccine protected better further away.</li><li>The further the bubbles lie from the line, the less that number explains.</li></ol><p>BCG vaccine against tuberculosis, 13 trials, log risk ratios (Colditz et al., JAMA 1994).</p></div></figure>
+<p>Meta-regression asks whether a number that describes each study, such as publication year, mean age or dose, explains why the studies’ effects differ. Pooled runs metareg() from meta, which uses metafor’s mixed-effects model with the same τ² estimator as your main analysis.</p>
+<p>The slope says how much the effect changes for each one-unit increase in the covariate, and R² how much of the between-study variance it explains. With fewer than about 10 studies per covariate the test has little power, and like subgroups it is observational: it cannot show cause. You can put a second covariate and the subgroups in the same model, and each result then allows for the others.</p>
+<p class="do">What to do: choose one or two covariates in your protocol, with a reason for each. Be careful with averages such as mean age: a pattern across studies may not hold for the patients within them.</p>
+<p class="try"><a class="btn" href="/?lang=en#analyze/mean/example">Try it with published data</a> <a href="/?lang=en#learn/metareg">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane Handbook, 10.11.4</a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/subgroups/">Subgroup analysis</a> <a href="/learn/het/">I², τ² and Q</a> <a href="/learn/labbe/">L’Abbé plot</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/subgroups/"><span>Previous</span> Subgroup analysis</a><a class="on" href="/learn/trimfill/"><span>Next</span> Trim-and-fill</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

@@ -45,8 +45,10 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/tours.js` | The guided tours themselves: one per data type (home page) and one per tool on Analyze, Convert, Graph Reader, Extraction Comparison and My Data, with their example data and its source. |
 | `assets/practice.js` | The copy of a Convert tool or of Graph Reader that a tour shows, with a store of its own, so a tour never touches your table, figures or papers. |
 | `assets/viewer.js` | The full-size plot viewer (zoom and pan). |
-| `assets/learn.js` | The Learn page contents: numbered notes, *Next* links, and the side index (a *Contents* pill on narrow screens) that follows your reading. |
-| `assets/learn-pictures.js`, `assets/learn-stats.js` | The numbered pictures of the Learn notes; the second file holds those about your own data (the Statistics page). A new note goes into `index.html` three times (side list, contents, article), and into `TRY` and `SOURCES` in `learn.js`; its words are in `tools/i18n/45-learn-more.txt`. `tests/results.html` checks that nothing is missing. |
+| `assets/learn.js` | The Learn page: `#learn` is the contents with a search, two tracks and reading paths (`PATHS`), `#learn/funnel` one note, `#learn/all` every note on one page, to read or print. Everything below is fetched only when Learn is opened. |
+| `assets/learn-articles.html` | The text of the notes, in the order of the contents. |
+| `assets/learn-more.js` | Their sources, tours, three related notes each (`RELATED`), and the other names the search knows (`ALIASES`). |
+| `assets/learn-pictures.js`, `assets/learn-stats.js` | The numbered pictures of the Learn notes; the second file holds those about your own data (the Statistics page). A new note goes into the contents in `index.html`, into `learn-articles.html`, into `TRY` in `learn.js`, and into `SOURCES`, `RELATED` and `ALIASES` in `learn-more.js`; its words are in `tools/i18n/45-learn-more.txt`. Then run `tools/build_i18n.py` and `node tools/guides/build-learn.mjs`. `node tools/validate/learn-check.mjs` and `tests/results.html` check that nothing is missing. |
 | `assets/engine.js` | Starts webR, loads meta from `assets/r/`, runs R; fetches other packages (ggplot2, lme4, netmeta, RTSA) the first time they are needed. `restartEngine` ends R, also in the middle of a calculation, and starts it afresh (the R button at the top). |
 | `assets/pooled.R` | R helpers that return results as JSON and draw plots to SVG and PDF. |
 | `assets/preview.js` | Instant approximate results in JavaScript while R loads; R's exact numbers replace them. |
@@ -60,6 +62,8 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `sw.js` | Service worker: keeps R and its packages after the first visit (about 10 s first visit, about 4 s after, on a fast connection). |
 | `404.html` | Styled page for addresses that do not exist. |
 | `tools/guides/text.py`, `tools/guides/build.py` | The guide pages that search engines can find (survival curve to HR, median to mean, forest plot, network, graph digitizer, trial sequential analysis), in three languages, and `sitemap.xml`. The first holds the words, the second writes `<slug>/`, `tr/<slug>/` and `ar/<slug>/`: do not edit those by hand. Style and pictures: `assets/guides/`. |
+| `tools/guides/build-learn.mjs`, `tools/guides/notes.json` | A page for each Learn note for search engines (`learn/`, `tr/learn/`, `ar/learn/`), made from the notes themselves, and `assets/guides/learn.css`. The second file says which notes and guides link to each other. Also runs `build.py`. |
+| `tools/validate/learn-check.mjs` | Checks the notes, every link to them, their translations and the addresses in `sitemap.xml`, without a browser. `tools/publish.mjs` runs it. |
 | `googlebc5369b23763c6f4.html` | Proves to Google Search Console that the site is ours. Do not delete or change it, or Google drops the proof. |
 | `robots.txt` | Lets search engines in, except to `tests/`, and names the sitemap. |
 | `og.png`, `icon.svg`, `apple-touch-icon.png` | Link-preview image (1200 × 630), tab icon and home-screen icon. |

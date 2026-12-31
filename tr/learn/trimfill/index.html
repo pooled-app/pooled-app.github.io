@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kırp-ve-doldur · Öğren · Pooled</title>
+<meta name="description" content="Ya küçük çalışmalar eksikse? Kırp-ve-doldur huni grafiğinde asimetri arar, grafiği simetrik yapacak çalışmaları tahmin ederek ekler (boş daireler) ve…">
+<meta property="og:title" content="Kırp-ve-doldur · Öğren · Pooled">
+<meta property="og:description" content="Ya küçük çalışmalar eksikse? Kırp-ve-doldur huni grafiğinde asimetri arar, grafiği simetrik yapacak çalışmaları tahmin ederek ekler (boş daireler) ve…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/trimfill/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/trimfill/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/trimfill/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/trimfill/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/trimfill/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/trimfill/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Kırp-ve-doldur","description":"Ya küçük çalışmalar eksikse? Kırp-ve-doldur huni grafiğinde asimetri arar, grafiği simetrik yapacak çalışmaları tahmin ederek ekler (boş daireler) ve…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/trimfill/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"İleri analizler","item":"https://pooled-app.github.io/tr/learn/#4"},{"@type":"ListItem","position":4,"name":"Kırp-ve-doldur"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/trimfill/" lang="en" hreflang="en">English</a><a href="/tr/learn/trimfill/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/trimfill/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#4">İleri analizler</a></nav>
+<article>
+<h1>Kırp-ve-doldur</h1>
+<p class="lede">Ya küçük çalışmalar eksikse?</p>
+<figure class="lf" aria-label="Kırp-ve-doldur"><div class="lf-d" dir="ltr"><svg viewBox="0 0 320 164" aria-hidden="true"><path class="cone" d="M160.0 8.0L-1.9 156.0"/><path class="cone" d="M160.0 8.0L321.9 156.0"/><line class="ax" x1="6.0" y1="156.0" x2="314.0" y2="156.0"/><line class="null" x1="138.3" y1="6.0" x2="138.3" y2="156.0"/><line class="fit" x1="160.0" y1="6.0" x2="160.0" y2="156.0"/><circle class="pt" cx="124.7" cy="115.2" r="4"/><circle class="pt" cx="111.3" cy="59.4" r="4"/><circle class="pt" cx="102.3" cy="78.2" r="4"/><circle class="pt" cx="162.5" cy="131.0" r="4"/><circle class="pt" cx="103.1" cy="110.7" r="4"/><circle class="pt" cx="53.9" cy="100.4" r="4"/><circle class="pt" cx="132.2" cy="53.9" r="4"/><circle class="pt" cx="175.3" cy="50.1" r="4"/><circle class="pt" cx="136.1" cy="87.3" r="4"/><circle class="pt" cx="150.3" cy="20.6" r="4"/><circle class="pt" cx="108.8" cy="55.3" r="4"/><circle class="pt" cx="126.5" cy="61.8" r="4"/><circle class="pt" cx="89.0" cy="57.5" r="4"/><circle class="pt" cx="167.4" cy="10.8" r="4"/><circle class="pt" cx="161.9" cy="81.1" r="4"/><circle class="pt" cx="217.3" cy="150.2" r="4"/><circle class="pt" cx="111.8" cy="49.6" r="4"/><circle class="pt" cx="164.7" cy="14.1" r="4"/><circle class="pt" cx="78.6" cy="77.1" r="4"/><circle class="pt" cx="111.2" cy="149.1" r="4"/><circle class="pt" cx="143.3" cy="19.8" r="4"/><circle class="pt" cx="111.8" cy="108.2" r="4"/><circle class="ring" cx="218.5" cy="49.6" r="4"/><circle class="ring" cx="218.5" cy="108.2" r="4"/><circle class="ring" cx="219.0" cy="59.4" r="4"/><circle class="ring" cx="219.1" cy="149.1" r="4"/><circle class="ring" cx="221.6" cy="55.3" r="4"/><circle class="ring" cx="227.2" cy="110.7" r="4"/><circle class="ring" cx="228.1" cy="78.2" r="4"/><circle class="ring" cx="241.3" cy="57.5" r="4"/><circle class="ring" cx="251.7" cy="77.1" r="4"/><circle class="ring" cx="276.4" cy="100.4" r="4"/><g class="nb"><circle cx="32" cy="78" r="10"/><text x="32" y="82">1</text></g><g class="nb"><circle cx="288" cy="78" r="10"/><text x="288" y="82">2</text></g><g class="nb"><circle cx="184" cy="14" r="10"/><text x="184" y="18">3</text></g></svg></div><div class="lf-t"><ol><li>Bu taraftaki küçük çalışmaların çoğunun öbür tarafta eşi yok.</li><li>Kırp-ve-doldur bu eşleri ekler; içi boş daireler olarak çizilir.</li><li>Birleşik tahmin kesikli çizgiden düz çizgiye kayar: odds oranı 0.58’den 0.91’e çıkar.</li></ol><p>Kalp krizi sonrası magnezyum, 22 çalışma, ölüm için odds oranları (Li ve ark., Cochrane derlemesi, 2007).</p></div></figure>
+<p>Kırp-ve-doldur huni grafiğinde asimetri arar, grafiği simetrik yapacak çalışmaları tahmin ederek ekler (boş daireler) ve birleştirilmiş tahmini onlarla yeniden hesaplar. Bu bir düzeltme değil, duyarlılık analizidir: asimetri yalnızca eksik çalışmalardan değil, küçük ve büyük çalışmalar arasındaki gerçek farklardan da kaynaklanabilir.</p>
+<p class="do">Ne yapmalı: bunu ana sonucunuzun yerine değil, her zaman yanında bildirin. İkisi çok farklıysa, eksik çalışmalar gibi küçük çalışma etkilerinin sonucunuzu değiştirmiş olabileceğini belirtin.</p>
+<p class="try"><a class="btn" href="/tr/#analyze/mean/example">Yayımlanmış verilerle deneyin</a> <a href="/tr/#learn/trimfill">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://doi.org/10.1111/j.0006-341X.2000.00455.x"><bdi>Duval, Tweedie 2000</bdi></a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/funnel/">Huni grafikleri ve Egger testi</a> <a href="/tr/learn/loo/">Birini dışarıda bırakma</a> <a href="/tr/learn/cumulative/">Kümülatif meta-analiz</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/metareg/"><span>Önceki</span> Meta-regresyon</a><a class="on" href="/tr/learn/cumulative/"><span>İleri</span> Kümülatif meta-analiz</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

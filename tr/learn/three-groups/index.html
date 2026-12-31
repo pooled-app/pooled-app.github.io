@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Üç ya da daha fazla grup · Öğren · Pooled</title>
+<meta name="description" content="ANOVA, Kruskal-Wallis ve ardından çiftler. Üç grupla karşılaştırılacak üç, beş grupla on çift vardır. Her ek t testi, yanlış bir bulgu için yeni bir…">
+<meta property="og:title" content="Üç ya da daha fazla grup · Öğren · Pooled">
+<meta property="og:description" content="ANOVA, Kruskal-Wallis ve ardından çiftler. Üç grupla karşılaştırılacak üç, beş grupla on çift vardır. Her ek t testi, yanlış bir bulgu için yeni bir…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/three-groups/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/three-groups/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/three-groups/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/three-groups/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/three-groups/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/three-groups/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Üç ya da daha fazla grup","description":"ANOVA, Kruskal-Wallis ve ardından çiftler. Üç grupla karşılaştırılacak üç, beş grupla on çift vardır. Her ek t testi, yanlış bir bulgu için yeni bir…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/three-groups/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Kendi verileriniz: grupları karşılaştırmak","item":"https://pooled-app.github.io/tr/learn/#8"},{"@type":"ListItem","position":4,"name":"Üç ya da daha fazla grup"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/three-groups/" lang="en" hreflang="en">English</a><a href="/tr/learn/three-groups/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/three-groups/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#8">Kendi verileriniz: grupları karşılaştırmak</a></nav>
+<article>
+<h1>Üç ya da daha fazla grup</h1>
+<p class="lede">ANOVA, Kruskal-Wallis ve ardından çiftler.</p>
+<figure class="lf" aria-label="Üç ya da daha fazla grup"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 206" aria-hidden="true"><text class="nm" x="4" y="22">Kontrol</text><line class="ci" x1="151.5" y1="18.0" x2="234.9" y2="18.0"/><rect class="sq" x="189.2" y="14.0" width="8.0" height="8.0"/><text class="nm" x="4" y="44">Tedavi A</text><line class="ci" x1="99.3" y1="40.0" x2="212.9" y2="40.0"/><rect class="sq" x="152.1" y="36.0" width="8.0" height="8.0"/><text class="nm" x="4" y="66">Tedavi B</text><line class="ci" x1="210.9" y1="62.0" x2="274.3" y2="62.0"/><rect class="sq" x="238.6" y="58.0" width="8.0" height="8.0"/><line class="ax" x1="90.0" y1="82.0" x2="290.0" y2="82.0"/><line class="ax" x1="90.0" y1="82.0" x2="90.0" y2="86.0"/><text class="tk" x="90.0" y="98">4</text><line class="ax" x1="140.0" y1="82.0" x2="140.0" y2="86.0"/><text class="tk" x="140.0" y="98">4.5</text><line class="ax" x1="190.0" y1="82.0" x2="190.0" y2="86.0"/><text class="tk" x="190.0" y="98">5</text><line class="ax" x1="240.0" y1="82.0" x2="240.0" y2="86.0"/><text class="tk" x="240.0" y="98">5.5</text><line class="ax" x1="290.0" y1="82.0" x2="290.0" y2="86.0"/><text class="tk" x="290.0" y="98">6</text><line class="null" x1="180.0" y1="112.0" x2="180.0" y2="184.0"/><text class="nm" x="4" y="126">⁨A⁩ eksi Kontrol</text><line class="ci" x1="98.0" y1="122.0" x2="210.1" y2="122.0"/><rect class="sq" x="150.0" y="118.0" width="8.0" height="8.0"/><text class="nm" x="4" y="148">⁨B⁩ eksi Kontrol</text><line class="ci" x1="172.9" y1="144.0" x2="256.2" y2="144.0"/><rect class="sq" x="210.6" y="140.0" width="8.0" height="8.0"/><text class="nm" x="4" y="170">⁨B⁩ eksi A</text><line class="ci" x1="188.0" y1="166.0" x2="293.1" y2="166.0"/><rect class="sq" x="236.6" y="162.0" width="8.0" height="8.0"/><line class="ax" x1="110.0" y1="186.0" x2="250.0" y2="186.0"/><line class="ax" x1="110.0" y1="186.0" x2="110.0" y2="190.0"/><text class="tk" x="110.0" y="202">−1</text><line class="ax" x1="180.0" y1="186.0" x2="180.0" y2="190.0"/><text class="tk" x="180.0" y="202">0</text><line class="ax" x1="250.0" y1="186.0" x2="250.0" y2="190.0"/><text class="tk" x="250.0" y="202">1</text><g class="nb"><circle cx="322" cy="40" r="10"/><text x="322" y="44">1</text></g><g class="nb"><circle cx="322" cy="122" r="10"/><text x="322" y="126">2</text></g><g class="nb"><circle cx="322" cy="166" r="10"/><text x="322" y="170">3</text></g></svg></div><div class="lf-t"><ol><li>Her grubun ortalaması ve aralığı. Üçü için tek bir test p = 0.017 veriyor; yani bir yerde farklılar.</li><li>Hiçbir tedavi kontrol grubundan açıkça farklı değil.</li><li>B ile A farklı: bu çiftin aralığı 0’ı dışarıda bırakıyor. Üç karşılaştırma olduğu için bu aralıklar daha geniştir.</li></ol><p>10’ar bitkilik üç grupta kuru bitki ağırlığı (Dobson, An Introduction to Statistical Modelling, 1983; R’de PlantGrowth). Önce Welch ANOVA’sı, sonra Games-Howell testi.</p></div></figure>
+<p>Üç grupla karşılaştırılacak üç, beş grupla on çift vardır. Her ek t testi, yanlış bir bulgu için yeni bir şanstır. Bu yüzden önce tek bir test gelir ve grupların farklı olup olmadığını sorar: ortalamalar için tek yönlü ANOVA, puanlar ya da çarpık değerler için Kruskal-Wallis.</p>
+<p>Bu test hangi grupların farklı olduğunu söylemez. Bunu altındaki çift karşılaştırmaları söyler; onların p değerleri ve aralıkları çift sayısını hesaba katar.</p>
+<p class="do">Ne yapmalı: yalnızca farklı çıkan çiftleri değil, her grubun ortalamasını raporlayın. Sorunuz baştan beri tek bir çiftle ya da bir kontrol grubunun diğerlerine karşı durumuyla ilgiliyse bunu protokolünüzde belirtin. Grupların dozlar gibi bir sırası varsa eğilim arayın.</p>
+<p class="try"><a class="btn" href="/tr/#stats/anova">Deneyin: Tek yönlü ANOVA</a> <a class="btn" href="/tr/#stats/kw">Deneyin: Kruskal-Wallis testi</a> <a href="/tr/#learn/three-groups">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://doi.org/10.1136/bmj.310.6973.170"><bdi>Bland, Altman 1995</bdi></a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/two-means/">İki ortalamayı karşılaştırmak</a> <a href="/tr/learn/repeated/">Aynı kişilerin üç ya da daha fazla ölçümü</a> <a href="/tr/learn/linear/">Birkaç etken, tek bir sayı</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/two-ranks/"><span>Önceki</span> İki grubu sıralarla karşılaştırmak</a><a class="on" href="/tr/learn/percentages/"><span>İleri</span> Yüzdeleri karşılaştırmak</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

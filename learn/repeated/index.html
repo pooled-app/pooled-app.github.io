@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three measurements or more of the same people · Learn · Pooled</title>
+<meta name="description" content="Repeated-measures ANOVA, over time and between groups. If people are measured at several visits, repeated-measures ANOVA asks whether the mean changes…">
+<meta property="og:title" content="Three measurements or more of the same people · Learn · Pooled">
+<meta property="og:description" content="Repeated-measures ANOVA, over time and between groups. If people are measured at several visits, repeated-measures ANOVA asks whether the mean changes…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/repeated/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/repeated/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/repeated/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/repeated/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/repeated/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/repeated/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Three measurements or more of the same people","description":"Repeated-measures ANOVA, over time and between groups. If people are measured at several visits, repeated-measures ANOVA asks whether the mean changes…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/repeated/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: comparing groups","item":"https://pooled-app.github.io/learn/#8"},{"@type":"ListItem","position":4,"name":"Three measurements or more of the same people"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/repeated/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/repeated/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/repeated/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#8">Your own data: comparing groups</a></nav>
+<article>
+<h1>Three measurements or more of the same people</h1>
+<p class="lede">Repeated-measures ANOVA, over time and between groups.</p>
+<figure class="lf" aria-label="Three measurements or more of the same people"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 192" aria-hidden="true"><line class="ax" x1="40.0" y1="172.0" x2="292.0" y2="172.0"/><line class="ax" x1="40.0" y1="172.0" x2="40.0" y2="176.0"/><text class="tk" x="40.0" y="188">8</text><line class="ax" x1="124.0" y1="172.0" x2="124.0" y2="176.0"/><text class="tk" x="124.0" y="188">10</text><line class="ax" x1="208.0" y1="172.0" x2="208.0" y2="176.0"/><text class="tk" x="208.0" y="188">12</text><line class="ax" x1="292.0" y1="172.0" x2="292.0" y2="176.0"/><text class="tk" x="292.0" y="188">14</text><line class="ax" x1="34.0" y1="12.0" x2="34.0" y2="172.0"/><line class="ax" x1="30.0" y1="172.0" x2="34.0" y2="172.0"/><text class="tk" x="16" y="176">20</text><line class="ax" x1="30.0" y1="135.0" x2="34.0" y2="135.0"/><text class="tk" x="16" y="139">22</text><line class="ax" x1="30.0" y1="98.0" x2="34.0" y2="98.0"/><text class="tk" x="16" y="102">24</text><line class="ax" x1="30.0" y1="61.0" x2="34.0" y2="61.0"/><text class="tk" x="16" y="65">26</text><line class="ax" x1="30.0" y1="24.0" x2="34.0" y2="24.0"/><text class="tk" x="16" y="28">28</text><path class="cv" d="M40.0 118.7L124.0 101.5L208.0 66.2L292.0 33.8"/><line class="ci" x1="40.0" y1="130.0" x2="40.0" y2="107.4"/><circle class="pt" cx="40.0" cy="118.7" r="4"/><line class="ci" x1="124.0" y1="111.3" x2="124.0" y2="91.7"/><circle class="pt" cx="124.0" cy="101.5" r="4"/><line class="ci" x1="208.0" y1="78.4" x2="208.0" y2="54.0"/><circle class="pt" cx="208.0" cy="66.2" r="4"/><line class="ci" x1="292.0" y1="43.4" x2="292.0" y2="24.2"/><circle class="pt" cx="292.0" cy="33.8" r="4"/><path class="zz" d="M40.0 150.2L124.0 130.7L208.0 114.8L292.0 96.3"/><line class="ci" x1="40.0" y1="162.0" x2="40.0" y2="138.3"/><circle class="pa" cx="40.0" cy="150.2" r="4"/><line class="ci" x1="124.0" y1="141.3" x2="124.0" y2="120.2"/><circle class="pa" cx="124.0" cy="130.7" r="4"/><line class="ci" x1="208.0" y1="128.0" x2="208.0" y2="101.7"/><circle class="pa" cx="208.0" cy="114.8" r="4"/><line class="ci" x1="292.0" y1="109.8" x2="292.0" y2="82.8"/><circle class="pa" cx="292.0" cy="96.3" r="4"/><text class="nm sm" style="text-anchor:end" x="338" y="17.805000000000007">Boys</text><text class="nm sm" style="text-anchor:end" x="338" y="118.33500000000001">Girls</text><g class="nb"><circle cx="82" cy="158.55" r="10"/><text x="82" y="162.55">1</text></g><g class="nb"><circle cx="318" cy="64.69999999999999" r="10"/><text x="318" y="68.69999999999999">2</text></g><g class="nb"><circle cx="208" cy="42.18000000000002" r="10"/><text x="208" y="46.18000000000002">3</text></g></svg></div><div class="lf-t"><ol><li>Both lines rise: the distance grows with age (p &lt; 0.001).</li><li>The gap between boys and girls grows from 1.7 to 3.4 mm. The test of time × group asks whether chance could do that. Here it cannot be ruled out (p = 0.09).</li><li>The bars show one SE to each side of the mean.</li></ol><p>A distance in the face, in mm, of 16 boys and 11 girls measured at 8, 10, 12 and 14 years (Potthoff and Roy, Biometrika 1964).</p></div></figure>
+<p>If people are measured at several visits, repeated-measures ANOVA asks whether the mean changes over time. With groups, it asks a second question that is often the important one: do the groups change differently? In the output this is the line of time × group.</p>
+<p>The test expects the changes between the times to spread equally, which is called sphericity. Real data often break this, so Pooled checks it and can correct for it (Greenhouse-Geisser). Only people with a value at every time are used, so one missed visit takes a person out.</p>
+<p class="do">What to do: put each time in a column of its own, with one row for each person. Say how many people were left out and why. If many missed a visit, ask a statistician about a mixed model, which can use the visits they did attend.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats/rm">Try it: Repeated-measures ANOVA</a> <a href="/?lang=en#learn/repeated">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1007/BF02289823"><bdi>Greenhouse, Geisser 1959</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/before-after/">The same people, before and after</a> <a href="/learn/three-groups/">Three groups or more</a> <a href="/learn/linear/">Several factors, one number</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/yes-no-twice/"><span>Previous</span> The same answer, asked twice</a><a class="on" href="/learn/relation/"><span>Next</span> Do two measurements go together?</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

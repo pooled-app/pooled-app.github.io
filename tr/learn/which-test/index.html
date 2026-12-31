@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test seçmek · Öğren · Pooled</title>
+<meta name="description" content="İki soru sizi doğru teste götürür. İki soru sorun. Ne tür bir yanıt ölçtünüz: bir sayı mı, bir puan mı, yoksa evet ya da hayır gibi bir yanıt mı? Neyi…">
+<meta property="og:title" content="Test seçmek · Öğren · Pooled">
+<meta property="og:description" content="İki soru sizi doğru teste götürür. İki soru sorun. Ne tür bir yanıt ölçtünüz: bir sayı mı, bir puan mı, yoksa evet ya da hayır gibi bir yanıt mı? Neyi…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/which-test/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/which-test/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/which-test/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/which-test/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/which-test/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/which-test/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Test seçmek","description":"İki soru sizi doğru teste götürür. İki soru sorun. Ne tür bir yanıt ölçtünüz: bir sayı mı, bir puan mı, yoksa evet ya da hayır gibi bir yanıt mı? Neyi…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/which-test/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Kendi verileriniz: ilk adımlar","item":"https://pooled-app.github.io/tr/learn/#7"},{"@type":"ListItem","position":4,"name":"Test seçmek"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/which-test/" lang="en" hreflang="en">English</a><a href="/tr/learn/which-test/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/which-test/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#7">Kendi verileriniz: ilk adımlar</a></nav>
+<article>
+<h1>Test seçmek</h1>
+<p class="lede">İki soru sizi doğru teste götürür.</p>
+<figure class="lf" aria-label="Test seçmek"><div class="lf-d" dir="ltr"><div><table class="lf-tab sm" dir="auto"><thead><tr><td></td><th scope="col">Sayılar</th><th scope="col">Puanlar, çarpık sayılar</th><th scope="col">Evet ya da hayır</th></tr></thead><tbody><tr><th scope="row">İki grup</th><td>t testi</td><td>Mann-Whitney U testi</td><td>Ki-kare testi</td></tr><tr><th scope="row">Üç ya da daha fazla grup</th><td>Tek yönlü ANOVA</td><td>Kruskal-Wallis testi</td><td>Ki-kare testi</td></tr><tr><th scope="row">Aynı kişiler iki kez</th><td>Eşleştirilmiş t testi</td><td>Wilcoxon işaretli sıralar testi</td><td>McNemar testi</td></tr><tr><th scope="row">İki ölçüm</th><td>Pearson korelasyonu</td><td>Spearman korelasyonu</td><td>Ki-kare testi</td></tr><tr><th scope="row">Birkaç etken birden</th><td>Doğrusal regresyon</td><td>–</td><td>Lojistik regresyon</td></tr></tbody></table><svg viewBox="0 0 340 24" aria-hidden="true"><g class="nb"><circle cx="127" cy="12" r="10"/><text x="127" y="16">1</text></g><g class="nb"><circle cx="212" cy="12" r="10"/><text x="212" y="16">2</text></g><g class="nb"><circle cx="298" cy="12" r="10"/><text x="298" y="16">3</text></g></svg></div></div><div class="lf-t"><ol><li>Sonuç bir sayı ve değerleri yaklaşık normal. Bu testler ortalamaları karşılaştırır.</li><li>Sonuç bir puan ya da uzun kuyruklu bir sayı ve kişi sayısı az. Bu testler değerlerin sırasını kullanır.</li><li>Sonuç bir yanıt. Bu testler onun ne sıklıkta görüldüğünü karşılaştırır.</li></ol><p>Ölüm ya da nüks gibi bir olaya kadar geçen süre için sağkalım eğrilerini ve Cox regresyonunu kullanın.</p></div></figure>
+<p>İki soru sorun. Ne tür bir yanıt ölçtünüz: bir sayı mı, bir puan mı, yoksa evet ya da hayır gibi bir yanıt mı? Neyi karşılaştırıyorsunuz: ayrı grupları mı, aynı kişileri iki kez mi, yoksa iki ölçümü birbiriyle mi? Yukarıdaki tablo size testi verir.</p>
+<p>İki kez ölçülen aynı kişiler için eşleştirilmiş test gerekir. Ayrı gruplara yönelik bir test, her kişinin kendisiyle karşılaştırıldığını göz ardı eder. İstatistik sayfasındaki Emin değil misiniz? Sütunlarınızı seçin bölümü bunu sizin için yapar: sorunuzun sütunlarına basın; Pooled uygun testleri nedeniyle birlikte sıralar.</p>
+<p class="do">Ne yapmalı: testi ve ana sonucu, sonuçlara bakmadan önce seçin ve yazın. Birkaç test deneyip p değeri en küçük olanı raporlamak, var olmayan farklar bulur.</p>
+<p class="try"><a class="btn" href="/tr/#stats">İstatistik sayfasını aç</a> <a href="/tr/#learn/which-test">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://doi.org/10.4103/0301-4738.77005"><bdi>Nayak, Hazra 2011</bdi></a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/two-means/">İki ortalamayı karşılaştırmak</a> <a href="/tr/learn/percentages/">Yüzdeleri karşılaştırmak</a> <a href="/tr/learn/relation/">İki ölçüm birlikte mi değişiyor?</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/data-sheet/"><span>Önceki</span> Tablonuzu hazırlamak</a><a class="on" href="/tr/learn/describing/"><span>İleri</span> Çalışmanızdaki kişileri tanımlamak</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

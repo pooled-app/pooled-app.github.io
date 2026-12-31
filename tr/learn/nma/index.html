@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ağ meta-analizi · Öğren · Pooled</title>
+<meta name="description" content="Üç veya daha fazla tedavi aynı anda karşılaştırılır. Ağ meta-analizi üç veya daha fazla tedaviyi aynı anda karşılaştırır; doğrudan kanıtı (iki tedaviyi…">
+<meta property="og:title" content="Ağ meta-analizi · Öğren · Pooled">
+<meta property="og:description" content="Üç veya daha fazla tedavi aynı anda karşılaştırılır. Ağ meta-analizi üç veya daha fazla tedaviyi aynı anda karşılaştırır; doğrudan kanıtı (iki tedaviyi…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/nma/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/nma/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/nma/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/nma/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/nma/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/nma/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ağ meta-analizi","description":"Üç veya daha fazla tedavi aynı anda karşılaştırılır. Ağ meta-analizi üç veya daha fazla tedaviyi aynı anda karşılaştırır; doğrudan kanıtı (iki tedaviyi…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/nma/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"İleri analizler","item":"https://pooled-app.github.io/tr/learn/#4"},{"@type":"ListItem","position":4,"name":"Ağ meta-analizi"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/nma/" lang="en" hreflang="en">English</a><a href="/tr/learn/nma/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/nma/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#4">İleri analizler</a></nav>
+<article>
+<h1>Ağ meta-analizi</h1>
+<p class="lede">Üç veya daha fazla tedavi aynı anda karşılaştırılır.</p>
+<figure class="lf" aria-label="Ağ meta-analizi"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 192" aria-hidden="true"><line class="dash" style="stroke-width:2" x1="64" y1="36" x2="300" y2="122"/><line class="ed" style="stroke-width:7" x1="64" y1="36" x2="276" y2="36"/><line class="ed" style="stroke-width:3" x1="64" y1="36" x2="40" y2="122"/><line class="ed" style="stroke-width:3" x1="64" y1="36" x2="170" y2="154"/><line class="ed" style="stroke-width:3" x1="276" y1="36" x2="170" y2="154"/><line class="ed" style="stroke-width:7" x1="40" y1="122" x2="170" y2="154"/><line class="ed" style="stroke-width:7" x1="170" y1="154" x2="300" y2="122"/><circle class="node" cx="64.0" cy="36.0" r="11"/><text class="bk" x="64" y="18">Placebo</text><circle class="node" cx="276.0" cy="36.0" r="11"/><text class="bk" x="276" y="18">Pramipexole</text><circle class="node" cx="40.0" cy="122.0" r="11"/><text class="bk" x="40" y="150">Ropinirole</text><circle class="node" cx="170.0" cy="154.0" r="11"/><text class="bk" x="170" y="182">Bromocriptine</text><circle class="node" cx="300.0" cy="122.0" r="11"/><text class="bk" x="300" y="150">Cabergoline</text><g class="nb"><circle cx="170" cy="36" r="10"/><text x="170" y="40">1</text></g><g class="nb"><circle cx="52" cy="79" r="10"/><text x="52" y="83">2</text></g><g class="nb"><circle cx="170" cy="75" r="10"/><text x="170" y="79">3</text></g></svg></div><div class="lf-t"><ol><li>İki çalışma pramipeksolü plaseboyla karşılaştırdı; bu yüzden bu çizgi kalın.</li><li>Ropinirolü plaseboyla tek çalışma karşılaştırdı; bu yüzden bu çizgi ince.</li><li>Hiçbir çalışma kabergolini plaseboyla karşılaştırmadı. Ağ bu farkı bromokriptin üzerinden, dolaylı olarak tahmin eder.</li></ol><p>Parkinson hastalığı ilaçları, yedi çalışma (Franchini ve ark., Research Synthesis Methods 2012).</p></div></figure>
+<p>Ağ meta-analizi üç veya daha fazla tedaviyi aynı anda karşılaştırır; doğrudan kanıtı (iki tedaviyi doğrudan karşılaştıran denemeler) ortak karşılaştırıcılar üzerinden dolaylı kanıtla birleştirir. Kol başına bir satır girin: her çalışmanın içerdiği her tedavi için bir satırı vardır. Pooled, frekansçı çizge-kuramsal yöntemi kullanan, Gerta Rücker, Guido Schwarzer ve arkadaşlarının netmeta paketini çalıştırır. Renkli görünüm her tedaviye, ağ grafiğinde ve orman grafiğinde aynı olan kendi rengini verir.</p>
+<p>P-skorları tedavileri 0 ile 1 arasında sıralar; SUCRA’nın frekansçı karşılığıdır ve farkların büyüklüğü hakkında hiçbir şey söylemez, bu yüzden onları her zaman tahminlerle birlikte okuyun. Lig tablosu her çifti verir. Ağ meta-analizi tutarlılığı, yani doğrudan ve dolaylı kanıtın uyuştuğunu varsayar. Bunu tasarımlar arası testle ve düğüm ayırma tablosuyla kontrol edin; uyuşmuyorlarsa klinik nedenler arayın.</p>
+<p>Ayrıca geçişlilik varsayılır: karşılaştırdıkları tedaviler dışında çalışmalar, etkiyi değiştirebilecek her konuda ortalama olarak benzer olmalıdır. Bir çalışmadaki hastaların diğerlerinden herhangi birinde de yer alıp alamayacağını sorun.</p>
+<p class="do">Ne yapmalı: ağı çalıştırmadan önce çalışmaların hastalarını, dozlarını ve ortamlarını karşılaştırın. Yalnızca sıralamayı değil, tahminleri aralıklarıyla birlikte bildirin. Tutarlılık testi bir uyuşmazlık bulmazsa bunu kanıtların uyuştuğunun ispatı saymayın: bu testlerin gücü düşüktür.</p>
+<p class="try"><a class="btn" href="/tr/#analyze/netbin/example">Yayımlanmış verilerle deneyin</a> <a href="/tr/#learn/nma">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-11">Cochrane El Kitabı, 11.2.2</a> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-11">Cochrane El Kitabı, 11.4.4</a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/net-ranking/">Ağdaki tedavileri sıralamak</a> <a href="/tr/learn/net-ratios/">Yayımlanmış oranlardan ağ</a> <a href="/tr/learn/net-funnel/">Bir ağın huni grafiği</a></p><p class="rel"><b>Adım adım kılavuz</b> <a href="/tr/network-meta-analysis/">Çevrimiçi ağ meta-analizi</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/tsa/"><span>Önceki</span> Ardışık deneme analizi</a><a class="on" href="/tr/learn/net-ratios/"><span>İleri</span> Yayımlanmış oranlardan ağ</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’Abbé plot · Learn · Pooled</title>
+<meta name="description" content="Does the effect change with the event rate? The L’Abbé plot is for two groups with events. Each circle is a study: read its event rate in the control…">
+<meta property="og:title" content="L’Abbé plot · Learn · Pooled">
+<meta property="og:description" content="Does the effect change with the event rate? The L’Abbé plot is for two groups with events. Each circle is a study: read its event rate in the control…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/labbe/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/labbe/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/labbe/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/labbe/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/labbe/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/labbe/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"L’Abbé plot","description":"Does the effect change with the event rate? The L’Abbé plot is for two groups with events. Each circle is a study: read its event rate in the control…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/labbe/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Checking the result","item":"https://pooled-app.github.io/learn/#3"},{"@type":"ListItem","position":4,"name":"L’Abbé plot"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/labbe/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/labbe/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/labbe/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#3">Checking the result</a></nav>
+<article>
+<h1>L’Abbé plot</h1>
+<p class="lede">Does the effect change with the event rate?</p>
+<figure class="lf" aria-label="L’Abbé plot"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 194" aria-hidden="true"><line class="ax" x1="40.0" y1="8.0" x2="40.0" y2="172.0"/><line class="ax" x1="40.0" y1="172.0" x2="313.0" y2="172.0"/><line class="ax" x1="40.0" y1="172.0" x2="40.0" y2="176.0"/><text class="tk" x="40" y="188">0%</text><line class="ax" x1="36.0" y1="172.0" x2="40.0" y2="172.0"/><text class="tk" x="20" y="176">0%</text><line class="ax" x1="118.0" y1="172.0" x2="118.0" y2="176.0"/><text class="tk" x="118" y="188">20%</text><line class="ax" x1="36.0" y1="122.0" x2="40.0" y2="122.0"/><text class="tk" x="20" y="126">20%</text><line class="ax" x1="196.0" y1="172.0" x2="196.0" y2="176.0"/><text class="tk" x="196" y="188">40%</text><line class="ax" x1="36.0" y1="72.0" x2="40.0" y2="72.0"/><text class="tk" x="20" y="76">40%</text><line class="ax" x1="274.0" y1="172.0" x2="274.0" y2="176.0"/><text class="tk" x="274" y="188">60%</text><line class="ax" x1="36.0" y1="22.0" x2="40.0" y2="22.0"/><text class="tk" x="20" y="26">60%</text><line class="null" x1="40.0" y1="172.0" x2="293.5" y2="9.5"/><line class="fit" x1="40.0" y1="172.0" x2="313.0" y2="30.5"/><circle class="bub" cx="105.0" cy="100.6" r="4.997701379775307"/><circle class="bub" cx="271.6" cy="37.2" r="12.003194246520431"/><circle class="bub" cx="201.6" cy="98.7" r="13"/><circle class="bub" cx="146.8" cy="135.3" r="6.600754486619534"/><circle class="bub" cx="95.7" cy="72.0" r="5.207162584200161"/><circle class="bub" cx="162.9" cy="110.1" r="7.828489291363121"/><circle class="bub" cx="260.4" cy="36.6" r="7.348384813241823"/><g class="nb"><circle cx="215.5" cy="59.5" r="10"/><text x="215.5" y="63.5">1</text></g><g class="nb"><circle cx="325" cy="30.5" r="10"/><text x="325" y="34.5">2</text></g><g class="nb"><circle cx="213.59590043923865" cy="120.69753086419753" r="10"/><text x="213.59590043923865" y="124.69753086419753">3</text></g><g class="nb"><circle cx="91.71428571428572" cy="54" r="10"/><text x="91.71428571428572" y="58">4</text></g></svg></div><div class="lf-t"><ol><li>On the dashed diagonal the death rate is the same in both groups.</li><li>The line of the pooled result, a risk ratio of 0.81. It lies below the diagonal, so fewer patients died with steroids.</li><li>The largest trial, RECOVERY: 41% died without steroids and 29% with them.</li><li>A trial of only 29 patients. With so few, chance can move the circle a long way.</li></ol><p>Left to right: deaths without steroids. Bottom to top: deaths with steroids. Critically ill COVID-19 patients, seven trials (WHO REACT, JAMA 2020).</p></div></figure>
+<p>The L’Abbé plot is for two groups with events. Each circle is a study: read its event rate in the control group along the bottom, and in the treatment group up the side. Larger circles carry more weight. On the diagonal both groups did equally well. Below it, the event was less common with the treatment.</p>
+<p>The plot shows how much the studies differ in how common the event was, and whether the effect stays the same. If the circles follow the line of the pooled result from left to right, it does. The line is straight for a risk ratio and curved for an odds ratio.</p>
+<p class="do">What to do: use the plot to look, not to prove. Be careful when the benefit seems larger where the event is more common. Chance alone can produce that pattern, because the control group’s rate is part of both numbers. For the same reason, do not use the control group’s rate as the covariate in a meta-regression.</p>
+<p class="try"><a class="btn" href="/?lang=en#analyze/binary/example">Try it with published data</a> <a href="/?lang=en#learn/labbe">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.7326/0003-4819-107-2-224"><bdi>L’Abbé 1987</bdi></a> <a href="https://doi.org/10.1136/bmj.313.7059.735"><bdi>Sharp 1996</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/measures/">Choosing an effect measure</a> <a href="/learn/galbraith/">Galbraith plot</a> <a href="/learn/metareg/">Meta-regression</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/galbraith/"><span>Previous</span> Galbraith plot</a><a class="on" href="/learn/influence/"><span>Next</span> Influence of each study</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survival at one point in time · Learn · Pooled</title>
+<meta name="description" content="Reading any month off a curve, and when not to trust it. Papers often give survival at one or two times, such as 5 years, and each paper chooses its own.…">
+<meta property="og:title" content="Survival at one point in time · Learn · Pooled">
+<meta property="og:description" content="Reading any month off a curve, and when not to trust it. Papers often give survival at one or two times, such as 5 years, and each paper chooses its own.…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/survival-at/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/survival-at/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/survival-at/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/survival-at/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/survival-at/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/survival-at/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Survival at one point in time","description":"Reading any month off a curve, and when not to trust it. Papers often give survival at one or two times, such as 5 years, and each paper chooses its own.…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/survival-at/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"From paper to table","item":"https://pooled-app.github.io/learn/#5"},{"@type":"ListItem","position":4,"name":"Survival at one point in time"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/survival-at/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/survival-at/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/survival-at/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#5">From paper to table</a></nav>
+<article>
+<h1>Survival at one point in time</h1>
+<p class="lede">Reading any month off a curve, and when not to trust it.</p>
+<figure class="lf" aria-label="Survival at one point in time"><div class="lf-d" dir="ltr"><div><p dir="auto">Any time can be read</p><svg viewBox="0 0 160 154" aria-hidden="true"><line class="ax" x1="14.0" y1="20.0" x2="14.0" y2="132.0"/><line class="ax" x1="14.0" y1="132.0" x2="144.6" y2="132.0"/><line class="ax" x1="14.0" y1="132.0" x2="14.0" y2="136.0"/><text class="tk" x="14" y="148">0</text><line class="ax" x1="46.6" y1="132.0" x2="46.6" y2="136.0"/><text class="tk" x="46.64" y="148">24</text><line class="ax" x1="79.3" y1="132.0" x2="79.3" y2="136.0"/><text class="tk" x="79.28" y="148">48</text><line class="ax" x1="111.9" y1="132.0" x2="111.9" y2="136.0"/><text class="tk" x="111.92" y="148">72</text><line class="ax" x1="144.6" y1="132.0" x2="144.6" y2="136.0"/><text class="tk" x="144.56" y="148">96</text><line class="null" x1="38.5" y1="12.0" x2="38.5" y2="132.0"/><path class="km" d="M14.0 20.0H18.1V21.8H22.2V23.4H26.2V24.8H30.3V29.2H34.4V31.8H38.5V34.3H42.6V38.4H46.6V42.1H50.7V44.3H54.8V46.9H58.9V48.3H63.0V48.8H67.0V49.8H71.1V52.4H75.2V53.9H79.3V55.7H83.4V57.3H87.4V58.4H91.5V59.1H95.6V61.0H99.7V61.8H103.8V62.2H107.8V63.0H111.9V64.0H116.0V64.6H120.1V65.1H124.2V65.1H128.2V67.4H132.3V67.4H136.4V69.2H140.5V69.2H144.6V69.2"/><path class="zz" d="M14.0 20.0H18.1V20.0H22.2V21.8H26.2V26.0H30.3V28.5H34.4V33.6H38.5V38.1H42.6V42.1H46.6V46.8H50.7V49.6H54.8V53.2H58.9V56.7H63.0V58.9H67.0V61.7H71.1V64.9H75.2V67.4H79.3V68.8H83.4V70.0H87.4V70.0H91.5V71.3H95.6V73.1H99.7V75.0H103.8V75.4H107.8V76.7H111.9V77.7H116.0V78.9H120.1V81.0H124.2V81.0H128.2V83.3H132.3V83.3H136.4V83.3H140.5V86.3H144.6V86.3"/><circle class="pt" cx="38.5" cy="34.3" r="3.4"/><circle class="pa" cx="38.5" cy="38.1" r="3.4"/><ellipse class="gap" cx="137.76" cy="77.68" rx="11" ry="21"/><g class="nb"><circle cx="38.480000000000004" cy="98" r="10"/><text x="38.480000000000004" y="102">1</text></g><g class="nb"><circle cx="133.76" cy="109.68" r="10"/><text x="133.76" y="113.68">2</text></g></svg></div><div><p dir="auto">One point too low</p><svg viewBox="0 0 160 154" aria-hidden="true"><line class="ax" x1="14.0" y1="20.0" x2="14.0" y2="132.0"/><line class="ax" x1="14.0" y1="132.0" x2="144.6" y2="132.0"/><line class="ax" x1="14.0" y1="132.0" x2="14.0" y2="136.0"/><text class="tk" x="14" y="148">0</text><line class="ax" x1="46.6" y1="132.0" x2="46.6" y2="136.0"/><text class="tk" x="46.64" y="148">24</text><line class="ax" x1="79.3" y1="132.0" x2="79.3" y2="136.0"/><text class="tk" x="79.28" y="148">48</text><line class="ax" x1="111.9" y1="132.0" x2="111.9" y2="136.0"/><text class="tk" x="111.92" y="148">72</text><line class="ax" x1="144.6" y1="132.0" x2="144.6" y2="136.0"/><text class="tk" x="144.56" y="148">96</text><path class="gh" d="M14.0 20.0H18.1V20.0H22.2V21.8H26.2V26.0H30.3V28.5H34.4V33.6H38.5V38.1H42.6V42.1H46.6V46.8H50.7V49.6H54.8V53.2H58.9V56.7H63.0V58.9H67.0V61.7H71.1V64.9H75.2V67.4H79.3V68.8H83.4V70.0H87.4V70.0H91.5V71.3H95.6V73.1H99.7V75.0H103.8V75.4H107.8V76.7H111.9V77.7H116.0V78.9H120.1V81.0H124.2V81.0H128.2V83.3H132.3V83.3H136.4V83.3H140.5V86.3H144.6V86.3"/><path class="zz" d="M14.0 20.0H18.1V20.0H22.2V21.8H26.2V26.0H30.3V28.5H34.4V33.6H38.5V38.1H42.6V42.1H46.6V76.0H50.7V76.0H54.8V76.0H58.9V76.0H63.0V76.0H67.0V76.0H71.1V76.0H75.2V76.0H79.3V76.0H83.4V76.0H87.4V76.0H91.5V76.0H95.6V76.0H99.7V76.0H103.8V76.0H107.8V76.7H111.9V77.7H116.0V78.9H120.1V81.0H124.2V81.0H128.2V83.3H132.3V83.3H136.4V83.3H140.5V86.3H144.6V86.3"/><circle class="pa" cx="46.6" cy="76.0" r="4"/><g class="nb"><circle cx="42.64" cy="94" r="10"/><text x="42.64" y="98">3</text></g></svg></div></div><div class="lf-t"><ol><li>At 18 months, which has no mark on this axis, 87% are alive with chemotherapy and 84% without.</li><li>At 96 months only 12 and 7 people are still followed, so this end of the curves is uncertain.</li><li>This point was read too low on purpose. The line stays down until the real curve, dashed, has fallen that far.</li></ol><p>Survival in months after surgery for colon cancer, with chemotherapy (upper curve on the left) and without (Moertel et al., N Engl J Med 1990).</p></div></figure>
+<p>Papers often give survival at one or two times, such as 5 years, and each paper chooses its own. A Kaplan-Meier curve shows it at every time, so you can read the same time from each study. In Graph Reader you type any time, even one without a mark on the axis.</p>
+<p>The curve allows for people who left the study early, so the percentage is an estimate, not a count. Its right-hand end is the least certain, because few people are still followed there. With the numbers at risk, Pooled adds the interval and says how many people are left.</p>
+<p>Survival can never rise, so one point clicked too low holds down everything after it. Pooled points out such places, and you decide whether to leave them out. If you have values of your own, you can also draw their curve over the study’s and see how far apart the two are.</p>
+<p class="do">What to do: choose the time in your protocol, before you see the results. Do not turn the percentage into a number of events unless you know what happened to everyone up to that time. To compare the groups over the whole follow-up, use the hazard ratio.</p>
+<p class="try"><a class="btn" href="/?lang=en#graph">Open Graph Reader</a> <a href="/?lang=en#learn/survival-at">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06">Cochrane Handbook, 6.8.1</a> <a href="https://doi.org/10.1136/bmjopen-2019-030215"><bdi>Morris 2019</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/hazard/">Hazard ratios from papers and curves</a> <a href="/learn/risk-numbers/">Numbers at risk under a curve</a> <a href="/learn/from-graph/">Reading numbers off a graph</a></p><p class="rel"><b>Step-by-step guide</b> <a href="/hazard-ratio-from-kaplan-meier-curve/">Hazard ratio from a survival curve</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/risk-numbers/"><span>Previous</span> Numbers at risk under a curve</a><a class="on" href="/learn/several/"><span>Next</span> One study, several results</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

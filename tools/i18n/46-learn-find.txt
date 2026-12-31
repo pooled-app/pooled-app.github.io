@@ -87,3 +87,45 @@ ar: التحليل التلوي
 en: All notes
 tr: Tüm notlar
 ar: كل الملاحظات
+
+# The pages of the notes that search engines find (tools/guides/build-learn.mjs)
+
+en: Notes on every analysis and test
+tr: Her analiz ve test için notlar
+ar: ملاحظات عن كل تحليل واختبار
+
+en: Meta-analysis and statistics in plain words
+tr: Sade bir dille meta-analiz ve istatistik
+ar: التحليل التلوي والإحصاء بكلمات بسيطة
+
+en: {n} short notes with pictures: forest plots, heterogeneity, funnel plots, networks, diagnostic accuracy, and everyday tests from the t test to Cox regression.
+tr: Resimli {n} kısa not: orman grafiği, heterojenlik, huni grafiği, ağlar, tanı doğruluğu ve t testinden Cox regresyonuna günlük testler.
+ar: {n} ملاحظة قصيرة مصوّرة: مخطط الغابة وعدم التجانس ومخطط القمع والشبكات ودقة التشخيص، والاختبارات اليومية من اختبار t إلى انحدار كوكس.
+
+en: Read this note in Pooled
+tr: Bu notu Pooled’da okuyun
+ar: اقرأ هذه الملاحظة في Pooled
+
+en: Search the notes in Pooled
+tr: Notlarda Pooled’da arayın
+ar: ابحث في الملاحظات داخل Pooled
+
+en: Free, with no account. Your data stays in your browser.
+tr: Ücretsiz, hesap gerekmez. Verileriniz tarayıcınızda kalır.
+ar: مجاني ومن دون حساب. تبقى بياناتك في متصفحك.
+
+en: Free, with a Pooled account. Your data stays in your browser.
+tr: Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.
+ar: مجاني بحساب في Pooled. تبقى بياناتك في متصفحك.
+
+en: Pooled: free meta-analysis in your browser
+tr: Pooled: tarayıcınızda ücretsiz meta-analiz
+ar: Pooled: تحليل تلوي مجاني في متصفحك
+
+en: How Pooled is checked
+tr: Pooled nasıl kontrol ediliyor?
+ar: كيف نتحقق من Pooled؟
+
+en: Step-by-step guide
+tr: Adım adım kılavuz
+ar: دليل خطوة بخطوة

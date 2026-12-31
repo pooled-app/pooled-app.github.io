@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Several factors, one number · Learn · Pooled</title>
+<meta name="description" content="Linear regression, and what adjusted means. Linear regression relates several things at once to an outcome that is a number, such as birth weight. Each…">
+<meta property="og:title" content="Several factors, one number · Learn · Pooled">
+<meta property="og:description" content="Linear regression, and what adjusted means. Linear regression relates several things at once to an outcome that is a number, such as birth weight. Each…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/linear/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/linear/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/linear/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/linear/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/linear/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/linear/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Several factors, one number","description":"Linear regression, and what adjusted means. Linear regression relates several things at once to an outcome that is a number, such as birth weight. Each…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/linear/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: relations and prediction","item":"https://pooled-app.github.io/learn/#9"},{"@type":"ListItem","position":4,"name":"Several factors, one number"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/linear/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/linear/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/linear/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#9">Your own data: relations and prediction</a></nav>
+<article>
+<h1>Several factors, one number</h1>
+<p class="lede">Linear regression, and what adjusted means.</p>
+<figure class="lf" aria-label="Several factors, one number"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 168" aria-hidden="true"><line class="null" x1="296.0" y1="14.0" x2="296.0" y2="146.0"/><text class="nm" x="4" y="20">Smoker</text><line class="ci" x1="152.5" y1="34.0" x2="274.8" y2="34.0"/><circle class="ring" cx="213.6" cy="34.0" r="4.5"/><line class="ci" x1="121.4" y1="52.0" x2="244.7" y2="52.0"/><rect class="sq" x="178.4" y="47.5" width="9.0" height="9.0"/><text class="nm" x="4" y="90">High blood pressure</text><line class="ci" x1="46.3" y1="104.0" x2="293.1" y2="104.0"/><circle class="ring" cx="169.9" cy="104.0" r="4.5"/><line class="ci" x1="25.1" y1="122.0" x2="262.4" y2="122.0"/><rect class="sq" x="139.3" y="117.5" width="9.0" height="9.0"/><line class="ax" x1="35.0" y1="148.0" x2="296.0" y2="148.0"/><line class="ax" x1="35.0" y1="148.0" x2="35.0" y2="152.0"/><text class="tk" x="35.0" y="164">−900</text><line class="ax" x1="122.0" y1="148.0" x2="122.0" y2="152.0"/><text class="tk" x="122.0" y="164">−600</text><line class="ax" x1="209.0" y1="148.0" x2="209.0" y2="152.0"/><text class="tk" x="209.0" y="164">−300</text><line class="ax" x1="296.0" y1="148.0" x2="296.0" y2="152.0"/><text class="tk" x="296.0" y="164">0</text><g class="nb"><circle cx="136.45000000000002" cy="34" r="10"/><text x="136.45000000000002" y="38">1</text></g><g class="nb"><circle cx="105.42000000000002" cy="52" r="10"/><text x="105.42000000000002" y="56">2</text></g><g class="nb"><circle cx="318" cy="122" r="10"/><text x="318" y="126">3</text></g></svg></div><div class="lf-t"><ol><li>Open circle: smoking alone. The babies of smokers weighed 284 g less.</li><li>Square: with the other factors held the same, it is 390 g less. The two groups of mothers also differed in other ways, and that had hidden part of the difference.</li><li>High blood pressure before the pregnancy goes with 525 g less, but its interval is wide, because only 12 mothers had it.</li></ol><p>Difference in birth weight in grams, also adjusted for the mother’s weight, age and ethnic group. The model explains 18% of the differences between babies. 189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, 1989).</p></div></figure>
+<p>Linear regression relates several things at once to an outcome that is a number, such as birth weight. Each estimate says how much the outcome differs for one more unit of that thing, or between two groups, while the other things in the model stay the same. That is what adjusted means.</p>
+<p>An estimate can change when you adjust, because the groups also differed in something else. Adjusting removes only what you measured and put in the model. R² says how much of the differences between people the model explains, and it is often small in medicine.</p>
+<p class="do">What to do: choose what to adjust for from what is known about the subject, not from the p values. Have at least 10 people, and better 20, for each estimate in the model. Show the results alone and adjusted side by side, as Pooled does.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats/lin">Try it: Linear regression</a> <a href="/?lang=en#learn/linear">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.3238/arztebl.2010.0776"><bdi>Schneider 2010</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/logistic/">Several factors, a yes or no outcome</a> <a href="/learn/relation/">Do two measurements go together?</a> <a href="/learn/three-groups/">Three groups or more</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/roc-curve/"><span>Previous</span> Finding a cut-off</a><a class="on" href="/learn/logistic/"><span>Next</span> Several factors, a yes or no outcome</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

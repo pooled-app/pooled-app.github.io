@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do raters give the same answer? · Learn · Pooled</title>
+<meta name="description" content="Kappa, for judgements in words. When two people judge the same scans, some of their agreement comes from chance alone. Kappa takes that part out: 0 is no…">
+<meta property="og:title" content="Do raters give the same answer? · Learn · Pooled">
+<meta property="og:description" content="Kappa, for judgements in words. When two people judge the same scans, some of their agreement comes from chance alone. Kappa takes that part out: 0 is no…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/raters-answers/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/raters-answers/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/raters-answers/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/raters-answers/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/raters-answers/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/raters-answers/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Do raters give the same answer?","description":"Kappa, for judgements in words. When two people judge the same scans, some of their agreement comes from chance alone. Kappa takes that part out: 0 is no…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/raters-answers/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: measuring well","item":"https://pooled-app.github.io/learn/#10"},{"@type":"ListItem","position":4,"name":"Do raters give the same answer?"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/raters-answers/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/raters-answers/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/raters-answers/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#10">Your own data: measuring well</a></nav>
+<article>
+<h1>Do raters give the same answer?</h1>
+<p class="lede">Kappa, for judgements in words.</p>
+<figure class="lf" aria-label="Do raters give the same answer?"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 186" aria-hidden="true"><text class="nm" x="4" y="14">First radiologist</text><text class="bk" x="232" y="14">Second radiologist</text><text class="nm sm" x="4" y="58">1 Normal</text><rect class="hl" x="128.0" y="36.0" width="50.0" height="34.0"/><text class="nl" x="153" y="58">21</text><rect class="bx" x="180.0" y="36.0" width="50.0" height="34.0"/><text class="nl" x="205" y="58">12</text><rect class="bx" x="232.0" y="36.0" width="50.0" height="34.0"/><text class="nl" x="257" y="58">0</text><rect class="bx" x="284.0" y="36.0" width="50.0" height="34.0"/><text class="nl" x="309" y="58">0</text><text class="nm sm" x="4" y="94">2 Benign</text><rect class="bx" x="128.0" y="72.0" width="50.0" height="34.0"/><text class="nl" x="153" y="94">4</text><rect class="hl" x="180.0" y="72.0" width="50.0" height="34.0"/><text class="nl" x="205" y="94">17</text><rect class="bx" x="232.0" y="72.0" width="50.0" height="34.0"/><text class="nl" x="257" y="94">1</text><rect class="bx" x="284.0" y="72.0" width="50.0" height="34.0"/><text class="nl" x="309" y="94">0</text><text class="nm sm" x="4" y="130">3 Suspected cancer</text><rect class="bx" x="128.0" y="108.0" width="50.0" height="34.0"/><text class="nl" x="153" y="130">3</text><rect class="bx" x="180.0" y="108.0" width="50.0" height="34.0"/><text class="nl" x="205" y="130">9</text><rect class="hl" x="232.0" y="108.0" width="50.0" height="34.0"/><text class="nl" x="257" y="130">15</text><rect class="bx" x="284.0" y="108.0" width="50.0" height="34.0"/><text class="nl" x="309" y="130">2</text><text class="nm sm" x="4" y="166">4 Cancer</text><rect class="bx" x="128.0" y="144.0" width="50.0" height="34.0"/><text class="nl" x="153" y="166">0</text><rect class="bx" x="180.0" y="144.0" width="50.0" height="34.0"/><text class="nl" x="205" y="166">0</text><rect class="bx" x="232.0" y="144.0" width="50.0" height="34.0"/><text class="nl" x="257" y="166">0</text><rect class="hl" x="284.0" y="144.0" width="50.0" height="34.0"/><text class="nl" x="309" y="166">1</text><text class="tk" x="153" y="32">1</text><text class="tk" x="205" y="32">2</text><text class="tk" x="257" y="32">3</text><text class="tk" x="309" y="32">4</text><g class="nb"><circle cx="128" cy="36" r="10"/><text x="128" y="40">1</text></g><g class="nb"><circle cx="230" cy="36" r="10"/><text x="230" y="40">2</text></g><g class="nb"><circle cx="128" cy="142" r="10"/><text x="128" y="146">3</text></g></svg></div><div class="lf-t"><ol><li>On the diagonal both gave the same answer: 54 of 85 X-rays, or 64%.</li><li>In 12 X-rays one said normal and the other benign. That is one step apart, so weighted kappa counts it as partly right.</li><li>In 3 X-rays one suspected cancer and the other saw nothing. These count much more against agreement.</li></ol><p>Kappa is 0.47, and with linear weights 0.57, 95% CI 0.38 to 0.71. The same 85 breast X-rays, read by two radiologists (Altman, Practical Statistics for Medical Research, 1991).</p></div></figure>
+<p>When two people judge the same scans, some of their agreement comes from chance alone. Kappa takes that part out: 0 is no better than chance, and 1 is full agreement. For three raters or more, Pooled uses Fleiss’ kappa.</p>
+<p>If the answers have an order, such as normal, benign, suspected and cancer, being one step apart is not as bad as being three steps apart. Weighted kappa counts a near miss as partly right. Say which weights you used, because the numbers differ.</p>
+<p class="do">What to do: report the percentage of agreement beside kappa, and its interval. Words such as moderate or substantial are only a convention. Look at the table to see where the raters part, because that is where your instructions need work.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats/kappa">Try it: Kappa</a> <a href="/?lang=en#learn/raters-answers">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.11613/BM.2012.031"><bdi>McHugh 2012</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/raters-numbers/">Do raters give the same number?</a> <a href="/learn/reliability/">How well two people agree</a> <a href="/learn/two-devices/">Can one device replace the other?</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/cox-model/"><span>Previous</span> Several factors, time until an event</a><a class="on" href="/learn/raters-numbers/"><span>Next</span> Do raters give the same number?</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

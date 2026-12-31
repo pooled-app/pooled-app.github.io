@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sade bir dille meta-analiz ve istatistik · Pooled</title>
+<meta name="description" content="Resimli 67 kısa not: orman grafiği, heterojenlik, huni grafiği, ağlar, tanı doğruluğu ve t testinden Cox regresyonuna günlük testler.">
+<meta property="og:title" content="Sade bir dille meta-analiz ve istatistik · Pooled">
+<meta property="og:description" content="Resimli 67 kısa not: orman grafiği, heterojenlik, huni grafiği, ağlar, tanı doğruluğu ve t testinden Cox regresyonuna günlük testler.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Sade bir dille meta-analiz ve istatistik","description":"Resimli 67 kısa not: orman grafiği, heterojenlik, huni grafiği, ağlar, tanı doğruluğu ve t testinden Cox regresyonuna günlük testler.","inLanguage":"tr","url":"https://pooled-app.github.io/tr/learn/","publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/" lang="en" hreflang="en">English</a><a href="/tr/learn/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<h1>Sade bir dille meta-analiz ve istatistik</h1>
+<p class="lede">Resimli 67 kısa not: orman grafiği, heterojenlik, huni grafiği, ağlar, tanı doğruluğu ve t testinden Cox regresyonuna günlük testler.</p>
+<a class="btn" href="/tr/#learn">Notlarda Pooled’da arayın</a>
+<h2 id="1">Sonucu okumak</h2>
+<ul class="next"><li><a href="/tr/learn/reading/">Orman grafiğini okumak<small>Kareler, çizgiler ve elmas.</small></a></li><li><a href="/tr/learn/models/">Ortak ve rastgele etkiler<small>Hangi model seçilmeli ve neden.</small></a></li><li><a href="/tr/learn/het/">I², τ² ve Q<small>Çalışmalar birbirinden ne kadar farklı.</small></a></li><li><a href="/tr/learn/pi/">Tahmin aralıkları<small>Yeni bir çalışmanın etkisi nereye düşebilir.</small></a></li><li><a href="/tr/learn/per-1000/">1.000 kişi için anlamı<small>Orandan kişi sayısına.</small></a></li></ul>
+<h2 id="2">Model seçimleri</h2>
+<ul class="next"><li><a href="/tr/learn/tau/">τ² tahmincileri ve Hartung-Knapp<small>REML, DerSimonian-Laird ve daha güvenli aralıklar.</small></a></li><li><a href="/tr/learn/measures/">Etki ölçüsü seçmek<small>Odds, riskler, ortalamalar ve oranlar.</small></a></li><li><a href="/tr/learn/correlations/">Korelasyonları havuzlamak<small>İki şeyin ne kadar güçlü bir şekilde birlikte değiştiği ve neden Fisher z.</small></a></li><li><a href="/tr/learn/rates/">Olay hızları ve risk altındaki süre<small>Kişiler farklı sürelerle izlendiğinde.</small></a></li><li><a href="/tr/learn/zero/">Sıfır hücreler<small>Bir kolunda hiç olay olmayan çalışmalar.</small></a></li></ul>
+<h2 id="3">Sonucu sınamak</h2>
+<ul class="next"><li><a href="/tr/learn/funnel/">Huni grafikleri ve Egger testi<small>Küçük çalışma etkilerini aramak.</small></a></li><li><a href="/tr/learn/loo/">Birini dışarıda bırakma<small>Sonucu tek bir çalışma mı belirliyor?</small></a></li><li><a href="/tr/learn/baujat/">Baujat grafiği<small>Farklara hangi çalışmalar yol açıyor?</small></a></li><li><a href="/tr/learn/galbraith/">Galbraith grafiği<small>Hangi çalışmalar şansla açıklanabilenin dışında?</small></a></li><li><a href="/tr/learn/labbe/">L’Abbé grafiği<small>Etki, olay oranına göre değişiyor mu?</small></a></li><li><a href="/tr/learn/influence/">Her çalışmanın etkisi<small>Hangi çalışma sonucu ne kadar çekiyor?</small></a></li></ul>
+<h2 id="4">İleri analizler</h2>
+<ul class="next"><li><a href="/tr/learn/subgroups/">Alt grup analizi<small>Etki, çalışma grupları arasında farklı mı?</small></a></li><li><a href="/tr/learn/metareg/">Meta-regresyon<small>Çalışma düzeyindeki bir sayı farklılıkları açıklıyor mu?</small></a></li><li><a href="/tr/learn/trimfill/">Kırp-ve-doldur<small>Ya küçük çalışmalar eksikse?</small></a></li><li><a href="/tr/learn/cumulative/">Kümülatif meta-analiz<small>Kanıt, çalışma çalışma nasıl birikti?</small></a></li><li><a href="/tr/learn/tsa/">Ardışık deneme analizi<small>Kesin bir sonuç için yeterli kanıt var mı?</small></a></li><li><a href="/tr/learn/nma/">Ağ meta-analizi<small>Üç veya daha fazla tedavi aynı anda karşılaştırılır.</small></a></li><li><a href="/tr/learn/net-ratios/">Yayımlanmış oranlardan ağ<small>Makaleler olay sayısı değil hazard oranı verdiğinde.</small></a></li><li><a href="/tr/learn/net-ranking/">Ağdaki tedavileri sıralamak<small>P-skoru ne söyler, neyi söylemez?</small></a></li><li><a href="/tr/learn/net-funnel/">Bir ağın huni grafiği<small>Ağdaki küçük çalışmalar başka bir şey mi söylüyor?</small></a></li><li><a href="/tr/learn/accuracy/">Tanı doğruluğu<small>Bir test hastalığı ne kadar iyi bulur?</small></a></li><li><a href="/tr/learn/nomogram/">Test sonucundan olasılığa<small>Nomogram: bir sonucun bir kişi için anlamı.</small></a></li><li><a href="/tr/learn/test-groups/">İki testi karşılaştırmak<small>Bir test ya da bir çalışma grubu daha mı doğru?</small></a></li><li><a href="/tr/learn/deeks/">Bir testin küçük çalışmaları<small>Deeks huni grafiği ve testi.</small></a></li></ul>
+<h2 id="5">Makaleden tabloya</h2>
+<ul class="next"><li><a href="/tr/learn/from-paper/">Makalede sonuçları bulmak<small>Tablolar, cümleler, şekiller ve kontrol edilecekler.</small></a></li><li><a href="/tr/learn/from-graph/">Grafikten sayı okumak<small>Noktalar, hata çubukları ve okumanın ne kadar kesin olduğu.</small></a></li><li><a href="/tr/learn/medians/">Medyanlar, standart hatalar ve güven aralıkları<small>Makalede yazanı ortalama ve SS’ye çevirmek.</small></a></li><li><a href="/tr/learn/many-studies/">Birçok çalışmayı aynı yolla dönüştürmek<small>Her satır için aynı kural ve kontrol edilecek satırlar.</small></a></li><li><a href="/tr/learn/baseline/">Başlangıca göre değişim<small>Korelasyon (r) ne işe yarar, bilinmiyorsa ne yapılır.</small></a></li><li><a href="/tr/learn/hazard/">Makalelerden ve eğrilerden hazard oranları<small>En çok hangi sayılara güvenmeli.</small></a></li><li><a href="/tr/learn/risk-numbers/">Eğrinin altındaki risk sayıları<small>Ne kattıkları ve Pooled’ın okuduklarını nasıl kontrol edeceğiniz.</small></a></li><li><a href="/tr/learn/survival-at/">Belirli bir andaki sağkalım<small>Eğriden istenen ayı okumak ve ne zaman güvenmemek gerektiği.</small></a></li><li><a href="/tr/learn/several/">Tek çalışma, birden çok sonuç<small>Zaman noktaları, ek gruplar ve herkesi bir kez saymak.</small></a></li><li><a href="/tr/learn/clusters/">Küme randomize çalışmalar<small>Kişiler değil, okullar ya da klinikler randomize edildiğinde.</small></a></li><li><a href="/tr/learn/crossovers/">Çapraz geçişli çalışmalar<small>Aynı kişiler iki tedaviyi de aldığında.</small></a></li><li><a href="/tr/learn/two-people/">İki kişinin çıkardığı verileri karşılaştırmak<small>Hataları analize ulaşmadan bulmak.</small></a></li><li><a href="/tr/learn/reliability/">İki kişi ne kadar uyuşuyor?<small>Uyum, kappa ve bir örneği kontrol etmek.</small></a></li><li><a href="/tr/learn/in-articles/">Tabloyu makalelerle karşılaştırmak<small>Her sayı gerçekten makalede var mı?</small></a></li></ul>
+<h2 id="6">Sonucu göstermek</h2>
+<ul class="next"><li><a href="/tr/learn/figure-data/">Şeklin neyi göstereceğini seçmek<small>Sütunlar, satırlar ve tek şekilde birkaç sonuç.</small></a></li><li><a href="/tr/learn/wording/">Sonucu makaleniz için ifade etmek<small>Güven aralığı neyi söylemenize izin verir.</small></a></li></ul>
+<h2 id="7">Kendi verileriniz: ilk adımlar</h2>
+<ul class="next"><li><a href="/tr/learn/data-sheet/">Tablonuzu hazırlamak<small>Her kişi için bir satır, ölçtüğünüz her şey için bir sütun.</small></a></li><li><a href="/tr/learn/which-test/">Test seçmek<small>İki soru sizi doğru teste götürür.</small></a></li><li><a href="/tr/learn/describing/">Çalışmanızdaki kişileri tanımlamak<small>Ortalama mı medyan mı, ve Tablo 1.</small></a></li><li><a href="/tr/learn/sample-size/">Kaç kişiye ihtiyacınız var?<small>Çalışma başlamadan önce örneklem büyüklüğü ve güç.</small></a></li></ul>
+<h2 id="8">Kendi verileriniz: grupları karşılaştırmak</h2>
+<ul class="next"><li><a href="/tr/learn/one-group/">Bir grubu bilinen bir değerle karşılaştırmak<small>Bir ortalama, bir yüzde ya da birkaç sayım, beklediğinize karşı.</small></a></li><li><a href="/tr/learn/two-means/">İki ortalamayı karşılaştırmak<small>t testi ve farkın neden p’den önemli olduğu.</small></a></li><li><a href="/tr/learn/two-ranks/">İki grubu sıralarla karşılaştırmak<small>Puanlar ve çarpık sayılar için Mann-Whitney U testi.</small></a></li><li><a href="/tr/learn/three-groups/">Üç ya da daha fazla grup<small>ANOVA, Kruskal-Wallis ve ardından çiftler.</small></a></li><li><a href="/tr/learn/percentages/">Yüzdeleri karşılaştırmak<small>Ki-kare testi ve küçük sayılar için Fisher testi.</small></a></li><li><a href="/tr/learn/before-after/">Aynı kişiler, önce ve sonra<small>Eşleştirilmiş t testi ve Wilcoxon testi.</small></a></li><li><a href="/tr/learn/yes-no-twice/">Aynı soru, iki kez sorulunca<small>McNemar testi yalnızca değişen kişilere bakar.</small></a></li><li><a href="/tr/learn/repeated/">Aynı kişilerin üç ya da daha fazla ölçümü<small>Zaman içinde ve gruplar arasında tekrarlı ölçümler ANOVA’sı.</small></a></li></ul>
+<h2 id="9">Kendi verileriniz: ilişkiler ve öngörü</h2>
+<ul class="next"><li><a href="/tr/learn/relation/">İki ölçüm birlikte mi değişiyor?<small>Korelasyon, bütün bir matris ve üçüncüyü hesaba katmak.</small></a></li><li><a href="/tr/learn/roc-curve/">Kesim noktası bulmak<small>Tek bir ölçümün ROC eğrisi.</small></a></li><li><a href="/tr/learn/linear/">Birkaç etken, tek bir sayı<small>Doğrusal regresyon ve “düzeltilmiş” ne demek?</small></a></li><li><a href="/tr/learn/logistic/">Birkaç etken, evet ya da hayır sonucu<small>Lojistik regresyon ve odds oranları.</small></a></li><li><a href="/tr/learn/survival-curves/">Bir olaya kadar geçen süre<small>Sağkalım eğrileri ve log-rank testi.</small></a></li><li><a href="/tr/learn/cox-model/">Birkaç etken, bir olaya kadar geçen süre<small>Cox regresyonu ve hazard oranları.</small></a></li></ul>
+<h2 id="10">Kendi verileriniz: iyi ölçmek</h2>
+<ul class="next"><li><a href="/tr/learn/raters-answers/">Değerlendiriciler aynı yanıtı mı veriyor?<small>Sözle verilen yargılar için kappa.</small></a></li><li><a href="/tr/learn/raters-numbers/">Değerlendiriciler aynı sayıyı mı veriyor?<small>Sınıf içi korelasyon (ICC).</small></a></li><li><a href="/tr/learn/two-devices/">Bir cihaz diğerinin yerine geçebilir mi?<small>Bland-Altman grafiği ve uyum sınırları.</small></a></li><li><a href="/tr/learn/scale/">Sorular birbirine ait mi?<small>Bir anket için Cronbach alfa ve omega.</small></a></li></ul>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

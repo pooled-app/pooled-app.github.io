@@ -1,4 +1,4 @@
-import { defaultsFor, SCENARIOS, netColour, netWidth, netOrder, netRankCode, netFunnelCode, netFunnelHeight, rankHeight, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dtaTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode, dtaDeeksCode, dtaFaganCode } from './scenarios.js';
+import { HERO, defaultsFor, SCENARIOS, netColour, netWidth, netOrder, netRankCode, netFunnelCode, netFunnelHeight, rankHeight, ONE_GROUP, PER, scaled, perOf, RATES, CORS, RATIO, TAU, NET_TAU, THEMES, PLOT_DEFAULTS, PLOT_LANGS, LOO_FROM_FOREST, CUM_FROM_FOREST, moreLook, fillMore, plotDiff, pageOf, AUTO, AUTO_DRIVER, withAuto, relayout, startOf, applyTheme, dtaTheme, dataOf, dataChoices, axisOf, dataFrameCode, modelCode, forestCode, funnelCode, looCode, looForestCode, fullScript, biasMethod, looHasP, colsOf, EXTRA_EXAMPLE, TSA_DEFAULTS, tsaOf, ZERO, SMD, INPUT, zeroOf, prevalences, netCode, netgraphCode, netForestCode, netsplitForestCode, netTreatments, netRef, LEVELS, dtaCode, dtaPeopleCode, dtaForestCode, dtaRocCode, dtaDeeksCode, dtaFaganCode } from './scenarios.js';
 import { DTA_GROUPS, dtaGroups, dtaCustom, dtaRowChecks, dtaTableChecks, dtaSummary, dtaShort, dtaCSV, rocText, dtaForestText, dtaRocArticle, deeksRead, dtaDeeksText, faganRead, dtaFaganText } from './dta.js';
 import { LANGS, t, getLang, isRTL, loadLang, chosenLang, rememberLang, translateStatic, restoreStatic } from './i18n.js';
 import { previewFit } from './preview.js';
@@ -514,19 +514,6 @@ if ('IntersectionObserver' in window) new IntersectionObserver(es => { filmOn = 
 document.querySelectorAll('[data-intent]').forEach(a => ['pointerenter', 'focus'].forEach(ev => a.addEventListener(ev, () => { if (!locked()) startEngine().catch(() => {}); }, { once: true })));
 
 // ---------------------------------------------------------------- home
-// The binary example (WHO REACT Working Group, JAMA 2020), as meta pools it: estimate, 95% CI and random-effects weight.
-const HERO = {
-  studies: [
-    ['DEXA-COVID 19', 1.7143, 0.3057, 9.6129, 0.92],
-    ['CoDEX', 0.9079, 0.7323, 1.1256, 33.36],
-    ['RECOVERY', 0.7076, 0.5845, 0.8567, 37.76],
-    ['CAPE COVID', 0.5353, 0.2763, 1.0372, 5.83],
-    ['COVID STEROID', 2.8000, 0.6735, 11.6414, 1.34],
-    ['REMAP-CAP', 0.7856, 0.5012, 1.2311, 11.59],
-    ['Steroids-SARI', 0.9583, 0.5733, 1.6019, 9.20],
-  ],
-  pooled: [0.8086, 0.6847, 0.9549], pi: [0.5891, 1.1099],
-};
 function drawHero() {
   const svg = $('hero-plot');
   const c = matchMedia('(max-width: 600px)').matches;   // compact layout for phones

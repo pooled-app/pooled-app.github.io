@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a test · Learn · Pooled</title>
+<meta name="description" content="Two questions lead you to the right one. Ask two questions. What kind of answer did you measure: a number, a score, or an answer such as yes or no? And…">
+<meta property="og:title" content="Choosing a test · Learn · Pooled">
+<meta property="og:description" content="Two questions lead you to the right one. Ask two questions. What kind of answer did you measure: a number, a score, or an answer such as yes or no? And…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/which-test/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/which-test/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/which-test/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/which-test/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/which-test/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/which-test/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Choosing a test","description":"Two questions lead you to the right one. Ask two questions. What kind of answer did you measure: a number, a score, or an answer such as yes or no? And…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/which-test/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: first steps","item":"https://pooled-app.github.io/learn/#7"},{"@type":"ListItem","position":4,"name":"Choosing a test"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/which-test/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/which-test/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/which-test/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#7">Your own data: first steps</a></nav>
+<article>
+<h1>Choosing a test</h1>
+<p class="lede">Two questions lead you to the right one.</p>
+<figure class="lf" aria-label="Choosing a test"><div class="lf-d" dir="ltr"><div><table class="lf-tab sm" dir="auto"><thead><tr><td></td><th scope="col">Numbers</th><th scope="col">Scores, skewed numbers</th><th scope="col">Yes or no</th></tr></thead><tbody><tr><th scope="row">Two groups</th><td>t test</td><td>Mann-Whitney U test</td><td>Chi-square test</td></tr><tr><th scope="row">Three groups or more</th><td>One-way ANOVA</td><td>Kruskal-Wallis test</td><td>Chi-square test</td></tr><tr><th scope="row">The same people twice</th><td>Paired t test</td><td>Wilcoxon signed-rank test</td><td>McNemar’s test</td></tr><tr><th scope="row">Two measurements</th><td>Pearson’s correlation</td><td>Spearman’s correlation</td><td>Chi-square test</td></tr><tr><th scope="row">Several factors at once</th><td>Linear regression</td><td>–</td><td>Logistic regression</td></tr></tbody></table><svg viewBox="0 0 340 24" aria-hidden="true"><g class="nb"><circle cx="127" cy="12" r="10"/><text x="127" y="16">1</text></g><g class="nb"><circle cx="212" cy="12" r="10"/><text x="212" y="16">2</text></g><g class="nb"><circle cx="298" cy="12" r="10"/><text x="298" y="16">3</text></g></svg></div></div><div class="lf-t"><ol><li>The outcome is a number, and its values are roughly normal. These tests compare means.</li><li>The outcome is a score, or a number with a long tail and few people. These tests use the order of the values.</li><li>The outcome is an answer. These tests compare how often it was seen.</li></ol><p>For the time until an event, such as death or relapse, use survival curves and Cox regression.</p></div></figure>
+<p>Ask two questions. What kind of answer did you measure: a number, a score, or an answer such as yes or no? And what do you compare: separate groups, the same people twice, or two measurements with each other? The table above then gives the test.</p>
+<p>The same people measured twice need a test for pairs. A test for separate groups would ignore that each person is compared with themselves. On the Statistics page, Not sure? Pick your columns does this for you: press the columns of your question, and Pooled lists the tests that fit, with the reason.</p>
+<p class="do">What to do: choose the test and the main outcome before you look at the results, and write them down. Trying several tests and reporting the one with the smallest p value finds differences that are not there.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats">Open Statistics</a> <a href="/?lang=en#learn/which-test">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.4103/0301-4738.77005"><bdi>Nayak, Hazra 2011</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/two-means/">Comparing two means</a> <a href="/learn/percentages/">Comparing percentages</a> <a href="/learn/relation/">Do two measurements go together?</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/data-sheet/"><span>Previous</span> Preparing your table</a><a class="on" href="/learn/describing/"><span>Next</span> Describing the people in your study</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

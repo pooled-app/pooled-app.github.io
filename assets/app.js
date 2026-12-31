@@ -260,10 +260,10 @@ const viewName = v => t({ data: 'My Data', graph: 'Graph Reader', compare: 'Extr
 const viewTitle = v => v === 'home' ? t('Pooled: meta-analysis in your browser') : `${viewName(v)} · Pooled`;
 const viewAt = (hash = location.hash) => { const h = hash.slice(1).split('/')[0]; return VIEWS.includes(h) ? h : 'home'; };
 // A Learn note has its own address, #learn/funnel, and its own title.
-const noteAt = () => { const [h, id] = location.hash.slice(1).split('/'); return h === 'learn' && id ? document.querySelector(`.doc article[id="${CSS.escape(id)}"]`) : null; };
+const noteAt = () => { const [h, id] = location.hash.slice(1).split('/'); return h === 'learn' && learn.has(id) ? id : null; };
 function pageTitle() {
-  const v = viewAt(), h2 = noteAt()?.querySelector('h2');
-  return h2 ? `${h2.textContent} · Pooled` : shut(v) ? `${t(authPending() ? 'Signing you in…' : 'Sign in')} · Pooled` : viewTitle(v);
+  const v = viewAt(), note = noteAt();
+  return note ? `${learn.title(note)} · Pooled` : shut(v) ? `${t(authPending() ? 'Signing you in…' : 'Sign in')} · Pooled` : viewTitle(v);
 }
 // Old addresses, in people's bookmarks: tools that used to be tabs of Convert, and the PDF Reader, whose table is now a page of its own.
 const moved = hash => { for (const [was, now] of MOVED) if (hash === was || hash.startsWith(`${was}/`)) return now + hash.slice(was.length); return hash; };
@@ -276,7 +276,6 @@ addEventListener('scroll', () => { if (history.state?.at) places.set(history.sta
 addEventListener('popstate', e => { left = places.get(e.state?.at); });   // before the pages change, which can scroll
 function route(e) {
   if (moved(location.hash) !== location.hash) history.replaceState(history.state, '', moved(location.hash));
-  const stay = !document.querySelector('[data-view=learn]').hidden;   // moving between notes glides; arriving jumps
   const [, part, key] = location.hash.slice(1).split('/');
   const asked = viewAt(), view = shut(asked) ? 'gate' : asked;   // the address stays, so signing in opens the page that was asked for. Nothing of that page starts before
   if (toastHere && document.querySelector(`.view[data-view=${view}]`).hidden) hideToast();
@@ -295,12 +294,11 @@ function route(e) {
   if (view === 'compare') showCompare();
   if (view === 'stats') showStats(part);
   if (view === 'analyze' && SCENARIOS[part]) { history.replaceState(history.state, '', '#analyze'); openType(part, key === 'example'); }   // #analyze/netbin/example, from the pages in tools/guides
-  if (view !== 'gate' || !authPending()) countPage(view === 'home' ? '' : view === 'gate' ? `gate/${asked}` : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
+  if (view !== 'gate' || !authPending()) countPage(view === 'home' ? '' : view === 'gate' ? `gate/${asked}` : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt()}` : view);
   if (view === 'analyze') { startEngine().catch(() => {}); if (ranWith === null && running === null) begin(); requestAnimationFrame(showActiveTab); }
   const y = left; left = undefined; numberStep();
+  if (view === 'learn') { const here = location.hash; learn.show(part)?.then(() => { if (location.hash !== here) return; document.title = pageTitle(); if (y) scrollTo(0, y); }); }
   if (y !== undefined) { scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); return; }   // twice: a page can draw itself again just after it opens
-  const note = noteAt();
-  if (note) { showNote(note, stay && view === 'learn'); return; }
   if (view !== 'home' || window.scrollY > 0) window.scrollTo({ top: 0 });
 }
 // On a narrow screen the menu is a line of its own that can scroll sideways: keep the open page's link in sight.
@@ -308,13 +306,6 @@ function showNavLink() {
   const a = document.querySelector('.mast nav [aria-current]'); if (!a) return;
   const nav = a.closest('nav'), n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
   if (r.left < n.left) nav.scrollBy({ left: r.left - n.left - 12 }); else if (r.right > n.right) nav.scrollBy({ left: r.right - n.right + 12 });
-}
-// Go to a note. When you arrive from outside, fonts that load late move the text, so it lines up once more unless you have scrolled.
-function showNote(note, glide) {
-  note.scrollIntoView({ behavior: glide && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
-  if (glide) return;
-  const at = scrollY;
-  document.fonts?.ready.then(() => { if (Math.abs(scrollY - at) < 2 && noteAt() === note) note.scrollIntoView(); });
 }
 addEventListener('hashchange', route);
 function showGate(v) { const s = loadSaved(Own.analyzeStore('').read()), kept = Own.hasOld() || (!!s && SKEYS.some(k => works(s, k))); $('gate-root').innerHTML = toolGate(viewName(v), kept); }
@@ -489,13 +480,7 @@ document.addEventListener('click', e => {
   const ex = e.target.closest('[data-example]');
   if (ex) { setScenario(ex.dataset.example); if (ex.dataset.intent === 'example') { loadExample(); showPlot(); } }
   const to = e.target.closest('[data-to]');
-  if (to && !(e.ctrlKey || e.metaKey || e.shiftKey)) {   // the address changes; route() goes there
-    e.preventDefault();
-    const id = to.dataset.to;
-    if (id === 'learn-toc') { if (location.hash !== '#learn') { history.pushState(null, '', '#learn'); numberStep(); document.title = pageTitle(); } showNote($(id), true); }
-    else if (location.hash === `#learn/${id}`) showNote($(id), true);
-    else location.hash = `learn/${id}`;
-  }
+  if (to && !(e.ctrlKey || e.metaKey || e.shiftKey) && learn.go(to.dataset.to)) e.preventDefault();   // else the address changes, and route() opens the note
   const tr = e.target.closest('[data-try]');
   if (tr) { e.preventDefault(); tryNote(tr.dataset.try); }
 });
@@ -1948,7 +1933,7 @@ const more = initMore({
 });
 
 // ---------------------------------------------------------------- learn page contents
-const learn = initLearn({ $, t, esc, hero: HERO });
+const learn = initLearn({ $, t, esc, hero: HERO, translate: translateStatic });
 // A link to a note, named after it: "Learn: Prediction intervals".
 const TYPE_NOTE = { cor: 'correlations', rate: 'rates', inc: 'rates' };   // data types with a Learn note of their own
 function noteLink(...ids) { return `<p class="note-links">${ids.map(id => `<a href="#learn/${id}">${esc(learn.name(id))}</a>`).join(' ')}</p>`; }

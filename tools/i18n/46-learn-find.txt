@@ -1,0 +1,89 @@
+# The Learn page: its search, tracks, reading paths, and one note at a time (assets/learn.js, index.html)
+
+en: Search the notes
+tr: Notlarda arayın
+ar: ابحث في الملاحظات
+
+en: Search, such as I², kappa, Cox or Table 1
+tr: Arayın (örneğin I², kappa, Cox ya da Tablo 1)
+ar: ابحث، مثل: ‏I² أو كابا أو Cox أو الجدول 1
+
+en: Which notes to show
+tr: Hangi notlar gösterilsin
+ar: الملاحظات المعروضة
+
+en: General statistics
+tr: Genel istatistik
+ar: الإحصاء العام
+
+en: Start here
+tr: Buradan başlayın
+ar: ابدأ من هنا
+
+en: Your first meta-analysis
+tr: İlk meta-analiziniz
+ar: تحليلك التلوي الأول
+
+en: Diagnostic accuracy and networks
+tr: Tanı doğruluğu ve ağlar
+ar: دقة التشخيص والشبكات
+
+en: Everyday clinical statistics
+tr: Günlük klinik istatistik
+ar: الإحصاء السريري اليومي
+
+en: {n} notes
+tr: {n} not
+ar: عدد الملاحظات: {n}
+
+en: All {n} notes
+tr: Tüm notlar ({n})
+ar: كل الملاحظات ({n})
+
+en: 1 note found
+tr: 1 not bulundu
+ar: وُجدت ملاحظة واحدة
+
+en: {n} notes found
+tr: {n} not bulundu
+ar: عدد الملاحظات التي وُجدت: {n}
+
+en: No note has “{q}”. Try fewer words, or an English name such as ANOVA.
+tr: “{q}” hiçbir notta geçmiyor. Daha az sözcük ya da ANOVA gibi İngilizce bir ad deneyin.
+ar: لا توجد ملاحظة فيها «{q}». جرّب كلمات أقل، أو اسمًا إنجليزيًا مثل ANOVA.
+
+en: Read all the notes on one page, or print them
+tr: Tüm notları tek sayfada okuyun ya da yazdırın
+ar: اقرأ كل الملاحظات في صفحة واحدة، أو اطبعها
+
+en: Print
+tr: Yazdır
+ar: طباعة
+
+en: Related notes
+tr: İlgili notlar
+ar: ملاحظات ذات صلة
+
+en: Previous
+tr: Önceki
+ar: السابق
+
+en: Previous and next note
+tr: Önceki ve sonraki not
+ar: الملاحظة السابقة والتالية
+
+en: Opening…
+tr: Açılıyor…
+ar: جارٍ الفتح…
+
+en: The notes could not be loaded. Check your connection.
+tr: Notlar yüklenemedi. Bağlantınızı kontrol edin.
+ar: تعذّر تحميل الملاحظات. تحقق من اتصالك.
+
+en: Meta-analysis
+tr: Meta-analiz
+ar: التحليل التلوي
+
+en: All notes
+tr: Tüm notlar
+ar: كل الملاحظات

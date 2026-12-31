@@ -40,25 +40,45 @@ begin
   return new;
 end $$;
 
--- How many free analyses an account has used this month. The page shows and refuses (FREE in assets/runs.js); this only
--- keeps the number, so that it is the same on every device. A person can read it and add one, never take one away.
-create table if not exists public.free_runs (
-  user_id uuid primary key references auth.users (id) on delete cascade,
-  month   date not null,
-  used    integer not null
+-- The free analyses an account has used, one row each: short codes of the studies' names (codes() in assets/runs.js), never the
+-- names or the table, and when it was first run. It has nothing to do with the saved analyses, so deleting one of those leaves it
+-- here; only deleting the account removes it. The page shows and refuses (FREE in assets/runs.js); this remembers and recognises. A
+-- person can read their own and add to them, never change one or take one away.
+create table if not exists public.counted_analyses (
+  id        bigint generated always as identity primary key,
+  user_id   uuid not null references auth.users (id) on delete cascade,
+  first_run timestamptz not null default now(),
+  studies   text[] not null
 );
-alter table public.free_runs enable row level security;
-drop policy if exists "Users read their own free analyses" on public.free_runs;
-create policy "Users read their own free analyses" on public.free_runs for select to authenticated using ((select auth.uid()) = user_id);
-revoke all on public.free_runs from anon, authenticated;
-grant select on public.free_runs to authenticated;
+create index if not exists counted_analyses_user on public.counted_analyses (user_id);
+alter table public.counted_analyses enable row level security;
+drop policy if exists "Users read their own counted analyses" on public.counted_analyses;
+create policy "Users read their own counted analyses" on public.counted_analyses for select to authenticated using ((select auth.uid()) = user_id);
+revoke all on public.counted_analyses from anon, authenticated;
+grant select on public.counted_analyses to authenticated;
 
-create or replace function public.use_analysis()
-returns integer language sql security definer set search_path = '' as $$
-  insert into public.free_runs as f (user_id, month, used)
-  select auth.uid(), date_trunc('month', now() at time zone 'utc')::date, 1 where auth.uid() is not null
-  on conflict (user_id) do update set used = case when f.month = excluded.month then least(f.used + 1, 1000000) else 1 end, month = excluded.month
-  returning used
-$$;
-revoke execute on function public.use_analysis() from public, anon;
-grant execute on function public.use_analysis() to authenticated;
+-- The same analysis (30% or more of the studies the same, of the shorter list, as same() in assets/runs.js) gets the new studies
+-- added; any other becomes a row. At most 1,000 rows a person and 5,000 studies a row, far above real use, so nobody can fill the database.
+create or replace function public.use_analysis(list text[])
+returns void language plpgsql security definer set search_path = '' as $$
+declare
+  me uuid := auth.uid();
+  codes text[];
+  known bigint;
+begin
+  if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
+  if cardinality(list) > 5000 then raise exception 'too many studies' using errcode = '22023'; end if;
+  select array_agg(distinct x) into codes from unnest(list) x;
+  if codes is null or exists (select 1 from unnest(codes) x where x is null or x !~ '^[0-9a-z]{1,7}$') then raise exception 'not a list of studies' using errcode = '22023'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(me::text, 2));   -- one at a time, so one analysis sent from two tabs is counted once
+  select r.id into known from public.counted_analyses r where r.user_id = me
+    and (select count(*) from unnest(r.studies) x where x = any (codes)) * 10 >= least(cardinality(r.studies), cardinality(codes)) * 3 order by r.id limit 1;
+  if known is not null then
+    update public.counted_analyses r set studies = (select array_agg(distinct x) from unnest(r.studies || codes) x)
+      where r.id = known and not r.studies @> codes and cardinality(r.studies) + cardinality(codes) <= 5000;
+  elsif (select count(*) from public.counted_analyses r where r.user_id = me) < 1000 then
+    insert into public.counted_analyses (user_id, studies) values (me, codes);
+  end if;
+end $$;
+revoke execute on function public.use_analysis(text[]) from public, anon;
+grant execute on function public.use_analysis(text[]) to authenticated;

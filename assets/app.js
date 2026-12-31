@@ -2827,7 +2827,7 @@ addEventListener('claude:export', e => {
 
 // ---------------------------------------------------------------- another plan: after signing in or out, or when it was read again
 onPlan.push(() => { if (location.hash.startsWith('#compare')) showCompare(); if (st.tab === 'more') { dirty.more = true; renderVisiblePlot(); } renderCode(); runs.sync(); });
-onLang.push(paintRuns); runs.sync();
+onLang.push(paintRuns); runs.sync(); $('priv-runs')?.toggleAttribute('hidden', !PLANS);
 // Changing your own plan, on the test site only.
 if (PLANS && !LIVE) import('./test-plan.js').then(m => { drawTestPlan = m.initTestPlan({ kit: accountKit, onLang: fn => onLang.push(fn), forget: id => { saveNow(); runs.forget(id); } }); }).catch(e => console.warn('plan switch', e));
 }

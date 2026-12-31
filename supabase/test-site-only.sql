@@ -6,7 +6,7 @@ begin
   if auth.uid() is null or which is null or which not in ('free', 'student', 'researcher') then raise exception 'No such plan'; end if;
   update public.profiles set plan = 'free', paid_plan = case which when 'free' then 'student' else which end,
     paid_until = case which when 'free' then null else now() + interval '1 year' end where id = auth.uid();
-  delete from public.free_runs where user_id = auth.uid();   -- the free analyses start again, so that they can be tried more than once
+  delete from public.counted_analyses where user_id = auth.uid();   -- the free analyses start again, so that they can be tried more than once
 end $$;
 revoke execute on function public.test_plan(text) from public, anon;
 grant execute on function public.test_plan(text) to authenticated;

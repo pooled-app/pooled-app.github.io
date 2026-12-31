@@ -2049,6 +2049,7 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-card.now .ws-ct b{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:6px}
 .ws-card:only-child .ws-ct b{text-decoration:none}
 .ws-eg{padding:4px 10px;border:1px solid var(--rule);border-radius:99px;font:500 12.5px/1 var(--sans);color:var(--mute)}
+.ws-cb .cv-wait+.tools{margin-top:12px}
 .ws-state{display:inline-flex;align-items:center;gap:7px;color:var(--mute);font-size:13.5px}
 .ws-state i{width:12px;height:12px;border:2px solid var(--rule);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite}
 .ws-acts{display:flex}

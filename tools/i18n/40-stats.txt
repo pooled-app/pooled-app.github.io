@@ -1940,6 +1940,10 @@ en: Out of date
 tr: Güncel değil
 ar: غير محدّث
 
+en: Nothing runs until you press the button. After that, every change to the data or the choices updates the result by itself.
+tr: Düğmeye basana kadar hiçbir şey çalışmaz. Sonrasında verilerde veya seçimlerde yaptığınız her değişiklik sonucu kendiliğinden günceller.
+ar: لا يعمل شيء قبل أن تضغط الزر. وبعد ذلك تُحدَّث النتيجة تلقائيًا مع كل تغيير في البيانات أو الاختيارات.
+
 en: Update automatically
 tr: Otomatik güncelle
 ar: تحديث تلقائي

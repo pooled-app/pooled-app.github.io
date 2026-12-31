@@ -480,9 +480,9 @@ en: Copy the cells in Excel, then press Ctrl+V here (⌘V on a Mac). On a phone,
 tr: Excel’de hücreleri kopyalayın, sonra burada Ctrl+V’ye basın (Mac’te ⌘V). Telefonda kutuya basılı tutup Yapıştır’ı seçin.
 ar: انسخ الخلايا في Excel، ثم اضغط Ctrl+V هنا (⌘V على ماك). على الهاتف اضغط مطولًا على المربع واختر «لصق».
 
-en: Only one group in “{name}” so far: {level}. Type a second one on the data sheet, and the test runs.
-tr: “{name}” sütununda şimdilik tek grup var: {level}. Veri tablosuna ikinci bir grup yazın, test çalışır.
-ar: في «{name}» مجموعة واحدة حتى الآن: {level}. اكتب مجموعة ثانية في جدول البيانات فيعمل الاختبار.
+en: Only one group in “{name}” so far: {level}. Type a second one on the data sheet.
+tr: “{name}” sütununda şimdilik tek grup var: {level}. Veri tablosuna ikinci bir grup yazın.
+ar: في «{name}» مجموعة واحدة حتى الآن: {level}. اكتب مجموعة ثانية في جدول البيانات.
 
 en: Go to the data sheet
 tr: Veri tablosuna git

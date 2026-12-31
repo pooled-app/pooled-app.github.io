@@ -305,7 +305,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     c.fresh = c.hint?.labels.length ? c.hint : null; c.hint = null;
     c.last = { id: c.id, r: r.value, b, inp, names, left: own && l ? st.own.out : 0, sieve: own && l && st.own.off ? { n: st.own.off, list: st.own.filters } : null, made: own && l ? sheet.table.cols.filter(x => x.made && !x.fault) : [], gone: p?.gone || [], example: !own, kinds: kindsOf(c.id, !inp.nums) };
     if (own && !c.done) { c.done = true; if (p?.vars) c.pick.vars ??= p.vars.map(i => l[i].name); if (several(c)) c.wide = !!p?.cols; }
-    end(); if (c === cur() && c.fresh && !small.matches) leadFirst(c); if (st.view !== 'out') $('.ws-tab[data-see="out"]').classList.add('new');
+    end(); if (c.fresh && (!small.matches || st.view === 'out')) { if (c === cur()) leadFirst(c); else glow(c); } if (st.view !== 'out') $('.ws-tab[data-see="out"]').classList.add('new');
     if (c === cur()) { const w = said(c); $('#sta-say').textContent = [w.label, w.big, w.unit, w.ci, w.note, c.marks?.length && `${t(c.marks.some(x => x.is === 'new') ? 'New' : 'Changed')}: ${c.marks.filter((x, i, l) => x.is === (l.some(y => y.is === 'new') ? 'new' : 'changed')).map(x => x.name).join(', ')}`].filter(Boolean).join(' ') || t('The table is ready.'); }
   }
 
@@ -376,7 +376,9 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     if (getComputedStyle(o).overflowY === 'visible') return el.scrollIntoView({ block: 'center', behavior });
     const b = o.getBoundingClientRect(), top = b.top + $(`[data-card="${c.uid}"] .sta-marks`).offsetHeight + 12; if (!gently || a.top < top || Math.min(a.bottom, a.top + 160) > b.bottom) o.scrollTo({ top: o.scrollTop + a.top - top, behavior });
   }
-  const leadFirst = c => { c.fresh.seen = true; lead(c, c.marks?.find(x => x.is === 'new') || c.marks?.[0], true); };
+  // The marks are bright for ten seconds, then only the line above the result is left. Its links light them again.
+  function glow(c) { const body = $(`[data-card="${c.uid}"] .ws-cb`); clearTimeout(c.fading); body.classList.remove('dim'); c.fading = setTimeout(() => body.classList.add('dim'), 10000); }
+  const leadFirst = c => { c.fresh.seen = true; glow(c); lead(c, c.marks?.find(x => x.is === 'new') || c.marks?.[0], true); };
   // A choice is about to be made with x: the result as it stands is kept, to be compared with the new one. Choices made before that is there belong together.
   const only = (el, skip) => { const x = el.cloneNode(true); x.querySelectorAll(skip).forEach(y => y.remove()); return x.textContent.replace(/\s+/g, ' ').trim(); };
   function hint(c, x) {
@@ -647,7 +649,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     if ('ask' in d) return $('.ws-ask').close(d.ask);
     if ('choice' in d) { if (!chosen.delete(d.choice)) chosen.add(d.choice); paintAdvice(); return $(`[data-choice="${CSS.escape(d.choice)}"]`)?.focus(); }
     if (d.advice) { const { id, pick: p, wide: w } = advice[d.advice]; $('.ws-tests').close(); show_('test'); return void add(id, st.own || EG[id][0] === 'birth' ? { pick: structuredClone(p), by: new Set(Object.keys(p)), seeded: 'birth', ...(w && st.own && { wide: true }) } : {}, { to: '[data-act="tests"]' }); }
-    if ('mark' in d) return lead(c, c.marks?.[d.mark]);
+    if ('mark' in d) { glow(c); return lead(c, c.marks?.[d.mark]); }
     if (['every', 'skew'].includes(d.act)) hint(c, b); else if ('wide' in d || d.xless || d.less || ['nothing', 'row', 'col', 'example'].includes(d.act)) c.hint = c.fresh = null;
     if ('wide' in d) { c.wide = !!d.wide; c.done = false; c.asked = true; paintForm(`.sta-shape [data-wide="${d.wide}"]`); paintOut(); return refresh(); }
     if (d.of) { c.of = +d.of; c.hint = c.fresh = null; paintCard(c); $(`[data-card="${c.uid}"] [data-of="${d.of}"]`)?.focus(); return refresh(); }

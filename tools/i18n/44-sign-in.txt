@@ -1,0 +1,52 @@
+# ---- the sign-in page and window for the tools that need an account (toolGate in account.js, askSignIn in app.js)
+en: Signing you in…
+tr: Giriş yapılıyor…
+ar: جارٍ تسجيل دخولك…
+
+en: Sign in to open {page}
+tr: {page} sayfasını açmak için giriş yapın
+ar: سجّل الدخول لفتح {page}
+
+en: Create a free Pooled account to use the tools. Your study and patient data still run locally in your browser, and nothing is uploaded unless you save it.
+tr: Araçları kullanmak için ücretsiz bir Pooled hesabı oluşturun. Çalışma ve hasta verileriniz yine yalnızca tarayıcınızda işlenir; siz kaydetmedikçe hiçbir şey yüklenmez.
+ar: أنشئ حسابًا مجانيًا في Pooled لاستخدام الأدوات. تبقى معالجة بيانات دراساتك ومرضاك داخل متصفحك، ولا يُرفع شيء ما لم تحفظه.
+
+en: The work already in this browser is kept.
+tr: Bu tarayıcıdaki mevcut çalışmanız korunur.
+ar: ويبقى العمل الموجود في هذا المتصفح محفوظًا.
+
+en: Sign in with email
+tr: E-posta ile giriş yap
+ar: تسجيل الدخول بالبريد الإلكتروني
+
+en: Back to Pooled home
+tr: Pooled ana sayfasına dön
+ar: العودة إلى صفحة Pooled الرئيسية
+
+en: For now, new accounts are made with Google. If you already have a Pooled password, choose Sign in.
+tr: Şimdilik yeni hesaplar Google ile açılıyor. Pooled parolanız varsa Giriş yap’ı seçin.
+ar: تُنشأ الحسابات الجديدة حاليًا عبر Google. إذا كانت لديك كلمة مرور في Pooled فاختر «تسجيل الدخول».
+
+en: Sign in or create a free account to open {page}.
+tr: {page} sayfasını açmak için giriş yapın veya ücretsiz bir hesap oluşturun.
+ar: سجّل الدخول أو أنشئ حسابًا مجانيًا لفتح {page}.
+
+en: Sign in or create a free account to run the example meta-analysis.
+tr: Örnek meta-analizi çalıştırmak için giriş yapın veya ücretsiz bir hesap oluşturun.
+ar: سجّل الدخول أو أنشئ حسابًا مجانيًا لتشغيل مثال التحليل التلوي.
+
+en: Sign in or create a free account to take this tour.
+tr: Bu tura katılmak için giriş yapın veya ücretsiz bir hesap oluşturun.
+ar: سجّل الدخول أو أنشئ حسابًا مجانيًا لبدء هذه الجولة.
+
+en: Sign in or create a free account to try this example in Analyze.
+tr: Bu örneği Analiz sayfasında denemek için giriş yapın veya ücretsiz bir hesap oluşturun.
+ar: سجّل الدخول أو أنشئ حسابًا مجانيًا لتجربة هذا المثال في صفحة التحليل.
+
+en: Sign in or create a free account to open these studies in Analyze.
+tr: Bu çalışmaları Analiz sayfasında açmak için giriş yapın veya ücretsiz bir hesap oluşturun.
+ar: سجّل الدخول أو أنشئ حسابًا مجانيًا لفتح هذه الدراسات في صفحة التحليل.
+
+en: An account does not move your work to a server. Every calculation still runs in your browser: your tables, settings, plots and figures are not sent anywhere unless you save them to your account. Drafts are kept on this device so a reload does not lose your work; clearing your browser’s site data removes them.
+tr: Hesap açmak çalışmanızı bir sunucuya taşımaz. Her hesaplama yine tarayıcınızda çalışır: tablolarınız, ayarlarınız, grafikleriniz ve şekilleriniz, hesabınıza kaydetmediğiniz sürece hiçbir yere gönderilmez. Sayfa yenilendiğinde çalışmanız kaybolmasın diye taslaklar bu cihazda tutulur; tarayıcınızın site verilerini temizlemek onları siler.
+ar: لا ينقل الحساب عملك إلى خادم. تجري كل الحسابات داخل متصفحك: لا تُرسَل جداولك وإعداداتك ومخططاتك وأشكالك إلى أي مكان ما لم تحفظها في حسابك. تُحفظ المسودات على هذا الجهاز كي لا يضيع عملك عند إعادة تحميل الصفحة، ويحذفها مسح بيانات الموقع من متصفحك.

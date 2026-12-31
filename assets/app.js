@@ -15,11 +15,11 @@ import { initLearn, TRY } from './learn.js';
 import { svgToCanvas, canvasToTIFF, pageColour } from './raster.js';
 import { paid, has, why, allow, tell, paidMark, plotNeeds, onPlan } from './plan.js';
 import { initRuns, FREE } from './runs.js';
-import { PLANS } from './config.js';
+import { PLANS, REQUIRE_SIGN_IN } from './config.js';
 import { parseTable, isHeader, namedGroups, plainNumber, unclearComma, sameNames, linkedGroups } from './table.js';
-import { initAccount, saveToAccount, renderLibrary, renderProfile, renderFeedback, dataGate, accountsOn, accountKit, storedUser } from './account.js';
+import { initAccount, saveToAccount, renderLibrary, renderProfile, renderFeedback, dataGate, toolGate, askSignIn, takeNext, authPending, accountsOn, accountKit, storedUser } from './account.js';
 import * as Own from './owner.js';
-import { countPage, countDownload, engineCounter } from './count.js';
+import { countPage, countDownload, countSignIn, engineCounter } from './count.js';
 import { mayStart, keeperReady, strong } from './auto-start.js';
 
 {
@@ -230,12 +230,15 @@ function loadSaved(raw) {
 // The account whose work the page holds, '' when signed out. The Analyze page, My Data, the figures and the comparison are each account's own (owner.js).
 let owner = '';
 if (accountsOn()) { try { Own.settleAnalyze(); } catch { /* storage unavailable */ } owner = storedUser()?.id || ''; }
+// The tools need an account (REQUIRE_SIGN_IN in config.js). These pages are open to everyone; locked: nobody is signed in; shut: this page has to wait for that.
+const OPEN = ['home', 'convert', 'learn', 'about', 'privacy'];
+const signedOut = () => accountsOn() && !owner, locked = () => REQUIRE_SIGN_IN && signedOut(), shut = v => locked() && !OPEN.includes(v);
 let st = loadSaved(window.claude?.hot?.data?.pooled || Own.analyzeStore(owner).read()) || freshState();
 // While a guided tour shows its example, your own table is kept here, and it is what gets saved: a reload in the middle of
 // a tour must bring back your data, not the example.
 let tourSaved = null;
 const toKeep = () => { if (!tourSaved) return st; const { k, data, model, pick, ...own } = tourSaved; return { ...st, ...own, data: { ...st.data, [k]: data }, model: { ...st.model, [k]: model } }; };
-const saveNow = () => { try { Own.analyzeStore(owner).write(toKeep()); return true; } catch { return false; } }, persist = debounce(saveNow, 400);
+const saveNow = () => { if (locked()) return false; try { Own.analyzeStore(owner).write(toKeep()); return true; } catch { return false; } }, persist = debounce(saveNow, 400);
 try { window.claude?.hot?.snapshot?.(() => ({ pooled: toKeep() })); } catch { /* not in claude.ai */ }
 
 const cur = () => st.model[st.scn];
@@ -251,14 +254,17 @@ const rows = () => st.data[st.scn];
 
 // ---------------------------------------------------------------- router
 const VIEWS = ['home', 'analyze', 'convert', 'data', 'graph', 'compare', 'stats', 'learn', 'about', 'library', 'profile', 'feedback', 'privacy'];
-const viewTitle = v => v === 'home' ? t('Pooled: meta-analysis in your browser') : `${t({ data: 'My Data', graph: 'Graph Reader', compare: 'Extraction Comparison', stats: 'Statistics', library: 'My analyses', profile: 'Profile', privacy: 'Privacy' }[v] || v[0].toUpperCase() + v.slice(1))} · Pooled`;
+const viewName = v => t({ data: 'My Data', graph: 'Graph Reader', compare: 'Extraction Comparison', stats: 'Statistics', library: 'My analyses', profile: 'Profile', privacy: 'Privacy' }[v] || v[0].toUpperCase() + v.slice(1));
+const viewTitle = v => v === 'home' ? t('Pooled: meta-analysis in your browser') : `${viewName(v)} · Pooled`;
+const viewAt = (hash = location.hash) => { const h = hash.slice(1).split('/')[0]; return VIEWS.includes(h) ? h : 'home'; };
 // A Learn note has its own address, #learn/funnel, and its own title.
 const noteAt = () => { const [h, id] = location.hash.slice(1).split('/'); return h === 'learn' && id ? document.querySelector(`.doc article[id="${CSS.escape(id)}"]`) : null; };
 function pageTitle() {
-  const v = location.hash.slice(1).split('/')[0], h2 = noteAt()?.querySelector('h2');
-  return h2 ? `${h2.textContent} · Pooled` : viewTitle(VIEWS.includes(v) ? v : 'home');
+  const v = viewAt(), h2 = noteAt()?.querySelector('h2');
+  return h2 ? `${h2.textContent} · Pooled` : shut(v) ? `${t(authPending() ? 'Signing you in…' : 'Sign in')} · Pooled` : viewTitle(v);
 }
 // Old addresses, in people's bookmarks: tools that used to be tabs of Convert, and the PDF Reader, whose table is now a page of its own.
+const moved = hash => { for (const [was, now] of MOVED) if (hash === was || hash.startsWith(`${was}/`)) return now + hash.slice(was.length); return hash; };
 const MOVED = [['#convert/graph', '#graph'], ['#convert/table', '#data'], ['#convert/studies', '#data'], ['#pdf', '#data'], ['#convert/compare', '#compare']];
 // Back and Forward open a page where you left it. Each step in the browser's history has a number, and how far down you were is kept for each.
 // A step without a number is a new one: it opens at the top, or at its note.
@@ -267,16 +273,17 @@ const numberStep = () => { if (!history.state?.at) history.replaceState({ ...his
 addEventListener('scroll', () => { if (history.state?.at) places.set(history.state.at, scrollY); }, { passive: true });
 addEventListener('popstate', e => { left = places.get(e.state?.at); });   // before the pages change, which can scroll
 function route(e) {
-  for (const [was, now] of MOVED) if (location.hash === was || location.hash.startsWith(`${was}/`)) history.replaceState(history.state, '', now + location.hash.slice(was.length));
+  if (moved(location.hash) !== location.hash) history.replaceState(history.state, '', moved(location.hash));
   const stay = !document.querySelector('[data-view=learn]').hidden;   // moving between notes glides; arriving jumps
-  const [h, part, key] = location.hash.slice(1).split('/');
-  const view = VIEWS.includes(h) ? h : 'home';
+  const [, part, key] = location.hash.slice(1).split('/');
+  const asked = viewAt(), view = shut(asked) ? 'gate' : asked;   // the address stays, so signing in opens the page that was asked for. Nothing of that page starts before
   if (toastHere && document.querySelector(`.view[data-view=${view}]`).hidden) hideToast();
   if (e && document.querySelector(`.view[data-view=${view}]`).hidden) document.documentElement.classList.add('moved');   // from now on a page fades in (site.css); the first one does not
   document.querySelectorAll('.view').forEach(v => { v.hidden = v.dataset.view !== view; });
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   showNavLink(); paintToolTours();
   document.title = pageTitle();
+  if (view === 'gate') showGate(asked);
   if (view === 'library') renderLibrary();
   if (view === 'profile') renderProfile();
   if (view === 'feedback') renderFeedback();
@@ -286,7 +293,7 @@ function route(e) {
   if (view === 'compare') showCompare();
   if (view === 'stats') showStats(part);
   if (view === 'analyze' && SCENARIOS[part]) { history.replaceState(history.state, '', '#analyze'); openType(part, key === 'example'); }   // #analyze/netbin/example, from the pages in tools/guides
-  countPage(view === 'home' ? '' : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
+  if (view !== 'gate' || !authPending()) countPage(view === 'home' ? '' : view === 'gate' ? `gate/${asked}` : view === 'convert' && /^[a-z0-9-]{1,24}$/i.test(key || '') ? `convert/${key}` : view === 'learn' && noteAt() ? `learn/${noteAt().id}` : view);
   if (view === 'analyze') { startEngine().catch(() => {}); if (ranWith === null && running === null) begin(); requestAnimationFrame(showActiveTab); }
   const y = left; left = undefined; numberStep();
   if (y !== undefined) { scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); return; }   // twice: a page can draw itself again just after it opens
@@ -308,18 +315,51 @@ function showNote(note, glide) {
   document.fonts?.ready.then(() => { if (Math.abs(scrollY - at) < 2 && noteAt() === note) note.scrollIntoView(); });
 }
 addEventListener('hashchange', route);
-const signedOut = () => accountsOn() && !owner;
+function showGate(v) { const s = loadSaved(Own.analyzeStore('').read()), kept = Own.hasOld() || (!!s && SKEYS.some(k => works(s, k))); $('gate-root').innerHTML = toolGate(viewName(v), kept); }
+onLang.push(() => { if (shut(viewAt())) showGate(viewAt()); });
+// Signed out, everything on the open pages that leads to a tool asks to sign in first, over the page the person is on. Then they go on to it (arrive).
+document.addEventListener('click', e => {
+  const el = locked() && e.target.closest?.('[data-example],[data-tour],[data-try],a[href^="#"]'); if (!el) return;
+  const { example, intent, tour: id, try: note } = el.dataset; let next = null, why;
+  if (note) { if (TRY[note][0] !== 'convert') { next = { hash: '#analyze', note }; why = t('Sign in or create a free account to try this example in Analyze.'); } }
+  else if (id) { const at = TOURS[id]?.at; if (at !== 'calc') { next = { hash: at ? `#${TOOL_AT[at]}` : '#analyze', tour: id }; why = t('Sign in or create a free account to take this tour.'); } }
+  else {
+    const hash = example ? `#analyze/${example}${intent === 'example' ? '/example' : ''}` : moved(el.getAttribute('href')), v = viewAt(hash);
+    if (shut(v) && $('gate-root').closest('.view').hidden) { next = { hash }; why = intent === 'example' ? t('Sign in or create a free account to run the example meta-analysis.') : t('Sign in or create a free account to open {page}.', { page: viewName(v) }); }
+  }
+  if (!next) return;
+  e.stopPropagation();   // what the same click does for someone signed in
+  if (el.matches('a') && (e.ctrlKey || e.metaKey || e.shiftKey)) return;   // a new tab, which asks by itself
+  e.preventDefault(); countSignIn('sign-in asked', viewAt(next.hash)); askSignIn(why, next);
+}, true);
+// Someone signed in: on to what they had asked for, or to the page of the address.
+function arrive() {
+  const n = owner ? takeNext() : null, at = location.hash;
+  if (n?.rows && SCENARIOS[n.scn]) fromConvert(n.scn, n.rows);
+  else if (n?.note && TRY[n.note]) tryNote(n.note);
+  else if (n) location.hash = n.hash;
+  const on = document.querySelector('.view:not([hidden])').dataset.view, gone = location.hash !== at;   // then route() comes by itself
+  if (!gone && (n || on === 'gate' || shut(viewAt()) || on !== viewAt())) route();
+  if (n?.tour && TOURS[n.tour]) setTimeout(() => tour.start(n.tour), 120);
+}
 // Someone signed in or out. The table and the comparison start again for the new person, in new elements: what the old ones still have to
 // save goes to the person it belongs to.
 function switchOwner() {
   const was = owner, now = accountKit.user()?.id || ''; if (was === now) return;
   if (tour.active) tour.close();   // it holds the table of the person who started it
   saveNow(); owner = now; if (!was) Own.bring(owner);
-  st = loadSaved(Own.analyzeStore(owner).read()) || freshState(); showState();
+  if (!was) countSignIn(accountKit.user().isNew ? 'signed up' : 'signed in');
+  st = (!locked() && loadSaved(Own.analyzeStore(owner).read())) || freshState(); showState();
   extractor = comparer = null; for (const id of ['extract', 'cp-host']) $(id).replaceWith($(id).cloneNode(false));
   restartConvert(); if (was) { grapher?.then(x => x?.clear()); stats?.then(x => x?.clear()); } project?.then(x => x?.switched());
+  if (locked()) {   // nothing of the person who left stays on the screen, and Back finds the sign-in page
+    document.querySelectorAll('dialog[open]').forEach(d => d.close('')); takeNext();
+    if (shut(viewAt())) { history.replaceState(null, '', '#'); route(); }
+    return;
+  }
   const open = v => !document.querySelector(`[data-view=${v}]`).hidden;
   if (open('data')) showData(); if (open('compare')) showCompare(); if (open('graph') && !was) showGraph(); if (open('stats') && was) showStats(location.hash.split('/')[1]);
+  if (!was && REQUIRE_SIGN_IN) { whenIdle(); if (!authPending()) arrive(); }
 }
 // Saved projects (project-page.js): the extraction table and its figures in the account. Loaded with the table.
 let project = null;
@@ -424,10 +464,10 @@ $('cv-old').addEventListener('click', e => {
 });
 onLang.push(offerNumbers);
 // Once the open page is ready, fetch the code of the other pages, so that going to one does not wait for the network.
-const fetchPages = () => Promise.allSettled(navigator.connection?.saveData ? [] : ['convert-page', 'extract-page', 'graph-page', 'compare-page', ...(accountsOn() ? ['project-page'] : [])].map(f => import(`./${f}.js`)));
+const fetchPages = () => Promise.allSettled(navigator.connection?.saveData ? [] : locked() ? ['convert-page'] : ['convert-page', 'extract-page', 'graph-page', 'compare-page', ...(accountsOn() ? ['project-page'] : [])].map(f => import(`./${f}.js`)));
 // Then the rest of the open page (its pictures and film), then R, where that slows nobody down (auto-start.js). Not in a page inside another one, as in the tests.
 async function startAlone() {
-  if (window.top !== window || engineState().phase !== 'idle') return;
+  if (window.top !== window || locked() || engineState().phase !== 'idle') return;   // signed out only Convert uses R, and starts it when it does
   if (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true }));
   if (!await mayStart()) return;
   document.querySelectorAll('.view:not([hidden]) img[loading=lazy]').forEach(i => { i.loading = 'eager'; });
@@ -466,7 +506,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 // Start R once a visitor scrolls to the data types: they are about to analyse.
 if ('IntersectionObserver' in window) {
-  const kindsSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { kindsSeen.disconnect(); startEngine().catch(() => {}); } }, { rootMargin: '0px 0px -20% 0px' });
+  const kindsSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !locked()) { kindsSeen.disconnect(); startEngine().catch(() => {}); } }, { rootMargin: '0px 0px -20% 0px' });
   kindsSeen.observe($('kind-list'));
 }
 // The film on the home page: assets/promo/<language>-<wide or tall>.mp4, with a picture of the same name. It plays, without sound,
@@ -484,7 +524,7 @@ film.addEventListener('pause', () => { if (filmOn && !document.hidden) filmHeld 
 film.addEventListener('play', () => { if (filmOn) filmHeld = false; });
 if ('IntersectionObserver' in window) new IntersectionObserver(es => { filmOn = es.at(-1).isIntersecting; if (filmOn) playFilm(); else film.pause(); }, { threshold: .4 }).observe(film);
 // warm the engine when someone shows intent to analyse
-document.querySelectorAll('[data-intent]').forEach(a => ['pointerenter', 'focus'].forEach(ev => a.addEventListener(ev, () => startEngine().catch(() => {}), { once: true })));
+document.querySelectorAll('[data-intent]').forEach(a => ['pointerenter', 'focus'].forEach(ev => a.addEventListener(ev, () => { if (!locked()) startEngine().catch(() => {}); }, { once: true })));
 
 // ---------------------------------------------------------------- home
 // The binary example (WHO REACT Working Group, JAMA 2020), as meta pools it: estimate, 95% CI and random-effects weight.
@@ -628,7 +668,7 @@ function setScenario(k, example = false) {
   $('loo-read').textContent = ''; $('loo-table').innerHTML = ''; $('egger').textContent = ''; $('funnel-text').innerHTML = $('loo-text').innerHTML = ''; $('forest-meta').textContent = '';
   ['netgraph-read', 'league-read', 'split-read', 'roc-read', 'deeks-read', 'fagan-read', 'forest-text', 'roc-text', 'deeks-text', 'fagan-text', 'netgraph-text', 'league-text', 'split-text', 'league-table', 'split-table', 'more'].forEach(id => { $(id).innerHTML = ''; });
   syncTabs(); selectTab(st.tab); renderExport();
-  runId++; ranWith = running = null; begin();
+  runId++; ranWith = running = null; begin(); renderCode();   // the script too: it would keep the studies of whoever had the page before
 }
 
 const undoStack = [];
@@ -796,6 +836,7 @@ function fromExtraction({ scn, sm, labels, sub, rows: list }, replace) {
 }
 // Rows sent here by a calculator on Convert. They go under your own studies, or in place of the example.
 function fromConvert(scn, list) {
+  if (locked()) { countSignIn('sign-in asked', 'analyze'); askSignIn(t('Sign in or create a free account to open these studies in Analyze.'), { hash: '#analyze', scn, rows: list }); return; }
   setScenario(scn); pushHistory(); unlinkType(scn);
   const m = cur(), cols = colsOf(scn, m), own = isExample(scn) ? [] : st.data[scn].filter(r => !isBlank([r], cols));
   if (isExample(scn)) cleanStart(scn, m);
@@ -1081,7 +1122,7 @@ initAccount({
   whenExact: fn => exactWaiters.push(fn),
   scn: () => st.scn,
   paintCloud,
-  accountChanged: x => { switchOwner(x); runs.sync(); }, deleted: uid => { Own.forget(uid).catch(() => {}); runs.forget(uid); },
+  accountChanged: x => { switchOwner(x); runs.sync(); }, authSettled: arrive, deleted: uid => { Own.forget(uid).catch(() => {}); runs.forget(uid); },
   // Fails when the code for it could not load, so that the account is not deleted without its pictures.
   beforeDelete: async () => { let ran = false; const any = await saved(x => { ran = true; return x.wipe(); }); if (!ran) throw new Error('not loaded'); return any; },
 });
@@ -1090,8 +1131,9 @@ $('f-open').addEventListener('change', async e => {
   if (f.size > 5e6) { toast(t('That file is too large to be a Pooled analysis.')); return; }
   openAnalysis(await f.text(), f.name);
 });
+const onAnalyze = () => location.hash.split('?')[0] === '#analyze' && !shut('analyze');
 addEventListener('keydown', e => {
-  if (!(e.ctrlKey || e.metaKey) || e.altKey || location.hash.split('?')[0] !== '#analyze') return;
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || !onAnalyze()) return;
   const k = e.key.toLowerCase();
   if (k === 's') { e.preventDefault(); saveAnalysis(); }
   else if (k === 'o') { e.preventDefault(); $('f-open').click(); }
@@ -1099,7 +1141,6 @@ addEventListener('keydown', e => {
 // Drop a saved analysis, or a file of studies, anywhere on the Analyze page.
 {
   let depth = 0;
-  const onAnalyze = () => location.hash.split('?')[0] === '#analyze';
   const hasFile = e => [...(e.dataTransfer?.types || [])].includes('Files');
   addEventListener('dragenter', e => { if (!onAnalyze() || !hasFile(e)) return; depth++; $('drop').hidden = false; });
   addEventListener('dragleave', () => { if (depth && --depth === 0) $('drop').hidden = true; });
@@ -1525,7 +1566,7 @@ function clearPlots(plotText, moreText) {
   $('more').innerHTML = `<p class="ph">${esc(moreText)}</p>`;
 }
 async function run() {
-  if (location.hash !== '#analyze') return;
+  if (!onAnalyze()) return;
   const v = validate();
   if (!v.ok && isBlank(rows(), COLS())) { blank(); return; }
   if (!v.ok) { setStatus(() => t('Fix the items marked in red to run the analysis.')); runId++; running = null; stale(!!lastFit, !!lastFit); if (!lastFit) renderEmpty(); return; }
@@ -2700,7 +2741,7 @@ $('eng-pill').addEventListener('click', async () => {
   const now = input(); again = ranWith === now || running === now ? now : '';
   runId++; ranWith = running = null;
   const started = restartEngine(t('R was restarted. Try again.'));
-  if (location.hash === '#analyze') begin();
+  if (onAnalyze()) begin();
   try { await started; } catch { return; }
   stats?.then(x => x?.again());
 });

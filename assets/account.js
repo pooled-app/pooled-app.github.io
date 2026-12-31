@@ -1,7 +1,7 @@
 // Pooled accounts: sign-in, sign-up and saved analyses, on Supabase.
-// The site works fully without this: if assets/config.js has no project, nothing here shows.
+// If assets/config.js has no project, nothing here shows and every page is open.
 // Saved analyses are the same document as a .pooled.json file, stored as one row per analysis.
-import { SUPABASE_URL, SUPABASE_KEY, GOOGLE_SIGN_IN, PLANS } from './config.js';
+import { SUPABASE_URL, SUPABASE_KEY, GOOGLE_SIGN_IN, EMAIL_SIGN_UP, PLANS } from './config.js';
 import { planName, setPlan, recallPlan, tell } from './plan.js';
 import { t, getLang } from './i18n.js';
 import { colorOf } from './owner.js';
@@ -27,7 +27,22 @@ let list = null;           // last loaded analyses (without their documents)
 let pending = null;        // what to do once the person has signed in
 let mode = 'signin';       // auth dialog: signin | signup | forgot | newpass | sent
 let askOld = false;       // the new password is a change made from the profile, so the current one is asked for too
+let settling = false;      // back from Google or a link in a mail, and Supabase has not said yet who it is
+export const authPending = () => settling;
 let sentTo = '', sentFor = 'signup';   // the address the last link went to, and what for: signup | forgot
+
+// ---------------------------------------------------------------- where a person goes on after signing in
+// { hash, tour, note, scn, rows }: the page they asked for, with a tour, a note's example or studies from Convert. In this tab's session
+// storage, because Google is another site. Every sign-in window starts with its own, so an older one is never followed.
+const NEXT = 'pooled.next', OURS = /^#[a-z0-9/_-]+$/i;   // only an address inside Pooled
+const readNext = () => { try { const n = JSON.parse(sessionStorage.getItem(NEXT)); return OURS.test(n?.hash) ? n : null; } catch { return null; } };
+function setNext(n) { try { if (n) sessionStorage.setItem(NEXT, JSON.stringify(n)); else sessionStorage.removeItem(NEXT); } catch { /* no storage or no room: they come back to the page that is open */ } }
+export function takeNext() { const n = readNext(); setNext(null); return n; }
+// The address that Google, or a link in a mail, returns to.
+const backTo = () => { const h = readNext()?.hash || location.hash; return base() + (OURS.test(h) ? h : '#analyze'); };
+// Someone who had an account open in this browser gets Sign in first (owner.js gave it a color); anyone else, Create account.
+const knownHere = () => { try { return localStorage.getItem('pooled.colors') !== null; } catch { return false; } };
+export const askSignIn = (why, next) => openAuth(knownHere() ? 'signin' : 'signup', why, false, next);
 
 // ---------------------------------------------------------------- the Supabase client, loaded only when needed
 const loadSDK = () => new Promise((ok, no) => {
@@ -64,7 +79,7 @@ function mapUser(u) {
   if (!u?.id) return null;
   const m = u.app_metadata || {};
   const providers = Array.isArray(m.providers) && m.providers.length ? m.providers : [m.provider || 'email'];
-  return { id: u.id, email: u.email || '', provider: m.provider || 'email', hasPassword: providers.includes('email') };
+  return { id: u.id, email: u.email || '', provider: m.provider || 'email', hasPassword: providers.includes('email'), isNew: Date.now() - Date.parse(u.created_at) < 6e5 };
 }
 // Offline, Supabase may give no session although this device still has one: the person stays signed in. It removes the stored one when they are not.
 const fromSession = s => mapUser(s?.user) || storedUser();
@@ -83,9 +98,11 @@ function onAuth(ev, session) {
     if (pending) { const p = pending; pending = null; p(); }
     refreshPages();
   }
-  if (!user && was) { list = null; noPlan(); refreshPages(); }
+  if (!user && was) { list = null; noPlan(); refreshPages(); host.toast(t('Signed out')); }
   paint();
 }
+// Another tab signed in or out: this one follows at once, also without a connection. A page the browser had put away hears of it when it comes back.
+const follow = () => { if (storedUser()?.id !== user?.id) onAuth('OTHER_TAB', null); };
 
 const noPlan = () => { plan = 'free'; if (PLANS) setPlan('', null); };
 async function loadPlan() {
@@ -127,8 +144,11 @@ function paint() {
   wrap.hidden = false;
   const btn = $('b-acct');
   wrap.classList.toggle('in', Boolean(user));
-  wrap.querySelector('.acct-in-t').textContent = t('Account');
-  for (const el of document.querySelectorAll('[data-for]')) el.hidden = (el.dataset.for === 'in') !== Boolean(user);
+  document.documentElement.classList.toggle('signed-out', !user);
+  wrap.querySelector('.acct-in-t').textContent = t('Sign in');
+  for (const el of document.querySelectorAll('[data-for]')) el.hidden = !user;
+  btn.setAttribute('aria-haspopup', user ? 'menu' : 'dialog');
+  for (const [k, v] of [['aria-expanded', String(wrap.classList.contains('open'))], ['aria-controls', 'acct-menu']]) if (user) btn.setAttribute(k, v); else btn.removeAttribute(k);
   if (user) {
     const ch = (user.email || '?').trim()[0]?.toLocaleUpperCase() || '?';
     $('acct-av').textContent = ch; $('acct-av').dataset.color = colorOf(user.id);
@@ -138,8 +158,8 @@ function paint() {
     $('acct-plan').textContent = t(PLAN_NAME[plan]);
     $('acct-plan').classList.toggle('pro', plan !== 'free');
   } else {
-    btn.setAttribute('aria-label', t('Account'));
-    btn.title = t('Account');
+    btn.setAttribute('aria-label', t('Sign in'));
+    btn.title = t('Sign in');
     $('acct-email').textContent = '';
   }
   host.paintCloud?.();
@@ -156,8 +176,9 @@ function menuSetup() {
     requestAnimationFrame(() => { const it = items(); it[((at ?? 0) + it.length) % it.length]?.focus(); });
   };
   const close = refocus => { if (!isOpen()) return; wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); };
-  btn.addEventListener('click', () => { isOpen() ? close(true) : open(); });
+  btn.addEventListener('click', () => { if (!user) openAuth('signin'); else if (isOpen()) close(true); else open(); });   // signed out there is no menu, only the window
   btn.addEventListener('keydown', e => {
+    if (!user) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); open(0); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); open(items().length - 1); }
   });
@@ -171,9 +192,8 @@ function menuSetup() {
   document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) close(false); });
   addEventListener('hashchange', () => close(false));
   menu.addEventListener('click', e => {
-    const a = e.target.closest('[data-act]'); if (!a) return;
-    close(a.dataset.act === 'signin');   // the dialog gives the focus back to the button
-    if (a.dataset.act === 'signin') openAuth('signin'); else signOut();
+    if (!e.target.closest('[data-act=signout]')) return;
+    close(false); signOut();
   });
   // Load Supabase while the pointer heads for the button, so the dialog is ready on click.
   btn.addEventListener('pointerenter', () => client().catch(() => {}), { once: true });
@@ -224,11 +244,12 @@ function setMode(m) {
   $('auth-h').textContent = h;
   $('auth-sub').textContent = sub;
   $('auth-go-t').textContent = go;
-  const tabs = m === 'signin' || m === 'signup';
+  const tabs = m === 'signin' || m === 'signup', onlyGoogle = m === 'signup' && !EMAIL_SIGN_UP;
+  $('auth-form').hidden = onlyGoogle; $('auth-only').hidden = !onlyGoogle;
   $('auth-tabs').hidden = !tabs;
   for (const b of $('auth-tabs').querySelectorAll('button')) b.setAttribute('aria-selected', String(b.dataset.m === m));
   $('auth-google').hidden = !(GOOGLE_SIGN_IN && tabs);
-  $('auth-or').hidden = !(GOOGLE_SIGN_IN && tabs);
+  $('auth-or').hidden = !(GOOGLE_SIGN_IN && tabs) || onlyGoogle;
   $('auth-f-email').hidden = m === 'newpass';
   $('auth-f-old').hidden = !(m === 'newpass' && askOld);
   $('auth-f-pass').hidden = m === 'forgot';
@@ -240,11 +261,12 @@ function setMode(m) {
   $('auth-pass-hint').hidden = !(m === 'signup' || m === 'newpass');
   $('auth-pass-hint').textContent = t('At least {n} characters.', { n: MIN_PW });
   $('auth-legal').hidden = m !== 'signup';
-  requestAnimationFrame(() => (m !== 'newpass' ? $('auth-email') : askOld ? $('auth-old') : pw).focus());
+  requestAnimationFrame(() => (onlyGoogle ? $('auth-google') : m !== 'newpass' ? $('auth-email') : askOld ? $('auth-old') : pw).focus());
 }
 
-export function openAuth(m = 'signin', why = '', old = false) {
+export function openAuth(m = 'signin', why = '', old = false, next = null) {
   if (!accountsOn()) return;
+  setNext(next);
   askOld = old; $('auth-old').value = '';
   client().catch(() => {});
   const d = $('dlg-auth');
@@ -296,7 +318,7 @@ async function submit(e) {
       const { error } = await c.auth.signInWithPassword({ email, password: pass });
       if (error) throw error;
     } else if (mode === 'signup') {
-      const { data, error } = await c.auth.signUp({ email, password: pass, options: { emailRedirectTo: `${base()}#library`, data: { lang: getLang() } } });
+      const { data, error } = await c.auth.signUp({ email, password: pass, options: { emailRedirectTo: backTo(), data: { lang: getLang() } } });
       if (error) throw error;
       if (!data.session) { sentTo = email; sentFor = 'signup'; setMode('sent'); }
     } else if (mode === 'forgot') {
@@ -314,12 +336,12 @@ async function submit(e) {
   finally { busy(false); }
 }
 
-const sendReset = (c, email) => c.auth.resetPasswordForEmail(email, { redirectTo: `${base()}#library` });
+const sendReset = (c, email) => c.auth.resetPasswordForEmail(email, { redirectTo: backTo() });
 async function resend(email, what = 'signup') {
   if (!email) return;
   try {
     const c = await client();
-    const { error } = await (what === 'forgot' ? sendReset(c, email) : c.auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${base()}#library` } }));
+    const { error } = await (what === 'forgot' ? sendReset(c, email) : c.auth.resend({ type: 'signup', email, options: { emailRedirectTo: backTo() } }));
     if (error) throw error;
     host.toast(t('If {email} is waiting for a link, we sent it again.', { email }));
   } catch (err) { host.toast(explain(err)); }
@@ -329,10 +351,9 @@ async function google() {
   busy(true);
   try {
     const c = await client();
-    const back = location.hash && location.hash !== '#' ? location.hash : '#library';
-    const { error } = await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: base() + back } });
+    const { error } = await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: backTo() } });
     if (error) throw error;
-  } catch (err) { fail(err); busy(false); }
+  } catch (err) { if ($('dlg-auth').open) fail(err); else host.toast(explain(err)); busy(false); }
 }
 
 function dialogSetup() {
@@ -349,9 +370,11 @@ function dialogSetup() {
   $('auth-sent-back').addEventListener('click', () => setMode('signin'));
   $('auth-resend').addEventListener('click', () => resend(sentTo, sentFor));
   $('auth-google').addEventListener('click', google);
-  $('auth-x').addEventListener('click', () => { pending = null; closeAuth(); });
-  d.addEventListener('cancel', () => { pending = null; });
-  d.addEventListener('click', e => { if (e.target === d) { pending = null; closeAuth(); } });
+  const drop = () => { pending = null; setNext(null); };
+  $('auth-x').addEventListener('click', () => { drop(); closeAuth(); });
+  d.addEventListener('cancel', drop);
+  d.addEventListener('click', e => { if (e.target === d) { drop(); closeAuth(); } });
+  $('auth-legal').addEventListener('click', e => { if (e.target.closest('a')) { drop(); closeAuth(); } });   // the privacy notice is under this window
   $('auth-eye').addEventListener('click', () => {
     const pw = $('auth-pass'), show = pw.type === 'password';
     pw.type = show ? 'text' : 'password';
@@ -436,6 +459,20 @@ const when = iso => {
   } catch { return d.toISOString().slice(0, 10); }
 };
 
+// The page that stands in the place of a tool while nobody is signed in. name: the tool's. kept: there is work from before in this browser.
+export function toolGate(name, kept) {
+  if (settling) return `<div class="lib-load" role="status"><h1 class="sr" id="gate-h">${esc(t('Signing you in…'))}</h1><span class="spin" aria-hidden="true"></span><span aria-hidden="true">${esc(t('Signing you in…'))}</span></div>`;
+  const b = (what, kind, label) => `<button class="btn ${kind}" type="button" data-auth="${what}">${label}</button>`;
+  return `<div class="lib-gate">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 21h28v20H10zM16 21v-6a8 8 0 0 1 16 0v6M24 29v5"/></svg>
+      <h1 id="gate-h">${esc(t('Sign in to open {page}', { page: name }))}</h1>
+      <p>${esc(t('Create a free Pooled account to use the tools. Your study and patient data still run locally in your browser, and nothing is uploaded unless you save it.'))}${kept ? ` ${esc(t('The work already in this browser is kept.'))}` : ''}</p>
+      <div class="cta">${GOOGLE_SIGN_IN ? b('google', 'google', $('auth-google').innerHTML) + b('signin', 'ghost', esc(t('Sign in with email'))) + (EMAIL_SIGN_UP ? b('signup', 'ghost', esc(t('Create a free account'))) : '')
+        : b('signup', 'primary', esc(t('Create a free account'))) + b('signin', 'ghost', esc(t('Sign in')))}</div>
+      <a class="gate-back" href="#">${esc(t('Back to Pooled home'))}</a>
+    </div>`;
+}
+
 // My Data without an account. waiting: a table from before accounts had their own is still in this browser.
 export const dataGate = waiting => `<div class="lib-gate">
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 10h34v28H7zM7 19h34M7 28h34M19 19v19"/></svg>
@@ -453,7 +490,7 @@ export async function renderLibrary() {
     root.innerHTML = `<div class="lib-gate">
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8M16 22h16M16 28h16M16 34h10"/></svg>
       <h2>${esc(t('Keep every analysis in one place'))}</h2>
-      <p>${esc(t('Sign in to save analyses to your account and open them on any device. Pooled still works without an account.'))}</p>
+      <p>${esc(t('Sign in to open your saved analyses on any device.'))}</p>
       <div class="cta"><button class="btn primary" type="button" data-auth="signup">${esc(t('Create a free account'))}</button><button class="btn ghost" type="button" data-auth="signin">${esc(t('Sign in'))}</button></div>
     </div>`;
     return;
@@ -505,7 +542,10 @@ function drawList() {
 }
 
 // Redraw whichever account page is open after sign-in, sign-out, a plan change or a language switch.
-function refreshPages() { if (location.hash === '#library') renderLibrary(); else if (location.hash === '#profile') renderProfile(); else if (location.hash === '#feedback') renderFeedback(); }
+function refreshPages() {
+  if (!user) { list = null; query = ''; renderLibrary(); renderProfile(); renderFeedback(); return; }   // nothing of the person who left stays, not even hidden
+  if (location.hash === '#library') renderLibrary(); else if (location.hash === '#profile') renderProfile(); else if (location.hash === '#feedback') renderFeedback();
+}
 
 // The Profile page: who you are signed in as, your plan, and the account actions.
 export async function renderProfile() {
@@ -559,7 +599,7 @@ let fbOf = null;           // whose message is in the box
 
 export function renderFeedback() {
   const gate = $('fb-gate'), form = $('fb-form'), u = user || storedUser();
-  if (u && u.id !== fbOf) { fbOf = u.id; form.reset(); $('fb-err').hidden = true; $('fb-done').hidden = true; }   // never the words of another account
+  if ((u?.id ?? null) !== fbOf) { fbOf = u?.id ?? null; form.reset(); $('fb-err').hidden = true; $('fb-done').hidden = true; }   // never the words of another account
   form.hidden = !u || !$('fb-done').hidden;
   if (!u) $('fb-done').hidden = true;
   gate.innerHTML = u ? '' : !accountsOn() ? `<p class="lib-empty">${esc(t('Accounts are not switched on for this copy of Pooled.'))}</p>` : `<div class="lib-gate">
@@ -713,9 +753,9 @@ async function deleteAccount() {
 function librarySetup() {
   // Enter in the password box means the red button. By itself a browser would take the first one, Keep my account.
   $('del-pass').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('del-go').click(); } });
-  for (const sec of document.querySelectorAll('[data-view=library],[data-view=profile],[data-view=feedback],[data-view=data]')) sec.addEventListener('click', e => {
+  for (const sec of document.querySelectorAll('[data-view=library],[data-view=profile],[data-view=feedback],[data-view=data],[data-view=gate]')) sec.addEventListener('click', e => {
     const au = e.target.closest('[data-auth]');
-    if (au) { openAuth(au.dataset.auth); return; }
+    if (au) { if (au.dataset.auth === 'google') { setNext(null); google(); } else openAuth(au.dataset.auth); return; }
     const b = e.target.closest('[data-lib]'); if (!b) return;
     const id = b.closest('.lib-row')?.dataset.id;
     const act = b.dataset.lib;
@@ -744,6 +784,9 @@ export function initAccount(h) {
   feedbackSetup();
   const q = new URLSearchParams(location.search);
   const back = q.has('code') || q.has('error_description') || /error_description=/.test(location.hash);
+  settling = back && !user;
+  addEventListener('storage', e => { if (e.key === STORE) follow(); });
+  addEventListener('pageshow', e => { if (e.persisted) follow(); });
   // Coming back from Google or an email link, or already signed in: start Supabase now.
   if (back || user) {
     client().then(async c => {
@@ -753,7 +796,7 @@ export function initAccount(h) {
       if (user) loadPlan();
       if (back) {
         const h = new URLSearchParams(location.hash.slice(1)), get = k => q.get(k) || h.get(k);
-        const err = get('error_description'), hash = h.has('error_description') ? '#library' : location.hash;
+        const err = get('error_description'), hash = h.has('error_description') ? readNext()?.hash || '#library' : location.hash;
         const deleting = sessionStorage.getItem(DELETING); sessionStorage.removeItem(DELETING);
         history.replaceState(null, '', location.pathname + hash);
         // Only Pooled's own words: anyone can write a link with any text in it.
@@ -763,7 +806,8 @@ export function initAccount(h) {
         else host.toast(t('Sign in to continue.'));
         refreshPages();
       }
-    }).catch(() => { if (back) host.toast(t('Could not reach the account service. Check your connection and try again.')); });
+    }).catch(() => { if (back) host.toast(t('Could not reach the account service. Check your connection and try again.')); })
+      .finally(() => { settling = false; if (back) host.authSettled(); });
   }
   h.onLang(() => { paint(); if (!$('dlg-auth').hidden && $('dlg-auth').open) setMode(mode); refreshPages(); });
 }

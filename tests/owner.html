@@ -67,61 +67,53 @@ async function open(hash) {
   };
 }
 async function signIn(email, from) {
-  if (from) from.click(); else { $('#b-acct').click(); $('[data-act="signin"]').click(); } await until(() => $('#dlg-auth').open);
+  (from || $('#b-acct')).click(); await until(() => $('#dlg-auth').open);
   $('#auth-email').value = email; $('#auth-pass').value = 'long-enough-1'; $('#auth-go').click(); await until(() => !$('#dlg-auth').open && $('#acct').classList.contains('in')).catch(e => { throw new Error(`${e.message} ${email}: ${$('#auth-err').textContent} ${$('#auth-err').hidden} ${$('#dlg-auth').open} ${$('#dlg-auth').dataset.mode} ${$('#acct').className} ${$('#auth-go').disabled}`); });
 }
-const signOut = async () => { $('#b-acct').click(); $('[data-act="signout"]').click(); await until(() => !$('#acct').classList.contains('in')); }, page = () => $('[data-view="data"]').innerText, gate = () => seen($('#data-gate .lib-gate'));
+const signOut = async () => { $('#b-acct').click(); $('[data-act="signout"]').click(); await until(() => !$('#acct').classList.contains('in')); }, page = () => $('[data-view="data"]').innerText, gate = () => seen($('#gate-root .lib-gate')), home = () => seen($('[data-view="home"]')), go = h => { W.location.hash = h; };
 await step('signed out', async () => {
   localStorage.clear(); set('pooled.extract', table('Nobody 2019')); await open('#data'); await until(gate);
-  check('My Data is not in the menu or the footer', [$('#acct-menu [href="#data"]').hidden, seen($('.foot a[href="#data"]'))], [true, false]); check('its address asks to sign in, and shows no study', [/Sign in to use My Data/.test(page()), seen($('#data-in')), /Nobody 2019/.test(D.body.textContent)], [true, false, false]);
-  check('it says the table here is kept', /already in this browser is kept/.test(page()), true);
-  $('.tool-tours [data-tour="extract"]').click(); await until(() => !$('.tour').hidden && seen($('#practice .ex-list'))); check('the tour from the home page shows its example, and nobody’s study', [W.location.hash, gate(), /Nobody 2019/.test(D.body.textContent)], ['#data', false, false]);
-  $('[data-t="close"]').click(); await until(gate); check('then it asks to sign in again', [$('#practice').hidden, seen($('#data-in'))], [true, false]);
+  check('My Data is not in the menu or the footer', [$('#acct-menu [href="#data"]').hidden, seen($('.foot a[href="#data"]'))], [true, false]); check('its address asks to sign in, and shows no study', [/Sign in to open My Data/.test($('#gate-root').innerText), seen($('#data-in')), /Nobody 2019/.test(D.body.textContent)], [true, false, false]);
+  check('it says the table here is kept', /already in this browser is kept/.test($('#gate-root').innerText), true);
 });
 const colors = [], circle = () => W.getComputedStyle($('#acct-av')).backgroundColor;
 await step('one person after another', async () => {
-  await signIn('ada@example.com', $('#data-gate [data-auth="signin"]')); await until(() => seen($('#extract .ex'))); colors.push(circle()); check('signing in opens My Data there', [gate(), seen($('#acct-menu [href="#data"]')) || !$('#acct-menu [href="#data"]').hidden, seen($('.foot a[href="#data"]'))], [false, true, true]);
+  await signIn('ada@example.com', $('#gate-root [data-auth="signin"]')); await until(() => seen($('#extract .ex'))); colors.push(circle()); check('signing in opens My Data there', [gate(), seen($('#acct-menu [href="#data"]')) || !$('#acct-menu [href="#data"]').hidden, seen($('.foot a[href="#data"]'))], [false, true, true]);
   check('the old table is offered without its contents', [/A table with 1 study/.test($('#data-old').innerText), /Nobody 2019/.test(D.body.textContent)], [true, false]); $('[data-old="no"]').click(); await until(() => !seen($('#data-old')));
   $('#extract [data-act="example"]').click(); await until(() => $('.ex-it')); const n = get(`pooled.extract.${A}`).p.studies.length; check('what Ada adds is Ada’s', [n > 0, get('pooled.extract').p.studies.length], [true, 1]); const study = get(`pooled.extract.${A}`).p.studies[0].name;
-  await signOut(); await until(gate); check('signing out hides it at once', [seen($('#data-in')), $('#extract').textContent.includes(study), $$('.ex-it').length], [false, false, 0]);
-  await signIn('ben@example.com'); await until(() => seen($('#extract .ex'))); colors.push(circle()); check('Ben starts with an empty My Data, and no Undo leads to Ada’s', [$$('.ex-it').length, seen($('#extract [data-act="undo"]:enabled')), page().includes(study)], [0, false, false]);
+  await signOut(); await until(home); check('signing out hides it at once, and leads home', [seen($('#data-in')), $('#extract').textContent.includes(study), $$('.ex-it').length], [false, false, 0]);
+  await signIn('ben@example.com'); go('data'); await until(() => seen($('#extract .ex'))); colors.push(circle()); check('Ben starts with an empty My Data, and no Undo leads to Ada’s', [$$('.ex-it').length, seen($('#extract [data-act="undo"]:enabled')), page().includes(study)], [0, false, false]);
   $('[data-old="yes"]').click(); await until(() => /Nobody 2019|1 study/.test($('#extract').innerText) && !seen($('#data-old'))); check('the old table is his when he says so', [get(`pooled.extract.${B}`).p.studies[0].name, localStorage.getItem('pooled.extract')], ['Nobody 2019', null]);
-  await signOut(); await signIn('cem@example.com'); await until(() => seen($('#extract .ex'))); colors.push(circle()); check('nothing is offered to the next one', [seen($('#data-old')), $$('.ex-it').length], [false, 0]);
-  await signOut(); await signIn('ada@example.com'); await until(() => $('.ex-it')); check('Ada finds everything again', get(`pooled.extract.${A}`).p.studies.length, n); check('three people, three circles, and Ada’s is the same', [new Set(colors).size, circle() === colors[0]], [3, true]);
+  await signOut(); await signIn('cem@example.com'); go('data'); await until(() => seen($('#extract .ex'))); colors.push(circle()); check('nothing is offered to the next one', [seen($('#data-old')), $$('.ex-it').length], [false, 0]);
+  await signOut(); await signIn('ada@example.com'); go('data'); await until(() => $('.ex-it')); check('Ada finds everything again', get(`pooled.extract.${A}`).p.studies.length, n); check('three people, three circles, and Ada’s is the same', [new Set(colors).size, circle() === colors[0]], [3, true]);
 });
 await step('the other pages', async () => {
   const image = await (await fetch('../assets/graph-example.png')).blob(), read = { ...noFigure(), name: 'Proudfoot', kind: 'xy', err: 'sd', y: [{ x: 90, y: 250, v: '0' }, { x: 90, y: 50, v: '10' }], groups: [{ name: 'A', n: '20' }, { name: 'B', n: '20' }], items: [{ g: 0, time: '', p: { m: { x: 120, y: 150 }, hi: { x: 120, y: 130 }, lo: { x: 120, y: 170 } } }] };
   await of(A).put(figure('own-1')); await of('').put(figure('own-2', { image, f: read })); W.location.hash = 'graph'; const list = () => $$('#gr-host [data-id]').map(e => e.dataset.id).filter(x => FIGS.includes(x)).sort(); await until(() => list().length); check('Graph Reader lists Ada’s figures', list(), ['own-1', 'own-2']);
-  await signOut(); await until(() => list().length === 1); check('and not once she signs out', list(), ['own-2']);
+  await signOut(); await until(home); check('and nothing is left of it once she signs out', $('#gr-host').children.length, 0);
+  await signIn('ben@example.com'); go('graph'); await until(() => list().length); check('Ben sees only the one that is nobody’s', list(), ['own-2']);
   $('#gr-host [data-id="own-2"] [data-act="open"]').click(); await until(() => $('[data-act="send"]')); for (const [k, v] of [['study', 'New 2024'], ['outcome', 'Pain']]) { const i = $(`[data-s="${k}"]`); i.value = v; i.dispatchEvent(new W.Event('input', { bubbles: true })); }
-  check('signed out, it names nobody’s studies', $$('#gr-studies option').length, 0);
-  const before = localStorage.getItem(`pooled.extract.${B}`), bens = () => localStorage.getItem(`pooled.extract.${B}`); $('[data-act="send"]').click(); await until(() => $('#dlg-auth').open); check('adding asks to sign in', /add this to My Data/.test($('#auth-why').textContent), true);
-  $('#auth-email').value = 'ben@example.com'; $('#auth-pass').value = 'long-enough-1'; $('#auth-go').click(); await until(() => $('#acct').classList.contains('in') && !$('#dlg-auth').open); check('the figure stays open, and nothing is added yet', [$('[data-s="study"]').value, bens() === before], ['New 2024', true]);
-  $('[data-act="send"]').click(); await until(() => bens() !== before); const p = get(`pooled.extract.${B}`).p, id = Object.values(p.rows[0].cells)[0].src.fig; FIGS.push(id); check('then it goes to Ben', p.studies.map(s => s.name), ['Nobody 2019', 'New 2024']);
+  const before = localStorage.getItem(`pooled.extract.${B}`), bens = () => localStorage.getItem(`pooled.extract.${B}`); $('[data-act="send"]').click(); await until(() => bens() !== before);  const p = get(`pooled.extract.${B}`).p, id = Object.values(p.rows[0].cells)[0].src.fig; FIGS.push(id); check('then it goes to Ben', p.studies.map(s => s.name), ['Nobody 2019', 'New 2024']);
   check('with its figure', [!!await of(B).get(id), !!await of('').get(id)], [true, false]); await signOut(); await until(() => !$('[data-act="send"]')); check('which leaves the page with him', $('#gr-host').textContent.includes('Proudfoot'), false);
 });
 await step('Compare', async () => {
-  W.location.hash = 'compare'; await until(() => $('#cp-host .cp-sides')); $('[data-side="0"] [data-act="here"]').click(); await until(() => $('[data-act="sign-in"]')); check('signed out, no table is offered', [$$('[data-tbl]').length, /is empty/.test($('.cp-choose').innerText)], [0, false]);
-  await signIn('ada@example.com', $('[data-act="sign-in"]')); await until(() => $('[data-tbl="here"]')); check('after signing in, Ada’s table is', $$('[data-tbl]').length, 1); await until(() => $('[data-act="use-it"]:enabled')); $('[data-act="use-it"]').click(); await until(() => $('[data-side="0"] [data-title]'));
-  await signOut(); await until(() => $$('#cp-host .cp-drop').length === 2); check('it leaves with her', localStorage.getItem('pooled.compare'), null); await signIn('ada@example.com'); await until(() => $('[data-side="0"] [data-title]')); check('and comes back with her', $$('#cp-host .cp-side .cp-drop').length, 1);
+  await signIn('ada@example.com'); go('compare'); await until(() => $('#cp-host .cp-sides')); $('[data-side="0"] [data-act="here"]').click(); await until(() => $('[data-tbl="here"]')); check('Ada’s table is offered', $$('[data-tbl]').length, 1); await until(() => $('[data-act="use-it"]:enabled')); $('[data-act="use-it"]').click(); await until(() => $('[data-side="0"] [data-title]'));
+  await signOut(); await until(home); check('it leaves with her', [localStorage.getItem('pooled.compare'), $('#cp-host').children.length], [null, 0]); await signIn('ada@example.com'); go('compare'); await until(() => $('[data-side="0"] [data-title]')); check('and comes back with her', $$('#cp-host .cp-side .cp-drop').length, 1);
 });
 const cell = () => $('#grid input').value, type = async v => { const x = $('#grid input'); x.value = v; x.dispatchEvent(new W.Event('input', { bubbles: true })); await wait(500); }, asked = () => seen($('#an-old')), page1 = uid => get(uid ? `pooled.v1.${uid}` : 'pooled.v1')?.data.binary[0]?.studlab ?? null;
 await step('Analyze', async () => {
   W.location.hash = 'analyze'; await until(() => seen($('#grid'))); check('Ada starts with an empty table', [cell(), asked()], ['', false]); await type('Ada 2021'); W.eval("document.querySelector('[data-layout=side]').click()");
-  await signOut(); check('signing out empties it at once, and Analyze still works', [cell(), D.body.textContent.includes('Ada 2021'), $('#b-undo').disabled, $('[data-layout="stack"]').getAttribute('aria-pressed')], ['', false, true, 'true']);
-  await type('Guest 2022'); check('what is typed signed out is kept apart', [page1(''), page1(A)], ['Guest 2022', 'Ada 2021']);
-  await signIn('ben@example.com'); check('Ben has his own empty table, and is asked about the other', [cell(), asked(), /Adding it replaces/.test($('#an-old').innerText), $('#an-old').innerText.includes('Guest')], ['', true, false, false]);
-  $('#an-old [data-old="no"]').click(); check('No leaves it', [asked(), page1('')], [false, 'Guest 2022']); await signOut(); check('where it was', cell(), 'Guest 2022'); await signIn('ben@example.com'); check('and he is not asked again', asked(), false); await signOut();
-  await type('Guest 2023'); await signIn('ben@example.com'); check('unless it changed', asked(), true); await signOut();
-  await signIn('ada@example.com'); check('Ada has her table back, and is told what Yes would do', [cell(), $('[data-layout="side"]').getAttribute('aria-pressed'), asked(), /Adding it replaces/.test($('#an-old').innerText)], ['Ada 2021', 'true', true, true]);
+  await signOut(); await until(home); check('signing out empties it at once', [cell(), D.body.textContent.includes('Ada 2021'), $('#b-undo').disabled, $('[data-layout="stack"]').getAttribute('aria-pressed')], ['', false, true, 'true']);
+  // A table from before the tools needed an account. It is on nobody's name.
+  const guest = v => { const s = get(`pooled.v1.${A}`); s.data.binary[0].studlab = v; set('pooled.v1', s); }, enter = async who => { await signIn(who); go('analyze'); await until(() => seen($('#grid'))); };
+  guest('Guest 2022'); go('analyze'); await until(gate); check('signed out, its page says only that work here is kept', [/already in this browser is kept/.test($('#gate-root').innerText), D.body.textContent.includes('Guest 2022'), page1('')], [true, false, 'Guest 2022']);
+  await signIn('ben@example.com', $('#gate-root [data-auth="signin"]')); await until(() => seen($('#grid'))); check('Ben has his own empty table, and is asked about the other', [cell(), asked(), /Adding it replaces/.test($('#an-old').innerText), $('#an-old').innerText.includes('Guest')], ['', true, false, false]);
+  $('#an-old [data-old="no"]').click(); check('No leaves it', [asked(), page1('')], [false, 'Guest 2022']); await signOut(); await enter('ben@example.com'); check('and he is not asked again', asked(), false); await signOut();
+  guest('Guest 2023'); await enter('ben@example.com'); check('unless it changed', asked(), true); await signOut();
+  await enter('ada@example.com'); check('Ada has her table back, and is told what Yes would do', [cell(), $('[data-layout="side"]').getAttribute('aria-pressed'), asked(), /Adding it replaces/.test($('#an-old').innerText)], ['Ada 2021', 'true', true, true]);
   $('#an-old [data-old="yes"]').click(); await wait(50); check('Yes brings it', [cell(), page1(A), page1(''), asked()], ['Guest 2023', 'Guest 2023', null, false]); $('#toast-a').click(); await wait(50); check('Undo puts both back', [cell(), page1(A), page1(''), asked()], ['Ada 2021', 'Ada 2021', 'Guest 2023', true]);
   $('#an-old [data-old="yes"]').click(); await wait(50); await signOut(); check('nothing of it is left for the next person', [cell(), D.body.textContent.includes('Guest 2023'), $('#toast').classList.contains('act')], ['', false, false]);
-});
-await step('Save to account, signed out', async () => {
-  await type('Quick 2024'); $('#b-cloud').click(); await until(() => $('#dlg-auth').open); $('#auth-email').value = 'cem@example.com'; $('#auth-pass').value = 'long-enough-1'; $('#auth-go').click(); await until(() => $('#dlg-name').open);
-  check('the table on screen comes along, and is what is saved', [cell(), page1(C), page1(''), asked()], ['Quick 2024', 'Quick 2024', null, false]); $('#dlg-name').close('cancel'); await signOut();
-  await type('Quick 2025'); $('#b-cloud').click(); await until(() => $('#dlg-auth').open); $('#auth-email').value = 'cem@example.com'; $('#auth-pass').value = 'long-enough-1'; $('#auth-go').click(); await until(() => $('#acct').classList.contains('in')); await wait(100);
-  check('it never replaces the account’s own without asking', [cell(), $('#dlg-name').open, asked(), page1('')], ['Quick 2024', false, true, 'Quick 2025']); await signOut(); await signIn('ada@example.com');
+  await signIn('ada@example.com');
 });
 const num = k => $(`#convert [data-k="${k}"]`), typeIn = (k, v) => { const e = num(k); e.value = v; e.dispatchEvent(new W.Event('input', { bubbles: true })); }, offered = () => seen($('#cv-old')), calc = uid => get(uid ? `pooled.convert.${uid}` : 'pooled.convert')?.v.se?.se ?? null, shown = async v => until(() => num('se')?.value === v);
 await step('Convert', async () => {
@@ -135,8 +127,8 @@ await step('Convert', async () => {
 });
 await step('your own curve in Graph Reader', async () => {
   const own = uid => get(uid ? `pooled.own-curve.${uid}` : 'pooled.own-curve')?.['']?.rows.t ?? null, times = v => { const e = $('#own-t'); e.value = v; e.dispatchEvent(new W.Event('input', { bubbles: true })); }, alone = async () => { (await until(() => $('#gr-host [data-act="alone"]'))).click(); await until(() => $('#own-t')); };
-  W.location.hash = 'graph'; await alone(); times('0 11 22'); await signOut(); await until(() => !$('#own-t')); check('typed just before signing out, it is still Ada’s', [own(A), own('')], ['0 11 22', null]);
-  await alone(); check('and nobody else sees it', $('#own-t').value, ''); await signIn('ada@example.com'); W.location.hash = 'analyze'; W.location.hash = 'graph'; const back = await until(() => $('#gr-host [data-act="back"]')); back.click(); await alone(); check('she does', $('#own-t').value, '0 11 22');
+  W.location.hash = 'graph'; await alone(); times('0 11 22'); await signOut(); await until(home); check('typed just before signing out, it is still Ada’s', [own(A), own('')], ['0 11 22', null]);
+  await signIn('ben@example.com'); W.location.hash = 'graph'; await alone(); check('and nobody else sees it', $('#own-t').value, ''); await signOut(); await signIn('ada@example.com'); W.location.hash = 'graph'; await alone(); check('she does', $('#own-t').value, '0 11 22');
 });
 await step('an analysis linked to an account before', async () => {
   const s = { v: 1, cloud: { binary: { id: 'a', title: 'x', user: C } } }; localStorage.removeItem(`pooled.v1.${C}`); set('pooled.v1', s); Own.settleAnalyze(); check('goes to that account', [get(`pooled.v1.${C}`).v, localStorage.getItem('pooled.v1')], [1, null]);

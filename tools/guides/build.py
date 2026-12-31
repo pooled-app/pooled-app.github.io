@@ -77,7 +77,7 @@ def page(g, i):
 <h1>{g['h1'][i]}</h1>
 <p class="lede">{g['lede'][i]}</p>
 <a class="btn" href="{home}{g['go'][0]}">{g['go'][1][i]}</a>
-<p class="fine">{L['free']}</p>{figure}
+<p class="fine">{L['free' if g['go'][0].startswith('#convert') else 'free_in']}</p>{figure}
 <p class="out"><b><bdi>{g['out'][0]}</bdi></b> <span>{g['out'][1][i]}</span></p>
 <h2>{L['how']}</h2>
 <ol>

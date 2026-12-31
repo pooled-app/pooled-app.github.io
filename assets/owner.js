@@ -45,8 +45,10 @@ export async function claim(uid) {
   const p = unowned(uid); if (!p || !give(uid)) return false;
   const { belongs } = await import('./project.js'), s = figureStore(); for (const r of belongs(p, await s.all())) await s.put({ id: r.id, by: uid }); return true;
 }
-// Someone signed in: the comparison they were making goes with them, unless their account has one.
-export const bring = uid => { if (compares(read(COMPARE))) mayHave(COMPARE, keyOf(COMPARE, uid), compares); };
+// Someone signed in: a comparison and a Statistics table that were kept while the tools were open to everyone go with them, unless their account has one.
+export const bring = uid => { if (compares(read(COMPARE))) mayHave(COMPARE, keyOf(COMPARE, uid), compares); if (read(STATS)) mayHave(STATS, keyOf(STATS, uid), Boolean); };
+// Is one of those, or a table nobody owns, still in this browser?
+export const hasOld = () => holds(read(TABLE)) || compares(read(COMPARE)) || !!read(STATS);
 // The account was deleted.
 export async function forget(uid) {
   for (const name of [TABLE, COMPARE, ANALYZE, CONVERT, STATS]) localStorage.removeItem(keyOf(name, uid));

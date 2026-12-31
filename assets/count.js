@@ -28,6 +28,8 @@ function send(name, data) {
 
 // at: one of our own names, such as convert/hr, and '' for Home. The same page twice in a row is one. Only the first page says where the visit came from.
 export function countPage(at) { if (at === page) return; if (page !== null) from = ''; page = at; send(); }
+// Signing in: that a page asked for it, and that someone did, or opened an account. Never who.
+export const countSignIn = (what, page) => send(what, page && { page });
 export const countDownload = file => send('download', { type: file.split('.').pop().toLowerCase(), page });
 
 // R: that it was ready and after how long, or at which step it failed. It starts by itself on many computers (auto-start.js), so its

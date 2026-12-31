@@ -55,8 +55,8 @@ async function open(address, email) {
 const $ = s => D.querySelector(s), seen = s => Boolean($(s)?.offsetParent), words = s => $(s).innerText.replace(/\s+/g, ' ').trim(), links = () => ['#acct-menu', '.foot'].map(s => !$(`${s} [href="#feedback"]`).hidden);
 const send = async text => { $('#fb-text').value = text; $('#fb-go').click(); await until(() => !$('#fb-go').disabled); };
 await step('signed out', async () => {
-  await open('?lang=en#feedback'); await until(() => seen('#fb-gate .lib-gate')); check('no link, no form, only a way to sign in', [links(), seen('#fb-form'), words('#fb-gate h2')], [[false, false], false, 'Sign in to send feedback']);
-  $('#fb-gate [data-auth="signin"]').click(); await until(() => $('#dlg-auth').open); $('#auth-email').value = 'ada@example.com'; $('#auth-pass').value = 'long-enough-1'; $('#auth-go').click(); await until(() => seen('#fb-form')); check('signing in there opens the form', [links(), seen('#fb-gate .lib-gate'), D.title], [[true, true], false, 'Feedback · Pooled']);
+  await open('?lang=en#feedback'); await until(() => seen('#gate-root .lib-gate')); check('no link, no form, only a way to sign in', [links(), seen('#fb-form'), words('#gate-root h1')], [[false, false], false, 'Sign in to open Feedback']);
+  $('#gate-root [data-auth="signin"]').click(); await until(() => $('#dlg-auth').open); $('#auth-email').value = 'ada@example.com'; $('#auth-pass').value = 'long-enough-1'; $('#auth-go').click(); await until(() => seen('#fb-form')); check('signing in there opens the form', [links(), seen('#fb-gate .lib-gate'), D.title], [[true, true], false, 'Feedback · Pooled']);
 });
 await step('signed in', async () => {
   await open('?lang=en#feedback', 'ada@example.com'); await until(() => seen('#fb-form')); check('it says which account sends it', words('#fb-from'), 'Sent from your account, ada@example.com. Our answer goes there.');
@@ -67,8 +67,8 @@ await step('signed in', async () => {
   $('#fb-again').click(); check('and another can follow', [seen('#fb-form'), $('#fb-text').value, $('#fb-err').hidden], [true, '', true]);
 });
 await step('another account', async () => {
-  $('#fb-text').value = 'Words of Ada'; $('#b-acct').click(); $('[data-act="signout"]').click(); await until(() => seen('#fb-gate .lib-gate')); check('signed out: the form is gone', seen('#fb-form'), false);
-  $('#fb-gate [data-auth="signin"]').click(); await until(() => $('#dlg-auth').open); $('#auth-email').value = 'ben@example.com'; $('#auth-pass').value = 'long-enough-1'; $('#auth-go').click(); await until(() => seen('#fb-form')); check('does not see those words', [$('#fb-text').value, /ben@example/.test(words('#fb-from'))], ['', true]);
+  $('#fb-text').value = 'Words of Ada'; $('#b-acct').click(); $('[data-act="signout"]').click(); await until(() => seen('[data-view=home]')); check('signed out: the form and the words are gone', [seen('#fb-form'), $('#fb-text').value], [false, '']); W.location.hash = 'feedback'; await until(() => seen('#gate-root .lib-gate'));
+  $('#gate-root [data-auth="signin"]').click(); await until(() => $('#dlg-auth').open); $('#auth-email').value = 'ben@example.com'; $('#auth-pass').value = 'long-enough-1'; $('#auth-go').click(); await until(() => seen('#fb-form')); check('does not see those words', [$('#fb-text').value, /ben@example/.test(words('#fb-from'))], ['', true]);
 });
 await step('languages and widths', async () => {
   const english = /[A-Za-z]{3,}/g, names = /^(Pooled|ada|example|com|pooledmeta|gmail)$/;

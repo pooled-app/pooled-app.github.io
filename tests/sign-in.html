@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Sign-in page checks</title>
+<style>body{font:15px/1.5 system-ui;margin:24px}td,th{padding:3px 8px;border-bottom:1px solid #ddd;text-align:start;font-size:13px;vertical-align:top}iframe{width:1280px;height:900px;border:0;outline:1px solid #ddd}</style></head>
+<body><h1>Sign-in page checks</h1><p id="sum">Running…</p>
+<table><thead><tr><th>Failed check</th><th>Got</th><th>Expected</th></tr></thead><tbody id="t"></tbody></table><div id="host"></div>
+<script type="module">
+// Which pages are open to everyone, what asks to sign in, where a person goes on afterwards, and what is left when they sign out.
+// The account service is never reached: this page answers in its place. Needs no R. window.pageResult holds the outcome.
+import { TOURS } from '../assets/tours.js';
+import { TRY } from '../assets/learn.js';
+let pass = 0; const fails = [];
+const check = (label, got, want) => { JSON.stringify(got) === JSON.stringify(want) ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
+const step = async (label, fn) => { try { await fn(); } catch (e) { check(label, `crashed: ${e.message}`, 'no crash'); } };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const until = async (fn, ms = 10000) => { for (const t0 = Date.now(); Date.now() - t0 < ms; await wait(30)) { const v = fn(); if (v) return v; } throw new Error(`waited too long for ${fn}`); };
+const kept = { ...localStorage }; localStorage.clear(); sessionStorage.removeItem('pooled.next');
+const ID = '11111111-1111-4111-8111-111111111111', KEY = 'pooled.auth', b64 = o => btoa(JSON.stringify(o)).replace(/=/g, ''), at = Math.floor(Date.now() / 1000) + 36e3;
+const session = { access_token: `${b64({ alg: 'HS256' })}.${b64({ sub: ID, exp: at, session_id: '1' })}.eA`, refresh_token: 'r', token_type: 'bearer', expires_in: 36e3, expires_at: at, user: { id: ID, aud: 'authenticated', email: 'ada@example.com', app_metadata: { provider: 'email', providers: ['email'] }, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' } };
+let frame, W, D, answer = null, sent = []; const $ = s => D.querySelector(s), $$ = s => [...D.querySelectorAll(s)], seen = s => Boolean((typeof s === 'string' ? $(s) : s)?.getClientRects().length);
+// address: with its question mark. In: signed in from the start. store: what the browser already keeps.
+async function open(address, { signed = false, store = {}, width = 1280 } = {}) {
+  frame?.remove(); localStorage.clear(); sent = []; localStorage.setItem('pooled.lang', 'en'); for (const [k, v] of Object.entries(store)) localStorage.setItem(k, v); if (signed) localStorage.setItem(KEY, JSON.stringify(session));
+  frame = document.createElement('iframe'); frame.style.width = `${width}px`; frame.src = `../index.html${address.startsWith('?') ? address : `?t=${Math.random()}${address}`}`; document.getElementById('host').append(frame);
+  await until(() => frame.contentWindow.location.href !== 'about:blank' && frame.contentWindow.document.head); W = frame.contentWindow; const own = W.fetch;
+  W.fetch = async (url, o = {}) => {
+    const u = new URL(url?.url ?? url, W.location.href); if (!u.hostname.endsWith('.supabase.co')) return own.call(W, url, o); const body = typeof o.body === 'string' ? JSON.parse(o.body) : null; sent.push([u.pathname + u.search, body]);
+    const say = (status, x) => new W.Response(JSON.stringify(x), { status, headers: { 'content-type': 'application/json' } });
+    if (u.pathname.endsWith('/token')) { const a = answer ? await answer : 200; return a === 200 ? say(200, session) : say(a, { code: 'bad_code_verifier', error_code: 'bad_code_verifier', msg: 'no' }); }
+    if (u.pathname.endsWith('/signup')) return say(200, { ...session.user, identities: [] }); if (u.pathname.endsWith('/logout')) return new W.Response(null, { status: 204 });
+    return say(200, u.pathname.includes('/rest/') ? [] : {});
+  };
+  await until(() => frame.contentDocument.querySelector('#kind-list li') && !frame.contentDocument.querySelector('#acct').hidden); D = frame.contentDocument; await wait(60);
+}
+const shown = () => $$('.view').filter(v => !v.hidden).map(v => v.dataset.view), words = s => $(s).innerText.replace(/\s+/g, ' ').trim(), next = () => JSON.parse(sessionStorage.getItem('pooled.next'));
+const code = () => ['convert-page', 'extract-page', 'graph-page', 'compare-page', 'stats-page', 'project-page'].filter(f => W.performance.getEntriesByType('resource').some(r => r.name.endsWith(`/${f}.js`)));
+const asks = () => until(() => $('#dlg-auth').open), cancel = async () => { $('#auth-x').click(); await until(() => !$('#dlg-auth').open); };
+const enter = async () => { await asks(); if ($('#dlg-auth').dataset.mode !== 'signin') $('#auth-tabs [data-m=signin]').click(); $('#auth-email').value = 'ada@example.com'; $('#auth-pass').value = 'long-enough-1'; $('#auth-go').click(); await until(() => $('#acct').classList.contains('in') && !$('#dlg-auth').open); };
+const signOut = async () => { $('#b-acct').click(); $('[data-act=signout]').click(); await until(() => !$('#acct').classList.contains('in')); };
+
+await step('open to everyone', async () => {
+  await open('#');
+  for (const [hash, view] of [['', 'home'], ['convert', 'convert'], ['convert/calc/hr', 'convert'], ['learn', 'learn'], ['learn/funnel', 'learn'], ['privacy', 'privacy'], ['about', 'about']]) { W.location.hash = hash; await until(() => shown()[0] === view).catch(() => {}); check(`#${hash}`, [shown(), D.documentElement.classList.contains('signed-out'), seen('#eng-pill'), words('#b-acct')], [[view], true, false, 'Sign in']); }
+  await until(() => code().length); await wait(400); check('only the code of Convert is fetched', code(), ['convert-page']);
+});
+await step('the pages that ask', async () => {
+  for (const [hash, now, name] of [['#analyze', '#analyze', 'Analyze'], ['#analyze/binary/example', '#analyze/binary/example', 'Analyze'], ['#graph', '#graph', 'Graph Reader'], ['#compare', '#compare', 'Extraction Comparison'], ['#stats/chi', '#stats/chi', 'Statistics'], ['#data', '#data', 'My Data'], ['#library', '#library', 'My analyses'], ['#profile', '#profile', 'Profile'], ['#feedback', '#feedback', 'Feedback'], ['#convert/graph', '#graph', 'Graph Reader'], ['#convert/table', '#data', 'My Data'], ['#convert/studies', '#data', 'My Data'], ['#pdf', '#data', 'My Data'], ['#convert/compare', '#compare', 'Extraction Comparison']]) {
+    if (hash === '#analyze') await open(hash); else W.location.hash = hash; await until(() => W.location.hash === now && $('#gate-h')?.textContent === `Sign in to open ${name}`).catch(() => {});
+    check(hash, [shown(), W.location.hash, words('#gate-h'), D.title, seen('.mast [aria-current]')], [['gate'], now, `Sign in to open ${name}`, 'Sign in · Pooled', false]);
+  }
+  await wait(300); check('nothing of the tools has started', [code().filter(x => x !== 'convert-page'), ['gr-host', 'st-host', 'cp-host', 'extract'].map(id => $(`#${id}`).children.length), W.performance.getEntriesByType('resource').some(r => /webr/i.test(r.name))], [[], [0, 0, 0, 0], false]);
+  W.location.hash = 'analyze'; await until(() => /Analyze/.test($('#gate-h').textContent)); const press = k => { const e = new W.KeyboardEvent('keydown', { key: k, ctrlKey: true, bubbles: true, cancelable: true }); D.body.dispatchEvent(e); return e.defaultPrevented; }; check('Ctrl+S and Ctrl+O do nothing here', [press('s'), press('o')], [false, false]);
+  const d = new W.DataTransfer(); d.items.add(new W.File(['a,b'], 'a.csv')); const drop = n => { const e = new W.DragEvent(n, { dataTransfer: d, bubbles: true, cancelable: true }); D.body.dispatchEvent(e); return e.defaultPrevented; }; check('nor does a file', [drop('dragenter'), drop('dragover'), drop('drop'), $('#drop').hidden], [false, false, false, true]);
+  $('.gate-back').click(); await until(() => shown()[0] === 'home'); check('back home', W.location.hash, '');
+});
+await step('asked over the page you are on', async () => {
+  await open('#'); const open1 = async (label, sel, hash, why, more = {}) => { $(sel).click(); await asks(); check(label, [shown(), W.location.hash, $('#dlg-auth').dataset.mode, words('#auth-why'), next()], [['home'], '', 'signup', why, { hash, ...more }]); await cancel(); check(`${label}: closing it forgets that`, [next(), shown()], [null, ['home']]); };
+  await open1('Start an analysis', '[data-intent=start]', '#analyze', 'Sign in or create a free account to open Analyze.'); await open1('Try an example', '[data-intent=example]', '#analyze/binary/example', 'Sign in or create a free account to run the example meta-analysis.');
+  await open1('the menu', '.mast nav a[href="#stats"]', '#stats', 'Sign in or create a free account to open Statistics.'); await open1('a data type', '#kind-list [data-example=mean]', '#analyze/mean', 'Sign in or create a free account to open Analyze.'); await open1('a tour', '#tours-by-page [data-tour=compare]', '#compare', 'Sign in or create a free account to take this tour.', { tour: 'compare' });
+  $('[data-intent=start]').click(); await asks(); $('#dlg-auth').dispatchEvent(new W.Event('cancel', { cancelable: true })); $('#dlg-auth').close(); check('Escape forgets it too', next(), null);
+  localStorage.setItem('pooled.colors', '{}'); $('[data-intent=start]').click(); await asks(); check('someone who had an account here gets Sign in first', $('#dlg-auth').dataset.mode, 'signin'); await cancel();
+  $('#tours-by-page [data-tour=calculator]').click(); await until(() => $('#practice [data-part=calc]')); check('the tour of the calculator plays', [shown(), $('#dlg-auth').open], [['convert'], false]); $('[data-t=close]').click();
+  W.location.hash = 'learn'; await until(() => shown()[0] === 'learn'); const wrong = [];
+  for (const b of $$('[data-view=learn] [data-try], [data-view=learn] [data-tour], [data-view=learn] .try a.btn')) {
+    const { try: note, tour } = b.dataset, open = note ? TRY[note][0] === 'convert' : tour ? TOURS[tour].at === 'calc' : false; if (open) continue;
+    b.click(); if (!$('#dlg-auth').open || W.location.hash !== '#learn') wrong.push(note || tour || b.hash); await cancel();
+  }
+  check('every example, tour and link on Learn that needs a tool asks', wrong, []); $('[data-try=hazard]').click(); await until(() => W.location.hash === '#convert/calc/hr'); check('an example for Convert opens it', $('#dlg-auth').open, false);
+});
+await step('and then on to it', async () => {
+  await open('#stats/chi'); $('#gate-root [data-auth=signin]').click(); await enter(); await until(() => seen('#st-host .ws-card, #st-host .ws-start')); check('a shared link', [W.location.hash, shown(), next(), D.documentElement.classList.contains('signed-out')], ['#stats/chi', ['stats'], null, false]); await until(() => code().length >= 5); check('the code of the other pages comes now', code().includes('graph-page'), true);
+  await open('#'); $('[data-intent=example]').click(); await enter(); await until(() => shown()[0] === 'analyze' && $('#grid input')?.value); check('the example is there', [W.location.hash, $('#grid input').value !== ''], ['#analyze', true]);
+  await open('#'); $('#tours-by-page [data-tour=compare]').click(); await enter(); await until(() => $('#practice .cp-sides') && !$('.tour').hidden); check('the tour plays', shown(), ['compare']);
+  await open('#learn'); $('[data-try=funnel]').click(); await enter(); await until(() => shown()[0] === 'analyze' && $('#t-funnel').getAttribute('aria-selected') === 'true'); check('a note’s example opens on its plot', $('#scn-tabs [aria-selected=true], #scn-tabs [aria-checked=true], #scn-tabs [aria-pressed=true]').dataset.scn, 'mean');
+  await open('#learn'); $('#b-acct').click(); await enter(); await wait(200); check('nothing was asked for: you stay', [shown(), W.location.hash], [['learn'], '#learn']);
+  await open('#about'); sessionStorage.setItem('pooled.next', JSON.stringify({ hash: '#stats' })); $('#b-acct').click(); await enter(); await wait(200); check('an older wish is not followed', shown(), ['about']);
+  await open('#'); $('[data-intent=start]').click(); await asks(); $('#auth-email').value = 'new@example.com'; $('#auth-pass').value = 'long-enough-1'; $('#auth-go').click(); await until(() => !$('#auth-sent').hidden); check('the link in the mail leads there too', new URL(sent.find(([p]) => /signup/.test(p))[0], 'https://x').searchParams.get('redirect_to')?.split('#')[1], 'analyze');
+});
+await step('from Convert to Analyze', async () => {
+  await open('#convert/calc/diagnostic'); (await until(() => $('#convert [data-act=example]'))).click(); await until(() => $('#convert [data-act=send]')); $('#convert [data-act=send]').click(); await asks(); const n = next(); check('it asks, and keeps the study', [shown(), words('#auth-why'), n.hash, n.rows.length, localStorage.getItem('pooled.v1')], [['convert'], 'Sign in or create a free account to open these studies in Analyze.', '#analyze', 1, null]);
+  await enter(); await until(() => shown()[0] === 'analyze' && $$('#grid input').some(i => i.value)); check('the study is in the table of the account', [W.location.hash, JSON.parse(localStorage.getItem(`pooled.v1.${ID}`) || '{}').data?.[n.scn]?.length > 0 || (await wait(500), JSON.parse(localStorage.getItem(`pooled.v1.${ID}`)).data[n.scn].length > 0)], ['#analyze', true]);
+});
+await step('back from Google or a mail', async () => {
+  const verifier = { store: { 'pooled.auth-code-verifier': JSON.stringify('x'.repeat(60)) } }; let say; answer = new Promise(r => { say = r; }); await open('?lang=en&code=valid#stats/chi', verifier); check('while it is not known who it is', [shown(), W.location.hash, seen('#gate-root .spin'), seen('#gate-root .lib-gate'), D.title], [['gate'], '#stats/chi', true, false, 'Signing you in… · Pooled']);
+  say(200); await until(() => seen('#st-host .ws-card, #st-host .ws-start')); check('then the page', [shown(), W.location.search + W.location.hash], [['stats'], '#stats/chi']);
+  sessionStorage.setItem('pooled.next', JSON.stringify({ hash: '#compare', tour: 'compare' })); answer = null; await open('?lang=en&code=valid#compare', verifier); await until(() => $('#practice .cp-sides')); check('a tour waits for it too', next(), null);
+  answer = 400; await open('?lang=en&code=made-up#stats/chi', verifier); await until(() => seen('#gate-root .lib-gate')); check('a link that failed', [shown(), W.location.search + W.location.hash, words('#toast-t')], [['gate'], '#stats/chi', 'Sign in to continue.']); answer = null;
+});
+await step('signing out', async () => {
+  await open('#about', { signed: true }); W.location.hash = 'stats/chi'; await until(() => seen('#st-host .ws-card, #st-host .ws-start')); W.location.hash = 'data'; await until(() => seen('#extract .ex')); $('#extract [data-act=example]').click(); await until(() => $('.ex-it')); W.location.hash = 'stats/chi'; await until(() => shown()[0] === 'stats');
+  await signOut(); check('home, with nothing of the tools left', [shown(), W.location.hash, ['st-host', 'extract', 'gr-host', 'cp-host'].map(id => $(`#${id}`).textContent.trim()), next()], [['home'], '', ['', '', '', ''], null]); W.history.back(); await until(() => W.location.hash === '#data'); await wait(100); check('Back finds the sign-in page', [shown(), $('#extract').children.length], [['gate'], 0]);
+  await open('#analyze/binary/example', { signed: true }); await until(() => /DEXA/.test($('#code').textContent)); $('#grid input').dispatchEvent(new W.Event('input', { bubbles: true })); await wait(100); await signOut(); check('nor of the table on Analyze, its script too', $$('[data-view=analyze] *').filter(e => /DEXA/.test(e.value || '') || (!e.children.length && /DEXA/.test(e.textContent))).map(e => e.closest('[id]').id), []);
+  await open('#convert/calc/hr', { signed: true }); await until(() => $('#convert [data-k]')); await signOut(); check('on an open page you stay', [shown(), W.location.hash], [['convert'], '#convert/calc/hr']);
+  await open('#analyze', { signed: true }); await until(() => seen('#grid')); $('#dlg-sheet').showModal(); localStorage.removeItem(KEY); await until(() => shown()[0] === 'home'); check('signed out in another tab: this one follows, its windows closed', [W.location.hash, $('dialog[open]'), $('#acct').classList.contains('in')], ['', null, false]);
+  W.location.hash = 'graph'; await until(() => shown()[0] === 'gate'); localStorage.setItem(KEY, JSON.stringify(session)); await until(() => shown()[0] === 'graph'); check('and signing in there opens the page here', $('#acct').classList.contains('in'), true);
+});
+await step('work from before is not lost', async () => {
+  const old = { v: 1, at: 1, p: { studies: [{ name: 'Old 2019', info: {} }], outcomes: [], rows: [] } }; await open('#data', { store: { 'pooled.extract': JSON.stringify(old) } }); check('the page says it is kept, not what it is', [/already in this browser is kept/.test(words('#gate-root')), /Old 2019/.test(D.body.textContent)], [true, false]); await open('#data'); check('and says nothing without any', /is kept/.test(words('#gate-root')), false);
+});
+await step('three languages and every width', async () => {
+  const bad = [], keys = (await (await fetch('../tools/i18n/44-sign-in.txt')).text()).match(/^en: .*/gm).map(x => x.slice(4)), NAMES = /\b(Pooled|Google|Convert|EN|AR|TR|STAGING|R|meta|webR)\b/g;
+  for (const l of ['en', 'tr', 'ar']) {
+    if (l !== 'en') { const dict = (await import(`../assets/i18n/${l}.js`)).default; check(`${l}: every text is in the dictionary`, keys.filter(k => !(k in dict)), []); }
+    await open(`?lang=${l}&t=${Math.random()}#graph`); await until(() => !D.documentElement.classList.contains('i18n-wait')); await D.fonts.ready; if (l === 'ar') check('ar: no English on the page', (words('#gate-root').replace(NAMES, '').match(/[A-Za-z]{3,}/g) || []), []);
+    for (const page of ['graph', 'convert']) { W.location.hash = page; await wait(80);
+      for (const w of [320, 360, 390, 430, 600, 601, 640, 641, 768, 1024, 1200, 1201, 1240, 1241, 1280, 1440, 1700]) {
+        frame.style.width = `${w}px`; await wait(50); const box = e => e.getBoundingClientRect(), name = `${l} ${w} #${page}`, parts = [...$('.mast-in').children].filter(e => e.offsetWidth), links = [...$('.mast nav').children].filter(a => a.offsetWidth), B = $('#b-acct');
+        if (D.documentElement.scrollWidth > w) bad.push(`${name}: the page is ${D.documentElement.scrollWidth} wide`); if (!seen('#b-acct .acct-in-t') || B.scrollWidth > B.clientWidth + 1 || box(B).left < 0 || box(B).right > w) bad.push(`${name}: the button does not show its word`); if (new Set(links.map(a => Math.round(box(a).top))).size > 1) bad.push(`${name}: the links are not on one line`);
+        parts.forEach((a, i) => parts.slice(i + 1).forEach(b => { const p = box(a), q = box(b); if (Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1) bad.push(`${name}: ${a.className || a.tagName} covers ${b.className || b.tagName}`); }));
+      }
+    }
+    frame.style.width = '1280px';
+  }
+  check('the header fits', bad, []);
+});
+
+frame?.remove(); sessionStorage.removeItem('pooled.next'); localStorage.clear(); for (const [k, v] of Object.entries(kept)) localStorage.setItem(k, v);
+document.getElementById('t').append(...fails.map(f => { const tr = document.createElement('tr'); tr.append(...f.map(x => { const td = document.createElement('td'); td.textContent = x; return td; })); return tr; }));
+window.pageResult = { pass, fail: fails.length, fails }; document.getElementById('sum').textContent = `${pass} passed, ${fails.length} failed. DONE`;
+</script></body></html>

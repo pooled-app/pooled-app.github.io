@@ -5,6 +5,7 @@
 import { readData, column as columnOf, canGroup, pair, retype, TESTS, SETS, testOf, dataCSV, together, COLOURS, LAYERS_OF, kindsOf, build, isBlank, wideNames } from './stats.js';
 import { example, source, short, ORDER } from './stats-examples.js';
 import { shapeHTML } from './stats-guide.js';
+import { SAYS, snap, mark as light, wipe as unlight } from './stats-mark.js';
 import { STATS_TOURS, PATIENTS, SLIP, FAR } from './stats-tours.js';
 import { words, wordsMany, unitOf } from './stats-text.js';
 import { LEAD, advise, isTimes, ordered } from './stats-choose.js';
@@ -67,6 +68,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   //   by: those the person chose. mine: the numbers for a paper are the person's own. asked: the person chose this test. done: it has had a result.
   //   sig: what the result was made from. last: the result. stop: why it cannot run. ran: for which kinds of data (data, paper) the person has pressed Run; until then nothing runs, afterwards changes do by themselves. go: pressed, or R was restarted, and not worked out yet. drawn, call: the plot, and the R that drew it.
   //   seeded: the example whose own question its columns were chosen for. none: every box for a paper's numbers is empty.
+  //   hint: the choice just made, with the result as it stood before it. fresh: the same once its result is there: what it added is marked. marks: the marked parts.
   // left, view: what the left side shows, and what a phone shows. sample: the example's table while it stands on the sheet, untouched. blank: the person emptied the sheet, so no example is put there.
   // own: the table once it is the person's. own.of: it began as this example. own.pure: only its columns and rows were set, every value is still the published one, so it stays an example (free, with its source).
   // auto: results update by themselves (null: by the size of the table).
@@ -300,17 +302,18 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     if (!alive(c) || wanted(c) !== sig) { c.busy = false; if (alive(c)) paintCard(c); return; }   // taken away, or changed meanwhile: work() comes back to it, unless it waits for a press now
     c.stop = c.lost = null; if (!r.ok) { c.last = { error: r.error }; c.drawn = c.call = null; return end(); }
     const names = l ? (c.id === 'rm' ? { y: inp.opts.measure ?? wideNames(p.ms.map(i => l[i].name)).y, g: l[p.g]?.name } : c.id === 'pcor' ? { x: l[p.x].name, y: l[p.y].name } : p.cols ? { y: inp.opts.measure ?? wideNames(p.cols.map(i => l[i].name)).y, g: '' } : c.id === 'corr' || c.id === 'ba' ? { x: l[p.x].name, y: l[p.y].name } : { y: l[p.y]?.name, g: l[p.g]?.name }) : {};
+    c.fresh = c.hint?.labels.length ? c.hint : null; c.hint = null;
     c.last = { id: c.id, r: r.value, b, inp, names, left: own && l ? st.own.out : 0, sieve: own && l && st.own.off ? { n: st.own.off, list: st.own.filters } : null, made: own && l ? sheet.table.cols.filter(x => x.made && !x.fault) : [], gone: p?.gone || [], example: !own, kinds: kindsOf(c.id, !inp.nums) };
     if (own && !c.done) { c.done = true; if (p?.vars) c.pick.vars ??= p.vars.map(i => l[i].name); if (several(c)) c.wide = !!p?.cols; }
-    end(); if (st.view !== 'out') $('.ws-tab[data-see="out"]').classList.add('new');
-    if (c === cur()) { const w = said(c); $('#sta-say').textContent = [w.label, w.big, w.unit, w.ci, w.note].filter(Boolean).join(' ') || t('The table is ready.'); }
+    end(); if (c === cur() && c.fresh && !small.matches) leadFirst(c); if (st.view !== 'out') $('.ws-tab[data-see="out"]').classList.add('new');
+    if (c === cur()) { const w = said(c); $('#sta-say').textContent = [w.label, w.big, w.unit, w.ci, w.note, c.marks?.length && `${t(c.marks.some(x => x.is === 'new') ? 'New' : 'Changed')}: ${c.marks.filter((x, i, l) => x.is === (l.some(y => y.is === 'new') ? 'new' : 'changed')).map(x => x.name).join(', ')}`].filter(Boolean).join(' ') || t('The table is ready.'); }
   }
 
   // ---- the result
   const iso = s => (lang() === 'ar' ? `\u2066${s.replace(/ /g, '\u00a0')}\u2069` : s), bare = s => String(s).replace(/[\u2066-\u2069]/g, '').replace(/\u00a0/g, ' ');
   const of_ = c => { const l = c.last.b.parts; return !l ? undefined : l[c.of] && !l[c.of].stop ? c.of : l.findIndex(x => !x.stop); };   // the outcome whose details are shown
   const said = c => { const { last } = c, h = { t, iso, rtl: lang() === 'ar', names: last.names }, w = last.b.parts ? wordsMany(last.id, last.r, last.b.parts, last.inp.opts, h, of_(c)) : words(last.id, last.r, last.b.facts, last.inp.opts, h), more = [last.left && t('Rows you left out: {n}', { n: last.left }), last.sieve && t('Only rows with {list}. Rows left out: {n}.', { list: last.sieve.list.join('; '), n: last.sieve.n }), last.gone.length && t('Not in the table any more: {list}', { list: last.gone.join(', ') })].filter(Boolean).map(text => ({ is: 'info', text })); return { ...w, checks: [...w.checks, ...more] }; };
-  const tableHTML = x => `<h3 class="h3 sub-h">${esc(x.title)}</h3><div class="scroll"><table class="data${x.wide ? ' sta-wide' : ''}"><thead><tr>${x.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r => `<tr>${r.map((v, j) => (j ? `<td>${esc(v)}</td>` : `<th scope="row"><bdi>${esc(v)}</bdi></th>`)).join('')}</tr>`).join('')}</tbody></table></div>${x.foot ? `<p class="hint">${esc(x.foot)}</p>` : ''}`;
+  const tableHTML = x => `<div class="sta-t"><h3 class="h3 sub-h">${esc(x.title)}</h3><div class="scroll"><table class="data${x.wide ? ' sta-wide' : ''}"><thead><tr>${x.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r => `<tr>${r.map((v, j) => (j ? `<td>${esc(v)}</td>` : `<th scope="row"><bdi>${esc(v)}</bdi></th>`)).join('')}</tr>`).join('')}</tbody></table></div>${x.foot ? `<p class="hint">${esc(x.foot)}</p>` : ''}</div>`;
   const PEN = '<path d="M10.5 3l2.5 2.5L6 12.5l-3 .5.5-3z"/>', TWO = '<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-1h-8v8h1"/>', UP = '<path d="M3 10l5-5 5 5"/>', DOWN = '<path d="M3 6l5 5 5-5"/>', BIN = '<path d="M4 4l8 8M12 4l-8 8"/>';
   const nameOf = c => t(testOf(c.id).name);
   const uses = c => { if (testOf(c.id).plan) return t(GOALS[paper(c).goal]); if (!c.last) picks(c); const n = c.last?.b ? c.last.names : {}, p = c.pick, b = c.last?.b, vars = isModel(c.id) ? b && Object.keys(testOf(c.id).needs).flatMap(k => c.last.inp.pick[k] ?? []).map(i => c.last.inp.cols[i].name) : b?.parts ? b.parts.map(x => x.name) : c.id === 'cmat' ? b?.facts.names : apart(c) ? p.cols?.filter(Boolean) : b?.facts.vars?.map(v => v.name); if (c.id === 'binom' && mode(c) === 'data') return n.y || p.y || ''; return mode(c) === 'paper' ? t('Numbers from a paper') : vars ? vars.slice(0, 4).join(', ') + (vars.length > 4 ? '…' : '') : (c.last?.b?.facts.names || [n.x, n.y, n.g].some(Boolean) ? c.last.b.facts.names || [n.x, n.y, n.g] : [p.before, p.after, p.x, p.y, p.g]).filter(Boolean).join(' · '); };
@@ -355,7 +358,38 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       d.querySelectorAll('details').forEach((x, i) => { x.open = !!open[i]; }); if (before) { const now = [...d.querySelectorAll(NUMS)]; if (now.length === before.length) now.forEach((x, i) => x.classList.toggle('hit', x.textContent !== before[i])); }
       if (k === 'plot' && c.drawn) show(c);
     }
-    status(c);
+    paintMarks(c, body); status(c);
+  }
+  // What the last choice added or changed, marked in the result, and a line above it that says what the choice does and leads there.
+  function paintMarks(c, body) {
+    const box = body.firstElementChild, f = c.last?.b && !c.stop ? c.fresh : null; let html = '';
+    if (!f) { if (box.was) unlight(body); c.marks = null; } else {
+      c.marks = light(body, f.base, { t, lang: lang() }); const go = is => { const l = c.marks.map((x, i) => [x, i]).filter(([x]) => x.is === is); return l.length ? `<p class="sta-go"><span class="is-${is}">${T(is === 'new' ? 'New' : 'Changed')}</span>${l.slice(0, 5).map(([x, i]) => `<button class="linkish" type="button" data-mark="${i}"><bdi>${esc(x.name)}</bdi></button>`).join('')}${l.length > 5 ? '<span>…</span>' : ''}</p>` : ''; };
+      html = `<div><p><b>${f.labels.map(x => `<bdi>${esc(x)}</bdi>`).join(' + ')}</b>${f.says ? `: ${T(f.says)}` : ''}</p>${go('new')}${go('changed')}${c.marks.length ? '' : `<p>${T('Nothing in this result changed.')}</p>`}</div>${ic('unmark', 'Hide the highlight', BIN)}`;
+    }
+    if ((box.was || '') !== html) { box.was = html; box.innerHTML = html; box.hidden = !html; }
+  }
+  // Leads to a marked part, under the line, which stays in sight. gently: not when it can be seen already.
+  function lead(c, x, gently) {
+    const o = $('.sta-out'), el = x?.el; if (!el?.offsetParent) return; const wide = el.closest('.scroll'), a = el.getBoundingClientRect(), behavior = matchMedia('(prefers-reduced-motion:no-preference)').matches ? 'smooth' : 'auto';
+    if (wide) { const b = wide.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) wide.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2; }
+    if (getComputedStyle(o).overflowY === 'visible') return el.scrollIntoView({ block: 'center', behavior });
+    const b = o.getBoundingClientRect(), top = b.top + $(`[data-card="${c.uid}"] .sta-marks`).offsetHeight + 12; if (!gently || a.top < top || Math.min(a.bottom, a.top + 160) > b.bottom) o.scrollTo({ top: o.scrollTop + a.top - top, behavior });
+  }
+  const leadFirst = c => { c.fresh.seen = true; lead(c, c.marks?.find(x => x.is === 'new') || c.marks?.[0], true); };
+  // A choice is about to be made with x: the result as it stands is kept, to be compared with the new one. Choices made before that is there belong together.
+  const only = (el, skip) => { const x = el.cloneNode(true); x.querySelectorAll(skip).forEach(y => y.remove()); return x.textContent.replace(/\s+/g, ' ').trim(); };
+  function hint(c, x) {
+    const d = x.dataset, needs = testOf(c.id).needs, box = x.type === 'checkbox', typed_ = ['text', 'range'].includes(x.type), was = c.fresh, list = 'xadd' in d || 'ymore' in d;
+    const counts = x.matches('button') || (d.n ? testOf(c.id).plan : d.pick ? needs[d.pick]?.endsWith('?') : d.opt ? !['first', 'second', 'event', 'measure'].includes(d.opt) : ['show', 'median', 'var', 'rep', 'back', 'group', 'ref', 'expect'].some(k => k in d) || list);
+    const gone = () => { c.hint = c.fresh = null; }; if (!counts || (box ? !x.checked : d.pick && !x.value)) return gone();
+    const value = x.tagName === 'SELECT' ? x.selectedOptions[0].text.replace(/^(ID|[#≡●]) /, '') : typed_ ? x.value : '', lab = x.closest('label'), name = x.matches('button') ? x.textContent : box ? only(lab, 'i') : x.ariaLabel || only(lab.querySelector('span') || lab, 'i, output').replace(typed_ ? / ?\([^)]*\)$/ : '', '');
+    const key = Object.entries(d).filter(([k]) => k !== 'act' || x.matches('button')).map(l => l.join('=')).join(), label = list ? value : [name, value].filter(Boolean).join(' · '), labels = typed_ && !value.trim() ? [] : [label];   // an emptied box marks nothing, but what is typed next is compared with what stood there before
+    if (c.hint?.key === key) { c.hint.labels = labels; return; }
+    if (typed_ && was?.key === key) { c.hint = { ...was, labels, seen: false }; return; }   // still typing
+    if (!c.last?.b || c.stop) return gone();
+    if (c.hint) { Object.assign(c.hint, { key, says: '', labels: [...new Set([...c.hint.labels, ...labels])] }); return; }
+    c.hint = c.sig === null || c.busy || old(c) ? null : { key, labels, says: SAYS[key], base: snap($(`[data-card="${c.uid}"] .ws-cb`), lang()) };
   }
   // Is the result still right? A dimmed one is being worked out again, or waits for the person.
   function status(c) {
@@ -373,7 +407,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   function paintOut() {
     const o = $('.sta-out'), have = new Map([...o.children].map(x => [x.dataset.card, x]));
     if (!st.cards.length) o.innerHTML = `<ol class="ws-start"><li><b>${T('Your table')}</b>${T('Type it, paste it from Excel, or open a file.')}</li><li><b>${T('Your question')}</b>${T('Choose a test, and the columns it should use.')}</li><li><b>${T('Your answer')}</b>${T('The result, a plot and a text for your article appear here.')}</li></ol><div class="tools">${act('tests', 'Choose a test', 'primary')}</div>`;
-    else { for (const x of [...o.children]) if (!st.cards.some(c => String(c.uid) === x.dataset.card)) x.remove(); st.cards.forEach((c, i) => { let el = have.get(String(c.uid)); if (!el) { el = document.createElement('article'); el.className = 'ws-card'; el.dataset.card = c.uid; el.setAttribute('aria-labelledby', `ws-c${c.uid}`); el.innerHTML = `<header></header><div class="ws-cb">${['note', 'sum', 'bar', 'article', 'checks', 'plot', 'tables', 'files'].map(p => `<section data-part="${p}"></section>`).join('')}</div>`; } if (o.children[i] !== el) o.insertBefore(el, o.children[i] || null); el.classList.toggle('shut', !!c.shut); paintCard(c); }); }
+    else { for (const x of [...o.children]) if (!st.cards.some(c => String(c.uid) === x.dataset.card)) x.remove(); st.cards.forEach((c, i) => { let el = have.get(String(c.uid)); if (!el) { el = document.createElement('article'); el.className = 'ws-card'; el.dataset.card = c.uid; el.setAttribute('aria-labelledby', `ws-c${c.uid}`); el.innerHTML = `<header></header><div class="ws-cb"><div class="sta-marks" hidden></div>${['note', 'sum', 'bar', 'article', 'checks', 'plot', 'tables', 'files'].map(p => `<section data-part="${p}"></section>`).join('')}</div>`; } if (o.children[i] !== el) o.insertBefore(el, o.children[i] || null); el.classList.toggle('shut', !!c.shut); paintCard(c); }); }
     mark();
   }
 
@@ -408,6 +442,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   // What the left side shows (data or test), or on a phone also the result.
   function show_(v) {
     st.view = v; if (v !== 'out') { st.left = v; if (st.max === 'out') maximize(''); } else if (st.max === 'left') maximize(''); const w = $('.ws'); w.dataset.see = v; w.dataset.left = st.left; if (v === 'out') $('.ws-tab[data-see="out"]').classList.remove('new');
+    if (v === 'out' && small.matches && cur()?.fresh && !cur().fresh.seen) leadFirst(cur());
     for (const b of host.querySelectorAll('.ws-tab')) b.ariaPressed = String(b.dataset.see === v); for (const b of host.querySelectorAll('.ws-switch button')) b.ariaPressed = String(b.dataset.left === st.left);
   }
   function maximize(side) { st.max = side; $('.ws').dataset.max = side; for (const b of host.querySelectorAll('[data-max]')) { if (b === $('.ws')) continue; const on = b.dataset.max === side; b.ariaPressed = String(on); b.title = b.ariaLabel = t(on ? 'Show both sides' : b.dataset.max === 'out' ? 'Make the results wide' : 'Make this side wide'); } }
@@ -469,7 +504,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   addEventListener('pagehide', () => { if (keeper) keepNow(); });
   function restore() { const at = store(), s = at.read(), was = sheet.table; if (!s?.cols?.some(c => c.cells?.some(Boolean))) return; st.kept = at; const now = { ...s, out: new Set(s.out) }; sheet.load(now); changed(now, was); }
   // Its result goes. It comes back after a press, or by itself if the person has pressed Run for this kind of data before.
-  const rest = c => Object.assign(c, { last: null, drawn: null, call: null, sig: null, stop: null, lost: null, none: false, go: false, busy: false });
+  const rest = c => Object.assign(c, { last: null, drawn: null, call: null, sig: null, stop: null, lost: null, none: false, go: false, busy: false, hint: null, fresh: null });
   const turn = (c, to) => { c.mode = to; c.asked = true; if (!ran(c)) rest(c); };   // a table of people, or numbers from a paper
   const renew = c => Object.assign(rest(c), { ran: new Set([...c.ran].filter(x => x !== 'data')), pick: {}, by: new Set(), opts: {}, look: { ...c.look, title: '', x: '', y: '' }, seeded: '', wide: undefined, all: false, done: false });   // the names on its plot told of the other table
   // After every edit: the cards that use what changed are worked out again (refresh).
@@ -481,6 +516,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       const same = c => !!now.of && was.of === now.of && EG[c.id][0] === now.of; st.cards = st.cards.filter(c => (mode(c) === 'paper' ? c.mine : c.asked || same(c)));
       for (const c of st.cards) if (mode(c) === 'data') { if (same(c)) { if (!had) c.opts = withEg(c); c.asked = true; } else renew(c); } landing(); paintOut();
     }
+    for (const c of st.cards) if (c.hint || c.fresh) { c.hint = c.fresh = null; paintCard(c); }   // the data changed, not a choice
     paintData(); paintForm(); refresh(now.cols === was.cols ? 150 : 300);
   }
   // Another table in the place of this one. fresh: without the tests either.
@@ -514,6 +550,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     if ('keep' in d) { if (x.checked) { st.kept = store(); keepNow(); } else unkeep(); paintData(); return $('[data-keep]')?.focus(); }
     if ('sift' in d) return sheet.commit({ ...sheet.table, filters: sheet.table.filters.map((f, i) => (i === +d.sift ? { ...f, on: x.checked } : f)) });
     if ('head' in d) return sheet.commit(promote(sheet.table, x.checked, sheet.nameOf));
+    if (x.type !== 'text' && !d.n && x.closest('.sta-form')) hint(c, x);
     if ('auto' in d) { st.auto = x.checked; paintForm(); paintOut(); return refresh(); }
     // A column of another kind, from "Show all columns": it becomes the kind this box needs, on the sheet too.
     if ((d.pick || d.slot) && x.value.includes(':')) { const [i, type] = x.value.split(':'), at = cols(c)[i], key = d.pick; if (key) c.pick[key] = at.name, c.by.add(key); else { const l = picks(c).cols.map(j => cols(c)[j]?.name); l[d.slot] = at.name; c.pick.cols = l; } if (key === 'g') delete o.first, delete o.second; sheet.commit(setColumn(sheet.table, at.at, { type })); return toast(t('“{name}” is now {kind}.', { name: at.name, kind: t(KINDS[type]) }), { label: t('Undo'), fn: () => sheet.undo() }); }
@@ -539,7 +576,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
   });
   host.addEventListener('input', e => {
     const x = e.target, d = x.dataset, c = of(x);
-    if (x.id === 'ws-find') return find(x.value); if (x.type === 'range') { x.closest('label').querySelector('output').textContent = t('{n}%', { n: x.value }); return; } if (d.n) { const was = isExample(c); touch(c); set(paper(c), d.n, x.value); if (was) mineNow(c); refresh(300); } else if (d.opt && x.type === 'text') { c.opts[d.opt] = x.value; refresh(300); } else if (d.expect !== undefined) { c.opts.expect = { ...c.opts.expect, [d.expect]: x.value }; refresh(300); } else if (d.look && x.type === 'text') { c.look[d.look] = x.value; refresh(150); }
+    if (x.id === 'ws-find') return find(x.value); if (x.type === 'range') { x.closest('label').querySelector('output').textContent = t('{n}%', { n: x.value }); return; } if (x.closest('.sta-form') && (d.n || x.type === 'text')) hint(c, x); if (d.n) { const was = isExample(c); touch(c); set(paper(c), d.n, x.value); if (was) mineNow(c); refresh(300); } else if (d.opt && x.type === 'text') { c.opts[d.opt] = x.value; refresh(300); } else if (d.expect !== undefined) { c.opts.expect = { ...c.opts.expect, [d.expect]: x.value }; refresh(300); } else if (d.look && x.type === 'text') { c.look[d.look] = x.value; refresh(150); }
   });
   // The first number typed over an example: its note goes, and the way back to it appears.
   function mineNow(c) { $('.sta-test .sta-eg')?.remove(); if (!$('.sta-test [data-act="example"]')) $('.sta-test [data-act="wipe"]')?.insertAdjacentHTML('beforebegin', BACK()); paintCard(c); }
@@ -610,8 +647,10 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     if ('ask' in d) return $('.ws-ask').close(d.ask);
     if ('choice' in d) { if (!chosen.delete(d.choice)) chosen.add(d.choice); paintAdvice(); return $(`[data-choice="${CSS.escape(d.choice)}"]`)?.focus(); }
     if (d.advice) { const { id, pick: p, wide: w } = advice[d.advice]; $('.ws-tests').close(); show_('test'); return void add(id, st.own || EG[id][0] === 'birth' ? { pick: structuredClone(p), by: new Set(Object.keys(p)), seeded: 'birth', ...(w && st.own && { wide: true }) } : {}, { to: '[data-act="tests"]' }); }
+    if ('mark' in d) return lead(c, c.marks?.[d.mark]);
+    if (['every', 'skew'].includes(d.act)) hint(c, b); else if ('wide' in d || d.xless || d.less || ['nothing', 'row', 'col', 'example'].includes(d.act)) c.hint = c.fresh = null;
     if ('wide' in d) { c.wide = !!d.wide; c.done = false; c.asked = true; paintForm(`.sta-shape [data-wide="${d.wide}"]`); paintOut(); return refresh(); }
-    if (d.of) { c.of = +d.of; paintCard(c); $(`[data-card="${c.uid}"] [data-of="${d.of}"]`)?.focus(); return refresh(); }
+    if (d.of) { c.of = +d.of; c.hint = c.fresh = null; paintCard(c); $(`[data-card="${c.uid}"] [data-of="${d.of}"]`)?.focus(); return refresh(); }
     if (d.test) { $('.ws-tests').close(); show_('test'); return void add(d.test, {}, { to: '[data-act="tests"]' }); }
     if (d.jump) { const to = st.cards.find(x => x.uid === +d.jump); if (st.view !== 'out' || !small.matches) show_(small.matches ? 'out' : 'test'); return pick(to); }
     if (d.repick) { show_('test'); return pick(c, { to: d.repick === 'cols' ? '[data-slot], [data-group]' : LISTS.includes(d.repick) ? `[data-xadd="${d.repick}"], [data-rep]` : `[data-pick="${d.repick}"]`, scroll: false }); }
@@ -655,6 +694,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
       case 'col': { touch(c); const v = paper(c); v.cols.push(t('Answer {n}', { n: v.cols.length + 1 })); v.cells.forEach(r => r.push('')); paintForm(`[data-n="cols.${v.cols.length - 1}"]`); return refresh(300); }
       case 'wipe': touch(c); rest(c).ran.delete('paper'); if (c.id === 't1') c.opts.mu = ''; if (c.id === 'binom') c.opts.share = ''; c.paper = { ...emptied(paperEG(t)[c.id]), ...(c.id === 'size' && { goal: paper(c).goal, find: paper(c).find, means: '', alpha: '5', ratio: '1', drop: '0' }) }; paintForm('[data-n]'); return refresh(300);
       case 'example': c.mine = false; c.paper = null; c.opts = {}; return pick(c, { to: '[data-act="wipe"]', scroll: false });
+      case 'unmark': c.fresh = null; paintCard(c); return $('.sta-out').focus({ preventScroll: true });
       case 'copy': return copy(bare(said(c).article.replace(/\u2066([^\u2066-\u2069]*)\u2069/g, '\u200e$1\u200e')));   // marks that Word knows keep a minus sign in its place
       case 'send': return mayTake(c) && sender(found(c)); case 'allword': return allWord(b); case 'allscript': return allScript();
       case 'copytable': return mayTake(c) && copyTable(c);
@@ -700,7 +740,7 @@ export function initStats({ host, t, lang, icon, save, copy, toast, run, package
     // Another language: the example's columns and groups have other names now.
     redraw() {
       if (first) return; const on = !!st.sample, was = {}; for (const c of st.cards) if (!st.own && c.seeded) was[c.seeded] ??= egg(c.seeded).cols.map(x => x.name); for (const k in today) today[k] = null;
-      for (const c of st.cards) { if (!c.mine) c.paper = null; const l = !st.own && was[c.seeded]; if (l) { const now = n => egg(c.seeded).cols[l.indexOf(n)]?.name ?? n; for (const k in c.pick) c.pick[k] = Array.isArray(c.pick[k]) ? c.pick[k].map(now) : c.pick[k] && now(c.pick[k]); for (const k of ['first', 'second', 'event', 'ref', 'back', 'median', 'measure', 'expect']) delete c.opts[k]; } }
+      for (const c of st.cards) { c.hint = c.fresh = null; if (!c.mine) c.paper = null; const l = !st.own && was[c.seeded]; if (l) { const now = n => egg(c.seeded).cols[l.indexOf(n)]?.name ?? n; for (const k in c.pick) c.pick[k] = Array.isArray(c.pick[k]) ? c.pick[k].map(now) : c.pick[k] && now(c.pick[k]); for (const k of ['first', 'second', 'event', 'ref', 'back', 'median', 'measure', 'expect']) delete c.opts[k]; } }
       if (on) st.sample = null; page(on ? null : sheet.table); if (on) { sample(true); paintData(); paintForm(); } refresh();
     },
     // R was started afresh: what it did not finish is worked out again.

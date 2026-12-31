@@ -2064,6 +2064,21 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-card.late .ws-cb>[data-part]:not([data-part=note]),.ws-cb>.busy .sta-fig{opacity:.6}
 .ws-cb .cv-note{margin:0 0 16px}.ws-cb .rtext{margin:0 0 20px}
 @media (prefers-reduced-motion:no-preference){.ws-cb .hit{animation:hit .6s ease-out}}
+/* what the last choice added to a result (stats-mark.js): new parts on amber, changed ones with a dotted line under them */
+.ws-out{--new:#e0a030}
+.sta-marks{order:-3;position:sticky;top:-18px;z-index:3;display:flex;align-items:flex-start;gap:8px;margin:0 0 16px;padding-block:10px;padding-inline:14px 8px;background:linear-gradient(color-mix(in srgb,var(--new) 12%,transparent) 0 0),var(--paper);border:1px solid color-mix(in srgb,var(--new) 55%,var(--rule));border-radius:var(--r);font-size:14.5px;line-height:1.45}
+.sta-marks>div{flex:1}.sta-marks p{margin:0}.sta-marks p+p{margin-top:5px}
+.sta-go{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px}
+.sta-go>[class],.sta-tag{padding:3px 8px;border-radius:99px;font:600 12px/1.2 var(--sans);letter-spacing:0;white-space:nowrap}
+.sta-go>.is-new,.sta-tag{background:var(--new);color:#16181d}.sta-go>.is-changed{border:1px dotted var(--new)}
+.sta-tag{display:inline-block;margin-inline-start:10px;vertical-align:middle}
+.sta-t.is-new{margin:20px 0;padding:14px 14px 12px;border-inline-start:3px solid var(--new);border-radius:3px;background:color-mix(in srgb,var(--new) 10%,transparent)}
+.sta-t.is-new>.sub-h{margin-top:0}.sta-t.is-new>.hint{margin-bottom:0}
+.ws-cb :is(td,th,li,mark,.hint).is-new{background:color-mix(in srgb,var(--new) 24%,transparent)}
+.ws-cb li.is-new,.ws-cb li.is-changed{box-shadow:inset 0 0 0 1px var(--new)}
+.ws-cb mark{color:inherit;background:none;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ws-cb :is(td,th,mark,.hint,.big,.ci,.p,.read).is-changed{text-decoration:underline dotted var(--new) 2px;text-underline-offset:5px}
+.ws-cb :is(td,mark).is-changed{background:color-mix(in srgb,var(--new) 9%,transparent)}
 @keyframes hit{from{background:color-mix(in srgb,#e0a030 45%,transparent)}}
 .ws-ask{width:min(520px,calc(100vw - 32px));padding:20px}
 .sta-choices{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}.sta-choice{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding-inline:9px 13px}
@@ -2144,7 +2159,7 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
   .ws-data .btn.sm,.ws-foot .btn{min-height:44px}.ws .ic,.sh-col .ic,.ws-tests .ic{width:44px;height:44px}.sh-codes .ic{width:38px}
   .ws-top{max-height:42dvh;overflow:auto}
   .ws-from{flex-wrap:nowrap}.ws-from>span:nth-child(2){flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ws-from>.ws-eg{flex:none}   /* the whole source stands beside the test */
-  .ws-test,.ws-out{overflow:visible;padding-inline:16px}.ws-card{scroll-margin-top:calc(var(--mast) + 62px)}
+  .ws-test,.ws-out{overflow:visible;padding-inline:16px}.sta-marks{position:static}.ws-card{scroll-margin-top:calc(var(--mast) + 62px)}
   .ws-list-up{padding-inline:16px}.ws-pill,.ws-list-up .btn{min-height:44px}.ws-acts{width:100%;justify-content:space-between}
   .ws .sh-in,.sh-col input[type=text]{font-size:16px}
   .sh-col{inset:auto 0 0;top:auto!important;left:0!important;width:100%;max-width:none;max-height:82dvh;border-radius:14px 14px 0 0}

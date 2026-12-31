@@ -465,6 +465,10 @@ en: What we do not do
 tr: Yapmadıklarımız
 ar: ما لا نفعله
 
+en: We also run some analytics, to understand how the website is used and to make it work better.
+tr: Web sitesinin nasıl kullanıldığını anlamak ve onu daha iyi çalıştırmak için bazı kullanım analizleri de yapıyoruz.
+ar: نُجري أيضًا بعض التحليلات الإحصائية لاستخدام الموقع، لنفهم كيف يُستخدم ونحسّن عمله.
+
 en: No advertising, and we do not sell or share your data. Pooled sets no cookies; your session and preferences are kept in your browser’s local storage.
 tr: Reklam yok; verilerinizi satmayız ya da paylaşmayız. Pooled çerez kullanmaz; oturumunuz ve tercihleriniz tarayıcınızın yerel depolamasında tutulur.
 ar: لا إعلانات، ولا نبيع بياناتك ولا نشاركها. لا يضع Pooled ملفات تعريف ارتباط؛ تُحفظ جلستك وتفضيلاتك في التخزين المحلي لمتصفحك.

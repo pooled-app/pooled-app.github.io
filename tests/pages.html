@@ -42,18 +42,20 @@ await step('what the page may load', async () => {   // the rule at the top of i
   await open(''); const ran = () => W.eval('window.slipped'); D.body.insertAdjacentHTML('beforeend', '<img src="x:" onerror="window.slipped = 1">'); const x = D.createElement('script'); x.textContent = 'window.slipped = 2'; D.body.append(x); await wait(300); check('text slipped into the page does not run', ran(), undefined);
 });
 await step('the film on the home page', async () => {
-  const film = () => $('#film');
-  for (const [lang, width, name] of [['en', 1280, 'en-wide'], ['en', 390, 'en-tall'], ['ar', 1280, 'ar-wide'], ['tr', 390, 'tr-tall']]) {
-    await open('', lang, width); check(`${lang} at ${width}px`, [film().getAttribute('src'), film().getAttribute('poster')], [`/assets/promo/${name}.mp4`, `/assets/promo/${name}.jpg`]);
-    check('it is silent, and its files are there', [film().muted, ...await Promise.all([film().src, film().poster].map(u => fetch(u, { method: 'HEAD' }).then(r => r.ok)))], [true, true, true]);
+  const film = () => $('#film'), playing = () => $('#film iframe'), poster = () => $('#film .film-poster'), play = () => $('#film .film-play').click();
+  for (const [lang, width, name, id] of [['en', 1280, 'en-wide', 'x0fI0imxTFg'], ['en', 390, 'en-tall', 'g5_kiOpZgaQ'], ['ar', 1280, 'ar-wide', 'd9OWkARAYns'], ['ar', 390, 'ar-tall', 'wYgEYC4Fo80'], ['tr', 1280, 'tr-wide', 'dTA71VIVMtA'], ['tr', 390, 'tr-tall', 'hrjYuVPz08o']]) {
+    await open('', lang, width); check(`${lang} at ${width}px`, [poster().getAttribute('src'), film().dataset.yt], [`/assets/promo/${name}.jpg`, id]);
+    check('its picture is there', await fetch(poster().src, { method: 'HEAD' }).then(r => r.ok), true);
+    film().scrollIntoView({ behavior: 'instant', block: 'center' }); await wait(100); check('nothing comes from YouTube before Play', [!!playing(), W.performance.getEntriesByType('resource').filter(r => /youtube|ytimg/.test(r.name)).length], [false, 0]);
     check('it is not wider than the page', D.documentElement.scrollWidth <= width, true);
   }
-  const refused = []; await open(''); D.addEventListener('securitypolicyviolation', e => refused.push(e.violatedDirective)); let plays = 0; film().play = () => { plays++; return Promise.resolve(); };
-  await wait(200); check('nothing is loaded before anyone scrolls to it', [plays, film().networkState === 2], [0, false]);
-  const calm = W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  film().scrollIntoView({ behavior: 'instant', block: 'center' }); await wait(400); check('it plays once on the screen', plays, calm ? 0 : 1);
-  film().dispatchEvent(new W.Event('pause')); W.scrollTo({ top: 0, behavior: 'instant' }); await wait(400); film().scrollIntoView({ behavior: 'instant', block: 'center' }); await wait(400); check('once paused it stays paused', plays, calm ? 0 : 1);
-  delete film().play; film().load(); await film().play().catch(() => {}); await wait(300); check('the rule lets it load', refused, []);
+  const refused = []; await open(''); D.addEventListener('securitypolicyviolation', e => refused.push(e.violatedDirective));
+  play(); await wait(300); check('Play opens it, without cookies, and tells YouTube which site it is on', [playing()?.src.startsWith('https://www.youtube-nocookie.com/embed/x0fI0imxTFg?'), playing()?.referrerPolicy], [true, 'strict-origin-when-cross-origin']);
+  check('the rule lets it load', refused, []);
+  frame.style.width = '390px'; await wait(200); check('turning the phone does not stop it', !!playing(), true); frame.style.width = '1280px'; await wait(100);
+  W.location.hash = '#convert'; await until(() => shown()[0] === 'convert'); check('leaving the page stops it', !!playing(), false);
+  W.location.hash = ''; await until(() => shown()[0] === 'home'); check('Play is back', $('#film .film-play').hidden, false);
+  play(); $('[data-lang="tr"]').click(); await until(() => film().dataset.yt === 'dTA71VIVMtA'); check('another language stops it', !!playing(), false);
 });
 await step('left and right of the null line, and short messages', async () => {
   for (const lang of ['en', 'ar', 'tr']) { await open('#analyze', lang); $('#card-labels').open = true; const [l, r] = ['#l-left', '#l-right'].map(s => $(s).getBoundingClientRect()); check(`${lang}: left is on the left`, [l.right < r.left, l.top === r.top, W.getComputedStyle($('#l-left')).direction], [true, true, lang === 'ar' ? 'rtl' : 'ltr']); }

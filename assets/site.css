@@ -155,8 +155,19 @@ fieldset.f{border:0;padding:0;margin:0}
 .film-bar i+i{left:26px}
 .film-bar i+i+i{left:43px}
 .film-bar b{font:500 13px/1 var(--sans);color:#cfc8bd;background:rgba(255,255,255,.08);border-radius:99px;padding:7px 26px}
-#film{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;outline-color:#fff}
-@media(max-width:700px){.film .wrap{max-width:clamp(240px,(100svh - 110px)*9/16,520px)}#film{aspect-ratio:9/16}}
+#film{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#161413}
+#film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film-play{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;color:#fbf9f5}
+.film-play:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:8px}
+.film-play::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(22,20,19,.18),rgba(22,20,19,.42));transition:opacity .25s var(--ease)}
+.film-play:is(:hover,:focus-visible)::after{opacity:.6}
+.film-poster{display:block;width:100%;height:100%;object-fit:cover}
+.film-btn{position:absolute;inset:0;margin:auto;z-index:1;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;direction:ltr;background:#8c1c24;box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 0 2px rgba(251,249,245,.88);transition:transform .22s var(--ease),background .22s var(--ease)}
+.film-btn svg{margin-left:3px}
+.film-play:is(:hover,:focus-visible) .film-btn{background:#a3222b}
+.film-cap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:1;padding:7px 14px;border-radius:99px;background:rgba(22,20,19,.82);border:1px solid rgba(255,255,255,.16);font:500 13px/1.2 var(--sans);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.film-poster{transition:transform .35s var(--ease)}.film-play:is(:hover,:focus-visible) .film-poster{transform:scale(1.018)}.film-play:is(:hover,:focus-visible) .film-btn{transform:scale(1.07)}}
+@media(max-width:700px){.film .wrap{max-width:clamp(240px,(100svh - 110px)*9/16,520px)}#film{aspect-ratio:9/16}.film-btn{width:64px;height:64px}.film-cap{bottom:14px;font-size:12px}}
 
 .kinds{background:var(--sheet);border-block:1px solid var(--rule)}
 .kind-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}

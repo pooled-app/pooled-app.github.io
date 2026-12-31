@@ -59,9 +59,17 @@ en: From the numbers in a paper to a finished forest plot.
 tr: Makaledeki sayılardan bitmiş orman grafiğine.
 ar: من أرقام البحث إلى مخطط غابة جاهز.
 
-en: Film without sound: converting the numbers papers report, reading figures, comparing two reviewers’ sheets, pooling the studies, plots and the R script
-tr: Sessiz film: makalelerdeki sayıları dönüştürme, şekilleri okuma, iki değerlendiricinin tablolarını karşılaştırma, çalışmaları birleştirme, grafikler ve R betiği
-ar: فيلم بلا صوت: تحويل الأرقام الواردة في الأبحاث، وقراءة الرسوم، ومقارنة جدولي مراجعَين، ودمج الدراسات، والمخططات، ونص R
+en: Play the Pooled walkthrough video with sound (loads from YouTube)
+tr: Pooled tanıtım videosunu sesli oynat (YouTube’dan yüklenir)
+ar: تشغيل الفيديو التعريفي لـ Pooled بالصوت (يُحمَّل من YouTube)
+
+en: Watch with sound · 1:16
+tr: Sesli izle · 1:16
+ar: شاهد بالصوت · 1:16
+
+en: Pooled walkthrough video
+tr: Pooled tanıtım videosu
+ar: الفيديو التعريفي لـ Pooled
 
 # The title and description of the home page for search engines and shared links (tr/index.html, ar/index.html)
 en: Do your meta-analysis in the browser, with no R and no code. Paste your studies; get the pooled estimate, heterogeneity, forest and funnel plots, leave-one-out analysis and the R script that reproduces them.

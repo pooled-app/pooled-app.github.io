@@ -14,7 +14,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/test-plan.js`, `supabase/test-site-only.sql` | The switch that changes your own plan, on the test site only. Never run the SQL on the live database. |
 | `assets/runs.js` | The free analyses of Analyze: how many are left and what uses one. |
 | `assets/menu.js` | Signed out, puts Analyze, Graph Reader, Compare and Statistics together in the menu, in a frame that says "Sign in", and shows the same words in the home page's list. Runs before the page is drawn, so the menu does not jump. |
-| `assets/auto-start.js` | Decides whether R may start by itself once a page has loaded: only on a computer with 4 or more cores and 4 GB of memory and a line of about 16 Mbit/s (it times the first megabyte), or where R is already kept; phones wait the first time. The order is in `startAlone` in `app.js`: the page, its pictures and film, R, then the plots of closed tabs on Analyze (`drawRest`). |
+| `assets/auto-start.js` | Decides whether R may start by itself once a page has loaded: only on a computer with 4 or more cores and 4 GB of memory and a line of about 16 Mbit/s (it times the first megabyte), or where R is already kept; phones wait the first time. The order is in `startAlone` in `app.js`: the page, its pictures, R, then the plots of closed tabs on Analyze (`drawRest`). |
 | `assets/count.js` | Counts pages opened, whether R started, and downloads by file type, on the live site only. See *Counting visits*. |
 | `.github/workflows/test-site.yml` | Sends a copy of every branch but `main` to the test site. |
 | `_headers` | Tells Cloudflare Pages to keep the test copies out of search engines. GitHub Pages ignores it. |
@@ -57,7 +57,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/i18n/tr.js`, `assets/i18n/ar.js`, `assets/i18n/home-*.js` | The Turkish and Arabic dictionaries. The small `home-` ones hold the home page only, so it shows before the rest has loaded. Generated: edit `tools/i18n/*.txt` instead. |
 | `tools/i18n/*.txt`, `tools/build_i18n.py` | Every string in English, Turkish and Arabic, three lines each, and the script that builds the dictionaries from them (not uploaded). |
 | `tr/index.html`, `ar/index.html` | The home page in Turkish and Arabic for search engines: `index.html` with its home page, title and description already translated. The same app runs in them. `tools/build_i18n.py` writes them, so run it after a change to `index.html`; do not edit them by hand. |
-| `assets/promo/` | The film on the home page, without sound, in each language: `en-wide.mp4` (computers), `en-tall.mp4` (phones) and a `.jpg` of the same name for each, shown before it plays; `tr-` and `ar-` likewise. A new language needs its four files. |
+| `assets/promo/` | The picture shown for the film on the home page, in each language: `en-wide.jpg` (computers), `en-tall.jpg` (phones); `tr-` and `ar-` likewise. The films themselves are on YouTube and load only when someone presses Play; their addresses are `FILMS` in `app.js`. A film cannot be changed on YouTube: upload the new one, then change its address there. |
 | `assets/raster.js` | SVG to PNG and TIFF at 150, 300 or 600 dpi. |
 | `assets/site.css` | All styles, light and dark. |
 | `sw.js` | Service worker: keeps R and its packages after the first visit (about 10 s first visit, about 4 s after, on a fast connection). |

@@ -458,13 +458,12 @@ $('cv-old').addEventListener('click', e => {
 onLang.push(offerNumbers);
 // Once the open page is ready, fetch the code of the other pages, so that going to one does not wait for the network.
 const fetchPages = () => Promise.allSettled(navigator.connection?.saveData ? [] : locked() ? ['convert-page'] : ['convert-page', 'extract-page', 'graph-page', 'compare-page', ...(accountsOn() ? ['project-page'] : [])].map(f => import(`./${f}.js`)));
-// Then the rest of the open page (its pictures and film), then R, where that slows nobody down (auto-start.js). Not in a page inside another one, as in the tests.
+// Then the rest of the open page (its pictures), then R, where that slows nobody down (auto-start.js). Not in a page inside another one, as in the tests.
 async function startAlone() {
   if (window.top !== window || locked() || engineState().phase !== 'idle') return;   // signed out only Convert uses R, and starts it when it does
   if (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true }));
   if (!await mayStart()) return;
   document.querySelectorAll('.view:not([hidden]) img[loading=lazy]').forEach(i => { i.loading = 'eager'; });
-  if (film.offsetParent && !filmHeld && film.readyState < 4) { film.preload = 'auto'; await new Promise(r => { ['canplaythrough', 'error'].forEach(e => film.addEventListener(e, r, { once: true })); setTimeout(r, 4000); }); }
   await keeperReady();
   startEngine().catch(() => {});
 }
@@ -496,20 +495,28 @@ if ('IntersectionObserver' in window) {
   const kindsSeen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !locked()) { kindsSeen.disconnect(); startEngine().catch(() => {}); } }, { rootMargin: '0px 0px -20% 0px' });
   kindsSeen.observe($('kind-list'));
 }
-// The film on the home page: assets/promo/<language>-<wide or tall>.mp4, with a picture of the same name. It plays, without sound,
-// while it is on the screen, unless the visitor paused it, asked for less motion or is saving data.
-const film = $('film'), tallFilm = matchMedia('(max-width:700px)');
-let filmOn = false, filmHeld = matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
-const playFilm = () => { if (filmOn && !filmHeld) film.play().catch(() => {}); };
-function setFilm() {
-  const name = `/assets/promo/${getLang()}-${tallFilm.matches ? 'tall' : 'wide'}`;
-  if (film.getAttribute('src') === `${name}.mp4`) return;
-  film.poster = `${name}.jpg`; film.src = `${name}.mp4`; playFilm();
+// The film on the home page: a picture, assets/promo/<language>-<wide or tall>.jpg, until someone presses Play. Only then is
+// anything asked of YouTube (youtube-nocookie.com). A new language needs its two pictures and its two addresses here.
+const FILMS = {
+  wide: { en: 'x0fI0imxTFg', ar: 'd9OWkARAYns', tr: 'dTA71VIVMtA' },
+  tall: { en: 'g5_kiOpZgaQ', ar: 'wYgEYC4Fo80', tr: 'hrjYuVPz08o' },
+};
+const film = $('film'), filmPlay = film.querySelector('.film-play'), tallFilm = matchMedia('(max-width:700px)');
+function setFilm() {   // also stops it
+  const shape = tallFilm.matches ? 'tall' : 'wide';
+  film.querySelector('iframe')?.remove(); filmPlay.hidden = false;
+  film.dataset.yt = FILMS[shape][getLang()]; film.querySelector('.film-poster').src = `/assets/promo/${getLang()}-${shape}.jpg`;
 }
-setFilm(); onLang.push(setFilm); tallFilm.addEventListener('change', setFilm);
-film.addEventListener('pause', () => { if (filmOn && !document.hidden) filmHeld = true; });
-film.addEventListener('play', () => { if (filmOn) filmHeld = false; });
-if ('IntersectionObserver' in window) new IntersectionObserver(es => { filmOn = es.at(-1).isIntersecting; if (filmOn) playFilm(); else film.pause(); }, { threshold: .4 }).observe(film);
+filmPlay.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${film.dataset.yt}?autoplay=1&rel=0&playsinline=1&hl=${getLang()}`;
+  f.title = t('Pooled walkthrough video'); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; web-share';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube refuses to play (error 153) without knowing the site
+  film.append(f); filmPlay.hidden = true; f.focus();
+});
+setFilm(); onLang.push(setFilm);
+tallFilm.addEventListener('change', () => { if (!filmPlay.hidden) setFilm(); });   // turning the phone while it plays must not stop it
+addEventListener('hashchange', () => { if (viewAt() !== 'home') setFilm(); });   // the page is only hidden, so the sound would go on
 // warm the engine when someone shows intent to analyse
 document.querySelectorAll('[data-intent]').forEach(a => ['pointerenter', 'focus'].forEach(ev => a.addEventListener(ev, () => { if (!locked()) startEngine().catch(() => {}); }, { once: true })));
 

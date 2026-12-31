@@ -4569,7 +4569,7 @@ export default {
  "Only its DOI is sent: {doi}. It works for open-access articles.": "لا يُرسل سوى رقم DOI الخاص بها: {doi}. يعمل ذلك مع المقالات المفتوحة الوصول.",
  "Only the DOI is sent. It works for open-access articles.": "لا يُرسل سوى رقم DOI. يعمل ذلك مع المقالات المفتوحة الوصول.",
  "DOI of the article": "رقم DOI للمقالة",
- "Asking Europe PMC, article {k} of {n}…": "يجري سؤال Europe PMC، المقالة {k} من {n}…",
+ "Asking Europe PMC, article {k} of {n}. It can take a minute or two…": "يجري سؤال Europe PMC، المقالة {k} من {n}. قد يستغرق ذلك دقيقة أو دقيقتين…",
  "1 table from Europe PMC is used too.": "يُستخدم أيضًا جدول واحد من Europe PMC.",
  "{n} tables from Europe PMC are used too.": "تُستخدم أيضًا جداول من Europe PMC، وعددها {n}.",
  "Europe PMC has no open copy of this article with tables. The tables of your file are used.": "لا توجد في Europe PMC نسخة مفتوحة من هذه المقالة فيها جداول. تُستخدم جداول ملفك.",

@@ -1,7 +1,7 @@
 // Pooled accounts: sign-in, sign-up and saved analyses, on Supabase.
 // If assets/config.js has no project, nothing here shows and every page is open.
 // Saved analyses are the same document as a .pooled.json file, stored as one row per analysis.
-import { SUPABASE_URL, SUPABASE_KEY, GOOGLE_SIGN_IN, EMAIL_SIGN_UP, PLANS } from './config.js';
+import { SUPABASE_URL, SUPABASE_KEY, GOOGLE_SIGN_IN, MICROSOFT_SIGN_IN, EMAIL_SIGN_UP, PLANS } from './config.js';
 import { planName, setPlan, recallPlan, tell } from './plan.js';
 import { t, getLang } from './i18n.js';
 import { colorOf } from './owner.js';
@@ -73,8 +73,10 @@ export function storedUser() {
     return mapUser(u);
   } catch { return null; }
 }
+// The other companies an account can sign in with, by Supabase's names for them. Microsoft sends the email address only when asked for it.
+const NAMED = { google: 'Google', azure: 'Microsoft' }, SCOPES = { azure: 'email' }, OTHERS = GOOGLE_SIGN_IN || MICROSOFT_SIGN_IN;
 // Supabase lists every way an account can sign in (app_metadata.providers). An account has a
-// Pooled password only if 'email' is among them; Google-only accounts do not.
+// Pooled password only if 'email' is among them; accounts that only use Google or Microsoft do not.
 function mapUser(u) {
   if (!u?.id) return null;
   const m = u.app_metadata || {};
@@ -131,7 +133,7 @@ function explain(err) {
   if (code === 'same_password') return t('That is your current password. Choose a different one.');
   if (/over_.*rate_limit/.test(code) || err?.status === 429) return t('Too many attempts. Wait a minute, then try again.');
   if (code === 'email_address_invalid' || code === 'validation_failed') return t('Enter a valid email address.');
-  if (code === 'email_address_not_authorized') return t(GOOGLE_SIGN_IN ? 'Pooled cannot send mail to this address at the moment. Continue with Google instead.' : 'Pooled cannot send mail to this address at the moment. Try again later.');
+  if (code === 'email_address_not_authorized') return t(OTHERS ? 'Pooled cannot send mail to this address at the moment. Use a button above the email box instead.' : 'Pooled cannot send mail to this address at the moment. Try again later.');
   if (code === 'signup_disabled') return t('New accounts are paused at the moment.');
   if (/account room/.test(msg)) return t('Your account is full: 25 MB for all saved analyses and projects. Delete some to save more.');
   if (code === 'P0001' || /quota/.test(msg)) return t('You have reached the limit of saved analyses for your plan. Delete some in My analyses to save more.');
@@ -244,12 +246,13 @@ function setMode(m) {
   $('auth-h').textContent = h;
   $('auth-sub').textContent = sub;
   $('auth-go-t').textContent = go;
-  const tabs = m === 'signin' || m === 'signup', onlyGoogle = m === 'signup' && !EMAIL_SIGN_UP;
-  $('auth-form').hidden = onlyGoogle; $('auth-only').hidden = !onlyGoogle;
+  const tabs = m === 'signin' || m === 'signup', noEmail = m === 'signup' && !EMAIL_SIGN_UP;
+  $('auth-form').hidden = noEmail; $('auth-only').hidden = !noEmail;
   $('auth-tabs').hidden = !tabs;
   for (const b of $('auth-tabs').querySelectorAll('button')) b.setAttribute('aria-selected', String(b.dataset.m === m));
   $('auth-google').hidden = !(GOOGLE_SIGN_IN && tabs);
-  $('auth-or').hidden = !(GOOGLE_SIGN_IN && tabs) || onlyGoogle;
+  $('auth-microsoft').hidden = !(MICROSOFT_SIGN_IN && tabs);
+  $('auth-or').hidden = !(OTHERS && tabs) || noEmail;
   $('auth-f-email').hidden = m === 'newpass';
   $('auth-f-old').hidden = !(m === 'newpass' && askOld);
   $('auth-f-pass').hidden = m === 'forgot';
@@ -261,7 +264,7 @@ function setMode(m) {
   $('auth-pass-hint').hidden = !(m === 'signup' || m === 'newpass');
   $('auth-pass-hint').textContent = t('At least {n} characters.', { n: MIN_PW });
   $('auth-legal').hidden = m !== 'signup';
-  requestAnimationFrame(() => (onlyGoogle ? $('auth-google') : m !== 'newpass' ? $('auth-email') : askOld ? $('auth-old') : pw).focus());
+  requestAnimationFrame(() => (noEmail ? $(GOOGLE_SIGN_IN ? 'auth-google' : 'auth-microsoft') : m !== 'newpass' ? $('auth-email') : askOld ? $('auth-old') : pw).focus());
 }
 
 export function openAuth(m = 'signin', why = '', old = false, next = null) {
@@ -283,7 +286,7 @@ function closeAuth() { const d = $('dlg-auth'); if (d.open) d.close(); }
 function busy(on) {
   const b = $('auth-go');
   b.disabled = on; b.classList.toggle('busy', on);
-  $('auth-google').disabled = on;
+  $('auth-google').disabled = $('auth-microsoft').disabled = on;
 }
 function fail(err) {
   const e = $('auth-err');
@@ -347,11 +350,11 @@ async function resend(email, what = 'signup') {
   } catch (err) { host.toast(explain(err)); }
 }
 
-async function google() {
+async function goTo(provider) {
   busy(true);
   try {
     const c = await client();
-    const { error } = await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: backTo() } });
+    const { error } = await c.auth.signInWithOAuth({ provider, options: { redirectTo: backTo(), scopes: SCOPES[provider] } });
     if (error) throw error;
   } catch (err) { if ($('dlg-auth').open) fail(err); else host.toast(explain(err)); busy(false); }
 }
@@ -369,7 +372,8 @@ function dialogSetup() {
   $('auth-back').addEventListener('click', () => setMode('signin'));
   $('auth-sent-back').addEventListener('click', () => setMode('signin'));
   $('auth-resend').addEventListener('click', () => resend(sentTo, sentFor));
-  $('auth-google').addEventListener('click', google);
+  $('auth-google').addEventListener('click', () => goTo('google'));
+  $('auth-microsoft').addEventListener('click', () => goTo('azure'));
   const drop = () => { pending = null; setNext(null); };
   $('auth-x').addEventListener('click', () => { drop(); closeAuth(); });
   d.addEventListener('cancel', drop);
@@ -467,7 +471,7 @@ export function toolGate(name, kept) {
       <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 21h28v20H10zM16 21v-6a8 8 0 0 1 16 0v6M24 29v5"/></svg>
       <h1 id="gate-h">${esc(t('Sign in to open {page}', { page: name }))}</h1>
       <p>${esc(t('Create a free Pooled account to use the tools. Your study and patient data still run locally in your browser, and nothing is uploaded unless you save it.'))}${kept ? ` ${esc(t('The work already in this browser is kept.'))}` : ''}</p>
-      <div class="cta">${GOOGLE_SIGN_IN ? b('google', 'google', $('auth-google').innerHTML) + b('signin', 'ghost', esc(t('Sign in with email'))) + (EMAIL_SIGN_UP ? b('signup', 'ghost', esc(t('Create a free account'))) : '')
+      <div class="cta">${OTHERS ? (GOOGLE_SIGN_IN ? b('google', 'via', $('auth-google').innerHTML) : '') + (MICROSOFT_SIGN_IN ? b('azure', 'via', $('auth-microsoft').innerHTML) : '') + b('signin', 'ghost', esc(t('Sign in with email'))) + (EMAIL_SIGN_UP ? b('signup', 'ghost', esc(t('Create a free account'))) : '')
         : b('signup', 'primary', esc(t('Create a free account'))) + b('signin', 'ghost', esc(t('Sign in')))}</div>
       <a class="gate-back" href="#">${esc(t('Back to Pooled home'))}</a>
     </div>`;
@@ -586,8 +590,8 @@ function drawAccountBox() {
   $('lib-acc-used').innerHTML = list ? `${esc(t('{n} of {cap} saved', { n: list.length, cap }))} · <a href="#library">${esc(t('My analyses'))}</a>` : `<a href="#library">${esc(t('My analyses'))}</a>`;
   $('lib-acc-email').textContent = u.email;
   $('lib-acc-plan').textContent = t(PLAN_NAME[plan]);
-  $('lib-acc-via').textContent = u.provider === 'google' ? t('Signed in with Google') : t('Signed in with email and password');
-  // No Pooled password to change for Google-only accounts.
+  $('lib-acc-via').textContent = NAMED[u.provider] ? t('Signed in with {name}', { name: NAMED[u.provider] }) : t('Signed in with email and password');
+  // No Pooled password to change for accounts that only use Google or Microsoft.
   const pw = box.querySelector('[data-lib="password"]');
   if (pw) pw.hidden = !u.hasPassword;
 }
@@ -705,25 +709,26 @@ async function signedInLately() {
   if (error) throw error;
   return data === true;
 }
-const DELETING = 'pooled.deleting';   // in this tab only: the account that went to Google to be deleted
+const DELETING = 'pooled.deleting';   // in this tab only: the account that went to Google or Microsoft to be deleted
 
-// One window: what is lost and, unless the person signed in just now, their password or Google. False if they keep the account or are on their way to Google.
+// One window: what is lost and, unless the person signed in just now, their password, Google or Microsoft. False if they keep the account or are on their way there.
 async function confirmDelete() {
   const d = $('dlg-del'), pw = $('del-pass'), err = $('del-err');
   for (let msg = ''; ;) {
-    const lately = await signedInLately(), viaGoogle = !lately && !user.hasPassword;
+    const lately = await signedInLately(), via = !lately && !user.hasPassword && (NAMED[user.provider] ? user.provider : 'google');
     $('del-n').textContent = t('This permanently deletes your account and every analysis and project saved in it, and its data in this browser. It cannot be undone.');
-    $('del-f-pass').hidden = lately || viaGoogle; pw.value = '';
-    $('del-google').hidden = !viaGoogle;
-    $('del-go').textContent = viaGoogle ? t('Continue with Google') : t('Delete account');
+    $('del-f-pass').hidden = lately || !!via; pw.value = '';
+    $('del-via').hidden = !via;
+    $('del-via').textContent = via ? t('First sign in with {name} again, so that we know it is you. Then you confirm here.', { name: NAMED[via] }) : '';
+    $('del-go').textContent = via ? t('Continue with {name}', { name: NAMED[via] }) : t('Delete account');
     err.textContent = msg; err.hidden = !msg;
     d.returnValue = ''; d.showModal(); if (!$('del-f-pass').hidden) pw.focus();
     await new Promise(res => d.addEventListener('close', res, { once: true }));
     const pass = pw.value; pw.value = '';
     if (d.returnValue !== 'ok') return false;
-    if (viaGoogle) {
+    if (via) {
       sessionStorage.setItem(DELETING, user.id);
-      const { error } = await (await client()).auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${base()}#profile`, queryParams: { login_hint: user.email } } });
+      const { error } = await (await client()).auth.signInWithOAuth({ provider: via, options: { redirectTo: `${base()}#profile`, scopes: SCOPES[via], queryParams: { login_hint: user.email } } });
       if (error) { sessionStorage.removeItem(DELETING); throw error; }
       return false;
     }
@@ -755,7 +760,7 @@ function librarySetup() {
   $('del-pass').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('del-go').click(); } });
   for (const sec of document.querySelectorAll('[data-view=library],[data-view=profile],[data-view=feedback],[data-view=data],[data-view=gate]')) sec.addEventListener('click', e => {
     const au = e.target.closest('[data-auth]');
-    if (au) { if (au.dataset.auth === 'google') { setNext(null); google(); } else openAuth(au.dataset.auth); return; }
+    if (au) { if (NAMED[au.dataset.auth]) { setNext(null); goTo(au.dataset.auth); } else openAuth(au.dataset.auth); return; }
     const b = e.target.closest('[data-lib]'); if (!b) return;
     const id = b.closest('.lib-row')?.dataset.id;
     const act = b.dataset.lib;

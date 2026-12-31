@@ -6,6 +6,7 @@
 <script type="module">
 // Which pages are open to everyone, what asks to sign in, where a person goes on afterwards, and what is left when they sign out.
 // The account service is never reached: this page answers in its place. Needs no R. window.pageResult holds the outcome.
+import { MICROSOFT_SIGN_IN } from '../assets/config.js';
 import { TOURS } from '../assets/tours.js';
 import { TRY } from '../assets/learn.js';
 let pass = 0; const fails = [];
@@ -79,6 +80,13 @@ await step('from Convert to Analyze', async () => {
   await open('#convert/calc/diagnostic'); (await until(() => $('#convert [data-act=example]'))).click(); await until(() => $('#convert [data-act=send]')); $('#convert [data-act=send]').click(); await asks(); const n = next(); check('it asks, and keeps the study', [shown(), words('#auth-why'), n.hash, n.rows.length, localStorage.getItem('pooled.v1')], [['convert'], 'Sign in or create a free account to open these studies in Analyze.', '#analyze', 1, null]);
   await enter(); await until(() => shown()[0] === 'analyze' && $$('#grid input').some(i => i.value)); check('the study is in the table of the account', [W.location.hash, JSON.parse(localStorage.getItem(`pooled.v1.${ID}`) || '{}').data?.[n.scn]?.length > 0 || (await wait(500), JSON.parse(localStorage.getItem(`pooled.v1.${ID}`)).data[n.scn].length > 0)], ['#analyze', true]);
 });
+// The browser is stopped just before it leaves, and the address it was going to is read.
+const leaving = w => new Promise(res => w.navigation.addEventListener('navigate', e => { const u = new URL(e.destination.url); if (u.hostname.endsWith('.supabase.co')) { e.preventDefault(); res(Object.fromEntries(u.searchParams)); } }));
+if (MICROSOFT_SIGN_IN) await step('on the way to Microsoft', async () => {
+  await open('#stats/chi'); const q = leaving(W); (await until(() => $('#gate-root [data-auth=azure]'))).click(); const a = await q;
+  check('from the sign-in page: the email address is asked for, and the way back is this page', [a.provider, a.scopes, new URL(a.redirect_to).hash], ['azure', 'email', '#stats/chi']);
+  await open('#'); $('#tours-by-page [data-tour=compare]').click(); await asks(); const r = leaving(W); $('#auth-microsoft').click(); const b = await r; check('from the window: the tour waits', [b.provider, new URL(b.redirect_to).hash, next()], ['azure', '#compare', { hash: '#compare', tour: 'compare' }]); sessionStorage.removeItem('pooled.next');
+});
 await step('back from Google or a mail', async () => {
   const verifier = { store: { 'pooled.auth-code-verifier': JSON.stringify('x'.repeat(60)) } }; let say; answer = new Promise(r => { say = r; }); await open('?lang=en&code=valid#stats/chi', verifier); check('while it is not known who it is', [shown(), W.location.hash, seen('#gate-root .spin'), seen('#gate-root .lib-gate'), D.title], [['gate'], '#stats/chi', true, false, 'Signing you in… · Pooled']);
   say(200); await until(() => seen('#st-host .ws-card, #st-host .ws-start')); check('then the page', [shown(), W.location.search + W.location.hash], [['stats'], '#stats/chi']);
@@ -97,7 +105,7 @@ await step('work from before is not lost', async () => {
   const old = { v: 1, at: 1, p: { studies: [{ name: 'Old 2019', info: {} }], outcomes: [], rows: [] } }; await open('#data', { store: { 'pooled.extract': JSON.stringify(old) } }); check('the page says it is kept, not what it is', [/already in this browser is kept/.test(words('#gate-root')), /Old 2019/.test(D.body.textContent)], [true, false]); await open('#data'); check('and says nothing without any', /is kept/.test(words('#gate-root')), false);
 });
 await step('three languages and every width', async () => {
-  const bad = [], keys = (await (await fetch('../tools/i18n/44-sign-in.txt')).text()).match(/^en: .*/gm).map(x => x.slice(4)), NAMES = /\b(Pooled|Google|Convert|EN|AR|TR|STAGING|R|meta|webR)\b/g;
+  const bad = [], keys = (await (await fetch('../tools/i18n/44-sign-in.txt')).text()).match(/^en: .*/gm).map(x => x.slice(4)), NAMES = /\b(Pooled|Google|Microsoft|Convert|EN|AR|TR|STAGING|R|meta|webR)\b/g;
   for (const l of ['en', 'tr', 'ar']) {
     if (l !== 'en') { const dict = (await import(`../assets/i18n/${l}.js`)).default; check(`${l}: every text is in the dictionary`, keys.filter(k => !(k in dict)), []); }
     await open(`?lang=${l}&t=${Math.random()}#graph`); await until(() => !D.documentElement.classList.contains('i18n-wait')); await D.fonts.ready; if (l === 'ar') check('ar: no English on the page', (words('#gate-root').replace(NAMES, '').match(/[A-Za-z]{3,}/g) || []), []);

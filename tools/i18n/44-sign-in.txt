@@ -23,9 +23,9 @@ en: Back to Pooled home
 tr: Pooled ana sayfasına dön
 ar: العودة إلى صفحة Pooled الرئيسية
 
-en: For now, new accounts are made with Google. If you already have a Pooled password, choose Sign in.
-tr: Şimdilik yeni hesaplar Google ile açılıyor. Pooled parolanız varsa Giriş yap’ı seçin.
-ar: تُنشأ الحسابات الجديدة حاليًا عبر Google. إذا كانت لديك كلمة مرور في Pooled فاختر «تسجيل الدخول».
+en: For now, new accounts are made this way. If you already have a Pooled password, choose Sign in.
+tr: Şimdilik yeni hesaplar bu yolla açılıyor. Pooled parolanız varsa Giriş yap’ı seçin.
+ar: تُنشأ الحسابات الجديدة حاليًا بهذه الطريقة. إذا كانت لديك كلمة مرور في Pooled فاختر «تسجيل الدخول».
 
 en: Sign in or create a free account to open {page}.
 tr: {page} sayfasını açmak için giriş yapın veya ücretsiz bir hesap oluşturun.

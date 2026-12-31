@@ -1032,7 +1032,7 @@ translateHome();
       <p>We store your email address, your password in hashed form (never readable, even by us), the analyses and projects you choose to save to your account, and your plan. What you do not save stays only in your browser, where each account has its own My Data, Analyze page and calculators.</p>
       <p>A project holds your extraction table and the pictures of its figures. It never holds the papers, only the page and place of each number. From a figure you read on a page of a paper, only the part around the graph is saved.</p>
       <p>Accounts, saved analyses and projects are held by Supabase, our database provider. The database only lets you read, change or delete your own; nobody else signed in to Pooled can see them.</p>
-      <p>If you sign in with Google, Google tells us your email address and name. We do not get your Google password or access to anything else in your Google account.</p>
+      <p>If you sign in with Google or Microsoft, that company tells us your email address and name. We do not get your password there or access to anything else in that account.</p>
       <p>When you send a message from the Feedback page, it goes with your email address to our mailbox at Google (Gmail). Resend, a mail service, carries it there and keeps a copy for 30 days. Our database notes only that you sent one and when, to limit how many can be sent. Deleting your account does not delete messages you have sent; write to us and we will delete them.</p>
 
       <h2>What we do not do</h2>
@@ -1106,7 +1106,8 @@ translateHome();
         <button type="button" role="tab" data-m="signin" aria-selected="true">Sign in</button>
         <button type="button" role="tab" data-m="signup" aria-selected="false">Create account</button>
       </div>
-      <button class="btn google" id="auth-google" type="button" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>Continue with Google</button>
+      <button class="btn via" id="auth-google" type="button" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>Continue with Google</button>
+      <button class="btn via" id="auth-microsoft" type="button" hidden><svg viewBox="0 0 21 21" aria-hidden="true"><path fill="#F25022" d="M0 0h10v10H0z"/><path fill="#7FBA00" d="M11 0h10v10H11z"/><path fill="#00A4EF" d="M0 11h10v10H0z"/><path fill="#FFB900" d="M11 11h10v10H11z"/></svg>Continue with Microsoft</button>
       <div class="auth-or" id="auth-or" hidden><span>or with email</span></div>
       <form id="auth-form" novalidate>
         <label class="fld" id="auth-f-email"><span class="fld-l">Email</span><input type="email" id="auth-email" autocomplete="email" inputmode="email" spellcheck="false" dir="ltr" required></label>
@@ -1123,14 +1124,14 @@ translateHome();
           <button class="linkish" type="button" id="auth-back" hidden>Back to sign in</button>
         </div>
       </form>
-      <p class="auth-only" id="auth-only" hidden>For now, new accounts are made with Google. If you already have a Pooled password, choose Sign in.</p>
+      <p class="auth-only" id="auth-only" hidden>For now, new accounts are made this way. If you already have a Pooled password, choose Sign in.</p>
       <p class="auth-legal" id="auth-legal" hidden>Your data still runs locally in your browser. See the <a href="#privacy">privacy notice</a> for what we store.</p>
     </div>
     <div class="auth-sent" id="auth-sent" hidden>
       <svg class="auth-env" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="M7 13l17 13 17-13"/></svg>
       <h2>Check your email</h2>
       <p id="auth-sent-p" data-no-i18n></p>
-      <p class="auth-why-not" id="auth-sent-why">No mail? You may already have an account. Go back and sign in with your password or with Google.</p>
+      <p class="auth-why-not" id="auth-sent-why">No mail? You may already have an account. Go back and sign in the way you did before.</p>
       <div class="dlg-row center">
         <button class="btn" type="button" id="auth-sent-back">Back to sign in</button>
         <button class="btn primary" type="button" id="auth-resend">Send again</button>
@@ -1178,7 +1179,7 @@ translateHome();
   <form method="dialog" class="dlg">
     <h2 id="dlg-del-h">Delete your account?</h2>
     <p id="del-n" data-no-i18n></p>
-    <p id="del-google" hidden>First sign in with Google again, so that we know it is you. Then you confirm here.</p>
+    <p id="del-via" data-no-i18n hidden></p>
     <label class="fld" id="del-f-pass" hidden><span class="fld-l">Current password</span><input type="password" id="del-pass" autocomplete="current-password" dir="ltr"></label>
     <p class="auth-err" id="del-err" data-no-i18n role="alert" hidden></p>
     <div class="dlg-row">

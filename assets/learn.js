@@ -1,9 +1,10 @@
 import { drawPictures } from './learn-pictures.js';
+import { drawStatsPictures } from './learn-stats.js';
 
 // Pooled: the Learn page's contents. A numbered eyebrow and a "Next" link on each note, its pictures,
 // sources and Try it button, and a side index (a pill on narrow screens) that follows your reading.
 
-// "Try it": the example each note opens. [data type, results tab, analysis under More], ['convert', calculator] or ['page', address, name of the page].
+// "Try it": the example each note opens. [data type, results tab, analysis under More], ['convert', calculator], ['page', address, name of the page] or ['stats', { test: its name on the Statistics page }].
 export const TRY = {
   reading: ['binary', 'forest'], models: ['binary', 'summary'], het: ['binary', 'summary'], pi: ['binary', 'forest'], tau: ['binary', 'summary'],
   measures: ['continuous', 'summary'], funnel: ['mean', 'funnel'], loo: ['binary', 'loo'],
@@ -13,6 +14,13 @@ export const TRY = {
   medians: ['convert', 'iqr'], baseline: ['convert', 'change'], hazard: ['convert', 'hr'], several: ['convert', 'combine'],
   'from-paper': ['page', 'data', 'My Data'], 'from-graph': ['page', 'graph', 'Graph Reader'], 'many-studies': ['convert', 'iqr'], 'survival-at': ['page', 'graph', 'Graph Reader'], 'two-people': ['page', 'compare', 'Extraction Comparison'], 'figure-data': ['binary', 'forest'],
   'risk-numbers': ['page', 'graph', 'Graph Reader'], 'in-articles': ['page', 'compare', 'Extraction Comparison'], wording: ['binary', 'summary'],
+  'per-1000': ['binary', 'summary'], influence: ['continuous', 'more', 'bau'], 'net-ratios': ['netgen', 'netgraph'], 'net-ranking': ['netbin', 'league'], 'net-funnel': ['netbin', 'netfunnel'], nomogram: ['dta', 'fagan'], 'test-groups': ['dta', 'summary'], deeks: ['dta', 'deeks'],
+  clusters: ['convert', 'cluster'], crossovers: ['convert', 'crossover'], reliability: ['page', 'compare', 'Extraction Comparison'], 'data-sheet': ['page', 'stats', 'Statistics'], 'which-test': ['page', 'stats', 'Statistics'],
+  describing: ['stats', { desc: 'Descriptive statistics', table1: 'Table 1' }], 'sample-size': ['stats', { size: 'Sample size and power' }], 'one-group': ['stats', { t1: 'One-sample t test', binom: 'Binomial test', gof: 'Chi-square goodness of fit' }],
+  'two-means': ['stats', { t2: 't test' }], 'two-ranks': ['stats', { mw: 'Mann-Whitney U test' }], 'three-groups': ['stats', { anova: 'One-way ANOVA', kw: 'Kruskal-Wallis test' }], percentages: ['stats', { chi: 'Chi-square test', fisher: 'Fisher’s exact test' }],
+  'before-after': ['stats', { tpair: 'Paired t test', wilcox: 'Wilcoxon signed-rank test' }], 'yes-no-twice': ['stats', { mcnemar: 'McNemar’s test' }], repeated: ['stats', { rm: 'Repeated-measures ANOVA' }],
+  relation: ['stats', { corr: 'Correlation', cmat: 'Correlation matrix', pcor: 'Partial correlation' }], 'roc-curve': ['stats', { roc: 'ROC curve' }], linear: ['stats', { lin: 'Linear regression' }], logistic: ['stats', { logit: 'Logistic regression' }],
+  'survival-curves': ['stats', { km: 'Survival curves' }], 'cox-model': ['stats', { cox: 'Cox regression' }], 'raters-answers': ['stats', { kappa: 'Kappa' }], 'raters-numbers': ['stats', { icc: 'Intraclass correlation (ICC)' }], 'two-devices': ['stats', { ba: 'Bland-Altman' }], scale: ['stats', { alpha: 'Cronbach’s alpha and omega' }],
 };
 // The tour (tours.js) that shows the tool a note is about.
 const TOUR = { reading: 'forest', models: 'model', funnel: 'funnel', loo: 'loo', correlations: 'cor', rates: 'inc', baujat: 'bau', galbraith: 'gal', labbe: 'lab', subgroups: 'sub', metareg: 'reg', trimfill: 'tf', cumulative: 'cum', tsa: 'tsa', nma: 'network', accuracy: 'accuracy', medians: 'calculator', hazard: 'curves',
@@ -36,6 +44,17 @@ const SOURCES = {
   'survival-at': [['06', '6.8.1'], ['Morris 2019', 'https://doi.org/10.1136/bmjopen-2019-030215']], 'two-people': [['05', '5.5.2'], ['05', '5.5.5'], ['PRISMA 2020', 'https://doi.org/10.1136/bmj.n71']],
   'figure-data': [['PRISMA 2020', 'https://doi.org/10.1136/bmj.n71']], wording: [['15', '15.3.2'], ['15', '15.6.4']],
   'risk-numbers': [['Guyot 2012', 'https://doi.org/10.1186/1471-2288-12-9']], 'in-articles': [['05', '5.4.3'], ['Mathes 2017', 'https://doi.org/10.1186/s12874-017-0431-4']],
+  'per-1000': [['15', '15.4.4']], influence: [['Viechtbauer, Cheung 2010', 'https://doi.org/10.1002/jrsm.11']], 'net-ratios': [['11', '11.4.4'], ['Woods 2010', 'https://doi.org/10.1186/1471-2288-10-54']], 'net-ranking': [['Rücker, Schwarzer 2015', 'https://doi.org/10.1186/s12874-015-0060-8']],
+  'net-funnel': [['Chaimani 2013', 'https://doi.org/10.1371/journal.pone.0076654']], nomogram: [['Fagan 1975', 'https://doi.org/10.1056/NEJM197507312930513'], ['Deeks, Altman 2004', 'https://doi.org/10.1136/bmj.329.7458.168']],
+  'test-groups': [['Cochrane DTA Handbook 2023', 'https://doi.org/10.1002/9781119756194'], ['Schuetz 2010', 'https://doi.org/10.7326/0003-4819-152-3-201002020-00008']], deeks: [['Deeks 2005', 'https://doi.org/10.1016/j.jclinepi.2005.01.016'], ['Schlattmann 2023', 'https://doi.org/10.1515/cclm-2022-1256']],
+  clusters: [['23', '23.1.4']], crossovers: [['23', '23.2.7']], reliability: [['05', '5.5.2'], ['AMSTAR 2', 'https://doi.org/10.1136/bmj.j4008'], ['McHugh 2012', 'https://doi.org/10.11613/BM.2012.031']],
+  'data-sheet': [['Broman, Woo 2018', 'https://doi.org/10.1080/00031305.2017.1375989']], 'which-test': [['Nayak, Hazra 2011', 'https://doi.org/10.4103/0301-4738.77005']], describing: [['CONSORT 2025', 'https://doi.org/10.1136/bmj-2024-081123'], ['Altman, Bland 1995', 'https://doi.org/10.1136/bmj.310.6975.298']],
+  'sample-size': [['Noordzij 2010', 'https://doi.org/10.1093/ndt/gfp732']], 'one-group': [['Gardner, Altman 1986', 'https://doi.org/10.1136/bmj.292.6522.746']], 'two-means': [['Gardner, Altman 1986', 'https://doi.org/10.1136/bmj.292.6522.746'], ['Delacre 2017', 'https://doi.org/10.5334/irsp.82']],
+  'two-ranks': [['Hart 2001', 'https://doi.org/10.1136/bmj.323.7309.391']], 'three-groups': [['Bland, Altman 1995', 'https://doi.org/10.1136/bmj.310.6973.170']], percentages: [['Campbell 2007', 'https://doi.org/10.1002/sim.2832']], 'before-after': [['Vickers, Altman 2001', 'https://doi.org/10.1136/bmj.323.7321.1123']],
+  'yes-no-twice': [['McNemar 1947', 'https://doi.org/10.1007/BF02295996']], repeated: [['Greenhouse, Geisser 1959', 'https://doi.org/10.1007/BF02289823']], relation: [['Schober 2018', 'https://doi.org/10.1213/ANE.0000000000002864']], 'roc-curve': [['Altman, Bland 1994', 'https://doi.org/10.1136/bmj.309.6948.188']],
+  linear: [['Schneider 2010', 'https://doi.org/10.3238/arztebl.2010.0776']], logistic: [['Peduzzi 1996', 'https://doi.org/10.1016/S0895-4356(96)00236-3']], 'survival-curves': [['Bland, Altman 1998', 'https://doi.org/10.1136/bmj.317.7172.1572'], ['Bland, Altman 2004', 'https://doi.org/10.1136/bmj.328.7447.1073']],
+  'cox-model': [['Bradburn 2003', 'https://doi.org/10.1038/sj.bjc.6601119']], 'raters-answers': [['McHugh 2012', 'https://doi.org/10.11613/BM.2012.031']], 'raters-numbers': [['Koo, Li 2016', 'https://doi.org/10.1016/j.jcm.2016.02.012']], 'two-devices': [['Bland, Altman 1986', 'https://doi.org/10.1016/S0140-6736(86)90837-8']],
+  scale: [['Tavakol, Dennick 2011', 'https://doi.org/10.5116/ijme.4dfb.8dfd']],
 };
 
 export function initLearn({ $, t, esc, hero }) {
@@ -59,11 +78,13 @@ export function initLearn({ $, t, esc, hero }) {
     const art = $(id); if (!art) return;
     const el = part(art, 'figure', 'lf', art.querySelector(':scope > p:not(.eyebrow)'));
     el.setAttribute('aria-label', title ? t(title) : name(id));
-    el.innerHTML = `<div class="lf-d" dir="ltr">${two ? two.map(([x, d]) => `<div><p dir="auto">${esc(t(x))}</p>${d}</div>`).join('') : svg}</div><div class="lf-t"><ol>${lines.map(x => `<li>${esc(t(x))}</li>`).join('')}</ol><p>${esc(t(foot))}</p></div>`;
+    el.innerHTML = `<div class="lf-d" dir="ltr">${two ? two.map(([x, d]) => `<div><p dir="auto">${esc(t(x))}</p>${d}</div>`).join('') : svg}</div><div class="lf-t"><ol>${lines.map(x => `<li>${esc(t(x).replace(/ ([=<]) (?=\d)/g, '\u00a0$1\u00a0'))}</li>`).join('')}</ol><p>${esc(t(foot))}</p></div>`;
   }
   function extras(art) {
     const id = art.id, src = SOURCES[id] || [];
-    if (TRY[id]) part(art, 'p', 'try').innerHTML = `${TRY[id][0] === 'page' ? `<a class="btn" href="#${TRY[id][1]}">${esc(t('Open {page}', { page: t(TRY[id][2]) }))}</a>` : `<button class="btn" type="button" data-try="${id}">${esc(t(TRY[id][0] === 'convert' ? 'Try it in the calculator' : 'Try it with published data'))}</button>`}${TOUR[id] ? ` <button class="linkish" type="button" data-tour="${TOUR[id]}">${esc(t('Take the tour'))}</button>` : ''}`;
+    const [kind, to, page] = TRY[id] || [], link = (at, words) => `<a class="btn" href="#${at}">${esc(words)}</a>`;
+    if (kind) part(art, 'p', 'try').innerHTML = `${kind === 'page' ? link(to, t('Open {page}', { page: t(page) })) : kind === 'stats' ? Object.entries(to).map(([k, test]) => link(`stats/${k}`, t('Try it: {test}', { test: t(test) }))).join(' ')
+      : `<button class="btn" type="button" data-try="${id}">${esc(t(kind === 'convert' ? 'Try it in the calculator' : 'Try it with published data'))}</button>`}${TOUR[id] ? ` <button class="linkish" type="button" data-tour="${TOUR[id]}">${esc(t('Take the tour'))}</button>` : ''}`;
     if (src.length) part(art, 'p', 'src').innerHTML = `<b>${esc(t('Sources'))}</b> ${src.map(([a, b]) => b.startsWith('http') ? `<a href="${b}" target="_blank" rel="noopener"><bdi>${esc(a)}</bdi></a>` : `<a href="${HB}${a}" target="_blank" rel="noopener">${esc(t('Cochrane Handbook, {x}', { x: b }))}</a>`).join(' ')}`;
   }
 
@@ -84,7 +105,8 @@ export function initLearn({ $, t, esc, hero }) {
         ? `<span class="nx-k">${esc(t('Next'))}</span><span class="nx-t"><span class="tn">${next.querySelector('.tn').textContent}</span> ${esc(next.querySelector('.tt').textContent)}</span>`
         : `<span class="nx-t">${esc(t('Back to the contents'))}</span>`;
     });
-    for (const [id, p] of Object.entries(drawPictures(hero, x => esc(t(x))))) picture(id, p);
+    const words = x => esc(t(x));
+    for (const [id, p] of Object.entries({ ...drawPictures(hero, words), ...drawStatsPictures(words) })) picture(id, p);
     document.querySelectorAll('a[data-note]').forEach(a => { a.textContent = linkText(a.dataset.note); });
   }
 

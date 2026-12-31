@@ -1,0 +1,1353 @@
+# The Learn page: the 33 notes added on 2026-12-31 (newer analyses, the Convert designs, agreement, and the Statistics page), then the words of their pictures.
+
+en: What it means for 1,000 people
+tr: 1.000 kişi için anlamı
+ar: ما يعنيه لكل 1000 شخص
+
+en: From a ratio to numbers of people.
+tr: Orandan kişi sayısına.
+ar: من النسبة إلى أعداد الأشخاص.
+
+en: A risk ratio of 0.81 says that the risk is about a fifth lower. It does not say how many people that is, because that depends on how common the event is without the treatment. Where the event is rare, the same ratio helps fewer people.
+tr: 0,81’lik bir risk oranı, riskin yaklaşık beşte bir daha düşük olduğunu söyler. Bunun kaç kişi ettiğini söylemez, çünkü bu, olayın tedavi olmadan ne kadar sık görüldüğüne bağlıdır. Olayın seyrek olduğu yerde aynı oran daha az kişiye yarar.
+ar: تقول نسبة خطر قدرها 0.81 إن الخطر أقل بنحو الخُمس. لكنها لا تقول كم شخصًا يعني ذلك، لأن الأمر يتوقف على مدى شيوع الحدث من دون العلاج. فحيث يندر الحدث تفيد النسبة نفسها عددًا أقل من الناس.
+
+en: For two groups with events, the Summary shows what the pooled result means for 1,000 people at the typical risk of the studies, and you can type other risks. It also gives the number needed to treat (NNT): how many people need the treatment for one of them to avoid the event.
+tr: Olay sayıları olan iki grup için Özet, havuzlanmış sonucun çalışmalardaki tipik riskte 1.000 kişi için ne anlama geldiğini gösterir; başka riskler de yazabilirsiniz. Tedavi edilmesi gereken kişi sayısını (NNT) da verir: bir kişinin olaydan korunması için kaç kişinin tedavi edilmesi gerektiği.
+ar: لمجموعتين مع أحداث، يبيّن الملخص ما تعنيه النتيجة المجمّعة لكل 1000 شخص عند الخطر المعتاد في الدراسات، ويمكنك كتابة نسب خطر أخرى. ويعطي أيضًا العدد اللازم علاجه (NNT): كم شخصًا يحتاج إلى العلاج كي يتجنب واحد منهم الحدث.
+
+en: What to do: use the risk of the people your review is about, not only the risk in the trials. Give the interval with the number, and say over how long a time it holds.
+tr: Ne yapmalı: yalnızca çalışmalardaki riski değil, derlemenizin konusu olan kişilerin riskini kullanın. Sayıyı aralığıyla birlikte verin ve ne kadarlık bir süre için geçerli olduğunu belirtin.
+ar: ما العمل: استخدم خطر الأشخاص الذين تتناولهم مراجعتك، لا الخطر في التجارب وحدها. واذكر الفترة مع العدد، وبيّن المدة التي ينطبق عليها.
+
+en: Which study pulls the result, and how strongly.
+tr: Hangi çalışma sonucu ne kadar çekiyor?
+ar: أي دراسة تشدّ النتيجة، وبأي قوة.
+
+en: Leave-one-out shows the result without each study. The influence table adds two numbers. The residual says how far a study lies from what the other studies predict: beyond 2 or −2 is far. Cook’s distance says how much the pooled result moves without the study.
+tr: Birini dışarıda bırakma analizi, her çalışma çıkarıldığındaki sonucu gösterir. Etki tablosu buna iki sayı ekler. Artık, bir çalışmanın diğerlerinin öngördüğünden ne kadar uzakta olduğunu söyler: 2’nin ötesi ya da −2’nin altı uzaktır. Cook uzaklığı, o çalışma olmadan havuzlanmış sonucun ne kadar kaydığını söyler.
+ar: يعرض حذف دراسة في كل مرة النتيجة من دون كل دراسة. ويضيف جدول التأثير رقمين. فالباقي يبيّن بُعد الدراسة عمّا تتوقعه الدراسات الأخرى: ما تجاوز 2 أو ⁦−2⁩ بعيد. ومسافة كوك تبيّن مقدار تحرّك النتيجة المجمّعة من دون الدراسة.
+
+en: The two are not the same. A small study can lie far from the others and hardly move the result, and a large one can move it although it fits. You find the table on the More tab, under Baujat plot.
+tr: İkisi aynı şey değildir. Küçük bir çalışma diğerlerinden uzakta olup sonucu neredeyse hiç kaydırmayabilir; büyük bir çalışma ise uyumlu olduğu hâlde kaydırabilir. Tabloyu Diğer sekmesinde, Baujat grafiğinin altında bulursunuz.
+ar: وهما ليسا شيئًا واحدًا. فقد تبعد دراسة صغيرة عن غيرها ولا تكاد تحرّك النتيجة، وقد تحرّكها دراسة كبيرة مع أنها منسجمة. تجد الجدول في تبويب المزيد، تحت مخطط بوجا.
+
+en: What to do: open the paper of a study that stands out, and check its numbers and its methods first. Do not leave a study out only because it is different. If you do leave one out, show the result both ways.
+tr: Ne yapmalı: göze çarpan bir çalışmanın makalesini açın; önce sayılarını ve yöntemlerini kontrol edin. Bir çalışmayı yalnızca farklı olduğu için çıkarmayın. Çıkarırsanız sonucu iki şekilde de gösterin.
+ar: ما العمل: افتح بحث الدراسة اللافتة وتحقق أولًا من أرقامها وطرقها. ولا تستبعد دراسة لمجرد أنها مختلفة. وإن استبعدت واحدة فاعرض النتيجة بالطريقتين.
+
+en: Networks from published ratios
+tr: Yayımlanmış oranlardan ağ
+ar: شبكات من النسب المنشورة
+
+en: When the papers give hazard ratios, not events.
+tr: Makaleler olay sayısı değil hazard oranı verdiğinde.
+ar: عندما تعطي الأبحاث نسب المخاطر لا الأحداث.
+
+en: Many trials, above all in cancer, report only a hazard ratio with its interval. You can build a network from those too. Enter one row for each comparison: the treatment, what it was compared with, and the ratio or difference with its 95% interval.
+tr: Pek çok çalışma, özellikle kanserde, yalnızca aralığıyla birlikte bir hazard oranı bildirir. Bunlardan da bir ağ kurabilirsiniz. Her karşılaştırma için bir satır girin: tedavi, neyle karşılaştırıldığı ve %95 aralığıyla birlikte oran ya da fark.
+ar: كثير من التجارب، ولا سيما في السرطان، لا يذكر إلا نسبة المخاطر مع فترتها. ويمكنك بناء شبكة من هذه أيضًا. أدخل صفًّا لكل مقارنة: العلاج، وما قورن به، والنسبة أو الفرق مع فترة 95%.
+
+en: The network then joins them. On the log scale, an indirect comparison adds the steps along the way, so for ratios you multiply. A trial with three treatments needs all three of its pairs, because they come from the same patients.
+tr: Ağ bunları birleştirir. Logaritmik ölçekte dolaylı karşılaştırma, yol boyunca adımları toplar; yani oranlarda çarparsınız. Üç tedavili bir çalışma için üç çiftin hepsi gerekir, çünkü hepsi aynı hastalardan gelir.
+ar: ثم تصل الشبكة بينها. ففي المقياس اللوغاريتمي تجمع المقارنة غير المباشرة الخطوات على الطريق، أي إنك تضرب النسب. والتجربة ذات العلاجات الثلاثة تحتاج إلى أزواجها الثلاثة كلها، لأنها من المرضى أنفسهم.
+
+en: What to do: check the direction of every ratio: it must be the treatment in its row against the one it is compared with. Use the same kind of ratio and the same outcome throughout: do not mix hazard ratios with risk ratios.
+tr: Ne yapmalı: her oranın yönünü kontrol edin: oran, satırındaki tedaviyi karşılaştırıldığı tedaviye göre vermelidir. Baştan sona aynı tür oranı ve aynı sonucu kullanın: hazard oranlarını risk oranlarıyla karıştırmayın.
+ar: ما العمل: تحقق من اتجاه كل نسبة، فهي يجب أن تكون للعلاج المكتوب في صفها مقابل ما قورن به. واستخدم النوع نفسه من النسب والنتيجة نفسها في كل الصفوف: لا تخلط نسب المخاطر بنسب الخطر.
+
+en: Ranking the treatments of a network
+tr: Ağdaki tedavileri sıralamak
+ar: ترتيب علاجات الشبكة
+
+en: What a P-score says, and what it leaves out.
+tr: P-skoru ne söyler, neyi söylemez?
+ar: ما تقوله درجة P وما تغفله.
+
+en: The P-score puts the treatments in order. It runs from 0 to 1 and says how sure the network is, on average, that a treatment is better than the others. A treatment that is surely the best gets 1, and one that is surely the worst gets 0.
+tr: P-skoru tedavileri sıraya koyar. 0 ile 1 arasındadır ve ağın, bir tedavinin diğerlerinden daha iyi olduğundan ortalama olarak ne kadar emin olduğunu söyler. Kesinlikle en iyi olan 1, kesinlikle en kötü olan 0 alır.
+ar: ترتّب درجة P العلاجات. وهي بين 0 و1، وتبيّن مدى تأكد الشبكة في المتوسط من أن علاجًا ما أفضل من غيره. فالعلاج الأفضل يقينًا ينال 1، والأسوأ يقينًا ينال 0.
+
+en: The score does not say how large a difference is. The first and the second can be almost equal, and a first place can rest on one small trial. That is why the chart is a companion to the forest plot and the league table, not a replacement.
+tr: Skor, farkın ne kadar büyük olduğunu söylemez. Birinci ile ikinci neredeyse eşit olabilir; birincilik tek bir küçük çalışmaya dayanabilir. Bu yüzden bu grafik, orman grafiği ile lig tablosunun yerine geçmez, onlara eşlik eder.
+ar: ولا تقول الدرجة كم يبلغ الفرق. فقد يكاد الأول والثاني يتساويان، وقد يستند المركز الأول إلى تجربة صغيرة واحدة. لذلك يرافق هذا المخطط مخطط الغابة وجدول الدوري ولا يحل محلهما.
+
+en: What to do: say whether a higher or a lower value is better before you read the ranks, because Pooled cannot know. Report the estimates with their intervals first, and the ranking after them.
+tr: Ne yapmalı: sıraları okumadan önce yüksek değerin mi düşük değerin mi iyi olduğunu belirtin, çünkü Pooled bunu bilemez. Önce tahminleri aralıklarıyla, ardından sıralamayı raporlayın.
+ar: ما العمل: حدّد هل القيمة الأعلى أفضل أم الأدنى قبل قراءة الترتيب، لأن Pooled لا يستطيع معرفة ذلك. واذكر التقديرات مع فتراتها أولًا، ثم الترتيب بعدها.
+
+en: Funnel plot of a network
+tr: Bir ağın huni grafiği
+ar: مخطط القمع لشبكة
+
+en: Do small studies in the network tell another story?
+tr: Ağdaki küçük çalışmalar başka bir şey mi söylüyor?
+ar: هل تروي الدراسات الصغيرة في الشبكة قصة أخرى؟
+
+en: An ordinary funnel plot needs studies that all compare the same two treatments. In a network they do not. So each study is placed by how far it lies from the average of its own comparison, and the studies can share one plot.
+tr: Sıradan bir huni grafiği, hepsi aynı iki tedaviyi karşılaştıran çalışmalar ister. Bir ağda durum böyle değildir. Bu yüzden her çalışma, kendi karşılaştırmasının ortalamasına uzaklığına göre yerleştirilir ve hepsi tek grafikte buluşur.
+ar: يحتاج مخطط القمع المعتاد إلى دراسات تقارن كلها العلاجين نفسيهما، وليس الأمر كذلك في الشبكة. لذا توضع كل دراسة بحسب بُعدها عن متوسط مقارنتها، فتجتمع الدراسات في مخطط واحد.
+
+en: The plot can only show a pattern if every comparison points the same way. That is why you put the treatments in order first, from the oldest or least active to the newest. Points that lean to one side at the bottom mean that small studies favour the newer, or the older, treatments.
+tr: Grafik ancak her karşılaştırma aynı yöne bakıyorsa bir örüntü gösterebilir. Bu yüzden önce tedavileri en eski ya da en az etkili olandan en yenisine doğru sıralarsınız. Altta bir yana kayan noktalar, küçük çalışmaların yeni ya da eski tedavileri kayırdığı anlamına gelir.
+ar: ولا يُظهر المخطط نمطًا إلا إذا اتجهت كل المقارنات اتجاهًا واحدًا. لذلك ترتّب العلاجات أولًا من الأقدم أو الأقل فاعلية إلى الأحدث. فإذا مالت النقاط في الأسفل إلى جانب واحد دلّ ذلك على أن الدراسات الصغيرة تحابي العلاجات الأحدث أو الأقدم.
+
+en: What to do: choose the order for a reason, before you see the plot, and state it in your article. With fewer than 10 studies Pooled gives no test. An uneven plot has other possible causes besides missing studies.
+tr: Ne yapmalı: sırayı grafiği görmeden, bir gerekçeyle seçin ve makalenizde belirtin. 10’dan az çalışmada Pooled test sonucu vermez. Dengesiz bir grafiğin eksik çalışmalar dışında nedenleri de olabilir.
+ar: ما العمل: اختر الترتيب لسبب واضح وقبل رؤية المخطط، واذكره في مقالتك. ومع أقل من 10 دراسات لا يعطي Pooled اختبارًا. وللمخطط غير المتوازن أسباب محتملة أخرى غير الدراسات المفقودة.
+
+en: From a test result to a probability
+tr: Test sonucundan olasılığa
+ar: من نتيجة الاختبار إلى الاحتمال
+
+en: The nomogram: what one result means for one person.
+tr: Nomogram: bir sonucun bir kişi için anlamı.
+ar: مخطط فاغان: ما تعنيه نتيجة واحدة لشخص واحد.
+
+en: Before a test you have an idea of how likely the condition is. The result changes it, and the likelihood ratio says by how much. A positive likelihood ratio of 4 multiplies the odds of the condition by 4. A ratio near 1 changes almost nothing.
+tr: Testten önce, durumun ne kadar olası olduğuna dair bir fikriniz vardır. Sonuç bunu değiştirir; ne kadar değiştirdiğini olabilirlik oranı söyler. 4’lük bir pozitif olabilirlik oranı, durumun odds’unu 4 ile çarpar. 1’e yakın bir oran neredeyse hiçbir şeyi değiştirmez.
+ar: قبل الاختبار تكون لديك فكرة عن مدى احتمال وجود الحالة. فتغيّرها النتيجة، وتبيّن نسبة الإمكان بأي مقدار. فنسبة إمكان إيجابية قدرها 4 تضرب أرجحية الحالة في 4، والنسبة القريبة من 1 لا تكاد تغيّر شيئًا.
+
+en: The nomogram does this sum with a ruler. Start on the left at the probability before the test, go through the likelihood ratio in the middle, and read the probability after the test on the right. On its tab you can type the probability for the person in front of you, and the lines move.
+tr: Nomogram bu hesabı bir cetvelle yapar. Solda testten önceki olasılıktan başlayın, ortadaki olabilirlik oranından geçin ve sağda testten sonraki olasılığı okuyun. Sekmesinde karşınızdaki kişinin olasılığını yazabilirsiniz; çizgiler ona göre kayar.
+ar: ويجري المخطط هذا الحساب بمسطرة. ابدأ من اليسار عند الاحتمال قبل الاختبار، ومرّ بنسبة الإمكان في الوسط، واقرأ الاحتمال بعد الاختبار على اليمين. ويمكنك في تبويبه كتابة احتمال الشخص الذي أمامك فتتحرك الخطوط.
+
+en: What to do: choose a probability before the test that fits your own patients, not the share of ill people in the studies, which is often much higher. Show more than one if it varies.
+tr: Ne yapmalı: testten önceki olasılık olarak kendi hastalarınıza uyan bir değer seçin; çalışmalardaki hasta payını değil, çünkü o çoğu zaman çok daha yüksektir. Değişiyorsa birden fazla değer gösterin.
+ar: ما العمل: اختر احتمالًا قبل الاختبار يناسب مرضاك أنت، لا نسبة المصابين في الدراسات، فهي غالبًا أعلى بكثير. وإن كان يتفاوت فاعرض أكثر من قيمة.
+
+en: Comparing two tests
+tr: İki testi karşılaştırmak
+ar: مقارنة اختبارين
+
+en: Is one test, or one group of studies, more accurate?
+tr: Bir test ya da bir çalışma grubu daha mı doğru?
+ar: هل اختبار ما، أو مجموعة دراسات، أكثر دقة؟
+
+en: Put the name of the test, or of the group, in the subgroup column. Pooled then fits one model with both, gives sensitivity and specificity for each, and tests whether they differ by more than chance would explain: first the two together, then each on its own.
+tr: Testin ya da grubun adını alt grup sütununa yazın. Pooled ikisini tek bir modelde ele alır, her biri için duyarlılık ve özgüllük verir ve aralarındaki farkın şansın açıklayabileceğinden büyük olup olmadığını sınar: önce ikisini birlikte, sonra ayrı ayrı.
+ar: اكتب اسم الاختبار أو المجموعة في عمود المجموعة الفرعية. عندها يستخدم Pooled نموذجًا واحدًا للاثنين، ويعطي الحساسية والنوعية لكل منهما، ويختبر هل يزيد اختلافهما على ما تفسّره الصدفة: الاثنتان معًا أولًا، ثم كل واحدة وحدها.
+
+en: The strongest evidence comes from studies that gave both tests to the same people. When each study used only one test, the studies can also differ in their patients or their cut-offs, and that can look like a difference between the tests.
+tr: En güçlü kanıt, iki testi aynı kişilere uygulayan çalışmalardan gelir. Her çalışma tek test kullandıysa çalışmalar hastaları ya da kesim noktaları bakımından da farklı olabilir ve bu, testler arasında bir fark gibi görünebilir.
+ar: أقوى الأدلة ما جاء من دراسات أجرت الاختبارين للأشخاص أنفسهم. أما إذا استخدمت كل دراسة اختبارًا واحدًا فقد تختلف الدراسات أيضًا في مرضاها أو حدودها الفاصلة، فيبدو ذلك كأنه فرق بين الاختبارين.
+
+en: What to do: give a study that did both tests the same name in both rows, so that Pooled knows it is one study. Report the test of both together first. A test can gain sensitivity and lose specificity, so say which of the two matters more for your question.
+tr: Ne yapmalı: iki testi de yapan çalışmaya iki satırda da aynı adı verin; böylece Pooled onun tek çalışma olduğunu bilir. Önce ikisinin birlikte sınandığı sonucu raporlayın. Bir test duyarlılık kazanıp özgüllük yitirebilir; sorunuz için hangisinin daha önemli olduğunu söyleyin.
+ar: ما العمل: أعطِ الدراسة التي أجرت الاختبارين الاسم نفسه في الصفين ليعرف Pooled أنها دراسة واحدة. واذكر أولًا نتيجة اختبار الاثنتين معًا. وقد يكسب اختبار حساسية ويخسر نوعية، فبيّن أيهما أهم لسؤالك.
+
+en: Small studies of a test
+tr: Bir testin küçük çalışmaları
+ar: الدراسات الصغيرة لاختبار ما
+
+en: Deeks’ funnel plot and its test.
+tr: Deeks huni grafiği ve testi.
+ar: مخطط القمع لديكس واختباره.
+
+en: The usual funnel plot misleads for studies of test accuracy, because their odds ratios are large and the standard error then depends on the result itself. Deeks’ plot uses the effective sample size instead. This number is highest when there are as many people with the condition as without it.
+tr: Olağan huni grafiği tanı doğruluğu çalışmalarında yanıltır, çünkü bunlarda odds oranları büyüktür ve standart hata sonucun kendisine bağlı kalır. Deeks grafiği bunun yerine etkin örneklem büyüklüğünü kullanır. Bu sayı, durumu olanlarla olmayanlar eşit sayıda olduğunda en yüksektir.
+ar: يضلّل مخطط القمع المعتاد في دراسات دقة الاختبار، لأن نسب الأرجحية فيها كبيرة فيصبح الخطأ المعياري تابعًا للنتيجة نفسها. لذلك يستخدم مخطط ديكس حجم العينة الفعّال، وهو أعلى ما يكون حين يتساوى عدد المصابين وعدد غير المصابين.
+
+en: Each point is one study. The further right it lies, the better the test did there. If the line leans, small studies report other results than large ones. Unpublished studies are one reason. Small studies of easier patients are another.
+tr: Her nokta bir çalışmadır. Ne kadar sağdaysa test orada o kadar iyi sonuç vermiştir. Doğru eğikse küçük çalışmalar büyüklerden başka sonuçlar bildiriyordur. Nedenlerden biri yayımlanmamış çalışmalardır; bir diğeri, tanısı daha kolay hastalarla yapılmış küçük çalışmalardır.
+ar: كل نقطة دراسة. وكلما كانت أبعد إلى اليمين كان أداء الاختبار فيها أفضل. فإذا مال الخط دلّ على أن الدراسات الصغيرة تذكر نتائج غير نتائج الكبيرة. ومن أسباب ذلك الدراسات غير المنشورة، ومنها الدراسات الصغيرة على مرضى يسهل تشخيصهم.
+
+en: What to do: use this test instead of Egger’s when you pool the accuracy of a test. Pooled asks for at least 10 studies. The test has little power when the studies differ a lot, so a large p value does not show that nothing is missing.
+tr: Ne yapmalı: bir testin doğruluğunu havuzlarken Egger testi yerine bunu kullanın. Pooled en az 10 çalışma ister. Çalışmalar çok farklıysa testin gücü düşüktür; bu yüzden büyük bir p değeri, eksik bir şey olmadığını göstermez.
+ar: ما العمل: استخدم هذا الاختبار بدلًا من اختبار إيغر عند تجميع دقة اختبار ما. ويطلب Pooled ما لا يقل عن 10 دراسات. وقوة الاختبار ضعيفة حين تختلف الدراسات كثيرًا، لذا لا تدل قيمة احتمالية كبيرة على أنه لا شيء ناقص.
+
+en: Cluster trials
+tr: Küme randomize çalışmalar
+ar: التجارب العنقودية
+
+en: When schools or practices were randomised, not people.
+tr: Kişiler değil, okullar ya da klinikler randomize edildiğinde.
+ar: حين تُوزَّع المدارس أو العيادات عشوائيًا لا الأشخاص.
+
+en: Some trials randomise whole groups, such as schools, villages or practices. People in one group resemble each other, so 30 pupils of one school tell you less than 30 pupils of 30 schools. If the paper counted them as separate people, its interval is too narrow and the trial gets too much weight.
+tr: Bazı çalışmalar okul, köy ya da klinik gibi bütün grupları randomize eder. Aynı gruptaki kişiler birbirine benzer; bu yüzden tek okuldan 30 öğrenci, 30 okuldan 30 öğrenciden daha az bilgi verir. Makale onları bağımsız kişiler gibi saydıysa aralığı çok dardır ve çalışma fazla ağırlık alır.
+ar: توزّع بعض التجارب مجموعات كاملة عشوائيًا، مثل المدارس أو القرى أو العيادات. وأفراد المجموعة الواحدة متشابهون، فثلاثون تلميذًا من مدرسة واحدة يخبرونك بأقل مما يخبرك به ثلاثون من ثلاثين مدرسة. فإذا عدّهم البحث أشخاصًا مستقلين كانت فترته أضيق مما يجب ونالت التجربة وزنًا زائدًا.
+
+en: The design effect puts this right. It is 1 + (average cluster size − 1) × ICC, where the ICC says how much people in one group resemble each other. The calculator under Trial designs on the Convert page divides the numbers by it, or widens the standard error.
+tr: Tasarım etkisi bunu düzeltir. Formülü 1 + (ortalama küme büyüklüğü − 1) × ICC’dir; ICC, aynı gruptaki kişilerin birbirine ne kadar benzediğini söyler. Dönüştür sayfasında Çalışma tasarımları altındaki hesaplayıcı sayıları buna böler ya da standart hatayı büyütür.
+ar: ويصحح أثر التصميم ذلك. وهو 1 + (متوسط حجم العنقود − 1) × ICC، ويبيّن ICC مقدار تشابه أفراد المجموعة الواحدة. وتقسم الحاسبة الموجودة تحت «تصاميم التجارب» في صفحة التحويل الأعداد عليه، أو توسّع الخطأ المعياري.
+
+en: What to do: first look whether the paper’s own analysis allowed for the clusters. If it did, use its result as it is. If not, take the ICC from the trial or from a similar one, say where it comes from, and repeat the analysis with a lower and a higher one.
+tr: Ne yapmalı: önce makalenin kendi analizinin kümeleri hesaba katıp katmadığına bakın. Kattıysa sonucunu olduğu gibi kullanın. Katmadıysa ICC’yi o çalışmadan ya da benzer birinden alın, nereden geldiğini yazın ve analizi daha düşük ve daha yüksek bir değerle yineleyin.
+ar: ما العمل: انظر أولًا هل راعى تحليل البحث نفسه العناقيد. فإن راعاها فاستخدم نتيجته كما هي. وإلا فخذ ICC من التجربة أو من تجربة مشابهة، واذكر مصدره، وأعد التحليل بقيمة أقل وأخرى أكبر.
+
+en: Cross-over trials
+tr: Çapraz geçişli çalışmalar
+ar: التجارب المتقاطعة
+
+en: When the same people took both treatments.
+tr: Aynı kişiler iki tedaviyi de aldığında.
+ar: حين يتلقى الأشخاص أنفسهم العلاجين.
+
+en: In a cross-over trial each person takes both treatments, one after the other, and is compared with themselves. That removes the differences between people, so a small trial can be quite precise.
+tr: Çapraz geçişli bir çalışmada her kişi iki tedaviyi de art arda alır ve kendisiyle karşılaştırılır. Bu, kişiler arasındaki farkları ortadan kaldırır; bu yüzden küçük bir çalışma oldukça kesin olabilir.
+ar: في التجربة المتقاطعة يتلقى كل شخص العلاجين واحدًا بعد الآخر، ويُقارن بنفسه. وهذا يزيل الفروق بين الأشخاص، فقد تكون تجربة صغيرة دقيقة إلى حد بعيد.
+
+en: Papers often print a mean and SD for each treatment, as if there were two groups. Entered that way, the trial looks less precise than it is. The calculator under Trial designs on the Convert page works out the right standard error from the paired p value, the interval, or an assumed correlation, r, between a person’s two results.
+tr: Makaleler çoğu zaman iki grup varmış gibi her tedavi için bir ortalama ve SS yazar. Böyle girildiğinde çalışma olduğundan daha az kesin görünür. Dönüştür sayfasında Çalışma tasarımları altındaki hesaplayıcı, doğru standart hatayı eşleştirilmiş p değerinden, aralıktan ya da kişinin iki sonucu arasında varsayılan bir korelasyondan (r) hesaplar.
+ar: وكثيرًا ما تطبع الأبحاث متوسطًا وانحرافًا معياريًا لكل علاج كأنهما مجموعتان. وإذا أُدخلت كذلك بدت التجربة أقل دقة مما هي عليه. وتحسب الحاسبة الموجودة تحت «تصاميم التجارب» في صفحة التحويل الخطأ المعياري الصحيح من القيمة الاحتمالية المزدوجة، أو من الفترة، أو من ارتباط مفترض r بين نتيجتي الشخص.
+
+en: What to do: check that the first treatment had worn off before the second began. If it may not have, use the first period only, as two ordinary groups. If you assume r, say so and repeat the analysis with other values.
+tr: Ne yapmalı: ikinci tedavi başlamadan ilkinin etkisinin geçmiş olduğunu kontrol edin. Geçmemiş olabilirse yalnızca ilk dönemi, iki olağan grup olarak kullanın. r’yi varsayıyorsanız bunu belirtin ve analizi başka değerlerle yineleyin.
+ar: ما العمل: تحقق من أن أثر العلاج الأول زال قبل بدء الثاني. فإن كان ذلك غير مؤكد فاستخدم الفترة الأولى وحدها كمجموعتين عاديتين. وإذا افترضت r فاذكر ذلك وأعد التحليل بقيم أخرى.
+
+en: How well two people agree
+tr: İki kişi ne kadar uyuşuyor?
+ar: مدى اتفاق شخصين
+
+en: Agreement, kappa and checking a sample.
+tr: Uyum, kappa ve bir örneği kontrol etmek.
+ar: الاتفاق وكابا والتحقق من عيّنة.
+
+en: Before you settle the differences, Pooled counts how often both people had the same value, in every column. For judgements such as risk of bias it adds kappa, which takes out the agreement that chance alone would give. For numbers, lead with the percentage and the largest difference.
+tr: Farkları karara bağlamadan önce Pooled, iki kişinin her sütunda ne sıklıkta aynı değeri yazdığını sayar. Yanlılık riski gibi yargılar için, yalnızca şansla oluşacak uyumu çıkaran kappa’yı da ekler. Sayılarda öne yüzdeyi ve en büyük farkı koyun.
+ar: قبل حسم الاختلافات يعدّ Pooled كم مرة كتب الشخصان القيمة نفسها في كل عمود. ويضيف للأحكام مثل خطر التحيّز معامل كابا الذي يطرح الاتفاق الناتج عن الصدفة وحدها. أما الأرقام فقدّم فيها النسبة المئوية وأكبر اختلاف.
+
+en: The same percentage can give a very different kappa. If nearly every answer is “low risk”, two people agree often by chance, so kappa is small. That is why the page shows both. It takes up to five people, and it also writes the paragraph for your article.
+tr: Aynı yüzde çok farklı bir kappa verebilir. Yanıtların neredeyse hepsi “düşük risk” ise iki kişi şansla da sık uyuşur; bu yüzden kappa küçük çıkar. Sayfa bu nedenle ikisini de gösterir. En çok beş kişiyi karşılaştırır ve makaleniz için paragrafı da yazar.
+ar: وقد تعطي النسبة نفسها قيمة كابا مختلفة جدًا. فإذا كانت كل الإجابات تقريبًا «خطر منخفض» اتفق الشخصان كثيرًا بالصدفة، فتكون كابا صغيرة. لذلك تعرض الصفحة الاثنين. وهي تقبل حتى خمسة أشخاص، وتكتب أيضًا الفقرة الخاصة بمقالتك.
+
+en: What to do: compare your first few studies, and make your instructions clearer before you extract the rest. If one person extracts and another only checks, use Check a random sample, and check values you agree on too: both can make the same mistake.
+tr: Ne yapmalı: ilk birkaç çalışmanızı karşılaştırın ve kalanını çıkarmadan önce yönergenizi netleştirin. Bir kişi çıkarıp diğeri yalnızca kontrol ediyorsa Rastgele bir örneği kontrol et seçeneğini kullanın ve uyuştuğunuz değerleri de kontrol edin: ikiniz de aynı hatayı yapabilirsiniz.
+ar: ما العمل: قارن دراساتك الأولى القليلة، ووضّح تعليماتك قبل استخراج البقية. وإذا كان شخص يستخرج وآخر يتحقق فقط فاستخدم «تحقق من عيّنة عشوائية»، وتحقق من القيم المتفق عليها أيضًا: فقد يقع الاثنان في الخطأ نفسه.
+
+en: Preparing your table
+tr: Tablonuzu hazırlamak
+ar: تجهيز جدولك
+
+en: One row for each person, one column for each thing you measured.
+tr: Her kişi için bir satır, ölçtüğünüz her şey için bir sütun.
+ar: صف لكل شخص، وعمود لكل شيء قسته.
+
+en: Every test on the Statistics page reads a table in the same way: one row for each person, one column for each thing you measured, and one fact in each cell. Put the unit in the name of the column, not in the cells.
+tr: İstatistik sayfasındaki her test tabloyu aynı şekilde okur: her kişi için bir satır, ölçtüğünüz her şey için bir sütun ve her hücrede tek bir bilgi. Birimi hücrelere değil, sütunun adına yazın.
+ar: تقرأ كل الاختبارات في صفحة الإحصاء الجدول بالطريقة نفسها: صف لكل شخص، وعمود لكل شيء قسته، ومعلومة واحدة في كل خلية. اكتب الوحدة في اسم العمود لا في الخلايا.
+
+en: Type the table, paste it from Excel or drop a file. Pooled then decides what each column holds: numbers (Continuous), levels in an order (Ordinal) or groups (Nominal). Check this first, because the tests depend on it. A code such as 1, 2, 3 for three hospitals is a group, although it looks like a number. Press the name of a column to change it. The table stays in your browser.
+tr: Tabloyu yazın, Excel’den yapıştırın ya da bir dosya bırakın. Pooled her sütunda ne olduğuna karar verir: sayılar (Sürekli), sıralı düzeyler (Sıralı) ya da gruplar (Kategorik). Önce bunu kontrol edin, çünkü testler buna bağlıdır. Üç hastane için 1, 2, 3 gibi bir kod sayıya benzese de gruptur. Değiştirmek için sütunun adına basın. Tablo tarayıcınızda kalır.
+ar: اكتب الجدول أو الصقه من Excel أو أسقط ملفًا. ثم يقرر Pooled ما يحتويه كل عمود: أرقام (مستمر)، أو مستويات مرتّبة (ترتيبي)، أو مجموعات (اسمي). تحقق من هذا أولًا لأن الاختبارات تعتمد عليه. فالرمز 1 و2 و3 لثلاثة مستشفيات مجموعة وإن بدا رقمًا. اضغط على اسم العمود لتغييره. ويبقى الجدول في متصفحك.
+
+en: What to do: write the same answer in the same way every time. Leave a cell empty when a value is missing, and never write 0 or 999 instead. Take out names and anything else that identifies a person before you open the table.
+tr: Ne yapmalı: aynı yanıtı her seferinde aynı biçimde yazın. Değer yoksa hücreyi boş bırakın; yerine asla 0 ya da 999 yazmayın. Tabloyu açmadan önce adları ve kişiyi tanıtan her şeyi çıkarın.
+ar: ما العمل: اكتب الإجابة نفسها بالشكل نفسه في كل مرة. واترك الخلية فارغة عند غياب القيمة، ولا تكتب 0 أو 999 بدلًا منها أبدًا. واحذف الأسماء وكل ما يعرّف بالأشخاص قبل فتح الجدول.
+
+en: Choosing a test
+tr: Test seçmek
+ar: اختيار الاختبار
+
+en: Two questions lead you to the right one.
+tr: İki soru sizi doğru teste götürür.
+ar: سؤالان يقودانك إلى الاختبار الصحيح.
+
+en: Ask two questions. What kind of answer did you measure: a number, a score, or an answer such as yes or no? And what do you compare: separate groups, the same people twice, or two measurements with each other? The table above then gives the test.
+tr: İki soru sorun. Ne tür bir yanıt ölçtünüz: bir sayı mı, bir puan mı, yoksa evet ya da hayır gibi bir yanıt mı? Neyi karşılaştırıyorsunuz: ayrı grupları mı, aynı kişileri iki kez mi, yoksa iki ölçümü birbiriyle mi? Yukarıdaki tablo size testi verir.
+ar: اسأل سؤالين. ما نوع ما قسته: رقم، أم درجة، أم إجابة مثل نعم أو لا؟ وماذا تقارن: مجموعات منفصلة، أم الأشخاص أنفسهم مرتين، أم قياسين أحدهما بالآخر؟ عندها يعطيك الجدول أعلاه الاختبار.
+
+en: The same people measured twice need a test for pairs. A test for separate groups would ignore that each person is compared with themselves. On the Statistics page, Not sure? Pick your columns does this for you: press the columns of your question, and Pooled lists the tests that fit, with the reason.
+tr: İki kez ölçülen aynı kişiler için eşleştirilmiş test gerekir. Ayrı gruplara yönelik bir test, her kişinin kendisiyle karşılaştırıldığını göz ardı eder. İstatistik sayfasındaki Emin değil misiniz? Sütunlarınızı seçin bölümü bunu sizin için yapar: sorunuzun sütunlarına basın; Pooled uygun testleri nedeniyle birlikte sıralar.
+ar: الأشخاص أنفسهم إذا قيسوا مرتين يحتاجون إلى اختبار للأزواج. فاختبار المجموعات المنفصلة يتجاهل أن كل شخص يُقارن بنفسه. وفي صفحة الإحصاء يقوم «غير متأكد؟ اختر أعمدتك» بذلك عنك: اضغط على أعمدة سؤالك، فيسرد Pooled الاختبارات المناسبة مع السبب.
+
+en: What to do: choose the test and the main outcome before you look at the results, and write them down. Trying several tests and reporting the one with the smallest p value finds differences that are not there.
+tr: Ne yapmalı: testi ve ana sonucu, sonuçlara bakmadan önce seçin ve yazın. Birkaç test deneyip p değeri en küçük olanı raporlamak, var olmayan farklar bulur.
+ar: ما العمل: اختر الاختبار والنتيجة الرئيسة قبل النظر إلى النتائج، ودوّنهما. فتجربة عدة اختبارات ثم ذكر صاحب أصغر قيمة احتمالية تجد فروقًا غير موجودة.
+
+en: Describing the people in your study
+tr: Çalışmanızdaki kişileri tanımlamak
+ar: وصف المشاركين في دراستك
+
+en: Mean or median, and Table 1.
+tr: Ortalama mı medyan mı, ve Tablo 1.
+ar: المتوسط أم الوسيط، والجدول 1.
+
+en: Most articles open with a table of who was in the study, called Table 1. Numbers spread evenly around the middle are described by the mean and SD. Skewed numbers, with a long tail on one side, are better described by the median and the quartiles, because a few extreme values pull the mean.
+tr: Çoğu makale, çalışmada kimlerin olduğunu gösteren ve Tablo 1 denen bir tabloyla başlar. Ortanın iki yanına dengeli dağılan sayılar ortalama ve SS ile tanımlanır. Bir yanda uzun kuyruğu olan çarpık sayılar için medyan ve çeyrekler daha uygundur, çünkü birkaç uç değer ortalamayı çeker.
+ar: تبدأ معظم المقالات بجدول يبيّن من شارك في الدراسة، ويسمى الجدول 1. وتوصف الأرقام الموزعة بالتساوي حول الوسط بالمتوسط والانحراف المعياري. أما الأرقام الملتوية ذات الذيل الطويل في جانب واحد فالأفضل وصفها بالوسيط والرُّبيعين، لأن بضع قيم متطرفة تشدّ المتوسط.
+
+en: Descriptive statistics sums up each column and draws it. Table 1 does it for each group side by side, picks the mean or the median for each row, and counts the answers with their percentages.
+tr: Tanımlayıcı istatistikler her sütunu özetler ve çizer. Tablo 1 bunu grupları yan yana koyarak yapar, her satır için ortalama ya da medyanı seçer ve yanıtları yüzdeleriyle sayar.
+ar: يلخّص الإحصاء الوصفي كل عمود ويرسمه. ويفعل الجدول 1 ذلك لكل مجموعة جنبًا إلى جنب، ويختار لكل صف المتوسط أو الوسيط، ويعدّ الإجابات مع نسبها المئوية.
+
+en: What to do: look at the plot of each number before you choose. In a randomised trial leave p values out of Table 1: only chance can make its groups differ at the start, so the CONSORT guideline advises against them.
+tr: Ne yapmalı: seçmeden önce her sayının grafiğine bakın. Randomize bir çalışmada Tablo 1’e p değeri koymayın: başlangıçta grupları yalnızca şans farklı yapabilir; bu yüzden CONSORT kılavuzu bunu önermez.
+ar: ما العمل: انظر إلى رسم كل رقم قبل أن تختار. وفي التجربة العشوائية اترك القيم الاحتمالية خارج الجدول 1: فالصدفة وحدها يمكن أن تجعل المجموعات تختلف عند البداية، لذا ينصح دليل CONSORT بعدم ذكرها.
+
+en: How many people you need
+tr: Kaç kişiye ihtiyacınız var?
+ar: كم شخصًا تحتاج
+
+en: Sample size and power, before the study starts.
+tr: Çalışma başlamadan önce örneklem büyüklüğü ve güç.
+ar: حجم العينة والقوة الإحصائية قبل بدء الدراسة.
+
+en: A study that is too small can miss a difference that matters. Power is the chance of finding a difference if it really exists, and 80% or 90% is usual. The number of people depends above all on the difference you want to find: half the difference needs four times as many people.
+tr: Çok küçük bir çalışma, önemli bir farkı kaçırabilir. Güç, gerçekten var olan bir farkı bulma olasılığıdır; %80 ya da %90 olağandır. Kişi sayısı en çok bulmak istediğiniz farka bağlıdır: farkın yarısı için dört kat kişi gerekir.
+ar: قد تغفل الدراسة الصغيرة جدًا فرقًا مهمًا. والقوة هي احتمال إيجاد الفرق إن كان موجودًا فعلًا، والمعتاد 80% أو 90%. ويتوقف عدد الأشخاص قبل كل شيء على الفرق الذي تريد إيجاده: فنصف الفرق يحتاج إلى أربعة أضعاف الأشخاص.
+
+en: Sample size and power on the Statistics page works this out for means, percentages, pairs, correlations and survival. Type what you expect, and allow for the people who will drop out. It can also work the other way round: with the people you can get, which difference could you find?
+tr: İstatistik sayfasındaki Örneklem büyüklüğü ve güç bunu ortalamalar, yüzdeler, çiftler, korelasyonlar ve sağkalım için hesaplar. Beklediğinizi yazın ve ayrılacak kişileri hesaba katın. Tersinden de çalışır: ulaşabileceğiniz kişi sayısıyla hangi farkı bulabilirsiniz?
+ar: يحسب «حجم العينة والقوة الإحصائية» في صفحة الإحصاء ذلك للمتوسطات والنسب المئوية والأزواج والارتباطات والبقاء. اكتب ما تتوقعه، واحسب حساب من سينسحبون. ويمكنه العمل بالعكس أيضًا: بالعدد الذي تستطيع الحصول عليه، أي فرق يمكنك إيجاده؟
+
+en: What to do: use the smallest difference that would matter to patients, not the one you hope for. Take the spread from an earlier study and name it in your article. Do the sum before the study: working out the power afterwards from your own result adds nothing.
+tr: Ne yapmalı: umduğunuz farkı değil, hastalar için önem taşıyacak en küçük farkı kullanın. Yayılımı daha önceki bir çalışmadan alın ve makalenizde adını verin. Hesabı çalışmadan önce yapın: gücü sonradan kendi sonucunuzdan hesaplamak bir şey katmaz.
+ar: ما العمل: استخدم أصغر فرق يهم المرضى، لا الفرق الذي تأمله. وخذ مقدار التشتت من دراسة سابقة واذكرها في مقالتك. واحسب قبل الدراسة: فحساب القوة بعدها من نتيجتك أنت لا يضيف شيئًا.
+
+en: One group against a known value
+tr: Bir grubu bilinen bir değerle karşılaştırmak
+ar: مجموعة واحدة مقابل قيمة معروفة
+
+en: A mean, a percentage or several counts against what you expected.
+tr: Bir ortalama, bir yüzde ya da birkaç sayım, beklediğinize karşı.
+ar: متوسط أو نسبة مئوية أو عدة أعداد مقابل ما توقعته.
+
+en: Sometimes there is no second group, only a value from outside, such as a normal value or a published rate. The one-sample t test compares a mean with it, and the binomial test compares a percentage. The chi-square goodness of fit compares how many people gave each answer with the shares you expected.
+tr: Bazen ikinci bir grup yoktur; yalnızca normal bir değer ya da yayımlanmış bir oran gibi dışarıdan bir değer vardır. Tek örneklem t testi bir ortalamayı, binom testi bir yüzdeyi bununla karşılaştırır. Ki-kare uyum iyiliği testi, her yanıtı kaç kişinin verdiğini beklediğiniz paylarla karşılaştırır.
+ar: أحيانًا لا توجد مجموعة ثانية، بل قيمة من الخارج فقط مثل قيمة طبيعية أو معدل منشور. فيقارن اختبار t لعينة واحدة المتوسط بها، ويقارن اختبار ذي الحدين النسبة المئوية. ويقارن اختبار مربع كاي لحسن المطابقة عدد من أعطوا كل إجابة بالحصص التي توقعتها.
+
+en: In all three, look first at the interval around your own result. If the known value lies inside it, your data fit that value, and also every other value in the interval.
+tr: Üçünde de önce kendi sonucunuzun çevresindeki aralığa bakın. Bilinen değer bunun içindeyse verileriniz o değerle uyumludur; aralıktaki diğer her değerle de.
+ar: وفي الثلاثة انظر أولًا إلى الفترة المحيطة بنتيجتك. فإن وقعت القيمة المعروفة داخلها فبياناتك تتفق مع تلك القيمة، وتتفق أيضًا مع كل قيمة أخرى في الفترة.
+
+en: What to do: take the known value from a source you can name, and choose it before you see your data. Check that it comes from people like yours. If you can have a real control group, that is better evidence than a number from outside.
+tr: Ne yapmalı: bilinen değeri adını verebileceğiniz bir kaynaktan alın ve verilerinizi görmeden seçin. Sizinkilere benzeyen kişilerden geldiğini kontrol edin. Gerçek bir kontrol grubunuz olabiliyorsa bu, dışarıdan bir sayıdan daha güçlü kanıttır.
+ar: ما العمل: خذ القيمة المعروفة من مصدر يمكنك ذكره، واخترها قبل رؤية بياناتك. وتحقق من أنها جاءت من أشخاص يشبهون أشخاصك. وإن أمكنك الحصول على مجموعة ضابطة حقيقية فهي دليل أقوى من رقم خارجي.
+
+en: Comparing two means
+tr: İki ortalamayı karşılaştırmak
+ar: مقارنة متوسطين
+
+en: The t test, and why the difference matters more than p.
+tr: t testi ve farkın neden p’den önemli olduğu.
+ar: اختبار t، ولماذا الفرق أهم من p.
+
+en: The t test compares the mean of two separate groups. Its most useful result is the difference between the means with its 95% interval, because it says how large the effect is, in the units you measured. The p value only says how unusual such a difference would be if the groups did not differ.
+tr: t testi iki ayrı grubun ortalamasını karşılaştırır. En yararlı sonucu, %95 aralığıyla birlikte ortalamalar arasındaki farktır; çünkü etkinin ne kadar büyük olduğunu ölçtüğünüz birimle söyler. p değeri ise yalnızca gruplar farklı olmasaydı böyle bir farkın ne kadar olağan dışı olacağını söyler.
+ar: يقارن اختبار t متوسطي مجموعتين منفصلتين. وأنفع نتائجه الفرق بين المتوسطين مع فترة 95%، لأنه يبيّن حجم التأثير بالوحدات التي قستها. أما القيمة الاحتمالية فتبيّن فقط مدى غرابة فرق كهذا لو لم تختلف المجموعتان.
+
+en: Pooled starts with Welch’s version, which also works when one group is more spread out than the other. The values need not be perfectly normal: with some 30 people or more in each group the test usually copes, unless a few values are extreme.
+tr: Pooled, bir grup diğerinden daha yayılmış olduğunda da işe yarayan Welch sürümüyle başlar. Değerlerin tam normal olması gerekmez: her grupta 30 kadar ya da daha fazla kişi varsa, birkaç değer aşırı uçta olmadıkça test genellikle bununla başa çıkar.
+ar: يبدأ Pooled بصيغة ويلش التي تصلح أيضًا حين تكون إحدى المجموعتين أكثر تشتتًا من الأخرى. ولا يلزم أن تكون القيم طبيعية تمامًا: فمع نحو 30 شخصًا أو أكثر في كل مجموعة يتحمل الاختبار ذلك عادةً، ما لم تكن بضع قيم متطرفة.
+
+en: What to do: report the mean and SD of each group, and the difference with its interval. Then ask whether the whole interval, from one end to the other, would matter to patients. If your groups were not randomised, something else can explain the difference.
+tr: Ne yapmalı: her grubun ortalamasını ve SS’sini, farkı da aralığıyla raporlayın. Sonra bir ucundan öbür ucuna bütün aralığın hastalar için önem taşıyıp taşımayacağını sorun. Gruplarınız randomize değilse farkı başka bir şey açıklayabilir.
+ar: ما العمل: اذكر متوسط كل مجموعة وانحرافها المعياري، والفرق مع فترته. ثم اسأل هل تهم الفترة كلها، من طرفها إلى طرفها، المرضى. وإن لم تكن المجموعتان موزعتين عشوائيًا فقد يفسّر الفرق شيء آخر.
+
+en: Comparing two groups by ranks
+tr: İki grubu sıralarla karşılaştırmak
+ar: مقارنة مجموعتين بالرتب
+
+en: The Mann-Whitney U test, for scores and skewed numbers.
+tr: Puanlar ve çarpık sayılar için Mann-Whitney U testi.
+ar: اختبار مان-ويتني U للدرجات والأرقام الملتوية.
+
+en: The Mann-Whitney U test puts all the values of both groups in one order and asks whether one group tends to stand higher. Because it uses only the order, one extreme value cannot pull the result. That suits scores, and small groups with skewed values.
+tr: Mann-Whitney U testi iki grubun bütün değerlerini tek sıraya dizer ve bir grubun daha yukarıda yer alma eğiliminde olup olmadığını sorar. Yalnızca sırayı kullandığı için tek bir uç değer sonucu çekemez. Bu, puanlara ve değerleri çarpık olan küçük gruplara uygundur.
+ar: يرتّب اختبار مان-ويتني U كل قيم المجموعتين في ترتيب واحد ويسأل هل تميل إحداهما إلى أن تكون أعلى. ولأنه يستخدم الترتيب فقط فلا تستطيع قيمة متطرفة واحدة أن تشدّ النتيجة. وهذا يناسب الدرجات والمجموعات الصغيرة ذات القيم الملتوية.
+
+en: It is often called a test of medians, but it is not one. Two groups can have the same median and still differ. So Pooled also gives the typical difference: the middle of all differences between a person in one group and a person in the other.
+tr: Çoğu zaman medyan testi diye anılır, ama öyle değildir. İki grubun medyanı aynı olup yine de farklı olabilirler. Bu yüzden Pooled tipik farkı da verir: bir gruptaki bir kişi ile diğer gruptaki bir kişi arasındaki bütün farkların ortancası.
+ar: وكثيرًا ما يسمى اختبارًا للوسيط، وليس كذلك. فقد يتساوى وسيطا المجموعتين وتبقيان مختلفتين. لذلك يعطي Pooled أيضًا الفرق النموذجي: وسيط كل الفروق بين شخص من مجموعة وشخص من الأخرى.
+
+en: What to do: report the median and the quartiles of each group, and the typical difference with its interval. Do not switch to this test only because the t test gave a p value you did not like.
+tr: Ne yapmalı: her grubun medyanını ve çeyreklerini, tipik farkı da aralığıyla raporlayın. Yalnızca t testi hoşunuza gitmeyen bir p değeri verdi diye bu teste geçmeyin.
+ar: ما العمل: اذكر وسيط كل مجموعة ورُبيعيها، والفرق النموذجي مع فترته. ولا تنتقل إلى هذا الاختبار لمجرد أن اختبار t أعطى قيمة احتمالية لم تعجبك.
+
+en: Three groups or more
+tr: Üç ya da daha fazla grup
+ar: ثلاث مجموعات أو أكثر
+
+en: ANOVA, Kruskal-Wallis, and then the pairs.
+tr: ANOVA, Kruskal-Wallis ve ardından çiftler.
+ar: تحليل التباين وكروسكال-واليس، ثم الأزواج.
+
+en: With three groups there are three pairs to compare, and with five groups ten. Each extra t test is another chance of a false finding. So one test comes first and asks whether the groups differ at all: one-way ANOVA for means, and Kruskal-Wallis for scores or skewed values.
+tr: Üç grupla karşılaştırılacak üç, beş grupla on çift vardır. Her ek t testi, yanlış bir bulgu için yeni bir şanstır. Bu yüzden önce tek bir test gelir ve grupların farklı olup olmadığını sorar: ortalamalar için tek yönlü ANOVA, puanlar ya da çarpık değerler için Kruskal-Wallis.
+ar: مع ثلاث مجموعات هناك ثلاثة أزواج للمقارنة، ومع خمس عشرة أزواج. وكل اختبار t إضافي فرصة أخرى لنتيجة زائفة. لذلك يأتي أولًا اختبار واحد يسأل هل تختلف المجموعات أصلًا: تحليل التباين الأحادي للمتوسطات، وكروسكال-واليس للدرجات أو القيم الملتوية.
+
+en: That test does not say which groups differ. The comparisons of pairs under it do, and their p values and intervals allow for the number of pairs.
+tr: Bu test hangi grupların farklı olduğunu söylemez. Bunu altındaki çift karşılaştırmaları söyler; onların p değerleri ve aralıkları çift sayısını hesaba katar.
+ar: ولا يقول هذا الاختبار أي المجموعات تختلف. إنما تقوله مقارنات الأزواج تحته، وقيمها الاحتمالية وفتراتها تراعي عدد الأزواج.
+
+en: What to do: report the mean of every group, not only the pairs that differ. If your question was about one pair from the start, or one control group against the rest, say so in your protocol. If the groups have an order, such as doses, ask for a trend instead.
+tr: Ne yapmalı: yalnızca farklı çıkan çiftleri değil, her grubun ortalamasını raporlayın. Sorunuz baştan beri tek bir çiftle ya da bir kontrol grubunun diğerlerine karşı durumuyla ilgiliyse bunu protokolünüzde belirtin. Grupların dozlar gibi bir sırası varsa eğilim arayın.
+ar: ما العمل: اذكر متوسط كل مجموعة، لا الأزواج المختلفة وحدها. وإن كان سؤالك منذ البداية عن زوج واحد، أو عن مجموعة ضابطة مقابل البقية، فاذكر ذلك في البروتوكول. وإن كان للمجموعات ترتيب، كالجرعات، فابحث عن الاتجاه بدلًا من ذلك.
+
+en: Comparing percentages
+tr: Yüzdeleri karşılaştırmak
+ar: مقارنة النسب المئوية
+
+en: The chi-square test, and Fisher’s test for small numbers.
+tr: Ki-kare testi ve küçük sayılar için Fisher testi.
+ar: اختبار مربع كاي، واختبار فيشر للأعداد الصغيرة.
+
+en: When the outcome is an answer such as yes or no, you compare how often it was seen in each group. The chi-square test compares the counts you have with the counts you would expect if the groups did not differ. It also works with more than two groups or answers.
+tr: Sonuç evet ya da hayır gibi bir yanıtsa her grupta ne sıklıkta görüldüğünü karşılaştırırsınız. Ki-kare testi elinizdeki sayıları, gruplar farklı olmasaydı bekleyeceğiniz sayılarla karşılaştırır. İkiden fazla grup ya da yanıtla da çalışır.
+ar: حين تكون النتيجة إجابة مثل نعم أو لا، تقارن عدد مرات ظهورها في كل مجموعة. ويقارن اختبار مربع كاي الأعداد لديك بالأعداد المتوقعة لو لم تختلف المجموعات. ويصلح أيضًا لأكثر من مجموعتين أو إجابتين.
+
+en: The chi-square test is an approximation. When expected counts fall below 5, Pooled says so and offers Fisher’s exact test. Give the size of the difference too: as percentage points, a risk ratio or an odds ratio. In a study that picked people because they had the outcome, only the odds ratio has a meaning.
+tr: Ki-kare testi bir yaklaşımdır. Beklenen sayılar 5’in altına düşünce Pooled bunu söyler ve Fisher’in kesin testini önerir. Farkın büyüklüğünü de verin: yüzde puanı, risk oranı ya da odds oranı olarak. Kişileri sonucu yaşadıkları için seçen bir çalışmada yalnızca odds oranı anlamlıdır.
+ar: اختبار مربع كاي تقريبي. وعندما تقل الأعداد المتوقعة عن 5 ينبّهك Pooled ويعرض اختبار فيشر الدقيق. واذكر حجم الفرق أيضًا: بالنقاط المئوية أو نسبة الخطر أو نسبة الأرجحية. وفي دراسة اختارت الأشخاص لأن النتيجة حدثت لهم لا معنى إلا لنسبة الأرجحية.
+
+en: What to do: give the counts with every percentage, such as 30 of 74 (41%). Do not read an odds ratio of 2 as twice as likely when the outcome is common. Do not turn a number such as age into two groups only to use this test.
+tr: Ne yapmalı: her yüzdeyle birlikte sayıları da verin; örneğin 74 kişide 30 (%41). Sonuç sıksa 2’lik bir odds oranını iki kat olası diye okumayın. Yaş gibi bir sayıyı, sırf bu testi kullanmak için iki gruba bölmeyin.
+ar: ما العمل: اذكر الأعداد مع كل نسبة مئوية، مثل 30 من 74 (41%). ولا تقرأ نسبة أرجحية قدرها 2 على أنها ضعف الاحتمال حين تكون النتيجة شائعة. ولا تقسم رقمًا كالعمر إلى مجموعتين لمجرد استخدام هذا الاختبار.
+
+en: The same people, before and after
+tr: Aynı kişiler, önce ve sonra
+ar: الأشخاص أنفسهم قبل وبعد
+
+en: The paired t test and the Wilcoxon test.
+tr: Eşleştirilmiş t testi ve Wilcoxon testi.
+ar: اختبار t للعينات المترابطة واختبار ويلكوكسون.
+
+en: When you measure the same people twice, the test looks at the change in each person. People differ a lot from each other, but that no longer matters, so a small change can be seen with fewer people. The paired t test uses the mean change, and the Wilcoxon signed-rank test the order of the changes.
+tr: Aynı kişileri iki kez ölçtüğünüzde test, her kişideki değişime bakar. Kişiler birbirinden çok farklıdır, ama artık bunun önemi yoktur; bu yüzden küçük bir değişim daha az kişiyle görülebilir. Eşleştirilmiş t testi ortalama değişimi, Wilcoxon işaretli sıralar testi değişimlerin sırasını kullanır.
+ar: حين تقيس الأشخاص أنفسهم مرتين ينظر الاختبار إلى التغيّر لدى كل شخص. والأشخاص يختلفون كثيرًا فيما بينهم، لكن ذلك لم يعد مهمًا، فيمكن رؤية تغيّر صغير بعدد أقل. ويستخدم اختبار t للعينات المترابطة متوسط التغيّر، واختبار ويلكوكسون ترتيب التغيّرات.
+
+en: What has to be roughly normal is the change, not the two measurements. A change is also not proof that a treatment worked. People often come for help when they feel worst, and get better with time. Only a control group shows how much of the change that explains.
+tr: Yaklaşık normal olması gereken iki ölçüm değil, değişimdir. Değişim, tedavinin işe yaradığının kanıtı da değildir. İnsanlar çoğu zaman en kötü oldukları anda yardım arar ve zamanla iyileşir. Değişimin ne kadarını bunun açıkladığını yalnızca bir kontrol grubu gösterir.
+ar: والذي يلزم أن يكون قريبًا من الطبيعي هو التغيّر لا القياسان. كما أن التغيّر ليس دليلًا على نجاح العلاج. فكثيرًا ما يطلب الناس المساعدة وهم في أسوأ حال ثم يتحسنون مع الوقت. ولا تبيّن مقدار ما يفسّره ذلك إلا مجموعة ضابطة.
+
+en: What to do: keep both measurements of a person in one row, in two columns. Report the mean change with its interval, and how many people got better and worse. If you have two groups, compare their changes with each other, not each group with its own start.
+tr: Ne yapmalı: bir kişinin iki ölçümünü aynı satırda, iki sütunda tutun. Ortalama değişimi aralığıyla ve kaç kişinin iyileşip kaçının kötüleştiğini raporlayın. İki grubunuz varsa her grubu kendi başlangıcıyla değil, değişimlerini birbiriyle karşılaştırın.
+ar: ما العمل: ضع قياسي الشخص في صف واحد وفي عمودين. واذكر متوسط التغيّر مع فترته، وكم شخصًا تحسّن وكم ساء. وإن كانت لديك مجموعتان فقارن تغيّريهما أحدهما بالآخر، لا كل مجموعة ببدايتها.
+
+en: The same answer, asked twice
+tr: Aynı soru, iki kez sorulunca
+ar: السؤال نفسه مرتين
+
+en: McNemar’s test looks only at the people who changed.
+tr: McNemar testi yalnızca değişen kişilere bakar.
+ar: ينظر اختبار ماكنمار إلى من تغيّروا فقط.
+
+en: Ask the same people a yes or no question twice, and most will give the same answer both times. They say nothing about a change. McNemar’s test compares only the two groups that changed: those who went from yes to no, and those who went from no to yes.
+tr: Aynı kişilere bir evet ya da hayır sorusunu iki kez sorun; çoğu iki seferde de aynı yanıtı verir. Bunlar değişim hakkında bir şey söylemez. McNemar testi yalnızca değişen iki grubu karşılaştırır: evetten hayıra geçenlerle hayırdan evete geçenleri.
+ar: اسأل الأشخاص أنفسهم سؤال نعم أو لا مرتين، وسيعطي معظمهم الإجابة نفسها في المرتين. وهؤلاء لا يقولون شيئًا عن التغيّر. ويقارن اختبار ماكنمار المجموعتين اللتين تغيّرتا فقط: من انتقلوا من نعم إلى لا، ومن انتقلوا من لا إلى نعم.
+
+en: The ordinary chi-square test would be wrong here. It takes the two rounds for separate people and loses the link between a person’s two answers. The same test suits matched pairs, such as a patient and a control of the same age.
+tr: Olağan ki-kare testi burada yanlış olur. İki turu ayrı kişiler sanır ve bir kişinin iki yanıtı arasındaki bağı yitirir. Aynı test, bir hasta ile aynı yaştaki bir kontrol gibi eşleştirilmiş çiftlere de uygundur.
+ar: ويكون اختبار مربع كاي العادي خاطئًا هنا، إذ يعدّ الجولتين أشخاصًا مختلفين ويفقد الصلة بين إجابتي الشخص. ويصلح الاختبار نفسه للأزواج المتطابقة، مثل مريض وشخص ضابط من العمر نفسه.
+
+en: What to do: report the percentage at both times and the difference with its interval, not only p. Give the numbers of people who changed in each direction. With few of them, the exact version of the test is safer.
+tr: Ne yapmalı: yalnızca p’yi değil, iki zamandaki yüzdeyi ve farkı aralığıyla raporlayın. Her yönde kaç kişinin değiştiğini verin. Bunlar azsa testin kesin sürümü daha güvenlidir.
+ar: ما العمل: اذكر النسبة المئوية في المرتين والفرق مع فترته، لا p وحدها. واذكر عدد من تغيّروا في كل اتجاه. وإن كانوا قلة فالصيغة الدقيقة من الاختبار آمن.
+
+en: Three measurements or more of the same people
+tr: Aynı kişilerin üç ya da daha fazla ölçümü
+ar: ثلاثة قياسات أو أكثر للأشخاص أنفسهم
+
+en: Repeated-measures ANOVA, over time and between groups.
+tr: Zaman içinde ve gruplar arasında tekrarlı ölçümler ANOVA’sı.
+ar: تحليل التباين للقياسات المتكررة عبر الزمن وبين المجموعات.
+
+en: If people are measured at several visits, repeated-measures ANOVA asks whether the mean changes over time. With groups, it asks a second question that is often the important one: do the groups change differently? In the output this is the line of time × group.
+tr: Kişiler birkaç vizitte ölçüldüyse tekrarlı ölçümler ANOVA’sı ortalamanın zamanla değişip değişmediğini sorar. Gruplar varsa çoğu zaman asıl önemli olan ikinci bir soru sorar: gruplar farklı mı değişiyor? Çıktıda bu, zaman × grup satırıdır.
+ar: إذا قيس الأشخاص في عدة زيارات يسأل تحليل التباين للقياسات المتكررة هل يتغيّر المتوسط مع الزمن. وإن وُجدت مجموعات سأل سؤالًا ثانيًا هو الأهم غالبًا: هل تتغيّر المجموعات بشكل مختلف؟ وهذا في النتائج سطر الزمن × المجموعة.
+
+en: The test expects the changes between the times to spread equally, which is called sphericity. Real data often break this, so Pooled checks it and can correct for it (Greenhouse-Geisser). Only people with a value at every time are used, so one missed visit takes a person out.
+tr: Test, zamanlar arasındaki değişimlerin eşit yayılmasını bekler; buna küresellik denir. Gerçek veriler bunu sık sık bozar; bu yüzden Pooled bunu kontrol eder ve düzeltebilir (Greenhouse-Geisser). Yalnızca her zamanda değeri olan kişiler kullanılır; kaçırılan tek bir vizit kişiyi dışarıda bırakır.
+ar: ويتوقع الاختبار أن تتشتت التغيّرات بين الأوقات بالتساوي، وهذا يسمى الكروية. وكثيرًا ما تخالفه البيانات الحقيقية، لذلك يتحقق منه Pooled ويمكنه التصحيح (جرينهاوس-جايسر). ولا يُستخدم إلا من لديه قيمة في كل وقت، فزيارة فائتة واحدة تُخرج الشخص.
+
+en: What to do: put each time in a column of its own, with one row for each person. Say how many people were left out and why. If many missed a visit, ask a statistician about a mixed model, which can use the visits they did attend.
+tr: Ne yapmalı: her zamanı ayrı bir sütuna koyun; her kişi için bir satır olsun. Kaç kişinin neden dışarıda kaldığını söyleyin. Çok kişi vizit kaçırdıysa, geldikleri vizitleri kullanabilen karma model için bir istatistikçiye danışın.
+ar: ما العمل: ضع كل وقت في عمود خاص به، مع صف واحد لكل شخص. واذكر كم شخصًا استُبعد ولماذا. وإن فات كثيرين موعد زيارة فاسأل إحصائيًا عن نموذج مختلط يستطيع الاستفادة من الزيارات التي حضروها.
+
+en: Do two measurements go together?
+tr: İki ölçüm birlikte mi değişiyor?
+ar: هل يتغيّر قياسان معًا؟
+
+en: Correlation, a whole matrix, and allowing for a third.
+tr: Korelasyon, bütün bir matris ve üçüncüyü hesaba katmak.
+ar: الارتباط، ومصفوفة كاملة، ومراعاة قياس ثالث.
+
+en: A correlation says how closely two measurements rise and fall together, from −1 through 0 to 1. Pearson’s r measures how well a straight line fits. Spearman and Kendall use only the order, so they suit scores and any steady rise or fall. A correlation matrix gives every pair of several columns at once.
+tr: Korelasyon, iki ölçümün ne kadar birlikte yükselip düştüğünü −1’den 0’a ve 1’e kadar bir sayıyla söyler. Pearson r, düz bir doğrunun ne kadar iyi uyduğunu ölçer. Spearman ve Kendall yalnızca sırayı kullanır; bu yüzden puanlara ve her türlü düzenli artış ya da azalışa uygundur. Korelasyon matrisi, birkaç sütunun bütün çiftlerini bir arada verir.
+ar: يبيّن الارتباط مدى ارتفاع قياسين وانخفاضهما معًا، من ⁦−1⁩ مرورًا بالصفر إلى 1. ويقيس معامل بيرسون r مدى انطباق خط مستقيم. أما سبيرمان وكيندال فيستخدمان الترتيب فقط، فيناسبان الدرجات وكل ارتفاع أو انخفاض مطّرد. وتعطي مصفوفة الارتباط كل أزواج عدة أعمدة دفعة واحدة.
+
+en: Always look at the plot. A curve can have a correlation of 0, and one far point can make a correlation out of nothing. Two things can also go together because both follow a third, such as age. A partial correlation takes that third thing out, if you measured it.
+tr: Her zaman grafiğe bakın. Bir eğrinin korelasyonu 0 olabilir; uzaktaki tek bir nokta yoktan korelasyon yaratabilir. İki şey, ikisi de yaş gibi üçüncü bir şeyi izlediği için de birlikte değişebilir. Ölçtüyseniz, kısmi korelasyon bu üçüncü şeyi çıkarır.
+ar: انظر دائمًا إلى الرسم. فقد يكون ارتباط منحنى صفرًا، وقد تصنع نقطة بعيدة واحدة ارتباطًا من لا شيء. وقد يتغيّر شيئان معًا لأن كليهما يتبع ثالثًا كالعمر. ويزيل الارتباط الجزئي هذا الثالث إن كنت قد قسته.
+
+en: What to do: report r with its interval and the number of people. Do not write that one thing causes the other. To show that two devices measure the same, do not use a correlation, but the Bland-Altman plot in a later note.
+tr: Ne yapmalı: r’yi aralığı ve kişi sayısıyla raporlayın. Birinin diğerine neden olduğunu yazmayın. İki cihazın aynı şeyi ölçtüğünü göstermek için korelasyonu değil, sonraki notlardan birindeki Bland-Altman grafiğini kullanın.
+ar: ما العمل: اذكر r مع فترته وعدد الأشخاص. ولا تكتب أن أحدهما يسبب الآخر. ولإثبات أن جهازين يقيسان الشيء نفسه لا تستخدم الارتباط، بل مخطط بلاند-ألتمان في إحدى الملاحظات التالية.
+
+en: Finding a cut-off
+tr: Kesim noktası bulmak
+ar: إيجاد حد فاصل
+
+en: The ROC curve of one measurement.
+tr: Tek bir ölçümün ROC eğrisi.
+ar: منحنى ROC لقياس واحد.
+
+en: A blood value or a score can help to tell people with a condition from people without it. Every possible cut-off finds a certain share of the ill people (sensitivity) and clears a certain share of the others (specificity). The ROC curve shows them all at once.
+tr: Bir kan değeri ya da puan, bir durumu olan kişileri olmayanlardan ayırmaya yardım edebilir. Olası her kesim noktası, durumu olanların belli bir payını bulur (duyarlılık) ve diğerlerinin belli bir payını doğru biçimde temize çıkarır (özgüllük). ROC eğrisi hepsini bir arada gösterir.
+ar: قد تساعد قيمة في الدم أو درجة ما على تمييز المصابين بحالة من غيرهم. وكل حد فاصل ممكن يكتشف نسبة معينة من المصابين (الحساسية) ويستبعد نسبة معينة من الآخرين (النوعية). ويعرضها منحنى ROC كلها معًا.
+
+en: The area under the curve sums it up: 0.5 is no better than tossing a coin, and 1 is perfect. It is the chance that a person with the condition has a more suspicious value than a person without it. Pooled marks the cut-off with the highest sensitivity and specificity together, and you can type another one.
+tr: Eğrinin altındaki alan bunu özetler: 0,5 yazı tura atmaktan iyi değildir, 1 kusursuzdur. Bu alan, durumu olan bir kişinin değerinin olmayan bir kişininkinden daha şüpheli olması olasılığıdır. Pooled, duyarlılık ile özgüllüğün birlikte en yüksek olduğu kesim noktasını işaretler; başka birini de yazabilirsiniz.
+ar: وتلخّص المساحة تحت المنحنى ذلك: فالقيمة 0.5 ليست أفضل من رمي عملة، و1 تعني الكمال. وهي احتمال أن تكون قيمة شخص مصاب أدعى إلى الشك من قيمة شخص غير مصاب. ويحدد Pooled الحد الفاصل الذي يعطي أعلى حساسية ونوعية معًا، ويمكنك كتابة حد آخر.
+
+en: What to do: decide what is worse, missing an ill person or alarming a healthy one, and choose the cut-off for that. A cut-off chosen on your own data looks better there than it will in new people, so say that it still has to be tested on others.
+tr: Ne yapmalı: hangisinin daha kötü olduğuna karar verin: hasta birini kaçırmak mı, sağlıklı birini telaşlandırmak mı? Kesim noktasını buna göre seçin. Kendi verilerinizde seçilen bir kesim noktası orada, yeni kişilerde olacağından daha iyi görünür; başka kişilerde sınanması gerektiğini belirtin.
+ar: ما العمل: قرر أيهما أسوأ، إغفال شخص مريض أم إفزاع شخص سليم، واختر الحد الفاصل على هذا الأساس. والحد المختار من بياناتك يبدو فيها أفضل مما سيكون لدى أشخاص جدد، فاذكر أنه ما زال يحتاج إلى اختبار لدى غيرهم.
+
+en: Several factors, one number
+tr: Birkaç etken, tek bir sayı
+ar: عدة عوامل ورقم واحد
+
+en: Linear regression, and what adjusted means.
+tr: Doğrusal regresyon ve “düzeltilmiş” ne demek?
+ar: الانحدار الخطي، ومعنى «معدّل».
+
+en: Linear regression relates several things at once to an outcome that is a number, such as birth weight. Each estimate says how much the outcome differs for one more unit of that thing, or between two groups, while the other things in the model stay the same. That is what adjusted means.
+tr: Doğrusal regresyon, birkaç şeyi birden doğum ağırlığı gibi sayı olan bir sonuçla ilişkilendirir. Her tahmin, modeldeki diğer şeyler aynı kalırken o şeyin bir birim artmasıyla ya da iki grup arasında sonucun ne kadar farklı olduğunu söyler. “Düzeltilmiş” bu demektir.
+ar: يربط الانحدار الخطي عدة أشياء معًا بنتيجة رقمية مثل وزن المولود. ويبيّن كل تقدير مقدار اختلاف النتيجة عند زيادة ذلك الشيء وحدة واحدة، أو بين مجموعتين، مع ثبات بقية ما في النموذج. وهذا معنى «معدّل».
+
+en: An estimate can change when you adjust, because the groups also differed in something else. Adjusting removes only what you measured and put in the model. R² says how much of the differences between people the model explains, and it is often small in medicine.
+tr: Düzeltme yaptığınızda bir tahmin değişebilir, çünkü gruplar başka bir şey bakımından da farklıydı. Düzeltme yalnızca ölçüp modele koyduğunuz şeyleri giderir. R², kişiler arasındaki farkların ne kadarını modelin açıkladığını söyler ve tıpta çoğu zaman küçüktür.
+ar: وقد يتغيّر التقدير عند التعديل لأن المجموعتين اختلفتا في شيء آخر أيضًا. ولا يزيل التعديل إلا ما قسته ووضعته في النموذج. ويبيّن R² كم يفسّر النموذج من الفروق بين الأشخاص، وهو صغير غالبًا في الطب.
+
+en: What to do: choose what to adjust for from what is known about the subject, not from the p values. Have at least 10 people, and better 20, for each estimate in the model. Show the results alone and adjusted side by side, as Pooled does.
+tr: Ne yapmalı: neye göre düzelteceğinizi p değerlerinden değil, konu hakkında bilinenlerden seçin. Modeldeki her tahmin için en az 10, tercihen 20 kişiniz olsun. Pooled’un yaptığı gibi tek başına ve düzeltilmiş sonuçları yan yana gösterin.
+ar: ما العمل: اختر ما تعدّل وفقه مما هو معروف عن الموضوع لا من القيم الاحتمالية. وليكن لديك 10 أشخاص على الأقل، والأفضل 20، لكل تقدير في النموذج. واعرض النتائج منفردة ومعدّلة جنبًا إلى جنب كما يفعل Pooled.
+
+en: Several factors, a yes or no outcome
+tr: Birkaç etken, evet ya da hayır sonucu
+ar: عدة عوامل ونتيجة نعم أو لا
+
+en: Logistic regression and its odds ratios.
+tr: Lojistik regresyon ve odds oranları.
+ar: الانحدار اللوجستي ونسب الأرجحية فيه.
+
+en: When the outcome is yes or no, a straight line would run below 0% and above 100%. Logistic regression uses a curve that stays between them. Its results are odds ratios, each adjusted for the other things in the model: above 1 the outcome is more likely, below 1 less likely.
+tr: Sonuç evet ya da hayır ise düz bir doğru %0’ın altına ve %100’ün üstüne çıkardı. Lojistik regresyon, bu ikisinin arasında kalan bir eğri kullanır. Sonuçları, modeldeki diğer şeylere göre düzeltilmiş odds oranlarıdır: 1’in üstünde sonuç daha olası, 1’in altında daha az olasıdır.
+ar: حين تكون النتيجة نعم أو لا يتجاوز الخط المستقيم 0% نزولًا و100% صعودًا. لذلك يستخدم الانحدار اللوجستي منحنى يبقى بينهما. ونتائجه نسب أرجحية، كل منها معدّلة وفق بقية ما في النموذج: فوق 1 النتيجة أكثر احتمالًا، وتحته أقل.
+
+en: An odds ratio is not a ratio of risks. When the outcome is common, it looks larger than the risks themselves would, as the picture shows. The number that limits you is not the number of people but the number of events: with few events the odds ratios become too extreme.
+tr: Odds oranı, risklerin oranı değildir. Sonuç sıksa, resimde görüldüğü gibi, risklerin kendisinden daha büyük bir etki izlenimi verir. Sizi sınırlayan kişi sayısı değil, olay sayısıdır: az olayla odds oranları fazla uçlara kayar.
+ar: ونسبة الأرجحية ليست نسبة بين الأخطار. فحين تكون النتيجة شائعة تبدو أكبر مما توحي به الأخطار نفسها، كما يبيّن الرسم. والذي يقيّدك ليس عدد الأشخاص بل عدد الأحداث: فمع قلتها تصبح نسب الأرجحية متطرفة أكثر مما يجب.
+
+en: What to do: count your events before you choose what goes into the model. About 10 events for each estimate is a common rule of thumb, and Pooled warns below that. Write the odds of, not times more likely.
+tr: Ne yapmalı: modele neyin gireceğini seçmeden önce olaylarınızı sayın. Her tahmin için yaklaşık 10 olay yaygın bir pratik kuraldır; Pooled bunun altında uyarır. “Kat daha olası” değil, “odds’u” diye yazın.
+ar: ما العمل: عُدّ أحداثك قبل اختيار ما يدخل النموذج. والقاعدة العملية الشائعة نحو 10 أحداث لكل تقدير، وينبّهك Pooled دون ذلك. واكتب «أرجحية» لا «أكثر احتمالًا بكذا مرة».
+
+en: Time until an event
+tr: Bir olaya kadar geçen süre
+ar: المدة حتى وقوع حدث
+
+en: Survival curves and the log-rank test.
+tr: Sağkalım eğrileri ve log-rank testi.
+ar: منحنيات البقاء واختبار log-rank.
+
+en: Some studies follow people until something happens, such as death or relapse. At the end, some people have not had the event, and others left early. You only know that they were free of it until then. That is called censored. Leaving them out, or counting them as cured, would be wrong.
+tr: Bazı çalışmalar kişileri ölüm ya da nüks gibi bir şey olana kadar izler. Sonunda bazılarında olay görülmemiştir, bazıları da erken ayrılmıştır. Onlar için bildiğiniz tek şey, o zamana kadar olayın görülmediğidir. Buna sansürlenmiş denir. Onları dışarıda bırakmak ya da iyileşmiş saymak yanlış olur.
+ar: تتابع بعض الدراسات الأشخاص حتى يحدث شيء ما، كالوفاة أو الانتكاس. وفي النهاية لم يقع الحدث لبعضهم، وغادر آخرون مبكرًا. ولا تعرف عنهم إلا أن الحدث لم يقع لهم حتى ذلك الوقت، وهذا يسمى بيانات مبتورة. واستبعادهم أو عدّهم متعافين خطأ.
+
+en: The Kaplan-Meier curve uses everyone for as long as they were followed. It starts at 100% and steps down at each event. The log-rank test compares whole curves, not one point in time. The hazard ratio says how quickly the event comes in one group against the other.
+tr: Kaplan-Meier eğrisi herkesi izlendiği süre boyunca kullanır. %100’den başlar ve her olayda bir basamak iner. Log-rank testi tek bir zaman noktasını değil, eğrilerin tamamını karşılaştırır. Hazard oranı, olayın bir grupta diğerine göre ne kadar hızlı geldiğini söyler.
+ar: يستخدم منحنى كابلان-ماير كل شخص طوال مدة متابعته. ويبدأ من 100% وينزل درجة عند كل حدث. ويقارن اختبار log-rank المنحنيات كاملة لا نقطة زمنية واحدة. وتبيّن نسبة المخاطر مدى سرعة وقوع الحدث في مجموعة مقابل الأخرى.
+
+en: What to do: make one column with the time and one that says whether the event happened. Show the numbers at risk under the curve, and do not read much into its right-hand end, where few people are left. If the curves cross, the log-rank test can miss a real difference.
+tr: Ne yapmalı: bir sütuna süreyi, bir sütuna olayın olup olmadığını yazın. Eğrinin altında risk altındaki sayıları gösterin ve az kişinin kaldığı sağ ucundan fazla anlam çıkarmayın. Eğriler kesişiyorsa log-rank testi gerçek bir farkı kaçırabilir.
+ar: ما العمل: اجعل عمودًا للمدة وعمودًا يبيّن هل وقع الحدث. واعرض أعداد المعرّضين للخطر تحت المنحنى، ولا تستنتج الكثير من طرفه الأيمن حيث يبقى أشخاص قليلون. وإذا تقاطعت المنحنيات فقد يغفل اختبار log-rank فرقًا حقيقيًا.
+
+en: Several factors, time until an event
+tr: Birkaç etken, bir olaya kadar geçen süre
+ar: عدة عوامل والمدة حتى وقوع حدث
+
+en: Cox regression and its hazard ratios.
+tr: Cox regresyonu ve hazard oranları.
+ar: انحدار كوكس ونسب المخاطر فيه.
+
+en: Cox regression does for the time until an event what the last notes did for numbers and for yes or no. It relates several things at once to how quickly the event comes. Each result is a hazard ratio, adjusted for the others: 2 means that at any moment the event comes twice as fast.
+tr: Cox regresyonu, önceki notların sayılar ve evet-hayır sonuçları için yaptığını bir olaya kadar geçen süre için yapar. Birkaç şeyi birden, olayın ne kadar hızlı geldiğiyle ilişkilendirir. Her sonuç, diğerlerine göre düzeltilmiş bir hazard oranıdır: 2, olayın her an iki kat hızlı geldiği anlamına gelir.
+ar: يفعل انحدار كوكس للمدة حتى وقوع حدث ما فعلته الملاحظات السابقة للأرقام ولنتيجة نعم أو لا. فهو يربط عدة أشياء معًا بسرعة وقوع الحدث. وكل نتيجة نسبة مخاطر معدّلة وفق البقية: فالقيمة 2 تعني أن الحدث يقع في أي لحظة بضعف السرعة.
+
+en: The model assumes that each ratio stays about the same during the whole follow-up. Pooled tests this and says when a ratio changes over time. It is then only an average, which can hide a treatment that helps early and harms later.
+tr: Model, her oranın bütün izlem boyunca yaklaşık aynı kaldığını varsayar. Pooled bunu sınar ve bir oran zamanla değişiyorsa söyler. O zaman oran yalnızca bir ortalamadır ve başta yarar, sonra zarar veren bir tedaviyi gizleyebilir.
+ar: ويفترض النموذج أن كل نسبة تبقى على حالها تقريبًا طوال المتابعة. ويختبر Pooled ذلك وينبّهك حين تتغيّر نسبة مع الزمن. وعندها تكون مجرد متوسط قد يخفي علاجًا ينفع مبكرًا ويضر لاحقًا.
+
+en: What to do: use only what was known when the follow-up began. Whether someone answered the treatment later is not such a thing, because people had to live long enough to answer. Count events, not people: about 10 for each estimate.
+tr: Ne yapmalı: yalnızca izlem başladığında bilinenleri kullanın. Birinin sonradan tedaviye yanıt vermesi bunlardan değildir, çünkü yanıt verebilmek için yeterince uzun yaşaması gerekirdi. Kişileri değil olayları sayın: her tahmin için yaklaşık 10.
+ar: ما العمل: استخدم فقط ما كان معروفًا عند بدء المتابعة. واستجابة شخص للعلاج لاحقًا ليست منه، لأن عليه أن يعيش مدة كافية كي يستجيب. وعُدّ الأحداث لا الأشخاص: نحو 10 لكل تقدير.
+
+en: Do raters give the same answer?
+tr: Değerlendiriciler aynı yanıtı mı veriyor?
+ar: هل يعطي المقيّمون الإجابة نفسها؟
+
+en: Kappa, for judgements in words.
+tr: Sözle verilen yargılar için kappa.
+ar: كابا للأحكام المكتوبة بالكلمات.
+
+en: When two people judge the same scans, some of their agreement comes from chance alone. Kappa takes that part out: 0 is no better than chance, and 1 is full agreement. For three raters or more, Pooled uses Fleiss’ kappa.
+tr: İki kişi aynı görüntüleri değerlendirdiğinde uyumlarının bir kısmı yalnızca şanstan gelir. Kappa bu kısmı çıkarır: 0 şanstan iyi değildir, 1 tam uyumdur. Üç ya da daha fazla değerlendirici için Pooled, Fleiss kappasını kullanır.
+ar: حين يحكم شخصان على الصور نفسها يأتي جزء من اتفاقهما من الصدفة وحدها. وتطرح كابا هذا الجزء: فالقيمة 0 لا تزيد على الصدفة، و1 اتفاق تام. ولثلاثة مقيّمين أو أكثر يستخدم Pooled كابا فلايس.
+
+en: If the answers have an order, such as normal, benign, suspected and cancer, being one step apart is not as bad as being three steps apart. Weighted kappa counts a near miss as partly right. Say which weights you used, because the numbers differ.
+tr: Yanıtların normal, iyi huylu, şüpheli ve kanser gibi bir sırası varsa, bir basamak ayrı olmak üç basamak ayrı olmak kadar kötü değildir. Ağırlıklı kappa, yakın yanıtı kısmen doğru sayar. Hangi ağırlıkları kullandığınızı belirtin, çünkü sayılar farklı çıkar.
+ar: وإذا كان للإجابات ترتيب، مثل طبيعي وحميد ومشتبه وسرطان، فالاختلاف بدرجة ليس كالاختلاف بثلاث درجات. وتحسب كابا الموزونة الاختلاف القريب صوابًا جزئيًّا. واذكر الأوزان التي استخدمتها لأن الأرقام تختلف.
+
+en: What to do: report the percentage of agreement beside kappa, and its interval. Words such as moderate or substantial are only a convention. Look at the table to see where the raters part, because that is where your instructions need work.
+tr: Ne yapmalı: kappa’nın yanında uyum yüzdesini ve aralığını da raporlayın. Orta ya da önemli gibi sözcükler yalnızca bir gelenektir. Değerlendiricilerin nerede ayrıldığını görmek için tabloya bakın; yönergenizin netleşmesi gereken yer orasıdır.
+ar: ما العمل: اذكر نسبة الاتفاق إلى جانب كابا وفترتها. وكلمات مثل متوسط أو كبير مجرد عُرف. وانظر إلى الجدول لترى أين يفترق المقيّمون، فهناك تحتاج تعليماتك إلى توضيح.
+
+en: Do raters give the same number?
+tr: Değerlendiriciler aynı sayıyı mı veriyor?
+ar: هل يعطي المقيّمون الرقم نفسه؟
+
+en: The intraclass correlation (ICC).
+tr: Sınıf içi korelasyon (ICC).
+ar: معامل الارتباط داخل الفئة (ICC).
+
+en: The ICC asks how much of the variation in the scores comes from real differences between the people, and how much from the raters. Near 1, it hardly matters who does the rating. A plain correlation cannot show this: a rater who always gives 5 points less still has a perfect correlation.
+tr: ICC, puanlardaki değişkenliğin ne kadarının kişiler arasındaki gerçek farklardan, ne kadarının değerlendiricilerden geldiğini sorar. 1’e yakınsa kimin puanladığının neredeyse önemi yoktur. Basit bir korelasyon bunu gösteremez: her zaman 5 puan eksik veren birinin korelasyonu yine kusursuzdur.
+ar: يسأل ICC كم من تباين الدرجات يأتي من فروق حقيقية بين الأشخاص، وكم منه من المقيّمين. وقرب 1 لا يكاد يهم من يقيّم. ولا يبيّن الارتباط البسيط ذلك: فالمقيّم الذي ينقص 5 درجات دائمًا يبقى ارتباطه تامًّا.
+
+en: There are several ICCs, and they can give very different numbers from the same scores. One kind counts a strict rater as disagreement, and another looks only at whether the raters put people in the same order. Another choice is whether you will use one rating or the mean of several.
+tr: Birkaç tür ICC vardır ve aynı puanlardan çok farklı sayılar verebilirler. Bir tür, katı bir değerlendiriciyi uyumsuzluk sayar; bir diğeri yalnızca değerlendiricilerin kişileri aynı sıraya koyup koymadığına bakar. Bir başka seçim de tek puanı mı, birkaçının ortalamasını mı kullanacağınızdır.
+ar: وهناك عدة أنواع من ICC قد تعطي أرقامًا مختلفة جدًا من الدرجات نفسها. فنوع يعدّ المقيّم المتشدد اختلافًا، ونوع ينظر فقط هل وضع المقيّمون الأشخاص في الترتيب نفسه. ومن الخيارات أيضًا هل ستستخدم تقييمًا واحدًا أم متوسط عدة تقييمات.
+
+en: What to do: choose the kind before you see the numbers, and name it in full in your article, such as ICC(2,1), two-way random effects, absolute agreement. Report its interval, which is wide with few people.
+tr: Ne yapmalı: türü sayıları görmeden seçin ve makalenizde tam adıyla yazın; örneğin ICC(2,1), iki yönlü rastgele etkiler, mutlak uyum. Aralığını raporlayın; az kişiyle geniştir.
+ar: ما العمل: اختر النوع قبل رؤية الأرقام، واذكر اسمه كاملًا في مقالتك، مثل ICC(2,1)، تأثيرات عشوائية ثنائية الاتجاه، اتفاق مطلق. واذكر فترته، وهي واسعة مع قلة الأشخاص.
+
+en: Can one device replace the other?
+tr: Bir cihaz diğerinin yerine geçebilir mi?
+ar: هل يمكن لجهاز أن يحل محل آخر؟
+
+en: The Bland-Altman plot and its limits of agreement.
+tr: Bland-Altman grafiği ve uyum sınırları.
+ar: مخطط بلاند-ألتمان وحدود الاتفاق فيه.
+
+en: A new, cheaper device should give nearly the same value as the standard one. A high correlation does not show that. So measure each person with both, and look at the difference between the two. The Bland-Altman plot draws that difference against the mean of the two values.
+tr: Yeni ve daha ucuz bir cihaz, standart olanla neredeyse aynı değeri vermelidir. Yüksek bir korelasyon bunu göstermez. Bu yüzden her kişiyi ikisiyle de ölçün ve aradaki farka bakın. Bland-Altman grafiği bu farkı, iki değerin ortalamasına karşı çizer.
+ar: ينبغي أن يعطي جهاز جديد أرخص القيمة نفسها تقريبًا التي يعطيها الجهاز المعياري. والارتباط العالي لا يثبت ذلك. لذا قِس كل شخص بالاثنين وانظر إلى الفرق بينهما. ويرسم مخطط بلاند-ألتمان هذا الفرق مقابل متوسط القيمتين.
+
+en: The middle line is the bias: how much one device reads higher on average. The limits of agreement show where about 95% of the differences lie. Look for a pattern too. If the differences grow with the value, one pair of limits does not fit everyone.
+tr: Ortadaki çizgi yanlılıktır: bir cihazın ortalama ne kadar yüksek ölçtüğü. Uyum sınırları, farkların yaklaşık %95’inin nerede olduğunu gösterir. Bir örüntü olup olmadığına da bakın. Değer büyüdükçe farklar da büyüyorsa tek bir sınır çifti herkese uymaz.
+ar: الخط الأوسط هو الانحياز: كم تزيد قراءة أحد الجهازين في المتوسط. وتبيّن حدود الاتفاق أين يقع نحو 95% من الفروق. وابحث عن نمط أيضًا. فإذا كبرت الفروق مع القيمة فلا يناسب زوج واحد من الحدود الجميع.
+
+en: What to do: decide before the study how large a difference would still be harmless for patients. Then see whether both limits lie within it. No p value can answer that for you.
+tr: Ne yapmalı: ne kadarlık bir farkın hastalar için hâlâ zararsız olacağına çalışmadan önce karar verin. Sonra iki sınırın da bunun içinde olup olmadığına bakın. Bunu sizin yerinize hiçbir p değeri yanıtlayamaz.
+ar: ما العمل: قرر قبل الدراسة أي فرق يبقى غير ضار بالمرضى. ثم انظر هل يقع الحدّان كلاهما داخله. ولا تستطيع أي قيمة احتمالية أن تجيب عن ذلك بدلًا منك.
+
+en: Do the questions belong together?
+tr: Sorular birbirine ait mi?
+ar: هل تنتمي الأسئلة بعضها إلى بعض؟
+
+en: Cronbach’s alpha and omega, for a questionnaire.
+tr: Bir anket için Cronbach alfa ve omega.
+ar: ألفا كرونباخ وأوميغا للاستبيان.
+
+en: A questionnaire often measures one thing, such as anxiety, with several questions and adds up the answers. Cronbach’s alpha says how well the answers go together, up to 1. A value of 0.70 or more is often asked for. Omega answers the same question without assuming that every question counts the same.
+tr: Bir anket çoğu zaman kaygı gibi tek bir şeyi birkaç soruyla ölçer ve yanıtları toplar. Cronbach alfa, yanıtların ne kadar birlikte gittiğini en çok 1 olan bir sayıyla söyler. Genellikle 0,70 ya da üstü istenir. Omega aynı soruyu, her sorunun eşit sayıldığını varsaymadan yanıtlar.
+ar: كثيرًا ما يقيس الاستبيان شيئًا واحدًا كالقلق بعدة أسئلة ثم يجمع الإجابات. وتبيّن ألفا كرونباخ مدى انسجام الإجابات معًا، وأقصاها 1. وكثيرًا ما يُطلب 0.70 أو أكثر. وتجيب أوميغا عن السؤال نفسه من دون افتراض أن الأسئلة كلها متساوية.
+
+en: Some questions ask the opposite of the others on purpose. Their answers have to be turned around first, or alpha becomes far too low, even negative. The table also shows how well each question goes together with the rest, and what alpha would be without it.
+tr: Bazı sorular bilerek diğerlerinin tersini sorar. Bunların yanıtları önce ters çevrilmelidir; yoksa alfa çok düşük, hatta negatif çıkar. Tablo ayrıca her sorunun diğerleriyle ne kadar uyuştuğunu ve o soru olmasa alfanın ne olacağını gösterir.
+ar: وتسأل بعض الأسئلة عن عكس غيرها عمدًا. ويجب قلب إجاباتها أولًا، وإلا هبطت ألفا كثيرًا بل صارت سالبة. ويبيّن الجدول أيضًا مدى انسجام كل سؤال مع البقية، وكم تكون ألفا من دونه.
+
+en: What to do: work out alpha for each scale on its own, not for the whole questionnaire at once. Do not drop a question only to raise alpha. A high alpha does not prove that the questions measure a single thing, and many questions make it high by themselves.
+tr: Ne yapmalı: alfayı bütün anket için birden değil, her ölçek için ayrı hesaplayın. Sırf alfayı yükseltmek için soru çıkarmayın. Yüksek bir alfa, soruların tek bir şeyi ölçtüğünü kanıtlamaz; çok sayıda soru onu kendiliğinden yükseltir.
+ar: ما العمل: احسب ألفا لكل مقياس وحده لا للاستبيان كله دفعة واحدة. ولا تحذف سؤالًا لمجرد رفع ألفا. فارتفاع ألفا لا يثبت أن الأسئلة تقيس شيئًا واحدًا، وكثرة الأسئلة ترفعها من تلقاء نفسها.
+
+en: Your own data: first steps
+tr: Kendi verileriniz: ilk adımlar
+ar: بياناتك أنت: الخطوات الأولى
+
+en: Your own data: comparing groups
+tr: Kendi verileriniz: grupları karşılaştırmak
+ar: بياناتك أنت: مقارنة المجموعات
+
+en: Your own data: relations and prediction
+tr: Kendi verileriniz: ilişkiler ve öngörü
+ar: بياناتك أنت: العلاقات والتنبؤ
+
+en: Your own data: measuring well
+tr: Kendi verileriniz: iyi ölçmek
+ar: بياناتك أنت: جودة القياس
+
+en: Try it: {test}
+tr: Deneyin: {test}
+ar: جرّبه: {test}
+
+en: Chemotherapy
+tr: Kemoterapi
+ar: العلاج الكيميائي
+
+en: Gefitinib
+tr: Gefitinib
+ar: جيفيتينيب
+
+en: Dacomitinib
+tr: Dakomitinib
+ar: داكوميتينيب
+
+en: Group counselling
+tr: Grup danışmanlığı
+ar: إرشاد جماعي
+
+en: Individual counselling
+tr: Bireysel danışmanlık
+ar: إرشاد فردي
+
+en: Self-help
+tr: Kendi kendine yardım
+ar: مساعدة ذاتية
+
+en: No contact
+tr: Temas yok
+ar: بلا تواصل
+
+en: After the test
+tr: Testten sonra
+ar: بعد الاختبار
+
+en: Counted as separate people
+tr: Ayrı kişiler gibi sayılınca
+ar: عند عدّهم أشخاصًا مستقلين
+
+en: Divided by the design effect
+tr: Tasarım etkisine bölününce
+ar: بعد القسمة على أثر التصميم
+
+en: Treatment A
+tr: Tedavi A
+ar: العلاج A
+
+en: Treatment B
+tr: Tedavi B
+ar: العلاج B
+
+en: As two separate groups
+tr: İki ayrı grup gibi
+ar: كمجموعتين منفصلتين
+
+en: Each person with themselves
+tr: Her kişi kendisiyle
+ar: كل شخص مقابل نفسه
+
+en: Person B
+tr: B kişisi
+ar: الشخص B
+
+en: Smokes
+tr: Sigara içiyor
+ar: مدخن
+
+en: Y
+tr: E
+ar: ن
+
+en: Weight (kg)
+tr: Ağırlık (kg)
+ar: الوزن (كغ)
+
+en: Scores, skewed numbers
+tr: Puanlar, çarpık sayılar
+ar: درجات أو أرقام ملتوية
+
+en: Yes or no
+tr: Evet ya da hayır
+ar: نعم أو لا
+
+en: The same people twice
+tr: Aynı kişiler iki kez
+ar: الأشخاص أنفسهم مرتين
+
+en: Two measurements
+tr: İki ölçüm
+ar: قياسان
+
+en: Pearson’s correlation
+tr: Pearson korelasyonu
+ar: ارتباط بيرسون
+
+en: Spearman’s correlation
+tr: Spearman korelasyonu
+ar: ارتباط سبيرمان
+
+en: Several factors at once
+tr: Birkaç etken birden
+ar: عدة عوامل معًا
+
+en: Mean birth weight (g)
+tr: Ortalama doğum ağırlığı (g)
+ar: متوسط وزن المولود (غ)
+
+en: Babies with a low weight
+tr: Düşük doğum ağırlıklı bebekler
+ar: مواليد بوزن منخفض
+
+en: Peas of four kinds
+tr: Dört tür bezelye
+ar: أربعة أنواع من البازلاء
+
+en: Women against men
+tr: Erkeklere göre kadınlar
+ar: النساء مقابل الرجال
+
+en: Performance status 1 against 0
+tr: Performans durumu 1, 0’a göre
+ar: حالة الأداء 1 مقابل 0
+
+en: Performance status 2 against 0
+tr: Performans durumu 2, 0’a göre
+ar: حالة الأداء 2 مقابل 0
+
+en: Each 10 years of age
+tr: Her 10 yaş için
+ar: كل 10 سنوات من العمر
+
+en: Judge {n}
+tr: Hakem {n}
+ar: الحكم {n}
+
+en: A risk of 10%
+tr: %10’luk bir risk
+ar: خطر قدره 10%
+
+en: A risk of 40%
+tr: %40’lık bir risk
+ar: خطر قدره 40%
+
+en: Of 1,000 people with a low risk, 100 would die without steroids and 81 with them: 19 fewer (95% CI 5 to 32). One death is avoided for every 53 people treated.
+tr: Riski düşük 1.000 kişiden steroid olmadan 100’ü, steroidle 81’i ölür: 19 kişi daha az (%95 GA 5 – 32). Tedavi edilen her 53 kişide bir ölüm önlenir.
+ar: من كل 1000 شخص خطرهم منخفض يموت 100 من دون الستيرويدات و81 معها: أقل بـ19 (فترة الثقة 95% من 5 إلى 32). ويُتجنّب موت واحد لكل 53 شخصًا يُعالجون.
+
+en: Of 1,000 people with a high risk, it would be 400 and 323: 77 fewer (95% CI 18 to 126), or one for every 14.
+tr: Riski yüksek 1.000 kişide bu sayılar 400 ve 323 olur: 77 kişi daha az (%95 GA 18 – 126), yani her 14 kişide bir.
+ar: ومن كل 1000 شخص خطرهم مرتفع يكون العددان 400 و323: أقل بـ77 (فترة الثقة 95% من 18 إلى 126)، أي واحد لكل 14.
+
+en: Each circle is 10 of 1,000 people. Filled: they die with either treatment. Ring: they live because of the steroids. The risk ratio is 0.81 in both. Critically ill COVID-19 patients, seven trials (WHO REACT, JAMA 2020).
+tr: Her daire 1.000 kişinin 10’udur. Dolu: iki durumda da ölenler. Halka: steroidler sayesinde yaşayanlar. Risk oranı ikisinde de 0,81’dir. Ağır COVID-19 hastaları, yedi çalışma (WHO REACT, JAMA 2020).
+ar: كل دائرة تمثل 10 من 1000 شخص. الممتلئة: يموتون في الحالتين. والحلقة: يعيشون بفضل الستيرويدات. ونسبة الخطر 0.81 في الاثنتين. مرضى كوفيد-19 ذوو الحالات الحرجة، سبع تجارب (WHO REACT، JAMA 2020).
+
+en: This study lies far below what the others predict: a residual of −2.5.
+tr: Bu çalışma, diğerlerinin öngördüğünün çok altında: artığı −2,5.
+ar: هذه الدراسة أدنى بكثير مما تتوقعه الأخرى: الباقي ⁦−2.5⁩.
+
+en: A longer bar moves the pooled result more. Without Orpington-Severe, the average stay is 9 days shorter instead of 15.
+tr: Daha uzun çubuk, havuzlanmış sonucu daha çok kaydırır. Orpington-Severe olmadan ortalama yatış 15 değil 9 gün kısalır.
+ar: الشريط الأطول يحرّك النتيجة المجمّعة أكثر. ومن دون Orpington-Severe يقصر متوسط الإقامة 9 أيام بدلًا من 15.
+
+en: This study is close to the mark, −2, and its bar is almost as long, so look at both.
+tr: Bu çalışma −2 işaretine yakın ve çubuğu neredeyse aynı uzunlukta; bu yüzden ikisine de bakın.
+ar: هذه الدراسة قريبة من العلامة ⁦−2⁩، وشريطها يكاد يماثل الأول طولًا، فانظر إلى الاثنتين.
+
+en: Metafor’s own rules mark none of the nine studies here, so these are places to look, not mistakes. Days in hospital after a stroke (Normand, Statistics in Medicine 1999).
+tr: Metafor’un kendi kuralları burada dokuz çalışmanın hiçbirini işaretlemiyor; yani bunlar hata değil, bakılacak yerlerdir. İnme sonrası hastanede geçen günler (Normand, Statistics in Medicine 1999).
+ar: قواعد metafor نفسها لا تضع علامة على أي من الدراسات التسع هنا، فهذه مواضع للنظر لا أخطاء. أيام الإقامة في المستشفى بعد السكتة الدماغية (Normand، Statistics in Medicine 1999).
+
+en: Four trials compared gefitinib with chemotherapy. In the network, the hazard ratio is 0.42.
+tr: Dört çalışma gefitinibi kemoterapiyle karşılaştırdı. Ağdaki hazard oranı 0,42.
+ar: قارنت أربع تجارب جيفيتينيب بالعلاج الكيميائي. ونسبة المخاطر في الشبكة 0.42.
+
+en: One trial compared dacomitinib with gefitinib: 0.59.
+tr: Bir çalışma dakomitinibi gefitiniple karşılaştırdı: 0,59.
+ar: قارنت تجربة واحدة داكوميتينيب بجيفيتينيب: 0.59.
+
+en: No trial compared dacomitinib with chemotherapy. The network multiplies the two steps: 0.42 × 0.59 = 0.25, 95% CI 0.12 to 0.51.
+tr: Hiçbir çalışma dakomitinibi kemoterapiyle karşılaştırmadı. Ağ iki adımı çarpar: 0,42 × 0,59 = 0,25, %95 GA 0,12 – 0,51.
+ar: لم تقارن أي تجربة داكوميتينيب بالعلاج الكيميائي. فتضرب الشبكة الخطوتين: ⁦0.42 × 0.59 = 0.25⁩، فترة الثقة 95% من 0.12 إلى 0.51.
+
+en: Part of a network of targeted drugs for lung cancer with an EGFR mutation, hazard ratios for progression or death (Holleman et al., OncoTargets and Therapy 2019).
+tr: EGFR mutasyonlu akciğer kanserinde hedefe yönelik ilaçlar ağının bir bölümü; ilerleme ya da ölüm için hazard oranları (Holleman ve ark., OncoTargets and Therapy 2019).
+ar: جزء من شبكة للأدوية الموجّهة لسرطان الرئة ذي طفرة EGFR، نسب المخاطر لتقدّم المرض أو الوفاة (Holleman وآخرون، OncoTargets and Therapy 2019).
+
+en: Group counselling has the highest P-score, 0.85.
+tr: En yüksek P-skoru grup danışmanlığında: 0,85.
+ar: للإرشاد الجماعي أعلى درجة P، وهي 0.85.
+
+en: Its interval is wide, 1.15 to 4.94, because fewer studies tried it.
+tr: Aralığı geniş, 1,15 – 4,94, çünkü onu daha az çalışma denedi.
+ar: فترته واسعة، من 1.15 إلى 4.94، لأن دراسات أقل جرّبته.
+
+en: Individual counselling ranks second, but its interval lies inside that one. The network cannot say which of the two is better.
+tr: Bireysel danışmanlık ikinci sırada, ama aralığı ilkinin aralığının içinde. Ağ, ikisinden hangisinin daha iyi olduğunu söyleyemez.
+ar: يأتي الإرشاد الفردي ثانيًا، لكن فترته تقع داخل فترة الأول. ولا تستطيع الشبكة أن تقول أيهما أفضل.
+
+en: Odds ratio of stopping smoking against no contact, 24 studies (Hasselblad, Medical Decision Making 1998).
+tr: Temas olmamasına göre sigarayı bırakma odds oranı, 24 çalışma (Hasselblad, Medical Decision Making 1998).
+ar: نسبة أرجحية الإقلاع عن التدخين مقابل عدم التواصل، 24 دراسة (Hasselblad، Medical Decision Making 1998).
+
+en: The middle line is the average of each comparison, so all comparisons share it.
+tr: Ortadaki çizgi her karşılaştırmanın ortalamasıdır; bu yüzden bütün karşılaştırmalar onu paylaşır.
+ar: الخط الأوسط هو متوسط كل مقارنة، فتشترك فيه كل المقارنات.
+
+en: This large study lies far from the average of its own comparison. That is a reason to read it again.
+tr: Bu büyük çalışma kendi karşılaştırmasının ortalamasından uzakta. Bu, onu yeniden okumak için bir nedendir.
+ar: هذه الدراسة الكبيرة بعيدة عن متوسط مقارنتها. وهذا سبب لقراءتها من جديد.
+
+en: The two smallest studies lie to the left, where the newer treatment did better than on average. But Egger’s test gives p = 0.63, so there is no clear sign of a pattern.
+tr: En küçük iki çalışma solda; oralarda yeni tedavi ortalamadan daha iyi sonuç verdi. Ama Egger testi p = 0.63 veriyor; yani açık bir örüntü belirtisi yok.
+ar: تقع أصغر دراستين إلى اليسار، حيث كان العلاج الأحدث أفضل من المتوسط. لكن اختبار إيغر يعطي p = 0.63، فلا علامة واضحة على نمط.
+
+en: Left to right: the difference from the average of the comparison, on the log scale. Large studies are at the top. Help to stop smoking, 24 studies with 28 comparisons, with the treatments in the order no contact, individual, group, self-help (Hasselblad, Medical Decision Making 1998).
+tr: Soldan sağa: karşılaştırmanın ortalamasından fark, logaritmik ölçekte. Büyük çalışmalar üstte. Sigarayı bırakmaya yardım, 28 karşılaştırmalı 24 çalışma; tedavilerin sırası: temas yok, bireysel, grup, kendi kendine yardım (Hasselblad, Medical Decision Making 1998).
+ar: من اليسار إلى اليمين: الفرق عن متوسط المقارنة، على المقياس اللوغاريتمي. والدراسات الكبيرة في الأعلى. المساعدة على الإقلاع عن التدخين، 24 دراسة فيها 28 مقارنة، وترتيب العلاجات: بلا تواصل، ثم فردي، ثم جماعي، ثم مساعدة ذاتية (Hasselblad، Medical Decision Making 1998).
+
+en: Before the test, 26% of people like this one have the condition.
+tr: Testten önce böyle kişilerin %26’sında bu durum var.
+ar: قبل الاختبار توجد الحالة لدى 26% من الأشخاص المشابهين.
+
+en: The coloured line goes through the likelihood ratio of a positive result, 4.1.
+tr: Renkli çizgi, pozitif sonucun olabilirlik oranından geçiyor: 4,1.
+ar: يمر الخط الملوّن بنسبة إمكان النتيجة الإيجابية، وهي 4.1.
+
+en: After a positive result the probability is 59%.
+tr: Pozitif sonuçtan sonra olasılık %59.
+ar: بعد نتيجة إيجابية يصبح الاحتمال 59%.
+
+en: The other line is for a negative result, with a ratio of 0.39. The probability falls to 12%, so the test does not rule the condition out.
+tr: Diğer çizgi, oranı 0,39 olan negatif sonuç için. Olasılık %12’ye düşüyor; yani test bu durumu dışlamıyor.
+ar: الخط الآخر للنتيجة السلبية، ونسبتها 0.39. وينخفض الاحتمال إلى 12%، فلا ينفي الاختبار الحالة.
+
+en: Lymphangiography, an X-ray of the lymph vessels, to find spread to the lymph nodes in cervical cancer (Scheidler et al., JAMA 1997).
+tr: Lenfanjiyografi, lenf damarlarının röntgenidir; burada rahim ağzı kanserinde lenf düğümlerine yayılımı bulmak için (Scheidler ve ark., JAMA 1997).
+ar: تصوير الأوعية اللمفية بالأشعة للكشف عن الانتشار إلى العقد اللمفية في سرطان عنق الرحم (Scheidler وآخرون، JAMA 1997).
+
+en: CT, from 89 studies: it finds 97% of the people with the disease and gives 13% of the others a false alarm.
+tr: BT, 89 çalışmadan: hastalığı olanların %97’sini buluyor, diğerlerinin %13’üne yanlış alarm veriyor.
+ar: الأشعة المقطعية (CT)، من 89 دراسة: تكتشف 97% من المصابين، وتعطي 13% من الآخرين إنذارًا كاذبًا.
+
+en: MRI, from 19 studies: 90% and 29%.
+tr: MR, 19 çalışmadan: %90 ve %29.
+ar: الرنين المغناطيسي (MRI)، من 19 دراسة: 90% و29%.
+
+en: The two points lie further apart than chance would explain (p < 0.001 for both together, and for each one alone).
+tr: İki nokta, şansın açıklayabileceğinden daha uzak (ikisi birlikte ve her biri tek başına p < 0.001).
+ar: النقطتان أبعد إحداهما عن الأخرى مما تفسّره الصدفة (⁦p < 0.001⁩ للاثنتين معًا ولكل واحدة وحدها).
+
+en: Up: sensitivity. To the right: false alarms, which is 100% minus specificity. The crosses are 95% confidence intervals. Coronary artery disease (Schuetz et al., Annals of Internal Medicine 2010).
+tr: Yukarı doğru: duyarlılık. Sağa doğru: yanlış alarmlar, yani %100 eksi özgüllük. Haçlar %95 güven aralıklarıdır. Koroner arter hastalığı (Schuetz ve ark., Annals of Internal Medicine 2010).
+ar: إلى الأعلى: الحساسية. وإلى اليمين: الإنذارات الكاذبة، أي 100% ناقص النوعية. والعلامات المتقاطعة هي فترات الثقة 95%. مرض الشرايين التاجية (Schuetz وآخرون، Annals of Internal Medicine 2010).
+
+en: The largest studies are at the top. They found modest accuracy.
+tr: En büyük çalışmalar üstte. Orta düzeyde bir doğruluk buldular.
+ar: الدراسات الأكبر في الأعلى. وقد وجدت دقة متواضعة.
+
+en: Many of the smaller studies, further down, found much better accuracy.
+tr: Daha aşağıdaki küçük çalışmaların birçoğu çok daha iyi bir doğruluk buldu.
+ar: كثير من الدراسات الأصغر، في الأسفل، وجد دقة أفضل بكثير.
+
+en: Without small-study effects the line would stand upright. Here it leans clearly (Deeks’ test, p < 0.001).
+tr: Küçük çalışma etkileri olmasa doğru dik dururdu. Burada açıkça eğik (Deeks testi, p < 0.001).
+ar: لولا تأثيرات الدراسات الصغيرة لوقف الخط عموديًا. وهو هنا مائل بوضوح (اختبار ديكس، ⁦p < 0.001⁩).
+
+en: Left to right: how well the test did, as the logarithm of the diagnostic odds ratio. Bottom to top: effective sample size. Procalcitonin, a blood test, 31 studies (Schlattmann et al., Clinical Chemistry and Laboratory Medicine 2023).
+tr: Soldan sağa: testin ne kadar iyi sonuç verdiği, tanısal odds oranının logaritması olarak. Aşağıdan yukarıya: etkin örneklem büyüklüğü. Bir kan testi olan prokalsitonin, 31 çalışma (Schlattmann ve ark., Clinical Chemistry and Laboratory Medicine 2023).
+ar: من اليسار إلى اليمين: مدى جودة أداء الاختبار، بلوغاريتم نسبة الأرجحية التشخيصية. ومن الأسفل إلى الأعلى: حجم العينة الفعّال. البروكالسيتونين، وهو اختبار دم، 31 دراسة (Schlattmann وآخرون، Clinical Chemistry and Laboratory Medicine 2023).
+
+en: Whole groups were randomised, on average 30 people each. People in one group resemble each other: many are ill, or few.
+tr: Bütün gruplar randomize edildi; her birinde ortalama 30 kişi var. Aynı gruptakiler birbirine benzer: ya çoğu hastadır ya da azı.
+ar: وُزّعت مجموعات كاملة عشوائيًا، في كل منها 30 شخصًا في المتوسط. وأفراد المجموعة الواحدة متشابهون: مرضاها كثيرون أو قليلون.
+
+en: Counted as if each person had been randomised, the interval is too narrow: 0.63 to 1.12.
+tr: Her kişi randomize edilmiş gibi sayılınca aralık fazla dar: 0,63 – 1,12.
+ar: عند العدّ كأن كل شخص وُزّع عشوائيًا تكون الفترة أضيق مما يجب: من 0.63 إلى 1.12.
+
+en: With an ICC of 0.02, the design effect is 1 + (29.8 − 1) × 0.02 = 1.58. All four numbers are divided by it. The risk ratio stays 0.84, and the interval grows to 0.59 to 1.21.
+tr: 0,02’lik bir ICC ile tasarım etkisi 1 + (29,8 − 1) × 0,02 = 1,58. Dört sayının hepsi buna bölünür. Risk oranı 0,84 olarak kalır, aralık 0,59 – 1,21’e genişler.
+ar: مع ICC قدره 0.02 يكون أثر التصميم ⁦1 + (29.8 − 1) × 0.02 = 1.58⁩. وتُقسم الأعداد الأربعة كلها عليه. وتبقى نسبة الخطر 0.84، وتتسع الفترة لتصبح من 0.59 إلى 1.21.
+
+en: The numbers are the worked example of the Cochrane Handbook, section 23.1.4. The groups at the top are drawn to show the idea.
+tr: Sayılar, Cochrane El Kitabı 23.1.4 bölümündeki çözümlü örnektir. Üstteki gruplar fikri göstermek için çizilmiştir.
+ar: الأرقام هي المثال المحلول في دليل كوكرين، القسم 23.1.4. أما المجموعات في الأعلى فمرسومة لتوضيح الفكرة.
+
+en: Half the people start with A and half with B. Then they change over.
+tr: Kişilerin yarısı A ile, yarısı B ile başlar. Sonra yer değiştirirler.
+ar: يبدأ نصف الأشخاص بالعلاج A والنصف الآخر بالعلاج B، ثم يتبادلون.
+
+en: Entered as two groups, the SE of the difference is 1.03, and the interval is much too wide.
+tr: İki grup olarak girilince farkın standart hatası 1,03 olur ve aralık fazlasıyla genişler.
+ar: عند إدخالهم كمجموعتين يكون الخطأ المعياري للفرق 1.03، والفترة أوسع بكثير مما يجب.
+
+en: The right SE is 0.58, because each person’s two results go together (r = 0.68). The difference is the same, 0.5.
+tr: Doğru standart hata 0,58’dir, çünkü her kişinin iki sonucu birlikte değişir (r = 0.68). Fark aynıdır: 0,5.
+ar: الخطأ المعياري الصحيح 0.58، لأن نتيجتي كل شخص مترابطتان (r = 0.68). والفرق نفسه، 0.5.
+
+en: The numbers are the worked example of the Cochrane Handbook, section 23.2.7: 10 people, with a mean of 7.0 on one treatment and 6.5 on the other.
+tr: Sayılar, Cochrane El Kitabı 23.2.7 bölümündeki çözümlü örnektir: 10 kişi, bir tedavide ortalama 7,0, diğerinde 6,5.
+ar: الأرقام هي المثال المحلول في دليل كوكرين، القسم 23.2.7: عشرة أشخاص، بمتوسط 7.0 مع علاج و6.5 مع الآخر.
+
+en: Mixed answers
+tr: Karışık yanıtlar
+ar: إجابات متنوعة
+
+en: Nearly all low
+tr: Neredeyse hepsi düşük
+ar: كلها تقريبًا منخفضة
+
+en: Two people agree in 17 of 20 studies, which is 85%. Chance alone would give about half, so kappa is high: 0.70.
+tr: İki kişi 20 çalışmanın 17’sinde uyuşuyor: %85. Yalnızca şans yaklaşık yarısını verirdi; bu yüzden kappa yüksek: 0,70.
+ar: يتفق شخصان في 17 من 20 دراسة، أي 85%. والصدفة وحدها تعطي نحو النصف، لذا فإن كابا مرتفعة: 0.70.
+
+en: Again they agree in 17 of 20. But both say low nearly always, so chance alone would give much agreement, and kappa is only 0.32.
+tr: Yine 20’de 17’sinde uyuşuyorlar. Ama ikisi de neredeyse hep düşük diyor; şans tek başına çok uyum verirdi ve kappa yalnızca 0,32.
+ar: يتفقان مجددًا في 17 من 20. لكن كليهما يقول «منخفض» دائمًا تقريبًا، فالصدفة وحدها تعطي اتفاقًا كبيرًا، وكابا 0.32 فقط.
+
+en: How each person judged the risk of bias of 20 studies, with person A in the rows. Drawn to show the idea.
+tr: Her kişinin 20 çalışmanın yanlılık riskine verdiği yanıt; A kişisi satırlardadır. Fikri göstermek için çizilmiştir.
+ar: حكم كل شخص على خطر التحيّز في 20 دراسة، والشخص A في الصفوف. رُسم لتوضيح الفكرة.
+
+en: With its unit, 72 kg is a piece of text and not a number.
+tr: Birimiyle birlikte 72 kg bir sayı değil, bir metindir.
+ar: مع وحدتها تصبح ⁦72 kg⁩ نصًا لا رقمًا.
+
+en: 999 stands for a missing value here, but the test would take it for a weight.
+tr: 999 burada eksik bir değerin yerine yazılmış, ama test onu bir ağırlık sanır.
+ar: تعني 999 هنا قيمة مفقودة، لكن الاختبار يعدّها وزنًا.
+
+en: A second way to write yes looks like a third answer.
+tr: Evet yazmanın ikinci bir biçimi, üçüncü bir yanıt gibi görünür.
+ar: كتابة «نعم» بشكل ثانٍ تبدو إجابة ثالثة.
+
+en: The same people, ready to use: the unit is in the heading, the missing value is an empty cell, and each answer has one spelling.
+tr: Aynı kişiler, kullanıma hazır: birim başlıkta, eksik değer boş bir hücre ve her yanıtın tek bir yazılışı var.
+ar: الأشخاص أنفسهم في جدول جاهز: الوحدة في العنوان، والقيمة المفقودة خلية فارغة، ولكل إجابة كتابة واحدة.
+
+en: Made-up people. In both tables each row is one person.
+tr: Uydurma kişiler. İki tabloda da her satır bir kişidir.
+ar: أشخاص مختلَقون. وفي الجدولين كل صف شخص واحد.
+
+en: The outcome is a number, and its values are roughly normal. These tests compare means.
+tr: Sonuç bir sayı ve değerleri yaklaşık normal. Bu testler ortalamaları karşılaştırır.
+ar: النتيجة رقم وقيمها قريبة من التوزيع الطبيعي. هذه الاختبارات تقارن المتوسطات.
+
+en: The outcome is a score, or a number with a long tail and few people. These tests use the order of the values.
+tr: Sonuç bir puan ya da uzun kuyruklu bir sayı ve kişi sayısı az. Bu testler değerlerin sırasını kullanır.
+ar: النتيجة درجة، أو رقم ذو ذيل طويل مع أشخاص قليلين. هذه الاختبارات تستخدم ترتيب القيم.
+
+en: The outcome is an answer. These tests compare how often it was seen.
+tr: Sonuç bir yanıt. Bu testler onun ne sıklıkta görüldüğünü karşılaştırır.
+ar: النتيجة إجابة. هذه الاختبارات تقارن عدد مرات ظهورها.
+
+en: For the time until an event, such as death or relapse, use survival curves and Cox regression.
+tr: Ölüm ya da nüks gibi bir olaya kadar geçen süre için sağkalım eğrilerini ve Cox regresyonunu kullanın.
+ar: للمدة حتى وقوع حدث، كالوفاة أو الانتكاس، استخدم منحنيات البقاء وانحدار كوكس.
+
+en: The median, 121: half the mothers weigh less and half weigh more.
+tr: Medyan, 121: annelerin yarısı daha hafif, yarısı daha ağır.
+ar: الوسيط، 121: نصف الأمهات أخف ونصفهن أثقل.
+
+en: The mean, 130. A few heavy mothers in the long tail pull it up, so here the median describes the group better.
+tr: Ortalama, 130. Uzun kuyruktaki birkaç ağır anne onu yukarı çekiyor; bu yüzden burada medyan grubu daha iyi tanımlar.
+ar: المتوسط، 130. ترفعه بضع أمهات ثقيلات في الذيل الطويل، لذا يصف الوسيط المجموعة هنا وصفًا أفضل.
+
+en: Age is roughly even, so it has a mean (SD). Weight is skewed, so it has a median with its quartiles. High blood pressure is a count with its percentage.
+tr: Yaş aşağı yukarı dengeli dağılıyor; bu yüzden ortalaması (SS) var. Ağırlık çarpık; bu yüzden medyanı ve çeyrekleri var. Yüksek tansiyon, yüzdesiyle birlikte bir sayımdır.
+ar: العمر موزع بالتساوي تقريبًا، فله متوسط (وانحراف معياري). والوزن ملتوٍ، فله وسيط ورُبيعان. وضغط الدم المرتفع عدد مع نسبته المئوية.
+
+en: To find a difference of half an SD, you need 64 people in each group.
+tr: Yarım SS’lik bir farkı bulmak için her grupta 64 kişi gerekir.
+ar: لإيجاد فرق قدره نصف انحراف معياري تحتاج إلى 64 شخصًا في كل مجموعة.
+
+en: For half that difference it is 253, about four times as many.
+tr: Bu farkın yarısı için 253 kişi: yaklaşık dört katı.
+ar: ولنصف ذلك الفرق 253، أي نحو أربعة أضعاف.
+
+en: Small studies can find only very large differences.
+tr: Küçük çalışmalar yalnızca çok büyük farkları bulabilir.
+ar: لا تستطيع الدراسات الصغيرة إيجاد إلا الفروق الكبيرة جدًا.
+
+en: Left to right: the difference between two means, in SDs. For 80% power with a t test at the usual 5% level. The curve was worked out in R.
+tr: Soldan sağa: iki ortalama arasındaki fark, SS cinsinden. Olağan %5 düzeyinde t testi ve %80 güç için. Eğri R ile hesaplandı.
+ar: من اليسار إلى اليمين: الفرق بين متوسطين بوحدات الانحراف المعياري. لقوة 80% باختبار t عند مستوى 5% المعتاد. وحُسب المنحنى في R.
+
+en: The known value, 3,000 g, lies inside the interval of the mean, 2,840 to 3,049 g. The data fit it.
+tr: Bilinen değer olan 3.000 g, ortalamanın aralığının (2.840 – 3.049 g) içinde. Veriler onunla uyumlu.
+ar: القيمة المعروفة، 3000 غ، تقع داخل فترة المتوسط، من 2840 إلى 3049 غ. فالبيانات تتفق معها.
+
+en: 31% of the babies had a low weight, against a known rate of 25%. The interval, 25% to 38%, only just takes it in (p = 0.053).
+tr: Bebeklerin %31’inin ağırlığı düşüktü; bilinen oran %25. Aralık, %25 – %38, onu ancak kıl payı içine alıyor (p = 0.053).
+ar: كان وزن 31% من المواليد منخفضًا، مقابل معدل معروف قدره 25%. والفترة، من 25% إلى 38%، تشمله بالكاد (p = 0.053).
+
+en: Filled bars are what Mendel counted, and open bars what his 9 to 3 to 3 to 1 rule expects. They almost match.
+tr: Dolu çubuklar Mendel’in saydıkları, boş çubuklar 9’a 3’e 3’e 1 kuralının beklediği sayılardır. Neredeyse aynılar.
+ar: الأعمدة الممتلئة ما عدّه مندل، والفارغة ما تتوقعه قاعدته 9 إلى 3 إلى 3 إلى 1. وهي تكاد تتطابق.
+
+en: 189 births (Hosmer and Lemeshow, 1989), with known values chosen for the example, and the 556 peas that Gregor Mendel counted in 1865.
+tr: 189 doğum (Hosmer ve Lemeshow, 1989; bilinen değerler örnek için seçildi) ve Gregor Mendel’in 1865’te saydığı 556 bezelye.
+ar: 189 ولادة (Hosmer وLemeshow، 1989) مع قيم معروفة اختيرت للمثال، و556 حبة بازلاء عدّها غريغور مندل عام 1865.
+
+en: The babies of non-smokers weighed 3,056 g on average.
+tr: Sigara içmeyenlerin bebekleri ortalama 3.056 g geldi.
+ar: بلغ متوسط وزن مواليد غير المدخنات 3056 غ.
+
+en: The babies of smokers weighed 2,772 g.
+tr: Sigara içenlerin bebekleri 2.772 g geldi.
+ar: وبلغ متوسط وزن مواليد المدخنات 2772 غ.
+
+en: The difference is 284 g, 95% CI 79 to 489 g (p = 0.007). It could be small or quite large, but the interval leaves out 0.
+tr: Fark 284 g, %95 GA 79 – 489 g (p = 0.007). Küçük de olabilir, epey büyük de; ama aralık 0’ı dışarıda bırakıyor.
+ar: الفرق 284 غ، فترة الثقة 95% من 79 إلى 489 غ (p = 0.007). قد يكون صغيرًا أو كبيرًا إلى حد ما، لكن الفترة لا تشمل الصفر.
+
+en: Birth weight in grams. 189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, 1989).
+tr: Gram olarak doğum ağırlığı. 1986’da Springfield’de (ABD) 189 doğum (Hosmer ve Lemeshow, 1989).
+ar: وزن المولود بالغرام. 189 ولادة في سبرينغفيلد بالولايات المتحدة عام 1986 (Hosmer وLemeshow، 1989).
+
+en: The line in the box is the median: 120 lb for the mothers of babies with a low weight, and 124 lb for the others.
+tr: Kutudaki çizgi medyandır: ağırlığı düşük bebeklerin anneleri için 120 lb, diğerleri için 124 lb.
+ar: الخط داخل الصندوق هو الوسيط: 120 رطلًا لأمهات المواليد ذوي الوزن المنخفض، و124 للأخريات.
+
+en: The box holds the middle half of the mothers. The two boxes differ more than the two medians do.
+tr: Kutu, annelerin ortadaki yarısını içerir. İki kutu, iki medyandan daha çok ayrışıyor.
+ar: يضم الصندوق النصف الأوسط من الأمهات. ويختلف الصندوقان أكثر مما يختلف الوسيطان.
+
+en: The thin line reaches the lightest and the heaviest mother. One of 250 lb would pull a mean, but not the ranks.
+tr: İnce çizgi en hafif ve en ağır anneye uzanır. 250 lb’lik bir anne ortalamayı çeker, ama sıraları çekmez.
+ar: يمتد الخط الرفيع إلى أخف الأمهات وأثقلهن. وأمٌّ وزنها 250 رطلًا تشدّ المتوسط لا الرتب.
+
+en: Mother’s weight in pounds. The typical difference is 10 lb, 95% CI 2 to 17 lb (p = 0.013). 189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, 1989).
+tr: Annenin ağırlığı, lb olarak. Tipik fark 10 lb, %95 GA 2 – 17 lb (p = 0.013). 1986’da Springfield’de (ABD) 189 doğum (Hosmer ve Lemeshow, 1989).
+ar: وزن الأم بالرطل. والفرق النموذجي 10 أرطال، فترة الثقة 95% من 2 إلى 17 رطلًا (p = 0.013). 189 ولادة في سبرينغفيلد بالولايات المتحدة عام 1986 (Hosmer وLemeshow، 1989).
+
+en: The mean of each group with its interval. One test for all three gives p = 0.017, so they differ somewhere.
+tr: Her grubun ortalaması ve aralığı. Üçü için tek bir test p = 0.017 veriyor; yani bir yerde farklılar.
+ar: متوسط كل مجموعة مع فترته. واختبار واحد للثلاث يعطي p = 0.017، فهي تختلف في موضع ما.
+
+en: Neither treatment differs clearly from the control group.
+tr: Hiçbir tedavi kontrol grubundan açıkça farklı değil.
+ar: لا يختلف أي من العلاجين اختلافًا واضحًا عن المجموعة الضابطة.
+
+en: B and A do: the interval of this pair leaves out 0. These intervals are wider because there are three comparisons.
+tr: B ile A farklı: bu çiftin aralığı 0’ı dışarıda bırakıyor. Üç karşılaştırma olduğu için bu aralıklar daha geniştir.
+ar: أما B وA فيختلفان: فترة هذا الزوج لا تشمل الصفر. وهذه الفترات أوسع لأن المقارنات ثلاث.
+
+en: Weight of dried plants in three groups of 10 (Dobson, An Introduction to Statistical Modelling, 1983; PlantGrowth in R). Welch’s ANOVA, then the Games-Howell test.
+tr: 10’ar bitkilik üç grupta kuru bitki ağırlığı (Dobson, An Introduction to Statistical Modelling, 1983; R’de PlantGrowth). Önce Welch ANOVA’sı, sonra Games-Howell testi.
+ar: وزن نباتات مجففة في ثلاث مجموعات من 10 (Dobson، An Introduction to Statistical Modelling، 1983؛ PlantGrowth في R). تحليل التباين لويلش، ثم اختبار جيمس-هويل.
+
+en: 41% of the smokers had a baby with a low weight, and 25% of the others.
+tr: Sigara içenlerin %41’inin, diğerlerinin %25’inin bebeği düşük ağırlıklı doğdu.
+ar: أنجبت 41% من المدخنات مولودًا بوزن منخفض، و25% من الأخريات.
+
+en: If smoking made no difference, both bars would end near this line, 31%. The chi-square test measures how far the counts are from that.
+tr: Sigara fark yaratmasaydı iki çubuk da bu çizginin, %31’in yakınında biterdi. Ki-kare testi, sayıların bundan ne kadar uzak olduğunu ölçer.
+ar: لو لم يُحدث التدخين فرقًا لانتهى العمودان قرب هذا الخط، 31%. ويقيس اختبار مربع كاي بُعد الأعداد عن ذلك.
+
+en: The difference is 15 percentage points, 95% CI 2 to 29 (p = 0.026). The odds ratio is 2.02, but the risk ratio only 1.61.
+tr: Fark 15 yüzde puanı, %95 GA 2 – 29 (p = 0.026). Odds oranı 2,02, ama risk oranı yalnızca 1,61.
+ar: الفرق 15 نقطة مئوية، فترة الثقة 95% من 2 إلى 29 (p = 0.026). ونسبة الأرجحية 2.02، لكن نسبة الخطر 1.61 فقط.
+
+en: Each bar is one person. 42 of the 72 gained weight.
+tr: Her çubuk bir kişidir. 72 kişinin 42’si kilo aldı.
+ar: كل عمود شخص واحد. زاد وزن 42 من أصل 72.
+
+en: 29 lost weight, and one stayed the same.
+tr: 29’u kilo verdi, biri aynı kaldı.
+ar: نقص وزن 29، وبقي وزن واحدة كما هو.
+
+en: The mean change is a gain of 2.8 lb, 95% CI 0.9 to 4.6 lb (p = 0.004). Behind it are people who gained 21 lb and people who lost 12.
+tr: Ortalama değişim 2,8 lb’lik bir artış, %95 GA 0,9 – 4,6 lb (p = 0.004). Bunun ardında 21 lb alanlar da var, 12 lb verenler de.
+ar: متوسط التغيّر زيادة قدرها 2.8 رطل، فترة الثقة 95% من 0.9 إلى 4.6 رطل (p = 0.004). ووراءه من زاد وزنهن 21 رطلًا ومن نقص وزنهن 12.
+
+en: Change in weight in pounds of 72 young women treated for anorexia (Hand et al., A Handbook of Small Data Sets, 1993). All treatments together, so it does not say which one worked.
+tr: Anoreksiya tedavisi gören 72 genç kadında lb olarak kilo değişimi (Hand ve ark., A Handbook of Small Data Sets, 1993). Bütün tedaviler bir arada; yani hangisinin işe yaradığını söylemez.
+ar: تغيّر الوزن بالرطل لدى 72 شابة عولجن من فقدان الشهية العصبي (Hand وآخرون، A Handbook of Small Data Sets، 1993). كل العلاجات معًا، فلا يبيّن الرسم أيها نجح.
+
+en: 150 people approved at first and later did not.
+tr: 150 kişi önce onayladı, sonra onaylamadı.
+ar: أيّد 150 شخصًا أولًا ثم لم يؤيدوا.
+
+en: 86 people changed the other way. McNemar’s test compares 150 with 86, and nothing else.
+tr: 86 kişi ters yönde değişti. McNemar testi 150’yi 86 ile karşılaştırır, başka hiçbir şeyle değil.
+ar: تغيّر 86 شخصًا في الاتجاه الآخر. ويقارن اختبار ماكنمار 150 بـ86 ولا شيء غير ذلك.
+
+en: These people, and those who disapproved both times, gave the same answer twice. They do not count in the test.
+tr: Bu kişiler ve iki seferde de onaylamayanlar aynı yanıtı iki kez verdi. Testte sayılmazlar.
+ar: هؤلاء، ومن لم يؤيدوا في المرتين، أعطوا الإجابة نفسها مرتين. ولا يُحسبون في الاختبار.
+
+en: Approval fell from 59% to 55%, which is 4 percentage points, 95% CI 2 to 6 (p < 0.001). 1,600 Americans, asked twice whether they approve of the president (Agresti, Categorical Data Analysis, 1990).
+tr: Onay %59’dan %55’e düştü: 4 yüzde puanı, %95 GA 2 – 6 (p < 0.001). Başkanı onaylayıp onaylamadığı iki kez sorulan 1.600 Amerikalı (Agresti, Categorical Data Analysis, 1990).
+ar: انخفض التأييد من 59% إلى 55%، أي 4 نقاط مئوية، فترة الثقة 95% من 2 إلى 6 (⁦p < 0.001⁩). 1600 أمريكي سُئلوا مرتين هل يؤيدون الرئيس (Agresti، Categorical Data Analysis، 1990).
+
+en: Both lines rise: the distance grows with age (p < 0.001).
+tr: İki çizgi de yükseliyor: uzaklık yaşla artıyor (p < 0.001).
+ar: يرتفع الخطان: تزداد المسافة مع العمر (⁦p < 0.001⁩).
+
+en: The gap between boys and girls grows from 1.7 to 3.4 mm. The test of time × group asks whether chance could do that. Here it cannot be ruled out (p = 0.09).
+tr: Erkek ve kız çocuklar arasındaki açıklık 1,7 mm’den 3,4 mm’ye çıkıyor. Zaman × grup testi, bunu şansın yapıp yapamayacağını sorar. Burada bu dışlanamıyor (p = 0.09).
+ar: تتسع الفجوة بين الأولاد والبنات من 1.7 إلى 3.4 مم. ويسأل اختبار الزمن × المجموعة هل تستطيع الصدفة ذلك. وهنا لا يمكن استبعادها (p = 0.09).
+
+en: The bars show one SE to each side of the mean.
+tr: Çubuklar, ortalamanın iki yanında birer standart hatayı gösterir.
+ar: تبيّن الأعمدة خطأً معياريًا واحدًا على كل من جانبي المتوسط.
+
+en: A distance in the face, in mm, of 16 boys and 11 girls measured at 8, 10, 12 and 14 years (Potthoff and Roy, Biometrika 1964).
+tr: 16 erkek ve 11 kız çocuğun yüzünde, 8, 10, 12 ve 14 yaşlarında ölçülen bir uzaklık, mm olarak (Potthoff ve Roy, Biometrika 1964).
+ar: مسافة في الوجه بالمليمتر لدى 16 ولدًا و11 بنتًا، قيست في أعمار 8 و10 و12 و14 سنة (Potthoff وRoy، Biometrika 1964).
+
+en: r = 0.19
+tr: r = 0.19
+ar: r = 0.19
+
+en: r = 0
+tr: r = 0
+ar: r = 0
+
+en: Heavier mothers tend to have heavier babies, but the points spread widely. The correlation is weak, 95% CI 0.04 to 0.32.
+tr: Daha ağır annelerin bebekleri daha ağır olma eğiliminde, ama noktalar çok dağınık. Korelasyon zayıf, %95 GA 0,04 – 0,32.
+ar: تميل الأمهات الأثقل إلى إنجاب مواليد أثقل، لكن النقاط متباعدة كثيرًا. والارتباط ضعيف، فترة الثقة 95% من 0.04 إلى 0.32.
+
+en: These points follow a clear curve, and still the correlation is 0, because r sees only straight lines.
+tr: Bu noktalar açık bir eğri izliyor, yine de korelasyon 0; çünkü r yalnızca düz doğruları görür.
+ar: تتبع هذه النقاط منحنى واضحًا، ومع ذلك فالارتباط صفر، لأن r لا يرى إلا الخطوط المستقيمة.
+
+en: Left: mother’s weight and birth weight, 189 births (Hosmer and Lemeshow, 1989). With age and ethnic group taken out, the partial correlation is also 0.19. Right: drawn to show the idea.
+tr: Solda: annenin ağırlığı ve doğum ağırlığı, 189 doğum (Hosmer ve Lemeshow, 1989). Yaş ve etnik grup çıkarılınca kısmi korelasyon da 0,19. Sağda: fikri göstermek için çizilmiştir.
+ar: إلى اليسار: وزن الأم ووزن المولود، 189 ولادة (Hosmer وLemeshow، 1989). وبعد إزالة أثر العمر والمجموعة العرقية يبقى الارتباط الجزئي 0.19 أيضًا. إلى اليمين: رُسم لتوضيح الفكرة.
+
+en: The cut-off with the highest sensitivity and specificity together: 110 lb or less. It finds 42% of the babies with a low weight and gives 22% of the others a false alarm.
+tr: Duyarlılık ile özgüllüğün birlikte en yüksek olduğu kesim noktası: 110 lb ya da altı. Düşük ağırlıklı bebeklerin %42’sini buluyor, diğerlerinin %22’sine yanlış alarm veriyor.
+ar: الحد الفاصل ذو أعلى حساسية ونوعية معًا: 110 أرطال أو أقل. يكتشف 42% من المواليد ذوي الوزن المنخفض، ويعطي 22% من الآخرين إنذارًا كاذبًا.
+
+en: The area under the curve is 0.61, 95% CI 0.52 to 0.70. That is only a little better than a coin.
+tr: Eğrinin altındaki alan 0,61, %95 GA 0,52 – 0,70. Bu, yazı tura atmaktan yalnızca biraz iyidir.
+ar: المساحة تحت المنحنى 0.61، فترة الثقة 95% من 0.52 إلى 0.70. وهذا أفضل قليلًا فقط من رمي عملة.
+
+en: On the dashed line a measurement is no better than chance.
+tr: Kesikli çizgi üzerindeki bir ölçüm şanstan iyi değildir.
+ar: على الخط المتقطع لا يكون القياس أفضل من الصدفة.
+
+en: Up: sensitivity. To the right: false alarms, which is 100% minus specificity. Does the mother’s weight tell which babies will have a low weight? 189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, 1989).
+tr: Yukarı doğru: duyarlılık. Sağa doğru: yanlış alarmlar, yani %100 eksi özgüllük. Annenin ağırlığı, hangi bebeklerin düşük ağırlıklı olacağını söyler mi? 1986’da Springfield’de (ABD) 189 doğum (Hosmer ve Lemeshow, 1989).
+ar: إلى الأعلى: الحساسية. وإلى اليمين: الإنذارات الكاذبة، أي 100% ناقص النوعية. هل يدل وزن الأم على المواليد الذين سيكون وزنهم منخفضًا؟ 189 ولادة في سبرينغفيلد بالولايات المتحدة عام 1986 (Hosmer وLemeshow، 1989).
+
+en: Open circle: smoking alone. The babies of smokers weighed 284 g less.
+tr: Boş daire: tek başına sigara. Sigara içenlerin bebekleri 284 g daha hafifti.
+ar: الدائرة المفتوحة: التدخين وحده. كان مواليد المدخنات أخف بمقدار 284 غ.
+
+en: Square: with the other factors held the same, it is 390 g less. The two groups of mothers also differed in other ways, and that had hidden part of the difference.
+tr: Kare: diğer etkenler aynı tutulduğunda fark 390 g. İki anne grubu başka bakımlardan da farklıydı ve bu, farkın bir bölümünü gizlemişti.
+ar: المربع: مع تثبيت العوامل الأخرى يصبح أخف بمقدار 390 غ. فقد اختلفت مجموعتا الأمهات في أمور أخرى أيضًا، وأخفى ذلك جزءًا من الفرق.
+
+en: High blood pressure before the pregnancy goes with 525 g less, but its interval is wide, because only 12 mothers had it.
+tr: Gebelikten önceki yüksek tansiyonla 525 g daha düşük ağırlık birlikte görülüyor, ama aralığı geniş; çünkü yalnızca 12 annede vardı.
+ar: يرافق ارتفاع ضغط الدم قبل الحمل نقصٌ قدره 525 غ، لكن فترته واسعة لأنه كان لدى 12 أمًّا فقط.
+
+en: Difference in birth weight in grams, also adjusted for the mother’s weight, age and ethnic group. The model explains 18% of the differences between babies. 189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, 1989).
+tr: Gram olarak doğum ağırlığı farkı; annenin ağırlığı, yaşı ve etnik grubuna göre de düzeltilmiştir. Model, bebekler arasındaki farkların %18’ini açıklıyor. 1986’da Springfield’de (ABD) 189 doğum (Hosmer ve Lemeshow, 1989).
+ar: الفرق في وزن المولود بالغرام، معدّلًا أيضًا وفق وزن الأم وعمرها ومجموعتها العرقية. ويفسّر النموذج 18% من الفروق بين المواليد. 189 ولادة في سبرينغفيلد بالولايات المتحدة عام 1986 (Hosmer وLemeshow، 1989).
+
+en: Of the smokers who weigh 120 lb, 43% are expected to have a baby with a low weight.
+tr: 120 lb ağırlığındaki sigara içenlerin %43’ünün düşük ağırlıklı bebeği olması beklenir.
+ar: يُتوقع أن تنجب 43% من المدخنات اللواتي يزنّ 120 رطلًا مولودًا بوزن منخفض.
+
+en: Of the non-smokers with the same weight, 27%. The odds ratio is 1.97, but the risk is only 1.6 times as high.
+tr: Aynı ağırlıktaki sigara içmeyenlerin ise %27’sinin. Odds oranı 1,97, ama risk yalnızca 1,6 kat.
+ar: ومن غير المدخنات بالوزن نفسه 27%. ونسبة الأرجحية 1.97، لكن الخطر أعلى بـ1.6 مرة فقط.
+
+en: The curves bend, so they never fall below 0%.
+tr: Eğriler büküldüğü için hiçbir zaman %0’ın altına inmez.
+ar: ينحني المنحنيان، فلا يهبطان أبدًا تحت 0%.
+
+en: Up: the chance of a birth weight below 2,500 g. To the right: the mother’s weight in pounds. 189 births in Springfield, USA, in 1986 (Hosmer and Lemeshow, 1989).
+tr: Yukarı doğru: 2.500 g’ın altında doğum ağırlığı olasılığı. Sağa doğru: annenin ağırlığı, lb olarak. 1986’da Springfield’de (ABD) 189 doğum (Hosmer ve Lemeshow, 1989).
+ar: إلى الأعلى: احتمال وزن ولادة أقل من 2500 غ. وإلى اليمين: وزن الأم بالرطل. 189 ولادة في سبرينغفيلد بالولايات المتحدة عام 1986 (Hosmer وLemeshow، 1989).
+
+en: Half the men had died after 270 days.
+tr: Erkeklerin yarısı 270 gün sonra ölmüştü.
+ar: كان نصف الرجال قد توفوا بعد 270 يومًا.
+
+en: Half the women had died after 426 days. Over the whole time, their hazard of death was 0.59 times that of men, 95% CI 0.42 to 0.82 (log-rank test, p = 0.001).
+tr: Kadınların yarısı 426 gün sonra ölmüştü. Bütün süre boyunca ölüm hazardı erkeklerinkinin 0,59 katıydı, %95 GA 0,42 – 0,82 (log-rank testi, p = 0.001).
+ar: كان نصف النساء قد توفين بعد 426 يومًا. وعلى امتداد المدة كلها كانت نسبة مخاطر وفاتهن إلى الرجال 0.59، فترة الثقة 95% من 0.42 إلى 0.82 (اختبار log-rank، p = 0.001).
+
+en: The numbers at risk. After 750 days only 10 people were left, so the end of both curves is unsure.
+tr: Risk altındaki sayılar. 750 gün sonra yalnızca 10 kişi kalmıştı; bu yüzden iki eğrinin de sonu belirsizdir.
+ar: أعداد المعرّضين للخطر. بعد 750 يومًا لم يبقَ إلا 10 أشخاص، لذا فإن نهاية المنحنيين غير مؤكدة.
+
+en: Days since the start of the study. 228 people with advanced lung cancer (Loprinzi et al., Journal of Clinical Oncology 1994).
+tr: Çalışmanın başından beri geçen günler. İleri evre akciğer kanseri olan 228 kişi (Loprinzi ve ark., Journal of Clinical Oncology 1994).
+ar: الأيام منذ بدء الدراسة. 228 شخصًا مصابًا بسرطان الرئة المتقدم (Loprinzi وآخرون، Journal of Clinical Oncology 1994).
+
+en: Women died at 0.58 times the rate of men of the same age and performance status.
+tr: Kadınlar, aynı yaş ve performans durumundaki erkeklerin 0,58 katı hızla öldü.
+ar: توفيت النساء بمعدل يبلغ 0.58 من معدل الرجال ذوي العمر نفسه وحالة الأداء نفسها.
+
+en: People who spent part of the day in bed died 2.5 times as fast as people without complaints.
+tr: Günün bir bölümünü yatakta geçirenler, yakınması olmayanlardan 2,5 kat hızlı öldü.
+ar: توفي من يقضون جزءًا من النهار في الفراش بسرعة تبلغ 2.5 ضعف من لا شكوى لديهم.
+
+en: Age shows no clear relation once the other two are in the model.
+tr: Diğer ikisi modeldeyken yaş açık bir ilişki göstermiyor.
+ar: لا يُظهر العمر علاقة واضحة حين يكون العاملان الآخران في النموذج.
+
+en: Hazard ratios of death on a log scale, all in one model. People with advanced lung cancer (Loprinzi et al., Journal of Clinical Oncology 1994).
+tr: Logaritmik ölçekte ölüm hazard oranları, hepsi tek modelde. İleri evre akciğer kanseri olan kişiler (Loprinzi ve ark., Journal of Clinical Oncology 1994).
+ar: نسب مخاطر الوفاة على مقياس لوغاريتمي، كلها في نموذج واحد. أشخاص مصابون بسرطان الرئة المتقدم (Loprinzi وآخرون، Journal of Clinical Oncology 1994).
+
+en: On the diagonal both gave the same answer: 54 of 85 X-rays, or 64%.
+tr: Köşegende ikisi de aynı yanıtı verdi: 85 röntgenin 54’ü, yani %64.
+ar: على القطر أعطى الاثنان الإجابة نفسها: 54 من 85 صورة، أي 64%.
+
+en: In 12 X-rays one said normal and the other benign. That is one step apart, so weighted kappa counts it as partly right.
+tr: 12 röntgende biri normal, diğeri iyi huylu dedi. Arada tek basamak var; bu yüzden ağırlıklı kappa bunu kısmen doğru sayar.
+ar: في 12 صورة قال أحدهما طبيعي والآخر حميد. والفارق درجة واحدة، فتحسبه كابا الموزونة صوابًا جزئيًّا.
+
+en: In 3 X-rays one suspected cancer and the other saw nothing. These count much more against agreement.
+tr: 3 röntgende biri kanserden kuşkulandı, diğeri hiçbir şey görmedi. Bunlar uyumu çok daha fazla düşürür.
+ar: في 3 صور اشتبه أحدهما بسرطان ولم ير الآخر شيئًا. وهذه تُنقص الاتفاق أكثر بكثير.
+
+en: Kappa is 0.47, and with linear weights 0.57, 95% CI 0.38 to 0.71. The same 85 breast X-rays, read by two radiologists (Altman, Practical Statistics for Medical Research, 1991).
+tr: Kappa 0,47; doğrusal ağırlıklarla 0,57, %95 GA 0,38 – 0,71. İki radyoloğun okuduğu aynı 85 meme röntgeni (Altman, Practical Statistics for Medical Research, 1991).
+ar: كابا 0.47، ومع الأوزان الخطية 0.57، فترة الثقة 95% من 0.38 إلى 0.71. صور الأشعة الـ85 نفسها للثدي قرأها طبيبا أشعة (Altman، Practical Statistics for Medical Research، 1991).
+
+en: Judge 2 gives everyone a low score. If you count that as disagreement, the ICC is only 0.29: ICC(2,1).
+tr: 2. hakem herkese düşük puan veriyor. Bunu uyumsuzluk sayarsanız ICC yalnızca 0,29: ICC(2,1).
+ar: يعطي الحكم 2 الجميع درجة منخفضة. فإن عددت ذلك اختلافًا كان ICC ‏0.29 فقط: ⁦ICC(2,1)⁩.
+
+en: The judges put the people in nearly the same order. If only that matters, the ICC is 0.71: ICC(3,1).
+tr: Hakemler kişileri neredeyse aynı sıraya koyuyor. Yalnızca bu önemliyse ICC 0,71: ICC(3,1).
+ar: يضع الحكّام الأشخاص في الترتيب نفسه تقريبًا. فإن كان هذا وحده ما يهم كان ICC ‏0.71: ⁦ICC(3,1)⁩.
+
+en: Six people, left to right, each scored by the same four judges. With so few people the intervals are very wide: 0.02 to 0.76 and 0.34 to 0.95 (Shrout and Fleiss, Psychological Bulletin 1979).
+tr: Soldan sağa altı kişi; her birini aynı dört hakem puanladı. Bu kadar az kişiyle aralıklar çok geniş: 0,02 – 0,76 ve 0,34 – 0,95 (Shrout ve Fleiss, Psychological Bulletin 1979).
+ar: ستة أشخاص من اليسار إلى اليمين، قيّم كلًّا منهم الحكّام الأربعة أنفسهم. ومع هذا العدد القليل تكون الفترات واسعة جدًا: من 0.02 إلى 0.76 ومن 0.34 إلى 0.95 (Shrout وFleiss، Psychological Bulletin 1979).
+
+en: On average the two devices differ by only 2 L/min.
+tr: İki cihaz ortalamada yalnızca 2 L/min farklı.
+ar: يختلف الجهازان في المتوسط بمقدار ⁦2 L/min⁩ فقط.
+
+en: The limits of agreement: for a single person, one device can read 78 lower or 74 higher than the other. That is too much to swap them, although their correlation is 0.94.
+tr: Uyum sınırları: tek bir kişide bir cihaz diğerinden 78 düşük ya da 74 yüksek ölçebilir. Korelasyonları 0,94 olsa da bu, birini diğerinin yerine kullanmak için fazladır.
+ar: حدود الاتفاق: لدى شخص واحد قد يقرأ أحد الجهازين أقل من الآخر بـ78 أو أعلى بـ74. وهذا أكبر من أن يُستبدل أحدهما بالآخر، مع أن الارتباط بينهما 0.94.
+
+en: One person, measured at 178 with one device and at 259 with the other.
+tr: Bir cihazla 178, diğeriyle 259 ölçülen bir kişi.
+ar: شخص واحد، قياسه 178 بجهاز و259 بالآخر.
+
+en: Left to right: the mean of the two values. Up and down: their difference. Peak flow in L/min with a large and a small meter, 17 people (Bland and Altman, Lancet 1986).
+tr: Soldan sağa: iki değerin ortalaması. Yukarı ve aşağı: aralarındaki fark. Büyük ve küçük bir ölçerle tepe akım, L/min, 17 kişi (Bland ve Altman, Lancet 1986).
+ar: من اليسار إلى اليمين: متوسط القيمتين. وإلى الأعلى والأسفل: الفرق بينهما. ذروة الجريان بوحدة L/min بمقياس كبير وآخر صغير، 17 شخصًا (Bland وAltman، Lancet 1986).
+
+en: Each bar shows how well a question goes together with the sum of the others. Left of this line, 0.30, it would fit poorly.
+tr: Her çubuk, bir sorunun diğerlerinin toplamıyla ne kadar birlikte gittiğini gösterir. Bu çizginin, 0,30’un solunda zayıf uyardı.
+ar: يبيّن كل شريط مدى انسجام سؤال مع مجموع الأسئلة الأخرى. ولو وقع يسار هذا الخط، 0.30، لكان انسجامه ضعيفًا.
+
+en: The two coloured questions ask the opposite. Turned around, all five give an alpha of 0.75, 95% CI 0.66 to 0.82. Without that, it would be −0.21.
+tr: Renkli iki soru tersini soruyor. Ters çevrilince beş soru birlikte 0,75’lik bir alfa veriyor, %95 GA 0,66 – 0,82. Bu yapılmasa −0,21 olurdu.
+ar: يسأل السؤالان الملوّنان عن العكس. وبعد قلبهما تعطي الأسئلة الخمسة ألفا قدرها 0.75، فترة الثقة 95% من 0.66 إلى 0.82. ومن دون ذلك تكون ⁦−0.21⁩.
+
+en: This question fits the least, but alpha would not rise without it.
+tr: En az uyan soru bu, ama o olmadan da alfa yükselmezdi.
+ar: هذا السؤال أقلها انسجامًا، لكن ألفا لا ترتفع من دونه.
+
+en: Five questions about working carefully, answered by 100 people in an online survey (bfi in the R package psychTools; Revelle et al., 2010).
+tr: Özenli çalışmayla ilgili beş soru; çevrim içi bir ankette 100 kişi yanıtladı (R paketi psychTools’ta bfi; Revelle ve ark., 2010).
+ar: خمسة أسئلة عن العمل بإتقان، أجاب عنها 100 شخص في استبيان على الإنترنت (bfi في حزمة R ‏psychTools؛ Revelle وآخرون، 2010).
+
+en: Low
+tr: Düşük
+ar: منخفض
+
+en: High
+tr: Yüksek
+ar: مرتفع

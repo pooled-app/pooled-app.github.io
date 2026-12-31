@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alt grup analizi · Öğren · Pooled</title>
+<meta name="description" content="Etki, çalışma grupları arasında farklı mı? Alt grup analizi, her gruptaki çalışmaları (örneğin denemeler ve gözlemsel çalışmalar) ayrı ayrı birleştirir…">
+<meta property="og:title" content="Alt grup analizi · Öğren · Pooled">
+<meta property="og:description" content="Etki, çalışma grupları arasında farklı mı? Alt grup analizi, her gruptaki çalışmaları (örneğin denemeler ve gözlemsel çalışmalar) ayrı ayrı birleştirir…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/subgroups/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/subgroups/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/subgroups/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/subgroups/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/subgroups/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/subgroups/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Alt grup analizi","description":"Etki, çalışma grupları arasında farklı mı? Alt grup analizi, her gruptaki çalışmaları (örneğin denemeler ve gözlemsel çalışmalar) ayrı ayrı birleştirir…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/subgroups/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"İleri analizler","item":"https://pooled-app.github.io/tr/learn/#4"},{"@type":"ListItem","position":4,"name":"Alt grup analizi"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/subgroups/" lang="en" hreflang="en">English</a><a href="/tr/learn/subgroups/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/subgroups/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#4">İleri analizler</a></nav>
+<article>
+<h1>Alt grup analizi</h1>
+<p class="lede">Etki, çalışma grupları arasında farklı mı?</p>
+<figure class="lf" aria-label="Alt grup analizi"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 226" aria-hidden="true"><line class="null" x1="190.0" y1="6.0" x2="190.0" y2="192.0"/><line class="ci" x1="114.8" y1="16.0" x2="167.0" y2="16.0"/><rect class="sq" x="136.9" y="12.0" width="8.0" height="8.0"/><line class="ci" x1="42.1" y1="34.0" x2="193.2" y2="34.0"/><rect class="sq" x="113.6" y="30.0" width="8.0" height="8.0"/><line class="ci" x1="150.2" y1="52.0" x2="328.0" y2="52.0"/><rect class="sq" x="313.5" y="48.0" width="8.0" height="8.0"/><path class="sq" d="M331 52l-7-4v8z"/><line class="ci" x1="101.7" y1="70.0" x2="216.6" y2="70.0"/><rect class="sq" x="155.1" y="66.0" width="8.0" height="8.0"/><path class="dia" d="M122.3 92L144.8 85L167.3 92L144.8 99Z"/><line class="ci" x1="48.2" y1="116.0" x2="328.0" y2="116.0"/><rect class="sq" x="249.8" y="112.0" width="8.0" height="8.0"/><path class="sq" d="M331 116l-7-4v8z"/><line class="ci" x1="123.9" y1="134.0" x2="215.0" y2="134.0"/><rect class="sq" x="165.5" y="130.0" width="8.0" height="8.0"/><line class="ci" x1="75.4" y1="152.0" x2="287.1" y2="152.0"/><rect class="sq" x="177.2" y="148.0" width="8.0" height="8.0"/><path class="dia" d="M133.6 174L174.6 167L215.6 174L174.6 181Z"/><path class="br" d="M144.8 195V200H174.6V195"/><g class="nb"><circle cx="104.34967320323406" cy="92" r="10"/><text x="104.34967320323406" y="96">1</text></g><g class="nb"><circle cx="235.6120691558269" cy="174" r="10"/><text x="235.6120691558269" y="178">2</text></g><g class="nb"><circle cx="159.70339435353813" cy="213" r="10"/><text x="159.70339435353813" y="217">3</text></g></svg></div><div class="lf-t"><ol><li>Düşük doz veren dört çalışmadaki birleşik etki.</li><li>Yüksek doz veren üç çalışmadaki birleşik etki.</li><li>Alt grup farkları testi, bu farkı tek başına şansın açıklayıp açıklayamayacağını sorar. Burada açıklayabilir (p = 0.21).</li></ol><p>Kritik durumdaki COVID-19 hastalarında steroidler, ölüm için odds oranları (WHO REACT, JAMA 2020).</p></div></figure>
+<p>Alt grup analizi, her gruptaki çalışmaları (örneğin denemeler ve gözlemsel çalışmalar) ayrı ayrı birleştirir ve ardından birleştirilmiş etkilerin şansın açıklayabileceğinden fazla farklı olup olmadığını sorar (alt gruplar arası fark testi). Çalıştırmak için tabloya bir alt grup sütunu ekleyin. Bir alt grupta 5’ten az çalışma varsa bütün alt gruplar tek bir τ² paylaşsın, çünkü bu kadar az çalışma ne kadar farklı olduklarını gösteremez.</p>
+<p>Dikkatle okuyun: alt gruplar çalışmalar arası gözlemsel karşılaştırmalardır; bir fark, gruplar arasında farklı olan başka herhangi bir şeyden kaynaklanabilir ve çok sayıda alt grup testi şans eseri bir şey bulacaktır. Alt grupları protokolünüzde planlayın ve baktığınız her birini raporlayın.</p>
+<p class="do">Ne yapmalı: farkı, bir aralığın etkisizliğin bir yanında kalıp diğerinin onu geçmesine göre değil, alt gruplar arası fark testine göre değerlendirin. Önceden planlamadığınız bir farkı bulgu olarak değil, sonraki araştırmalar için bir fikir olarak görün.</p>
+<p class="try"><a class="btn" href="/tr/#analyze/binary/example">Yayımlanmış verilerle deneyin</a> <a href="/tr/#learn/subgroups">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane El Kitabı, 10.11.3</a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/metareg/">Meta-regresyon</a> <a href="/tr/learn/het/">I², τ² ve Q</a> <a href="/tr/learn/test-groups/">İki testi karşılaştırmak</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/influence/"><span>Önceki</span> Her çalışmanın etkisi</a><a class="on" href="/tr/learn/metareg/"><span>İleri</span> Meta-regresyon</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

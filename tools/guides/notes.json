@@ -1,0 +1,31 @@
+{
+ "hazard-ratio-from-kaplan-meier-curve": [
+  "hazard",
+  "risk-numbers",
+  "survival-at"
+ ],
+ "median-iqr-to-mean-sd": [
+  "medians",
+  "many-studies",
+  "baseline"
+ ],
+ "forest-plot-maker": [
+  "reading",
+  "models",
+  "figure-data"
+ ],
+ "network-meta-analysis": [
+  "nma",
+  "net-ratios",
+  "net-ranking",
+  "net-funnel"
+ ],
+ "graph-digitizer": [
+  "from-graph",
+  "from-paper"
+ ],
+ "trial-sequential-analysis": [
+  "tsa",
+  "cumulative"
+ ]
+}

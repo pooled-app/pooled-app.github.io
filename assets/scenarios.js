@@ -1496,3 +1496,17 @@ export function defaultsFor(scn) {
     ...(S.dta ? { level: 95, prev: '', prediction: false } : {}),
   };
 }
+
+// The plot of the home page and of the first Learn note: the binary example (WHO REACT Working Group, JAMA 2020), as meta pools it: estimate, 95% CI and random-effects weight.
+export const HERO = {
+  studies: [
+    ['DEXA-COVID 19', 1.7143, 0.3057, 9.6129, 0.92],
+    ['CoDEX', 0.9079, 0.7323, 1.1256, 33.36],
+    ['RECOVERY', 0.7076, 0.5845, 0.8567, 37.76],
+    ['CAPE COVID', 0.5353, 0.2763, 1.0372, 5.83],
+    ['COVID STEROID', 2.8000, 0.6735, 11.6414, 1.34],
+    ['REMAP-CAP', 0.7856, 0.5012, 1.2311, 11.59],
+    ['Steroids-SARI', 0.9583, 0.5733, 1.6019, 9.20],
+  ],
+  pooled: [0.8086, 0.6847, 0.9549], pi: [0.5891, 1.1099],
+};

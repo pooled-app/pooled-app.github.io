@@ -71,6 +71,7 @@ export default {
  "Statistics": "الإحصاء",
  "Stats": "إحصاء",
  "none": "لا شيء",
+ "Notes on every analysis and test": "ملاحظات عن كل تحليل واختبار",
  "Trial sequential analysis": "تحليل التجارب المتتابعة",
  "Twelve kinds of data, from two-arm trials to whole networks": "اثنا عشر نوعًا من البيانات، من التجارب ذات الذراعين إلى الشبكات الكاملة",
  "Subgroups, meta-regression, trim-and-fill, cumulative and trial sequential analysis": "المجموعات الفرعية، والانحدار التلوي، والتشذيب والملء، والتحليل التراكمي، وتحليل التجارب المتتابعة",

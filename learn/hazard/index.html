@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazard ratios from papers and curves · Learn · Pooled</title>
+<meta name="description" content="Which numbers to trust most. A hazard ratio compares how quickly an event, such as death or relapse, happens in two groups during follow-up. It is not a…">
+<meta property="og:title" content="Hazard ratios from papers and curves · Learn · Pooled">
+<meta property="og:description" content="Which numbers to trust most. A hazard ratio compares how quickly an event, such as death or relapse, happens in two groups during follow-up. It is not a…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/hazard/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/hazard/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/hazard/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/hazard/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/hazard/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/hazard/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Hazard ratios from papers and curves","description":"Which numbers to trust most. A hazard ratio compares how quickly an event, such as death or relapse, happens in two groups during follow-up. It is not a…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/hazard/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"From paper to table","item":"https://pooled-app.github.io/learn/#5"},{"@type":"ListItem","position":4,"name":"Hazard ratios from papers and curves"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/hazard/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/hazard/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/hazard/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#5">From paper to table</a></nav>
+<article>
+<h1>Hazard ratios from papers and curves</h1>
+<p class="lede">Which numbers to trust most.</p>
+<figure class="lf" aria-label="Hazard ratios from papers and curves"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 198" aria-hidden="true"><line class="ax" x1="34.0" y1="12.0" x2="34.0" y2="142.0"/><line class="ax" x1="34.0" y1="142.0" x2="293.2" y2="142.0"/><line class="ax" x1="34.0" y1="142.0" x2="34.0" y2="146.0"/><text class="tk" x="34" y="157">0</text><line class="ax" x1="98.8" y1="142.0" x2="98.8" y2="146.0"/><text class="tk" x="98.80000000000001" y="157">24</text><line class="ax" x1="163.6" y1="142.0" x2="163.6" y2="146.0"/><text class="tk" x="163.60000000000002" y="157">48</text><line class="ax" x1="228.4" y1="142.0" x2="228.4" y2="146.0"/><text class="tk" x="228.4" y="157">72</text><line class="ax" x1="293.2" y1="142.0" x2="293.2" y2="146.0"/><text class="tk" x="293.20000000000005" y="157">96</text><path class="km" d="M34.0 16.0H42.1V18.0H50.2V19.8H58.3V21.4H66.4V26.3H74.5V29.2H82.6V32.1H90.7V36.7H98.8V40.8H106.9V43.3H115.0V46.2H123.1V47.9H131.2V48.4H139.3V49.5H147.4V52.4H155.5V54.2H163.6V56.2H171.7V58.0H179.8V59.2H187.9V60.0H196.0V62.1H204.1V63.0H212.2V63.5H220.3V64.4H228.4V65.5H236.5V66.1H244.6V66.8H252.7V66.8H260.8V69.3H268.9V69.3H277.0V71.3H285.1V71.3H293.2V71.3"/><path class="zz" d="M34.0 16.0H42.1V16.0H50.2V18.0H58.3V22.8H66.4V25.6H74.5V31.2H82.6V36.4H90.7V40.8H98.8V46.1H106.9V49.3H115.0V53.3H123.1V57.3H131.2V59.7H139.3V62.9H147.4V66.5H155.5V69.3H163.6V70.9H171.7V72.2H179.8V72.2H187.9V73.7H196.0V75.7H204.1V77.9H212.2V78.4H220.3V79.8H228.4V80.9H236.5V82.3H244.6V84.7H252.7V84.7H260.8V87.2H268.9V87.2H277.0V87.2H285.1V90.6H293.2V90.6"/><line class="km" x1="2" x2="14" y1="171" y2="171"/><text class="tk" x="34" y="175">304</text><text class="tk" x="98.80000000000001" y="175">244</text><text class="tk" x="163.60000000000002" y="175">205</text><text class="tk" x="228.4" y="175">128</text><text class="tk" x="293.20000000000005" y="175">12</text><line class="zz" x1="2" x2="14" y1="187" y2="187"/><text class="tk" x="34" y="191">315</text><text class="tk" x="98.80000000000001" y="191">239</text><text class="tk" x="163.60000000000002" y="191">177</text><text class="tk" x="228.4" y="191">101</text><text class="tk" x="293.20000000000005" y="191">7</text><g class="nb"><circle cx="147.3" cy="32.760000000000005" r="10"/><text x="147.3" y="36.760000000000005">1</text></g><g class="nb"><circle cx="179.8" cy="92.69999999999999" r="10"/><text x="179.8" y="96.69999999999999">2</text></g><g class="nb"><circle cx="319.20000000000005" cy="179" r="10"/><text x="319.20000000000005" y="183">3</text></g></svg></div><div class="lf-t"><ol><li>Each step down means that one or more people had the event.</li><li>The lower curve falls faster. The hazard ratio compares the speed of the two falls. Here it is 0.69.</li><li>The numbers at risk: how many people were still being followed. Pooled uses them to rebuild the patients.</li></ol><p>Survival in months after surgery for colon cancer, with chemotherapy (upper curve) and without (Moertel et al., N Engl J Med 1990), drawn every 3 months.</p></div></figure>
+<p>A hazard ratio compares how quickly an event, such as death or relapse, happens in two groups during follow-up. It is not a risk ratio, and a single hazard ratio assumes that the difference between the groups stays about the same over time.</p>
+<p>The best source is the hazard ratio with its confidence interval. Without the interval, Pooled can work from log-rank results, or from the hazard ratio with the number of events or a p value. A survival curve is the last resort. Graph Reader can read one and rebuild an approximate list of patients, but the result depends on a clear figure and on the numbers at risk printed below it.</p>
+<p class="do">What to do: use the most direct source each paper gives, and record which one it was. Check which group each ratio compares with which, so that a value below 1 means the same thing in every study. If some results come from curves, repeat the analysis without them.</p>
+<p class="try"><a class="btn" href="/?lang=en#convert/calc/hr">Try it in the calculator</a> <a href="/?lang=en#learn/hazard">Read this note in Pooled</a></p>
+<p class="fine">Free, with no account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06">Cochrane Handbook, 6.8.2</a> <a href="https://doi.org/10.1186/s13643-025-02752-z"><bdi>Tierney 2025</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/risk-numbers/">Numbers at risk under a curve</a> <a href="/learn/survival-at/">Survival at one point in time</a> <a href="/learn/cox-model/">Several factors, time until an event</a></p><p class="rel"><b>Step-by-step guide</b> <a href="/hazard-ratio-from-kaplan-meier-curve/">Hazard ratio from a survival curve</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/baseline/"><span>Previous</span> Change from baseline</a><a class="on" href="/learn/risk-numbers/"><span>Next</span> Numbers at risk under a curve</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

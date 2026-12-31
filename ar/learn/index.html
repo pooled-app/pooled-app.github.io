@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحليل التلوي والإحصاء بكلمات بسيطة · Pooled</title>
+<meta name="description" content="⁨67⁩ ملاحظة قصيرة مصوّرة: مخطط الغابة وعدم التجانس ومخطط القمع والشبكات ودقة التشخيص، والاختبارات اليومية من اختبار t إلى انحدار كوكس.">
+<meta property="og:title" content="التحليل التلوي والإحصاء بكلمات بسيطة · Pooled">
+<meta property="og:description" content="⁨67⁩ ملاحظة قصيرة مصوّرة: مخطط الغابة وعدم التجانس ومخطط القمع والشبكات ودقة التشخيص، والاختبارات اليومية من اختبار t إلى انحدار كوكس.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/ar/learn/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/ar/learn/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;family=Noto+Naskh+Arabic:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"التحليل التلوي والإحصاء بكلمات بسيطة","description":"⁨67⁩ ملاحظة قصيرة مصوّرة: مخطط الغابة وعدم التجانس ومخطط القمع والشبكات ودقة التشخيص، والاختبارات اليومية من اختبار t إلى انحدار كوكس.","inLanguage":"ar","url":"https://pooled-app.github.io/ar/learn/","publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/ar/"},{"@type":"ListItem","position":2,"name":"تعلّم","item":"https://pooled-app.github.io/ar/learn/"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/ar/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="اللغة"><a href="/learn/" lang="en" hreflang="en">English</a><a href="/tr/learn/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/" lang="ar" hreflang="ar" aria-current="page">العربية</a></nav>
+</header>
+<main class="doc">
+<h1>التحليل التلوي والإحصاء بكلمات بسيطة</h1>
+<p class="lede">⁨67⁩ ملاحظة قصيرة مصوّرة: مخطط الغابة وعدم التجانس ومخطط القمع والشبكات ودقة التشخيص، والاختبارات اليومية من اختبار t إلى انحدار كوكس.</p>
+<a class="btn" href="/ar/#learn">ابحث في الملاحظات داخل Pooled</a>
+<h2 id="1">قراءة النتيجة</h2>
+<ul class="next"><li><a href="/ar/learn/reading/">قراءة مخطط الغابة<small>المربعات والخطوط والمعيَّن.</small></a></li><li><a href="/ar/learn/models/">التأثير المشترك مقابل التأثيرات العشوائية<small>أي نموذج تختار، ولماذا.</small></a></li><li><a href="/ar/learn/het/">I² وτ² وQ<small>إلى أي حد تختلف الدراسات.</small></a></li><li><a href="/ar/learn/pi/">فترات التنبؤ<small>أين قد يقع أثر دراسة جديدة.</small></a></li><li><a href="/ar/learn/per-1000/">ما يعنيه لكل 1000 شخص<small>من النسبة إلى أعداد الأشخاص.</small></a></li></ul>
+<h2 id="2">اختيارات النموذج</h2>
+<ul class="next"><li><a href="/ar/learn/tau/">مقدِّرات τ² وHartung-Knapp<small>REML وDerSimonian-Laird وفترات أكثر أمانًا.</small></a></li><li><a href="/ar/learn/measures/">اختيار مقياس التأثير<small>الأرجحية والخطر والمتوسطات والنسب.</small></a></li><li><a href="/ar/learn/correlations/">تجميع الارتباطات<small>مدى قوة ارتباط شيئين، ولماذا فيشر z.</small></a></li><li><a href="/ar/learn/rates/">معدلات الأحداث والزمن تحت الخطر<small>عندما تختلف مدة متابعة الأشخاص.</small></a></li><li><a href="/ar/learn/zero/">الخلايا الصفرية<small>دراسات بلا أحداث في إحدى ذراعيها.</small></a></li></ul>
+<h2 id="3">التحقق من النتيجة</h2>
+<ul class="next"><li><a href="/ar/learn/funnel/">مخططات القمع واختبار إيغر<small>البحث عن آثار الدراسات الصغيرة.</small></a></li><li><a href="/ar/learn/loo/">حذف دراسة في كل مرة<small>هل تقود دراسة واحدة النتيجة؟</small></a></li><li><a href="/ar/learn/baujat/">مخطط بوجا<small>أي الدراسات تسبّب الاختلافات؟</small></a></li><li><a href="/ar/learn/galbraith/">مخطط غالبريث<small>أي الدراسات تقع خارج ما تفسّره الصدفة؟</small></a></li><li><a href="/ar/learn/labbe/">مخطط لابيه<small>هل يتغيّر التأثير مع معدل الأحداث؟</small></a></li><li><a href="/ar/learn/influence/">تأثير كل دراسة<small>أي دراسة تشدّ النتيجة، وبأي قوة.</small></a></li></ul>
+<h2 id="4">تحليلات إضافية</h2>
+<ul class="next"><li><a href="/ar/learn/subgroups/">تحليل المجموعات الفرعية<small>هل يختلف الأثر بين مجموعات الدراسات؟</small></a></li><li><a href="/ar/learn/metareg/">الانحدار التلوي<small>هل يفسّر رقم على مستوى الدراسة الفروق بينها؟</small></a></li><li><a href="/ar/learn/trimfill/">التشذيب والملء<small>ماذا لو كانت هناك دراسات صغيرة مفقودة؟</small></a></li><li><a href="/ar/learn/cumulative/">التحليل التلوي التراكمي<small>كيف تراكمت الأدلة، دراسةً بعد دراسة؟</small></a></li><li><a href="/ar/learn/tsa/">تحليل التجارب المتتابعة<small>هل الأدلة كافية للوصول إلى نتيجة حاسمة؟</small></a></li><li><a href="/ar/learn/nma/">التحليل التلوي الشبكي<small>مقارنة ثلاثة علاجات أو أكثر في وقت واحد.</small></a></li><li><a href="/ar/learn/net-ratios/">شبكات من النسب المنشورة<small>عندما تعطي الأبحاث نسب المخاطر لا الأحداث.</small></a></li><li><a href="/ar/learn/net-ranking/">ترتيب علاجات الشبكة<small>ما تقوله درجة P وما تغفله.</small></a></li><li><a href="/ar/learn/net-funnel/">مخطط القمع لشبكة<small>هل تروي الدراسات الصغيرة في الشبكة قصة أخرى؟</small></a></li><li><a href="/ar/learn/accuracy/">دقة التشخيص<small>ما مدى قدرة الاختبار على كشف الحالة؟</small></a></li><li><a href="/ar/learn/nomogram/">من نتيجة الاختبار إلى الاحتمال<small>مخطط فاغان: ما تعنيه نتيجة واحدة لشخص واحد.</small></a></li><li><a href="/ar/learn/test-groups/">مقارنة اختبارين<small>هل اختبار ما، أو مجموعة دراسات، أكثر دقة؟</small></a></li><li><a href="/ar/learn/deeks/">الدراسات الصغيرة لاختبار ما<small>مخطط القمع لديكس واختباره.</small></a></li></ul>
+<h2 id="5">من البحث إلى الجدول</h2>
+<ul class="next"><li><a href="/ar/learn/from-paper/">العثور على النتائج في الورقة<small>الجداول والجمل والأشكال، وما ينبغي التحقق منه.</small></a></li><li><a href="/ar/learn/from-graph/">قراءة الأرقام من رسم بياني<small>النقاط وأشرطة الخطأ، ومدى دقة القراءة.</small></a></li><li><a href="/ar/learn/medians/">الوسيط والخطأ المعياري وفترات الثقة<small>تحويل ما يذكره البحث إلى متوسط وانحراف معياري.</small></a></li><li><a href="/ar/learn/many-studies/">تحويل دراسات كثيرة بالطريقة نفسها<small>القاعدة نفسها لكل صف، والصفوف التي ينبغي التحقق منها.</small></a></li><li><a href="/ar/learn/baseline/">التغيّر عن القيمة الأولية<small>ما دور الارتباط r، وما العمل من دونه.</small></a></li><li><a href="/ar/learn/hazard/">نسب المخاطر من الأبحاث والمنحنيات<small>أي الأرقام أجدر بالثقة.</small></a></li><li><a href="/ar/learn/risk-numbers/">أعداد المعرّضين للخطر تحت المنحنى<small>ما الذي تضيفه، وكيف تتحقق مما قرأه Pooled.</small></a></li><li><a href="/ar/learn/survival-at/">البقاء عند نقطة زمنية واحدة<small>قراءة أي شهر من المنحنى، ومتى لا تثق به.</small></a></li><li><a href="/ar/learn/several/">دراسة واحدة ونتائج عدة<small>النقاط الزمنية والمجموعات الإضافية وعدّ كل شخص مرة واحدة.</small></a></li><li><a href="/ar/learn/clusters/">التجارب العنقودية<small>حين تُوزَّع المدارس أو العيادات عشوائيًا لا الأشخاص.</small></a></li><li><a href="/ar/learn/crossovers/">التجارب المتقاطعة<small>حين يتلقى الأشخاص أنفسهم العلاجين.</small></a></li><li><a href="/ar/learn/two-people/">مقارنة استخراج شخصين<small>اكتشاف الهفوات قبل أن تصل إلى تحليلك.</small></a></li><li><a href="/ar/learn/reliability/">مدى اتفاق شخصين<small>الاتفاق وكابا والتحقق من عيّنة.</small></a></li><li><a href="/ar/learn/in-articles/">التحقق من الجدول بالرجوع إلى المقالات<small>هل كل رقم موجود فعلًا في البحث؟</small></a></li></ul>
+<h2 id="6">عرض النتيجة</h2>
+<ul class="next"><li><a href="/ar/learn/figure-data/">اختيار ما يعرضه الشكل<small>الأعمدة والأسطر، وعدة نتائج في شكل واحد.</small></a></li><li><a href="/ar/learn/wording/">صياغة النتيجة لمقالك<small>ما الذي تتيح لك فترة الثقة قوله.</small></a></li></ul>
+<h2 id="7">بياناتك أنت: الخطوات الأولى</h2>
+<ul class="next"><li><a href="/ar/learn/data-sheet/">تجهيز جدولك<small>صف لكل شخص، وعمود لكل شيء قسته.</small></a></li><li><a href="/ar/learn/which-test/">اختيار الاختبار<small>سؤالان يقودانك إلى الاختبار الصحيح.</small></a></li><li><a href="/ar/learn/describing/">وصف المشاركين في دراستك<small>المتوسط أم الوسيط، والجدول 1.</small></a></li><li><a href="/ar/learn/sample-size/">كم شخصًا تحتاج<small>حجم العينة والقوة الإحصائية قبل بدء الدراسة.</small></a></li></ul>
+<h2 id="8">بياناتك أنت: مقارنة المجموعات</h2>
+<ul class="next"><li><a href="/ar/learn/one-group/">مجموعة واحدة مقابل قيمة معروفة<small>متوسط أو نسبة مئوية أو عدة أعداد مقابل ما توقعته.</small></a></li><li><a href="/ar/learn/two-means/">مقارنة متوسطين<small>اختبار t، ولماذا الفرق أهم من p.</small></a></li><li><a href="/ar/learn/two-ranks/">مقارنة مجموعتين بالرتب<small>اختبار مان-ويتني U للدرجات والأرقام الملتوية.</small></a></li><li><a href="/ar/learn/three-groups/">ثلاث مجموعات أو أكثر<small>تحليل التباين وكروسكال-واليس، ثم الأزواج.</small></a></li><li><a href="/ar/learn/percentages/">مقارنة النسب المئوية<small>اختبار مربع كاي، واختبار فيشر للأعداد الصغيرة.</small></a></li><li><a href="/ar/learn/before-after/">الأشخاص أنفسهم قبل وبعد<small>اختبار t للعينات المترابطة واختبار ويلكوكسون.</small></a></li><li><a href="/ar/learn/yes-no-twice/">السؤال نفسه مرتين<small>ينظر اختبار ماكنمار إلى من تغيّروا فقط.</small></a></li><li><a href="/ar/learn/repeated/">ثلاثة قياسات أو أكثر للأشخاص أنفسهم<small>تحليل التباين للقياسات المتكررة عبر الزمن وبين المجموعات.</small></a></li></ul>
+<h2 id="9">بياناتك أنت: العلاقات والتنبؤ</h2>
+<ul class="next"><li><a href="/ar/learn/relation/">هل يتغيّر قياسان معًا؟<small>الارتباط، ومصفوفة كاملة، ومراعاة قياس ثالث.</small></a></li><li><a href="/ar/learn/roc-curve/">إيجاد حد فاصل<small>منحنى ROC لقياس واحد.</small></a></li><li><a href="/ar/learn/linear/">عدة عوامل ورقم واحد<small>الانحدار الخطي، ومعنى «معدّل».</small></a></li><li><a href="/ar/learn/logistic/">عدة عوامل ونتيجة نعم أو لا<small>الانحدار اللوجستي ونسب الأرجحية فيه.</small></a></li><li><a href="/ar/learn/survival-curves/">المدة حتى وقوع حدث<small>منحنيات البقاء واختبار log-rank.</small></a></li><li><a href="/ar/learn/cox-model/">عدة عوامل والمدة حتى وقوع حدث<small>انحدار كوكس ونسب المخاطر فيه.</small></a></li></ul>
+<h2 id="10">بياناتك أنت: جودة القياس</h2>
+<ul class="next"><li><a href="/ar/learn/raters-answers/">هل يعطي المقيّمون الإجابة نفسها؟<small>كابا للأحكام المكتوبة بالكلمات.</small></a></li><li><a href="/ar/learn/raters-numbers/">هل يعطي المقيّمون الرقم نفسه؟<small>معامل الارتباط داخل الفئة (ICC).</small></a></li><li><a href="/ar/learn/two-devices/">هل يمكن لجهاز أن يحل محل آخر؟<small>مخطط بلاند-ألتمان وحدود الاتفاق فيه.</small></a></li><li><a href="/ar/learn/scale/">هل تنتمي الأسئلة بعضها إلى بعض؟<small>ألفا كرونباخ وأوميغا للاستبيان.</small></a></li></ul>
+</main>
+<footer><a href="/ar/">Pooled: تحليل تلوي مجاني في متصفحك</a><a href="/ar/#about">كيف نتحقق من Pooled؟</a></footer>
+</body>
+</html>

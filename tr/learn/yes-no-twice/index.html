@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aynı soru, iki kez sorulunca · Öğren · Pooled</title>
+<meta name="description" content="McNemar testi yalnızca değişen kişilere bakar. Aynı kişilere bir evet ya da hayır sorusunu iki kez sorun; çoğu iki seferde de aynı yanıtı verir. Bunlar…">
+<meta property="og:title" content="Aynı soru, iki kez sorulunca · Öğren · Pooled">
+<meta property="og:description" content="McNemar testi yalnızca değişen kişilere bakar. Aynı kişilere bir evet ya da hayır sorusunu iki kez sorun; çoğu iki seferde de aynı yanıtı verir. Bunlar…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/yes-no-twice/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/yes-no-twice/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/yes-no-twice/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/yes-no-twice/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/yes-no-twice/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/yes-no-twice/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Aynı soru, iki kez sorulunca","description":"McNemar testi yalnızca değişen kişilere bakar. Aynı kişilere bir evet ya da hayır sorusunu iki kez sorun; çoğu iki seferde de aynı yanıtı verir. Bunlar…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/yes-no-twice/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Kendi verileriniz: grupları karşılaştırmak","item":"https://pooled-app.github.io/tr/learn/#8"},{"@type":"ListItem","position":4,"name":"Aynı soru, iki kez sorulunca"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/yes-no-twice/" lang="en" hreflang="en">English</a><a href="/tr/learn/yes-no-twice/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/yes-no-twice/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#8">Kendi verileriniz: grupları karşılaştırmak</a></nav>
+<article>
+<h1>Aynı soru, iki kez sorulunca</h1>
+<p class="lede">McNemar testi yalnızca değişen kişilere bakar.</p>
+<figure class="lf" aria-label="Aynı soru, iki kez sorulunca"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 156" aria-hidden="true"><text class="bk" x="236" y="14">İkinci anket</text><text class="tk" x="192" y="34">Onaylıyor</text><text class="tk" x="284" y="34">Onaylamıyor</text><text class="nm" x="4" y="14">İlk anket</text><text class="nm" x="4" y="72">Onaylıyor</text><text class="nm" x="4" y="124">Onaylamıyor</text><rect class="bx" x="148.0" y="44.0" width="88.0" height="46.0"/><text class="nl" x="192" y="73">794</text><rect class="bx hot" x="240.0" y="44.0" width="88.0" height="46.0"/><text class="nl" x="284" y="73">150</text><rect class="bx hot" x="148.0" y="96.0" width="88.0" height="46.0"/><text class="nl" x="192" y="125">86</text><rect class="bx" x="240.0" y="96.0" width="88.0" height="46.0"/><text class="nl" x="284" y="125">570</text><g class="nb"><circle cx="240" cy="44" r="10"/><text x="240" y="48">1</text></g><g class="nb"><circle cx="148" cy="142" r="10"/><text x="148" y="146">2</text></g><g class="nb"><circle cx="148" cy="44" r="10"/><text x="148" y="48">3</text></g></svg></div><div class="lf-t"><ol><li>150 kişi önce onayladı, sonra onaylamadı.</li><li>86 kişi ters yönde değişti. McNemar testi 150’yi 86 ile karşılaştırır, başka hiçbir şeyle değil.</li><li>Bu kişiler ve iki seferde de onaylamayanlar aynı yanıtı iki kez verdi. Testte sayılmazlar.</li></ol><p>Onay %59’dan %55’e düştü: 4 yüzde puanı, %95 GA 2 – 6 (p &lt; 0.001). Başkanı onaylayıp onaylamadığı iki kez sorulan 1.600 Amerikalı (Agresti, Categorical Data Analysis, 1990).</p></div></figure>
+<p>Aynı kişilere bir evet ya da hayır sorusunu iki kez sorun; çoğu iki seferde de aynı yanıtı verir. Bunlar değişim hakkında bir şey söylemez. McNemar testi yalnızca değişen iki grubu karşılaştırır: evetten hayıra geçenlerle hayırdan evete geçenleri.</p>
+<p>Olağan ki-kare testi burada yanlış olur. İki turu ayrı kişiler sanır ve bir kişinin iki yanıtı arasındaki bağı yitirir. Aynı test, bir hasta ile aynı yaştaki bir kontrol gibi eşleştirilmiş çiftlere de uygundur.</p>
+<p class="do">Ne yapmalı: yalnızca p’yi değil, iki zamandaki yüzdeyi ve farkı aralığıyla raporlayın. Her yönde kaç kişinin değiştiğini verin. Bunlar azsa testin kesin sürümü daha güvenlidir.</p>
+<p class="try"><a class="btn" href="/tr/#stats/mcnemar">Deneyin: McNemar testi</a> <a href="/tr/#learn/yes-no-twice">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://doi.org/10.1007/BF02295996"><bdi>McNemar 1947</bdi></a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/percentages/">Yüzdeleri karşılaştırmak</a> <a href="/tr/learn/before-after/">Aynı kişiler, önce ve sonra</a> <a href="/tr/learn/raters-answers/">Değerlendiriciler aynı yanıtı mı veriyor?</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/before-after/"><span>Önceki</span> Aynı kişiler, önce ve sonra</a><a class="on" href="/tr/learn/repeated/"><span>İleri</span> Aynı kişilerin üç ya da daha fazla ölçümü</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

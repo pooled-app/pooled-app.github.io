@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three groups or more · Learn · Pooled</title>
+<meta name="description" content="ANOVA, Kruskal-Wallis, and then the pairs. With three groups there are three pairs to compare, and with five groups ten. Each extra t test is another…">
+<meta property="og:title" content="Three groups or more · Learn · Pooled">
+<meta property="og:description" content="ANOVA, Kruskal-Wallis, and then the pairs. With three groups there are three pairs to compare, and with five groups ten. Each extra t test is another…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/three-groups/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/three-groups/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/three-groups/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/three-groups/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/three-groups/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/three-groups/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Three groups or more","description":"ANOVA, Kruskal-Wallis, and then the pairs. With three groups there are three pairs to compare, and with five groups ten. Each extra t test is another…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/three-groups/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: comparing groups","item":"https://pooled-app.github.io/learn/#8"},{"@type":"ListItem","position":4,"name":"Three groups or more"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/three-groups/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/three-groups/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/three-groups/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#8">Your own data: comparing groups</a></nav>
+<article>
+<h1>Three groups or more</h1>
+<p class="lede">ANOVA, Kruskal-Wallis, and then the pairs.</p>
+<figure class="lf" aria-label="Three groups or more"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 206" aria-hidden="true"><text class="nm" x="4" y="22">Control</text><line class="ci" x1="151.5" y1="18.0" x2="234.9" y2="18.0"/><rect class="sq" x="189.2" y="14.0" width="8.0" height="8.0"/><text class="nm" x="4" y="44">Treatment A</text><line class="ci" x1="99.3" y1="40.0" x2="212.9" y2="40.0"/><rect class="sq" x="152.1" y="36.0" width="8.0" height="8.0"/><text class="nm" x="4" y="66">Treatment B</text><line class="ci" x1="210.9" y1="62.0" x2="274.3" y2="62.0"/><rect class="sq" x="238.6" y="58.0" width="8.0" height="8.0"/><line class="ax" x1="90.0" y1="82.0" x2="290.0" y2="82.0"/><line class="ax" x1="90.0" y1="82.0" x2="90.0" y2="86.0"/><text class="tk" x="90.0" y="98">4</text><line class="ax" x1="140.0" y1="82.0" x2="140.0" y2="86.0"/><text class="tk" x="140.0" y="98">4.5</text><line class="ax" x1="190.0" y1="82.0" x2="190.0" y2="86.0"/><text class="tk" x="190.0" y="98">5</text><line class="ax" x1="240.0" y1="82.0" x2="240.0" y2="86.0"/><text class="tk" x="240.0" y="98">5.5</text><line class="ax" x1="290.0" y1="82.0" x2="290.0" y2="86.0"/><text class="tk" x="290.0" y="98">6</text><line class="null" x1="180.0" y1="112.0" x2="180.0" y2="184.0"/><text class="nm" x="4" y="126">⁨A⁩ minus Control</text><line class="ci" x1="98.0" y1="122.0" x2="210.1" y2="122.0"/><rect class="sq" x="150.0" y="118.0" width="8.0" height="8.0"/><text class="nm" x="4" y="148">⁨B⁩ minus Control</text><line class="ci" x1="172.9" y1="144.0" x2="256.2" y2="144.0"/><rect class="sq" x="210.6" y="140.0" width="8.0" height="8.0"/><text class="nm" x="4" y="170">⁨B⁩ minus A</text><line class="ci" x1="188.0" y1="166.0" x2="293.1" y2="166.0"/><rect class="sq" x="236.6" y="162.0" width="8.0" height="8.0"/><line class="ax" x1="110.0" y1="186.0" x2="250.0" y2="186.0"/><line class="ax" x1="110.0" y1="186.0" x2="110.0" y2="190.0"/><text class="tk" x="110.0" y="202">−1</text><line class="ax" x1="180.0" y1="186.0" x2="180.0" y2="190.0"/><text class="tk" x="180.0" y="202">0</text><line class="ax" x1="250.0" y1="186.0" x2="250.0" y2="190.0"/><text class="tk" x="250.0" y="202">1</text><g class="nb"><circle cx="322" cy="40" r="10"/><text x="322" y="44">1</text></g><g class="nb"><circle cx="322" cy="122" r="10"/><text x="322" y="126">2</text></g><g class="nb"><circle cx="322" cy="166" r="10"/><text x="322" y="170">3</text></g></svg></div><div class="lf-t"><ol><li>The mean of each group with its interval. One test for all three gives p = 0.017, so they differ somewhere.</li><li>Neither treatment differs clearly from the control group.</li><li>B and A do: the interval of this pair leaves out 0. These intervals are wider because there are three comparisons.</li></ol><p>Weight of dried plants in three groups of 10 (Dobson, An Introduction to Statistical Modelling, 1983; PlantGrowth in R). Welch’s ANOVA, then the Games-Howell test.</p></div></figure>
+<p>With three groups there are three pairs to compare, and with five groups ten. Each extra t test is another chance of a false finding. So one test comes first and asks whether the groups differ at all: one-way ANOVA for means, and Kruskal-Wallis for scores or skewed values.</p>
+<p>That test does not say which groups differ. The comparisons of pairs under it do, and their p values and intervals allow for the number of pairs.</p>
+<p class="do">What to do: report the mean of every group, not only the pairs that differ. If your question was about one pair from the start, or one control group against the rest, say so in your protocol. If the groups have an order, such as doses, ask for a trend instead.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats/anova">Try it: One-way ANOVA</a> <a class="btn" href="/?lang=en#stats/kw">Try it: Kruskal-Wallis test</a> <a href="/?lang=en#learn/three-groups">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1136/bmj.310.6973.170"><bdi>Bland, Altman 1995</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/two-means/">Comparing two means</a> <a href="/learn/repeated/">Three measurements or more of the same people</a> <a href="/learn/linear/">Several factors, one number</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/two-ranks/"><span>Previous</span> Comparing two groups by ranks</a><a class="on" href="/learn/percentages/"><span>Next</span> Comparing percentages</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

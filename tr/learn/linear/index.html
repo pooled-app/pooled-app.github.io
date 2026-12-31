@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birkaç etken, tek bir sayı · Öğren · Pooled</title>
+<meta name="description" content="Doğrusal regresyon ve “düzeltilmiş” ne demek? Doğrusal regresyon, birkaç şeyi birden doğum ağırlığı gibi sayı olan bir sonuçla ilişkilendirir. Her…">
+<meta property="og:title" content="Birkaç etken, tek bir sayı · Öğren · Pooled">
+<meta property="og:description" content="Doğrusal regresyon ve “düzeltilmiş” ne demek? Doğrusal regresyon, birkaç şeyi birden doğum ağırlığı gibi sayı olan bir sonuçla ilişkilendirir. Her…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/linear/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/linear/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/linear/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/linear/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/linear/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/linear/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Birkaç etken, tek bir sayı","description":"Doğrusal regresyon ve “düzeltilmiş” ne demek? Doğrusal regresyon, birkaç şeyi birden doğum ağırlığı gibi sayı olan bir sonuçla ilişkilendirir. Her…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/linear/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Kendi verileriniz: ilişkiler ve öngörü","item":"https://pooled-app.github.io/tr/learn/#9"},{"@type":"ListItem","position":4,"name":"Birkaç etken, tek bir sayı"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/linear/" lang="en" hreflang="en">English</a><a href="/tr/learn/linear/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/linear/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#9">Kendi verileriniz: ilişkiler ve öngörü</a></nav>
+<article>
+<h1>Birkaç etken, tek bir sayı</h1>
+<p class="lede">Doğrusal regresyon ve “düzeltilmiş” ne demek?</p>
+<figure class="lf" aria-label="Birkaç etken, tek bir sayı"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 168" aria-hidden="true"><line class="null" x1="296.0" y1="14.0" x2="296.0" y2="146.0"/><text class="nm" x="4" y="20">Sigara içen</text><line class="ci" x1="152.5" y1="34.0" x2="274.8" y2="34.0"/><circle class="ring" cx="213.6" cy="34.0" r="4.5"/><line class="ci" x1="121.4" y1="52.0" x2="244.7" y2="52.0"/><rect class="sq" x="178.4" y="47.5" width="9.0" height="9.0"/><text class="nm" x="4" y="90">Yüksek tansiyon</text><line class="ci" x1="46.3" y1="104.0" x2="293.1" y2="104.0"/><circle class="ring" cx="169.9" cy="104.0" r="4.5"/><line class="ci" x1="25.1" y1="122.0" x2="262.4" y2="122.0"/><rect class="sq" x="139.3" y="117.5" width="9.0" height="9.0"/><line class="ax" x1="35.0" y1="148.0" x2="296.0" y2="148.0"/><line class="ax" x1="35.0" y1="148.0" x2="35.0" y2="152.0"/><text class="tk" x="35.0" y="164">−900</text><line class="ax" x1="122.0" y1="148.0" x2="122.0" y2="152.0"/><text class="tk" x="122.0" y="164">−600</text><line class="ax" x1="209.0" y1="148.0" x2="209.0" y2="152.0"/><text class="tk" x="209.0" y="164">−300</text><line class="ax" x1="296.0" y1="148.0" x2="296.0" y2="152.0"/><text class="tk" x="296.0" y="164">0</text><g class="nb"><circle cx="136.45000000000002" cy="34" r="10"/><text x="136.45000000000002" y="38">1</text></g><g class="nb"><circle cx="105.42000000000002" cy="52" r="10"/><text x="105.42000000000002" y="56">2</text></g><g class="nb"><circle cx="318" cy="122" r="10"/><text x="318" y="126">3</text></g></svg></div><div class="lf-t"><ol><li>Boş daire: tek başına sigara. Sigara içenlerin bebekleri 284 g daha hafifti.</li><li>Kare: diğer etkenler aynı tutulduğunda fark 390 g. İki anne grubu başka bakımlardan da farklıydı ve bu, farkın bir bölümünü gizlemişti.</li><li>Gebelikten önceki yüksek tansiyonla 525 g daha düşük ağırlık birlikte görülüyor, ama aralığı geniş; çünkü yalnızca 12 annede vardı.</li></ol><p>Gram olarak doğum ağırlığı farkı; annenin ağırlığı, yaşı ve etnik grubuna göre de düzeltilmiştir. Model, bebekler arasındaki farkların %18’ini açıklıyor. 1986’da Springfield’de (ABD) 189 doğum (Hosmer ve Lemeshow, 1989).</p></div></figure>
+<p>Doğrusal regresyon, birkaç şeyi birden doğum ağırlığı gibi sayı olan bir sonuçla ilişkilendirir. Her tahmin, modeldeki diğer şeyler aynı kalırken o şeyin bir birim artmasıyla ya da iki grup arasında sonucun ne kadar farklı olduğunu söyler. “Düzeltilmiş” bu demektir.</p>
+<p>Düzeltme yaptığınızda bir tahmin değişebilir, çünkü gruplar başka bir şey bakımından da farklıydı. Düzeltme yalnızca ölçüp modele koyduğunuz şeyleri giderir. R², kişiler arasındaki farkların ne kadarını modelin açıkladığını söyler ve tıpta çoğu zaman küçüktür.</p>
+<p class="do">Ne yapmalı: neye göre düzelteceğinizi p değerlerinden değil, konu hakkında bilinenlerden seçin. Modeldeki her tahmin için en az 10, tercihen 20 kişiniz olsun. Pooled’un yaptığı gibi tek başına ve düzeltilmiş sonuçları yan yana gösterin.</p>
+<p class="try"><a class="btn" href="/tr/#stats/lin">Deneyin: Doğrusal regresyon</a> <a href="/tr/#learn/linear">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://doi.org/10.3238/arztebl.2010.0776"><bdi>Schneider 2010</bdi></a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/logistic/">Birkaç etken, evet ya da hayır sonucu</a> <a href="/tr/learn/relation/">İki ölçüm birlikte mi değişiyor?</a> <a href="/tr/learn/three-groups/">Üç ya da daha fazla grup</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/roc-curve/"><span>Önceki</span> Kesim noktası bulmak</a><a class="on" href="/tr/learn/logistic/"><span>İleri</span> Birkaç etken, evet ya da hayır sonucu</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

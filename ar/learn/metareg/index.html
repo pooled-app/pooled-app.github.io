@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الانحدار التلوي · تعلّم · Pooled</title>
+<meta name="description" content="هل يفسّر رقم على مستوى الدراسة الفروق بينها؟ يسأل الانحدار التلوي هل يفسّر رقم يصف كل دراسة، مثل سنة النشر أو متوسط العمر أو الجرعة، سبب اختلاف تأثيرات…">
+<meta property="og:title" content="الانحدار التلوي · تعلّم · Pooled">
+<meta property="og:description" content="هل يفسّر رقم على مستوى الدراسة الفروق بينها؟ يسأل الانحدار التلوي هل يفسّر رقم يصف كل دراسة، مثل سنة النشر أو متوسط العمر أو الجرعة، سبب اختلاف تأثيرات…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/ar/learn/metareg/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/ar/learn/metareg/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/metareg/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/metareg/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/metareg/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/metareg/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;family=Noto+Naskh+Arabic:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"الانحدار التلوي","description":"هل يفسّر رقم على مستوى الدراسة الفروق بينها؟ يسأل الانحدار التلوي هل يفسّر رقم يصف كل دراسة، مثل سنة النشر أو متوسط العمر أو الجرعة، سبب اختلاف تأثيرات…","inLanguage":"ar","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/ar/learn/metareg/","isPartOf":{"@type":"CollectionPage","name":"تعلّم · Pooled","url":"https://pooled-app.github.io/ar/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/ar/"},{"@type":"ListItem","position":2,"name":"تعلّم","item":"https://pooled-app.github.io/ar/learn/"},{"@type":"ListItem","position":3,"name":"تحليلات إضافية","item":"https://pooled-app.github.io/ar/learn/#4"},{"@type":"ListItem","position":4,"name":"الانحدار التلوي"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/ar/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="اللغة"><a href="/learn/metareg/" lang="en" hreflang="en">English</a><a href="/tr/learn/metareg/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/metareg/" lang="ar" hreflang="ar" aria-current="page">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="المحتويات"><a href="/ar/learn/">تعلّم</a> <a href="/ar/learn/#4">تحليلات إضافية</a></nav>
+<article>
+<h1>الانحدار التلوي</h1>
+<p class="lede">هل يفسّر رقم على مستوى الدراسة الفروق بينها؟</p>
+<figure class="lf" aria-label="الانحدار التلوي"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 196" aria-hidden="true"><line class="ax" x1="24.0" y1="176.0" x2="324.0" y2="176.0"/><line class="ax" x1="24.0" y1="6.0" x2="24.0" y2="176.0"/><line class="null" x1="24.0" y1="46.0" x2="324.0" y2="46.0"/><line class="ax" x1="39.6" y1="176.0" x2="39.6" y2="180.0"/><text class="tk" x="39.6" y="192">10°</text><line class="ax" x1="97.6" y1="176.0" x2="97.6" y2="180.0"/><text class="tk" x="97.6" y="192">20°</text><line class="ax" x1="155.6" y1="176.0" x2="155.6" y2="180.0"/><text class="tk" x="155.6" y="192">30°</text><line class="ax" x1="213.6" y1="176.0" x2="213.6" y2="180.0"/><text class="tk" x="213.6" y="192">40°</text><line class="ax" x1="271.6" y1="176.0" x2="271.6" y2="180.0"/><text class="tk" x="271.6" y="192">50°</text><circle class="bub" cx="236.8" cy="110.0" r="5.848555377185036"/><circle class="bub" cx="300.6" cy="160.1" r="6.556950510717616"/><circle class="bub" cx="225.2" cy="143.1" r="5.478539951483424"/><circle class="bub" cx="283.2" cy="149.8" r="8.097653981246667"/><circle class="bub" cx="57.0" cy="61.7" r="7.743461758154424"/><circle class="bub" cx="236.8" cy="102.6" r="8.262929262676765"/><circle class="bub" cx="91.8" cy="162.7" r="6.384575162060511"/><circle class="bub" cx="57.0" cy="45.1" r="8.299662643746432"/><circle class="bub" cx="138.2" cy="79.8" r="7.6865076595291315"/><circle class="bub" cx="225.2" cy="144.7" r="7.522047593574506"/><circle class="bub" cx="86.0" cy="70.4" r="8.19309465342614"/><circle class="bub" cx="173.0" cy="13.9" r="5.081653274279937"/><circle class="bub" cx="173.0" cy="47.2" r="7.535515908018509"/><line class="fit" x1="39.6" y1="48.8" x2="312.2" y2="147.3"/><g class="nb"><circle cx="263.2" cy="163.7952" r="10"/><text x="263.2" y="167.7952">1</text></g><g class="nb"><circle cx="318.2" cy="131.3184" r="10"/><text x="318.2" y="135.3184">2</text></g><g class="nb"><circle cx="91.8" cy="142.7048" r="10"/><text x="91.8" y="146.7048">3</text></g></svg></div><div class="lf-t"><ol><li>كل فقاعة هي دراسة. وكلما كبرت الفقاعة زاد وزنها.</li><li>يبيّن الخط كيف يتغيّر التأثير كلما زاد الرقم الخاص بالدراسة، المبيّن في الأسفل. وهو هنا البعد عن خط الاستواء: كانت حماية اللقاح أفضل كلما زاد البعد.</li><li>وكلما ابتعدت الفقاعات عن الخط قلّ ما يفسّره ذلك الرقم.</li></ol><p>لقاح BCG ضد السل، 13 تجربة، لوغاريتم نسب الخطر (Colditz وآخرون، JAMA 1994).</p></div></figure>
+<p>يسأل الانحدار التلوي هل يفسّر رقم يصف كل دراسة، مثل سنة النشر أو متوسط العمر أو الجرعة، سبب اختلاف تأثيرات الدراسات. يشغّل Pooled الدالة metareg() من meta، وهي تستخدم نموذج التأثيرات المختلطة من metafor بمقدّر τ² نفسه المستخدم في تحليلك الرئيسي.</p>
+<p>يبيّن الميل مقدار تغيّر التأثير مع كل زيادة بوحدة واحدة في المتغيّر المصاحب، ويبيّن R² مقدار ما يفسّره من التباين بين الدراسات. مع أقل من نحو 10 دراسات لكل متغيّر مصاحب تكون قوة الاختبار ضعيفة، وهو مثل المجموعات الفرعية رصدي: لا يمكنه إثبات السببية. ويمكنك وضع متغيّر مصاحب ثانٍ والمجموعات الفرعية في النموذج نفسه، فتراعي كل نتيجة بقية العوامل.</p>
+<p class="do">ما العمل: اختر متغيرًا مصاحبًا أو اثنين في بروتوكولك، مع سبب لكل منهما. واحذر من المتوسطات مثل متوسط العمر: فالنمط الذي يظهر بين الدراسات قد لا ينطبق على المرضى داخلها.</p>
+<p class="try"><a class="btn" href="/ar/#analyze/mean/example">جرّبه ببيانات منشورة</a> <a href="/ar/#learn/metareg">اقرأ هذه الملاحظة في Pooled</a></p>
+<p class="fine">مجاني بحساب في Pooled. تبقى بياناتك في متصفحك.</p>
+<p class="src"><b>المصادر</b> <a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">دليل كوكرين، ⁨10.11.4⁩</a></p>
+<p class="rel"><b>ملاحظات ذات صلة</b> <a href="/ar/learn/subgroups/">تحليل المجموعات الفرعية</a> <a href="/ar/learn/het/">I² وτ² وQ</a> <a href="/ar/learn/labbe/">مخطط لابيه</a></p>
+</article>
+<nav class="turn" aria-label="الملاحظة السابقة والتالية"><a class="back" href="/ar/learn/subgroups/"><span>السابق</span> تحليل المجموعات الفرعية</a><a class="on" href="/ar/learn/trimfill/"><span>التالي</span> التشذيب والملء</a></nav>
+</main>
+<footer><a href="/ar/">Pooled: تحليل تلوي مجاني في متصفحك</a><a href="/ar/#about">كيف نتحقق من Pooled؟</a></footer>
+</body>
+</html>

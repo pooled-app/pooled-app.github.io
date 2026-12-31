@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The same answer, asked twice · Learn · Pooled</title>
+<meta name="description" content="McNemar’s test looks only at the people who changed. Ask the same people a yes or no question twice, and most will give the same answer both times. They…">
+<meta property="og:title" content="The same answer, asked twice · Learn · Pooled">
+<meta property="og:description" content="McNemar’s test looks only at the people who changed. Ask the same people a yes or no question twice, and most will give the same answer both times. They…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/yes-no-twice/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/yes-no-twice/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/yes-no-twice/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/yes-no-twice/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/yes-no-twice/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/yes-no-twice/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"The same answer, asked twice","description":"McNemar’s test looks only at the people who changed. Ask the same people a yes or no question twice, and most will give the same answer both times. They…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/yes-no-twice/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"Your own data: comparing groups","item":"https://pooled-app.github.io/learn/#8"},{"@type":"ListItem","position":4,"name":"The same answer, asked twice"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/yes-no-twice/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/yes-no-twice/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/yes-no-twice/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#8">Your own data: comparing groups</a></nav>
+<article>
+<h1>The same answer, asked twice</h1>
+<p class="lede">McNemar’s test looks only at the people who changed.</p>
+<figure class="lf" aria-label="The same answer, asked twice"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 156" aria-hidden="true"><text class="bk" x="236" y="14">Second survey</text><text class="tk" x="192" y="34">Approve</text><text class="tk" x="284" y="34">Disapprove</text><text class="nm" x="4" y="14">First survey</text><text class="nm" x="4" y="72">Approve</text><text class="nm" x="4" y="124">Disapprove</text><rect class="bx" x="148.0" y="44.0" width="88.0" height="46.0"/><text class="nl" x="192" y="73">794</text><rect class="bx hot" x="240.0" y="44.0" width="88.0" height="46.0"/><text class="nl" x="284" y="73">150</text><rect class="bx hot" x="148.0" y="96.0" width="88.0" height="46.0"/><text class="nl" x="192" y="125">86</text><rect class="bx" x="240.0" y="96.0" width="88.0" height="46.0"/><text class="nl" x="284" y="125">570</text><g class="nb"><circle cx="240" cy="44" r="10"/><text x="240" y="48">1</text></g><g class="nb"><circle cx="148" cy="142" r="10"/><text x="148" y="146">2</text></g><g class="nb"><circle cx="148" cy="44" r="10"/><text x="148" y="48">3</text></g></svg></div><div class="lf-t"><ol><li>150 people approved at first and later did not.</li><li>86 people changed the other way. McNemar’s test compares 150 with 86, and nothing else.</li><li>These people, and those who disapproved both times, gave the same answer twice. They do not count in the test.</li></ol><p>Approval fell from 59% to 55%, which is 4 percentage points, 95% CI 2 to 6 (p &lt; 0.001). 1,600 Americans, asked twice whether they approve of the president (Agresti, Categorical Data Analysis, 1990).</p></div></figure>
+<p>Ask the same people a yes or no question twice, and most will give the same answer both times. They say nothing about a change. McNemar’s test compares only the two groups that changed: those who went from yes to no, and those who went from no to yes.</p>
+<p>The ordinary chi-square test would be wrong here. It takes the two rounds for separate people and loses the link between a person’s two answers. The same test suits matched pairs, such as a patient and a control of the same age.</p>
+<p class="do">What to do: report the percentage at both times and the difference with its interval, not only p. Give the numbers of people who changed in each direction. With few of them, the exact version of the test is safer.</p>
+<p class="try"><a class="btn" href="/?lang=en#stats/mcnemar">Try it: McNemar’s test</a> <a href="/?lang=en#learn/yes-no-twice">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1007/BF02295996"><bdi>McNemar 1947</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/percentages/">Comparing percentages</a> <a href="/learn/before-after/">The same people, before and after</a> <a href="/learn/raters-answers/">Do raters give the same answer?</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/before-after/"><span>Previous</span> The same people, before and after</a><a class="on" href="/learn/repeated/"><span>Next</span> Three measurements or more of the same people</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İki grubu sıralarla karşılaştırmak · Öğren · Pooled</title>
+<meta name="description" content="Puanlar ve çarpık sayılar için Mann-Whitney U testi. Mann-Whitney U testi iki grubun bütün değerlerini tek sıraya dizer ve bir grubun daha yukarıda yer…">
+<meta property="og:title" content="İki grubu sıralarla karşılaştırmak · Öğren · Pooled">
+<meta property="og:description" content="Puanlar ve çarpık sayılar için Mann-Whitney U testi. Mann-Whitney U testi iki grubun bütün değerlerini tek sıraya dizer ve bir grubun daha yukarıda yer…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/tr/learn/two-ranks/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/tr/learn/two-ranks/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/two-ranks/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/two-ranks/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/two-ranks/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/two-ranks/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"İki grubu sıralarla karşılaştırmak","description":"Puanlar ve çarpık sayılar için Mann-Whitney U testi. Mann-Whitney U testi iki grubun bütün değerlerini tek sıraya dizer ve bir grubun daha yukarıda yer…","inLanguage":"tr","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/tr/learn/two-ranks/","isPartOf":{"@type":"CollectionPage","name":"Öğren · Pooled","url":"https://pooled-app.github.io/tr/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/tr/"},{"@type":"ListItem","position":2,"name":"Öğren","item":"https://pooled-app.github.io/tr/learn/"},{"@type":"ListItem","position":3,"name":"Kendi verileriniz: grupları karşılaştırmak","item":"https://pooled-app.github.io/tr/learn/#8"},{"@type":"ListItem","position":4,"name":"İki grubu sıralarla karşılaştırmak"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/tr/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Dil"><a href="/learn/two-ranks/" lang="en" hreflang="en">English</a><a href="/tr/learn/two-ranks/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a><a href="/ar/learn/two-ranks/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="İçindekiler"><a href="/tr/learn/">Öğren</a> <a href="/tr/learn/#8">Kendi verileriniz: grupları karşılaştırmak</a></nav>
+<article>
+<h1>İki grubu sıralarla karşılaştırmak</h1>
+<p class="lede">Puanlar ve çarpık sayılar için Mann-Whitney U testi.</p>
+<figure class="lf" aria-label="İki grubu sıralarla karşılaştırmak"><div class="lf-d" dir="ltr"><svg viewBox="0 0 340 148" aria-hidden="true"><text class="nm" x="20" y="14">Düşük kilo</text><line class="ci" x1="20.0" y1="36.0" x2="226.4" y2="36.0"/><rect class="bx" x="61.3" y="23.0" width="44.7" height="26.0"/><line class="fit" x1="88.8" y1="23.0" x2="88.8" y2="49.0"/><text class="nm" x="20" y="76">Normal kilo</text><line class="ci" x1="28.6" y1="98.0" x2="312.4" y2="98.0"/><rect class="bx" x="76.8" y="85.0" width="58.5" height="26.0"/><line class="fit" x1="94.8" y1="85.0" x2="94.8" y2="111.0"/><line class="ax" x1="20.0" y1="126.0" x2="295.2" y2="126.0"/><line class="ax" x1="20.0" y1="126.0" x2="20.0" y2="130.0"/><text class="tk" x="20.0" y="142">80</text><line class="ax" x1="88.8" y1="126.0" x2="88.8" y2="130.0"/><text class="tk" x="88.8" y="142">120</text><line class="ax" x1="157.6" y1="126.0" x2="157.6" y2="130.0"/><text class="tk" x="157.6" y="142">160</text><line class="ax" x1="226.4" y1="126.0" x2="226.4" y2="130.0"/><text class="tk" x="226.4" y="142">200</text><line class="ax" x1="295.2" y1="126.0" x2="295.2" y2="130.0"/><text class="tk" x="295.2" y="142">240</text><g class="nb"><circle cx="92.8" cy="12" r="10"/><text x="92.8" y="16">1</text></g><g class="nb"><circle cx="119.76" cy="74" r="10"/><text x="119.76" y="78">2</text></g><g class="nb"><circle cx="295.2" cy="80" r="10"/><text x="295.2" y="84">3</text></g></svg></div><div class="lf-t"><ol><li>Kutudaki çizgi medyandır: ağırlığı düşük bebeklerin anneleri için 120 lb, diğerleri için 124 lb.</li><li>Kutu, annelerin ortadaki yarısını içerir. İki kutu, iki medyandan daha çok ayrışıyor.</li><li>İnce çizgi en hafif ve en ağır anneye uzanır. 250 lb’lik bir anne ortalamayı çeker, ama sıraları çekmez.</li></ol><p>Annenin ağırlığı, lb olarak. Tipik fark 10 lb, %95 GA 2 – 17 lb (p = 0.013). 1986’da Springfield’de (ABD) 189 doğum (Hosmer ve Lemeshow, 1989).</p></div></figure>
+<p>Mann-Whitney U testi iki grubun bütün değerlerini tek sıraya dizer ve bir grubun daha yukarıda yer alma eğiliminde olup olmadığını sorar. Yalnızca sırayı kullandığı için tek bir uç değer sonucu çekemez. Bu, puanlara ve değerleri çarpık olan küçük gruplara uygundur.</p>
+<p>Çoğu zaman medyan testi diye anılır, ama öyle değildir. İki grubun medyanı aynı olup yine de farklı olabilirler. Bu yüzden Pooled, Hodges-Lehmann tahmini denen tipik farkı da verir: bir gruptaki bir kişi ile diğer gruptaki bir kişi arasındaki bütün farkların ortancası.</p>
+<p class="do">Ne yapmalı: her grubun medyanını ve çeyreklerini, tipik farkı da aralığıyla raporlayın. Yalnızca t testi hoşunuza gitmeyen bir p değeri verdi diye bu teste geçmeyin.</p>
+<p class="try"><a class="btn" href="/tr/#stats/mw">Deneyin: Mann-Whitney U testi</a> <a href="/tr/#learn/two-ranks">Bu notu Pooled’da okuyun</a></p>
+<p class="fine">Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.</p>
+<p class="src"><b>Kaynaklar</b> <a href="https://doi.org/10.1136/bmj.323.7309.391"><bdi>Hart 2001</bdi></a></p>
+<p class="rel"><b>İlgili notlar</b> <a href="/tr/learn/two-means/">İki ortalamayı karşılaştırmak</a> <a href="/tr/learn/before-after/">Aynı kişiler, önce ve sonra</a> <a href="/tr/learn/three-groups/">Üç ya da daha fazla grup</a></p>
+</article>
+<nav class="turn" aria-label="Önceki ve sonraki not"><a class="back" href="/tr/learn/two-means/"><span>Önceki</span> İki ortalamayı karşılaştırmak</a><a class="on" href="/tr/learn/three-groups/"><span>İleri</span> Üç ya da daha fazla grup</a></nav>
+</main>
+<footer><a href="/tr/">Pooled: tarayıcınızda ücretsiz meta-analiz</a><a href="/tr/#about">Pooled nasıl kontrol ediliyor?</a></footer>
+</body>
+</html>

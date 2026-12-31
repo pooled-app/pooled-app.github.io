@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Written by tools/guides/build-learn.mjs: do not edit by hand. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers at risk under a curve · Learn · Pooled</title>
+<meta name="description" content="What they add, and how to check what Pooled read. The small numbers under a Kaplan-Meier curve say how many people were still being followed at each…">
+<meta property="og:title" content="Numbers at risk under a curve · Learn · Pooled">
+<meta property="og:description" content="What they add, and how to check what Pooled read. The small numbers under a Kaplan-Meier curve say how many people were still being followed at each…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pooled">
+<meta property="og:url" content="https://pooled-app.github.io/learn/risk-numbers/">
+<meta property="og:image" content="https://pooled-app.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pooled-app.github.io/learn/risk-numbers/">
+<link rel="alternate" hreflang="en" href="https://pooled-app.github.io/learn/risk-numbers/">
+<link rel="alternate" hreflang="tr" href="https://pooled-app.github.io/tr/learn/risk-numbers/">
+<link rel="alternate" hreflang="ar" href="https://pooled-app.github.io/ar/learn/risk-numbers/">
+<link rel="alternate" hreflang="x-default" href="https://pooled-app.github.io/learn/risk-numbers/">
+<meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="/assets/guides/guide.css">
+<link rel="stylesheet" href="/assets/guides/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Numbers at risk under a curve","description":"What they add, and how to check what Pooled read. The small numbers under a Kaplan-Meier curve say how many people were still being followed at each…","inLanguage":"en","image":"https://pooled-app.github.io/og.png","author":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"publisher":{"@type":"Organization","name":"Pooled","url":"https://pooled-app.github.io/"},"mainEntityOfPage":"https://pooled-app.github.io/learn/risk-numbers/","isPartOf":{"@type":"CollectionPage","name":"Learn · Pooled","url":"https://pooled-app.github.io/learn/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pooled","item":"https://pooled-app.github.io/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://pooled-app.github.io/learn/"},{"@type":"ListItem","position":3,"name":"From paper to table","item":"https://pooled-app.github.io/learn/#5"},{"@type":"ListItem","position":4,"name":"Numbers at risk under a curve"}]}]}</script>
+<script>
+/* Light or dark: apply the saved choice before the page draws, so it never flashes. */
+(function () { try { var m = localStorage.getItem('pooled.mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.theme = m; } catch (e) {} })();
+</script>
+<script type="module" src="/assets/config.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/?lang=en"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4l10 10-10 10L4 14z"/></svg>Pooled</a>
+<nav aria-label="Language"><a href="/learn/risk-numbers/" lang="en" hreflang="en" aria-current="page">English</a><a href="/tr/learn/risk-numbers/" lang="tr" hreflang="tr">Türkçe</a><a href="/ar/learn/risk-numbers/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main class="doc">
+<nav class="crumbs" aria-label="Contents"><a href="/learn/">Learn</a> <a href="/learn/#5">From paper to table</a></nav>
+<article>
+<h1>Numbers at risk under a curve</h1>
+<p class="lede">What they add, and how to check what Pooled read.</p>
+<figure class="lf" aria-label="Numbers at risk under a curve"><div class="lf-d" dir="ltr"><div><p dir="auto">Numbers at risk</p><svg viewBox="0 0 160 176" aria-hidden="true"><rect class="hl" x="99.48" y="137" width="26" height="18" rx="3"/><line class="ax" x1="16.0" y1="12.0" x2="16.0" y2="112.0"/><line class="ax" x1="16.0" y1="112.0" x2="144.6" y2="112.0"/><line class="ax" x1="16.0" y1="112.0" x2="16.0" y2="116.0"/><text class="tk" x="16" y="128">0</text><line class="ax" x1="48.2" y1="112.0" x2="48.2" y2="116.0"/><text class="tk" x="48.160000000000004" y="128">24</text><line class="ax" x1="80.3" y1="112.0" x2="80.3" y2="116.0"/><text class="tk" x="80.32000000000001" y="128">48</text><line class="ax" x1="112.5" y1="112.0" x2="112.5" y2="116.0"/><text class="tk" x="112.48" y="128">72</text><line class="ax" x1="144.6" y1="112.0" x2="144.6" y2="116.0"/><text class="tk" x="144.64000000000001" y="128">96</text><path class="km" d="M16.0 12.0H20.0V13.6H24.0V15.0H28.1V16.3H32.1V20.2H36.1V22.5H40.1V24.8H44.1V28.4H48.2V31.7H52.2V33.7H56.2V36.0H60.2V37.3H64.2V37.7H68.3V38.6H72.3V40.9H76.3V42.3H80.3V43.9H84.3V45.3H88.4V46.3H92.4V46.9H96.4V48.6H100.4V49.3H104.4V49.7H108.5V50.4H112.5V51.3H116.5V51.8H120.5V52.3H124.5V52.3H128.6V54.3H132.6V54.3H136.6V55.9H140.6V55.9H144.6V55.9"/><line class="null" x1="112.5" y1="51.3" x2="112.5" y2="112.0"/><circle class="pa" cx="112.5" cy="51.3" r="3.6"/><text class="tk" x="16" y="150">304</text><text class="tk" x="48.160000000000004" y="150">244</text><text class="tk" x="80.32000000000001" y="150">205</text><text class="tk" x="112.48" y="150">128</text><text class="tk" x="144.64000000000001" y="150">12</text><g class="nb"><circle cx="112.48" cy="34.300000000000004" r="10"/><text x="112.48" y="38.300000000000004">1</text></g><g class="nb"><circle cx="112.48" cy="166" r="10"/><text x="112.48" y="170">2</text></g></svg></div><div><p dir="auto">A line that jumped</p><svg viewBox="0 0 160 176" aria-hidden="true"><line class="ax" x1="16.0" y1="12.0" x2="16.0" y2="112.0"/><line class="ax" x1="16.0" y1="112.0" x2="144.6" y2="112.0"/><line class="ax" x1="16.0" y1="112.0" x2="16.0" y2="116.0"/><text class="tk" x="16" y="128">0</text><line class="ax" x1="48.2" y1="112.0" x2="48.2" y2="116.0"/><text class="tk" x="48.160000000000004" y="128">24</text><line class="ax" x1="80.3" y1="112.0" x2="80.3" y2="116.0"/><text class="tk" x="80.32000000000001" y="128">48</text><line class="ax" x1="112.5" y1="112.0" x2="112.5" y2="116.0"/><text class="tk" x="112.48" y="128">72</text><line class="ax" x1="144.6" y1="112.0" x2="144.6" y2="116.0"/><text class="tk" x="144.64000000000001" y="128">96</text><path class="km" d="M16.0 12.0H20.0V13.6H24.0V15.0H28.1V16.3H32.1V20.2H36.1V22.5H40.1V24.8H44.1V28.4H48.2V31.7H52.2V33.7H56.2V36.0H60.2V37.3H64.2V37.7H68.3V38.6H72.3V40.9H76.3V42.3H80.3V43.9H84.3V45.3H88.4V46.3H92.4V46.9H96.4V48.6H100.4V49.3H104.4V49.7H108.5V50.4H112.5V51.3H116.5V51.8H120.5V52.3H124.5V52.3H128.6V54.3H132.6V54.3H136.6V55.9H140.6V55.9H144.6V55.9"/><path class="gh" d="M16.0 12.0H20.0V12.0H24.0V13.6H28.1V17.4H32.1V19.6H36.1V24.1H40.1V28.2H44.1V31.7H48.2V35.9H52.2V38.4H56.2V41.6H60.2V44.8H64.2V46.7H68.3V49.2H72.3V52.1H76.3V54.3H80.3V55.6H84.3V56.6H88.4V56.6H92.4V57.8H96.4V59.4H100.4V61.1H104.4V61.5H108.5V62.6H112.5V63.5H116.5V64.6H120.5V66.5H124.5V66.5H128.6V68.5H132.6V68.5H136.6V68.5H140.6V71.2H144.6V71.2"/><path class="zz" d="M16.0 12.0H20.0V12.0H24.0V13.6H28.1V17.4H32.1V19.6H36.1V22.5H40.1V24.8H44.1V28.4H48.2V31.7H52.2V33.7H56.2V36.0H60.2V37.3H64.2V37.7H68.3V38.6H72.3V40.9H76.3V42.3H80.3V43.9H84.3V45.3H88.4V56.6H92.4V57.8H96.4V59.4H100.4V61.1H104.4V61.5H108.5V62.6H112.5V63.5H116.5V64.6H120.5V66.5H124.5V66.5H128.6V68.5H132.6V68.5H136.6V68.5H140.6V71.2H144.6V71.2"/><g class="nb"><circle cx="60.220000000000006" cy="18" r="10"/><text x="60.220000000000006" y="22">3</text></g><g class="nb"><circle cx="64.24000000000001" cy="66" r="10"/><text x="64.24000000000001" y="70">4</text></g></svg></div></div><div class="lf-t"><ol><li>At 72 months, survival with chemotherapy is 61%.</li><li>Only 128 of the 304 people are left, which is 42%. Some of the others had died, and the rest were alive when their follow-up ended.</li><li>Two lines touch at the start, and the coloured one jumped to the wrong curve. We did this on purpose.</li><li>The right line, dashed. Draw a part again brings the coloured one back to it.</li></ol><p>Survival in months after surgery for colon cancer. Left: with chemotherapy. Right: with (upper curve) and without (Moertel et al., N Engl J Med 1990).</p></div></figure>
+<p>The small numbers under a Kaplan-Meier curve say how many people were still being followed at each time. They are not survival. They fall when someone has the event, and also when someone’s follow-up ends without it.</p>
+<p>They matter when you work out a hazard ratio from a curve. In the study that introduced the usual method, the rebuilt hazard ratios were close to the real ones when the paper gave the numbers at risk. When it gave neither these nor the total number of events, they were too far off to use.</p>
+<p>Once you have clicked both curves in Graph Reader, Pooled reads the numbers at risk from the picture. It follows each line by its colour. Both can go wrong: a row can land beside the wrong group, and a line can jump to the other one where the two touch. Swap the two rows puts the first right, and Correct this line the second.</p>
+<p class="do">What to do: compare every number at risk with the paper, and check that each row is with its group. Then look along both lines, above all where they touch. If the paper gives no numbers at risk, repeat the analysis without that study. If it reports the hazard ratio with its interval, use that instead.</p>
+<p class="try"><a class="btn" href="/?lang=en#graph">Open Graph Reader</a> <a href="/?lang=en#learn/risk-numbers">Read this note in Pooled</a></p>
+<p class="fine">Free, with a Pooled account. Your data stays in your browser.</p>
+<p class="src"><b>Sources</b> <a href="https://doi.org/10.1186/1471-2288-12-9"><bdi>Guyot 2012</bdi></a></p>
+<p class="rel"><b>Related notes</b> <a href="/learn/hazard/">Hazard ratios from papers and curves</a> <a href="/learn/survival-at/">Survival at one point in time</a> <a href="/learn/survival-curves/">Time until an event</a></p><p class="rel"><b>Step-by-step guide</b> <a href="/hazard-ratio-from-kaplan-meier-curve/">Hazard ratio from a survival curve</a></p>
+</article>
+<nav class="turn" aria-label="Previous and next note"><a class="back" href="/learn/hazard/"><span>Previous</span> Hazard ratios from papers and curves</a><a class="on" href="/learn/survival-at/"><span>Next</span> Survival at one point in time</a></nav>
+</main>
+<footer><a href="/?lang=en">Pooled: free meta-analysis in your browser</a><a href="/?lang=en#about">How Pooled is checked</a></footer>
+</body>
+</html>

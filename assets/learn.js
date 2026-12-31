@@ -1,8 +1,5 @@
-import { drawPictures } from './learn-pictures.js';
-import { drawStatsPictures } from './learn-stats.js';
-
-// Pooled: the Learn page's contents. A numbered eyebrow and a "Next" link on each note, its pictures,
-// sources and Try it button, and a side index (a pill on narrow screens) that follows your reading.
+// Pooled: the Learn page. Its contents stand in index.html; the notes, their pictures and their sources are fetched when
+// Learn is opened. #learn is the contents with a search, #learn/funnel one note, #learn/all every note on one page.
 
 // "Try it": the example each note opens. [data type, results tab, analysis under More], ['convert', calculator], ['page', address, name of the page] or ['stats', { test: its name on the Statistics page }].
 export const TRY = {
@@ -22,51 +19,59 @@ export const TRY = {
   relation: ['stats', { corr: 'Correlation', cmat: 'Correlation matrix', pcor: 'Partial correlation' }], 'roc-curve': ['stats', { roc: 'ROC curve' }], linear: ['stats', { lin: 'Linear regression' }], logistic: ['stats', { logit: 'Logistic regression' }],
   'survival-curves': ['stats', { km: 'Survival curves' }], 'cox-model': ['stats', { cox: 'Cox regression' }], 'raters-answers': ['stats', { kappa: 'Kappa' }], 'raters-numbers': ['stats', { icc: 'Intraclass correlation (ICC)' }], 'two-devices': ['stats', { ba: 'Bland-Altman' }], scale: ['stats', { alpha: 'Cronbach’s alpha and omega' }],
 };
-// The tour (tours.js) that shows the tool a note is about.
-const TOUR = { reading: 'forest', models: 'model', funnel: 'funnel', loo: 'loo', correlations: 'cor', rates: 'inc', baujat: 'bau', galbraith: 'gal', labbe: 'lab', subgroups: 'sub', metareg: 'reg', trimfill: 'tf', cumulative: 'cum', tsa: 'tsa', nma: 'network', accuracy: 'accuracy', medians: 'calculator', hazard: 'curves',
-  'from-paper': 'extract', 'from-graph': 'graph', 'many-studies': 'calculator', 'survival-at': 'curves', 'two-people': 'compare', 'figure-data': 'figure', 'risk-numbers': 'curves' };
-// Sources: a chapter and section of the Cochrane Handbook, or a paper or package with its address.
-const HB = 'https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-';
-const SOURCES = {
-  reading: [['10', '10.2.1']], models: [['10', '10.10.4']], het: [['10', '10.10.2']], pi: [['10', '10.10.4.3']], tau: [['10', '10.10.4.4']],
-  measures: [['10', '10.4.3'], ['10', '10.5.1'], ['Schwarzer 2019', 'https://doi.org/10.1002/jrsm.1348']],
-  zero: [['10', '10.4.4']], funnel: [['13', '13.3.4']], loo: [['10', '10.14']], subgroups: [['10', '10.11.3']], metareg: [['10', '10.11.4']],
-  correlations: [['Quintana 2015', 'https://doi.org/10.3389/fpsyg.2015.01549']], rates: [['06', '6.7.1'], ['10', '10.8'], ['Rose 2025', 'https://doi.org/10.1002/cesm.70022']],
-  baujat: [['Baujat 2002', 'https://doi.org/10.1002/sim.1221'], ['10', '10.10.3']], galbraith: [['Galbraith 1988', 'https://doi.org/10.1002/sim.4780070807']],
-  labbe: [['L’Abbé 1987', 'https://doi.org/10.7326/0003-4819-107-2-224'], ['Sharp 1996', 'https://doi.org/10.1136/bmj.313.7059.735']],
-  trimfill: [['Duval, Tweedie 2000', 'https://doi.org/10.1111/j.0006-341X.2000.00455.x']],
-  cumulative: [['Lau 1992', 'https://doi.org/10.1056/NEJM199207233270406'], ['10', '10.15.1']],
-  tsa: [['10', '10.15.3'], ['Wetterslev 2017', 'https://doi.org/10.1186/s12874-017-0315-7']],
-  nma: [['11', '11.2.2'], ['11', '11.4.4']],
-  accuracy: [['Cochrane DTA Handbook 2023', 'https://doi.org/10.1002/9781119756194'], ['Reitsma 2005', 'https://doi.org/10.1016/j.jclinepi.2005.02.022'], ['Deeks, Altman 2004', 'https://doi.org/10.1136/bmj.329.7458.168']],
-  medians: [['06', '6.5.2']], baseline: [['06', '6.5.2.8'], ['10', '10.5.2']], hazard: [['06', '6.8.2'], ['Tierney 2025', 'https://doi.org/10.1186/s13643-025-02752-z']], several: [['06', '6.2.4'], ['23', '23.3.4']],
-  'from-paper': [['05', '5.5.4']], 'from-graph': [['05', '5.5.8'], ['06', '6.5.2.2']], 'many-studies': [['06', '6.5.2'], ['10', '10.14']],
-  'survival-at': [['06', '6.8.1'], ['Morris 2019', 'https://doi.org/10.1136/bmjopen-2019-030215']], 'two-people': [['05', '5.5.2'], ['05', '5.5.5'], ['PRISMA 2020', 'https://doi.org/10.1136/bmj.n71']],
-  'figure-data': [['PRISMA 2020', 'https://doi.org/10.1136/bmj.n71']], wording: [['15', '15.3.2'], ['15', '15.6.4']],
-  'risk-numbers': [['Guyot 2012', 'https://doi.org/10.1186/1471-2288-12-9']], 'in-articles': [['05', '5.4.3'], ['Mathes 2017', 'https://doi.org/10.1186/s12874-017-0431-4']],
-  'per-1000': [['15', '15.4.4']], influence: [['Viechtbauer, Cheung 2010', 'https://doi.org/10.1002/jrsm.11']], 'net-ratios': [['11', '11.4.4'], ['Woods 2010', 'https://doi.org/10.1186/1471-2288-10-54']], 'net-ranking': [['Rücker, Schwarzer 2015', 'https://doi.org/10.1186/s12874-015-0060-8']],
-  'net-funnel': [['Chaimani 2013', 'https://doi.org/10.1371/journal.pone.0076654']], nomogram: [['Fagan 1975', 'https://doi.org/10.1056/NEJM197507312930513'], ['Deeks, Altman 2004', 'https://doi.org/10.1136/bmj.329.7458.168']],
-  'test-groups': [['Cochrane DTA Handbook 2023', 'https://doi.org/10.1002/9781119756194'], ['Schuetz 2010', 'https://doi.org/10.7326/0003-4819-152-3-201002020-00008']], deeks: [['Deeks 2005', 'https://doi.org/10.1016/j.jclinepi.2005.01.016'], ['Schlattmann 2023', 'https://doi.org/10.1515/cclm-2022-1256']],
-  clusters: [['23', '23.1.4']], crossovers: [['23', '23.2.7']], reliability: [['05', '5.5.2'], ['AMSTAR 2', 'https://doi.org/10.1136/bmj.j4008'], ['McHugh 2012', 'https://doi.org/10.11613/BM.2012.031']],
-  'data-sheet': [['Broman, Woo 2018', 'https://doi.org/10.1080/00031305.2017.1375989']], 'which-test': [['Nayak, Hazra 2011', 'https://doi.org/10.4103/0301-4738.77005']], describing: [['CONSORT 2025', 'https://doi.org/10.1136/bmj-2024-081123'], ['Altman, Bland 1995', 'https://doi.org/10.1136/bmj.310.6975.298']],
-  'sample-size': [['Noordzij 2010', 'https://doi.org/10.1093/ndt/gfp732']], 'one-group': [['Gardner, Altman 1986', 'https://doi.org/10.1136/bmj.292.6522.746']], 'two-means': [['Gardner, Altman 1986', 'https://doi.org/10.1136/bmj.292.6522.746'], ['Delacre 2017', 'https://doi.org/10.5334/irsp.82']],
-  'two-ranks': [['Hart 2001', 'https://doi.org/10.1136/bmj.323.7309.391']], 'three-groups': [['Bland, Altman 1995', 'https://doi.org/10.1136/bmj.310.6973.170']], percentages: [['Campbell 2007', 'https://doi.org/10.1002/sim.2832']], 'before-after': [['Vickers, Altman 2001', 'https://doi.org/10.1136/bmj.323.7321.1123']],
-  'yes-no-twice': [['McNemar 1947', 'https://doi.org/10.1007/BF02295996']], repeated: [['Greenhouse, Geisser 1959', 'https://doi.org/10.1007/BF02289823']], relation: [['Schober 2018', 'https://doi.org/10.1213/ANE.0000000000002864']], 'roc-curve': [['Altman, Bland 1994', 'https://doi.org/10.1136/bmj.309.6948.188']],
-  linear: [['Schneider 2010', 'https://doi.org/10.3238/arztebl.2010.0776']], logistic: [['Peduzzi 1996', 'https://doi.org/10.1016/S0895-4356(96)00236-3']], 'survival-curves': [['Bland, Altman 1998', 'https://doi.org/10.1136/bmj.317.7172.1572'], ['Bland, Altman 2004', 'https://doi.org/10.1136/bmj.328.7447.1073']],
-  'cox-model': [['Bradburn 2003', 'https://doi.org/10.1038/sj.bjc.6601119']], 'raters-answers': [['McHugh 2012', 'https://doi.org/10.11613/BM.2012.031']], 'raters-numbers': [['Koo, Li 2016', 'https://doi.org/10.1016/j.jcm.2016.02.012']], 'two-devices': [['Bland, Altman 1986', 'https://doi.org/10.1016/S0140-6736(86)90837-8']],
-  scale: [['Tavakol, Dennick 2011', 'https://doi.org/10.5116/ijme.4dfb.8dfd']],
-};
+// "Start here": notes to read one after the other.
+export const PATHS = [
+  ['Your first meta-analysis', 'meta', 'reading models het measures wording'],
+  ['Diagnostic accuracy and networks', 'meta', 'accuracy nomogram nma net-ranking'],
+  ['Everyday clinical statistics', 'stats', 'data-sheet which-test describing two-means percentages logistic'],
+];
+const TRACKS = [['', 'All notes'], ['meta', 'Meta-analysis'], ['stats', 'General statistics']];
 
-export function initLearn({ $, t, esc, hero }) {
-  const toc = $('learn-toc'), rail = $('learn-rail'), pill = $('learn-pill');
-  if (!toc || !rail) return { relabel() {}, name: () => '' };
-  const links = [...toc.querySelectorAll('a[data-to]')];
-  const ids = links.map(a => a.dataset.to);
-  const arts = ids.map(id => $(id)).filter(Boolean);
+// ---- search
+// One spelling for every way to write a word: I² is i2, İstatistik and istatistik are one, and so are إحصاء and احصاء.
+export const fold = s => s.normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0640\u2066-\u2069'’`]/g, '').toLowerCase().replace(/[\u0300-\u036f]/g, '')
+  .replace(/ı/g, 'i').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/τ/g, 'tau').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const SMALL = new Set(fold('a an the of in on to and for is are do how what which with my i ve ile bir için nasıl في من على عن ما هل كيف').split(' '));
+// A search word fits where a word begins with it. One or two letters (OR, HR, r) have to be the whole word. Arabic joins "the" and "and" to the front of a word, so there it may stand anywhere.
+const fits = (text, w) => text.includes(w.length < 3 ? ` ${w} ` : /[\u0600-\u06ff]/.test(w) ? w : ` ${w}`);
+export const wordsOf = q => { const all = fold(q).split(' ').filter(Boolean), told = all.filter(w => !SMALL.has(w)); return (told.length ? told : all).map(w => w.replace(/(?<=[a-z]{3}[^s])s$/, '')); };   // plots finds plot, and Cohen’s finds Cohen
+// The notes that hold every word, best first: in the title, then as another name, then in the text.
+export function search(q, notes) {
+  const words = wordsOf(q), whole = ` ${fold(q)} `; if (!words.length) return [];
+  return notes.map((n, i) => {
+    let score = n.names.some(x => ` ${x} ` === whole) ? 30 : 0; if (words.length > 1 && n.title.includes(whole.trimEnd())) score += 20;
+    for (const w of words) {
+      const s = (fits(n.title, w) ? 10 : 0) + (n.names.some(x => fits(` ${x} `, w)) ? 6 : 0) + (fits(n.line, w) ? 3 : 0) + ((w.length > 2 || words.length > 1) && fits(n.body, w) ? 1 : 0);
+      if (!s) return null; score += s;
+    }
+    return { ...n, i, score };
+  }).filter(Boolean).sort((a, b) => b.score - a.score || a.i - b.i);
+}
+
+// The inside of a picture. tools/guides/build-learn.mjs draws it too, for the pages search engines find.
+export const pictureOf = ({ svg, two, lines, foot }, t, esc) => `<div class="lf-d" dir="ltr">${two ? two.map(([x, d]) => `<div><p dir="auto">${esc(t(x))}</p>${d}</div>`).join('') : svg}</div><div class="lf-t"><ol>${lines.map(x => `<li>${esc(t(x).replace(/ ([=<]) (?=\d)/g, '\u00a0$1\u00a0'))}</li>`).join('')}</ol><p>${esc(t(foot))}</p></div>`;
+
+export function initLearn({ $, t, esc, hero, translate }) {
+  const toc = $('learn-toc'), rail = $('learn-rail'), pill = $('learn-pill'), box = $('learn-notes'), q = $('learn-q'), found = $('learn-found'), wait = $('learn-wait');
+  const links = [...toc.querySelectorAll('a[data-to]')], ids = links.map(a => a.dataset.to), groups = [...toc.querySelectorAll('.tg')];
   const view = toc.closest('.view'), foot = document.querySelector('.foot');
+  let arts = [], more = null, draw = null, track = '', index = [], now = '';   // now: the note, 'all', or '' for the contents
 
-  const name = id => links[ids.indexOf(id)]?.querySelector('.tt').textContent || '';
+  const at = id => links[ids.indexOf(id)], has = id => ids.includes(id);
+  const name = id => at(id)?.querySelector('.tt').textContent || '', num = id => at(id).querySelector('.tn').textContent;
   const linkText = id => t('Learn: {note}', { note: name(id) });
+  const row = (id, inner) => `<a href="#learn/${id}" data-to="${id}"><span class="tn">${num(id)}</span>${inner}</a>`;
+
+  let loading = null;
+  const load = () => loading ||= Promise.all([
+    fetch(new URL('./learn-articles.html', import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }),
+    import('./learn-more.js'), import('./learn-pictures.js'), import('./learn-stats.js'),
+  ]).then(([html, m, a, b]) => {
+    box.innerHTML = html; translate(box);
+    more = m; draw = words => ({ ...a.drawPictures(hero, words), ...b.drawStatsPictures(words) }); arts = ids.map(id => $(id));
+    relabel(); arrange();
+  }).catch(e => { loading = null; throw e; });
+
   // The part of a note drawn here rather than written in the page: made once, filled in again for each language.
   function part(art, tag, cls, before) {
     let el = art.querySelector(`:scope > .${cls}`);
@@ -78,68 +83,113 @@ export function initLearn({ $, t, esc, hero }) {
     const art = $(id); if (!art) return;
     const el = part(art, 'figure', 'lf', art.querySelector(':scope > p:not(.eyebrow)'));
     el.setAttribute('aria-label', title ? t(title) : name(id));
-    el.innerHTML = `<div class="lf-d" dir="ltr">${two ? two.map(([x, d]) => `<div><p dir="auto">${esc(t(x))}</p>${d}</div>`).join('') : svg}</div><div class="lf-t"><ol>${lines.map(x => `<li>${esc(t(x).replace(/ ([=<]) (?=\d)/g, '\u00a0$1\u00a0'))}</li>`).join('')}</ol><p>${esc(t(foot))}</p></div>`;
+    el.innerHTML = pictureOf({ svg, two, lines, foot }, t, esc);
   }
   function extras(art) {
-    const id = art.id, src = SOURCES[id] || [];
+    const id = art.id, src = more.SOURCES[id] || [];
     const [kind, to, page] = TRY[id] || [], link = (at, words) => `<a class="btn" href="#${at}">${esc(words)}</a>`;
     if (kind) part(art, 'p', 'try').innerHTML = `${kind === 'page' ? link(to, t('Open {page}', { page: t(page) })) : kind === 'stats' ? Object.entries(to).map(([k, test]) => link(`stats/${k}`, t('Try it: {test}', { test: t(test) }))).join(' ')
-      : `<button class="btn" type="button" data-try="${id}">${esc(t(kind === 'convert' ? 'Try it in the calculator' : 'Try it with published data'))}</button>`}${TOUR[id] ? ` <button class="linkish" type="button" data-tour="${TOUR[id]}">${esc(t('Take the tour'))}</button>` : ''}`;
-    if (src.length) part(art, 'p', 'src').innerHTML = `<b>${esc(t('Sources'))}</b> ${src.map(([a, b]) => b.startsWith('http') ? `<a href="${b}" target="_blank" rel="noopener"><bdi>${esc(a)}</bdi></a>` : `<a href="${HB}${a}" target="_blank" rel="noopener">${esc(t('Cochrane Handbook, {x}', { x: b }))}</a>`).join(' ')}`;
+      : `<button class="btn" type="button" data-try="${id}">${esc(t(kind === 'convert' ? 'Try it in the calculator' : 'Try it with published data'))}</button>`}${more.TOUR[id] ? ` <button class="linkish" type="button" data-tour="${more.TOUR[id]}">${esc(t('Take the tour'))}</button>` : ''}`;
+    if (src.length) part(art, 'p', 'src').innerHTML = `<b>${esc(t('Sources'))}</b> ${src.map(([a, b]) => b.startsWith('http') ? `<a href="${b}" target="_blank" rel="noopener"><bdi>${esc(a)}</bdi></a>` : `<a href="${more.HB}${a}" target="_blank" rel="noopener">${esc(t('Cochrane Handbook, {x}', { x: b }))}</a>`).join(' ')}`;
+    part(art, 'p', 'rel').innerHTML = `<b>${esc(t('Related notes'))}</b> ${more.RELATED[id].split(' ').map(x => `<a href="#learn/${x}">${esc(name(x))}</a>`).join(' ')}`;
+    const i = ids.indexOf(id), step = (to, cls, word) => to ? `<a class="next ${cls}" href="#learn/${to}"><span class="nx-k">${esc(t(word))}</span><span class="nx-t"><span class="tn">${num(to)}</span> ${esc(name(to))}</span></a>` : '';
+    part(art, 'nav', 'turn').innerHTML = step(ids[i - 1], 'back', 'Previous') + step(ids[i + 1], '', 'Next');
+    art.querySelector('.turn').setAttribute('aria-label', t('Previous and next note'));
   }
 
-  // Text that depends on the language: run once now and again after every language change.
+  // Text that depends on the language: run at the start, when the notes arrive, and after every language change.
   function relabel() {
-    links.forEach((a, i) => {
-      const art = arts[i]; if (!art) return;
-      const group = a.closest('.tg').querySelector('.tg-h').textContent;
-      let eb = art.querySelector(':scope > .eyebrow');
-      if (!eb) { eb = document.createElement('p'); eb.className = 'eyebrow'; eb.setAttribute('data-no-i18n', ''); art.prepend(eb); }
-      eb.innerHTML = `<span class="tn">${a.querySelector('.tn').textContent}</span><span>${esc(group)}</span>`;
-      extras(art);
-      let nx = art.querySelector(':scope > .next');
-      if (!nx) { nx = document.createElement('a'); nx.className = 'next'; nx.setAttribute('data-no-i18n', ''); art.append(nx); }
-      const next = links[i + 1];
-      nx.dataset.to = next ? next.dataset.to : 'learn-toc'; nx.href = next ? `#learn/${next.dataset.to}` : '#learn';
-      nx.innerHTML = next
-        ? `<span class="nx-k">${esc(t('Next'))}</span><span class="nx-t"><span class="tn">${next.querySelector('.tn').textContent}</span> ${esc(next.querySelector('.tt').textContent)}</span>`
-        : `<span class="nx-t">${esc(t('Back to the contents'))}</span>`;
-    });
-    const words = x => esc(t(x));
-    for (const [id, p] of Object.entries({ ...drawPictures(hero, words), ...drawStatsPictures(words) })) picture(id, p);
+    const n = ids.length;
+    $('learn-back').textContent = t('All {n} notes', { n }); pill.querySelector('.pl-of').textContent = `/ ${n}`;
+    rail.setAttribute('aria-label', t('Contents'));
+    rail.innerHTML = `<p class="rail-h">${esc(t('Contents'))}</p>${groups.map(g => `<details><summary>${esc(g.querySelector('.tg-h').textContent)}</summary><ol>${[...g.querySelectorAll('a')].map(a => `<li>${row(a.dataset.to, `<span class="rt">${esc(name(a.dataset.to))}</span>`)}</li>`).join('')}</ol></details>`).join('')}`;
+    $('learn-paths').innerHTML = `<h2 class="tg-h">${esc(t('Start here'))}</h2>${PATHS.map(([title, of, list]) => `<details data-track="${of}"${matchMedia('(min-width:721px)').matches ? ' open' : ''}><summary><b>${esc(t(title))}</b> <span>${esc(t('{n} notes', { n: list.split(' ').length }))}</span></summary><ol>${list.split(' ').map(id => `<li><a href="#learn/${id}">${esc(name(id))}</a></li>`).join('')}</ol></details>`).join('')}`;
     document.querySelectorAll('a[data-note]').forEach(a => { a.textContent = linkText(a.dataset.note); });
+    arts.forEach(art => {
+      const a = at(art.id); part(art, 'p', 'eyebrow', art.firstElementChild).innerHTML = `<span class="tn">${num(art.id)}</span><span>${esc(a.closest('.tg').querySelector('.tg-h').textContent)}</span>`;
+      extras(art);
+    });
+    if (draw) for (const [id, p] of Object.entries(draw(x => esc(t(x))))) picture(id, p);
+    index = ids.map((id, i) => ({
+      id, track: at(id).closest('.tg').dataset.track, title: ` ${fold(name(id))} ${arts[i] ? fold(arts[i].querySelector('h2').textContent) : ''} `, line: ` ${fold(at(id).querySelector('.td').textContent)} `,
+      names: (more?.ALIASES[id] || '').split('|').map(fold), text: arts[i] ? [...arts[i].querySelectorAll(':scope > p:not([data-no-i18n]), .lf-t li')].map(p => p.textContent) : [],
+    })).map(n => ({ ...n, body: ` ${fold(n.text.join(' '))} ` }));
+    find();
   }
 
-  // Which note you are reading: the last one whose top has passed a line a third of the way down.
-  let ticking = false;
+  // ---- the contents: search and tracks
+  const mark = (text, words) => esc(text).replace(/&\w+;|[\p{L}\p{N}\p{M}’]+/gu, w => words.some(x => fits(` ${fold(w)} `, x)) ? `<mark>${w}</mark>` : w);
+  // The line under a found note: the part of its text around the first word that fits, else its own line in the contents.
+  function snippet(n, words) {
+    const line = at(n.id).querySelector('.td').textContent; if (words.every(w => fits(n.line, w))) return mark(line, words);
+    const p = n.text.find(x => words.every(w => fits(` ${fold(x)} `, w))) || n.text.find(x => words.some(w => w.length > 2 && fits(` ${fold(x)} `, w))); if (!p) return mark(line, words);
+    const all = p.split(/\s+/), i = Math.max(0, all.findIndex(x => words.some(w => fits(` ${fold(x)} `, w)))), a = Math.max(0, i - 6), b = a + 18;
+    return `${a ? '… ' : ''}${mark(all.slice(a, b).join(' '), words)}${b < all.length ? ' …' : ''}`;
+  }
+  function find() {
+    const text = q.value.trim(), hits = text ? search(text, index) : index, words = wordsOf(text), shown = hits.filter(n => !track || n.track === track);
+    $('learn-tracks').setAttribute('aria-label', t('Which notes to show'));
+    $('learn-tracks').innerHTML = TRACKS.map(([k, label]) => `<button type="button" data-k="${k}" aria-pressed="${k === track}">${esc(t(label))} <span class="tn">${hits.filter(n => !k || n.track === k).length}</span></button>`).join('');
+    view.querySelectorAll('.tg, #learn-paths details').forEach(x => { x.hidden = !!track && x.dataset.track !== track; });
+    toc.hidden = $('learn-paths').hidden = !!text; found.hidden = !text;
+    $('learn-n').textContent = !text ? '' : shown.length ? t(shown.length === 1 ? '1 note found' : '{n} notes found', { n: shown.length }) : t('No note has “{q}”. Try fewer words, or an English name such as ANOVA.', { q: text });
+    found.innerHTML = text ? shown.map(n => `<li>${row(n.id, `<span class="tx"><span class="tt">${mark(name(n.id), words)}</span><span class="td">${snippet(n, words)}</span></span><span class="lt-k">${esc(t(TRACKS.find(x => x[0] === n.track)[1]))}</span>`)}</li>`).join('') : '';
+  }
+  q.addEventListener('input', () => { const y = q.closest('.lq'), top = y.parentElement.offsetTop + y.previousElementSibling.offsetTop; find(); if (scrollY > top) scrollTo({ top }); });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; find(); }
+    if (e.key === 'Enter' && !e.isComposing) { const a = found.querySelector('a'); if (a) location.hash = a.hash; }
+  });
+  $('learn-tracks').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; track = b.dataset.k; find(); $('learn-tracks').querySelector('[aria-pressed=true]').focus(); });
+  addEventListener('keydown', e => {   // on an Arabic keyboard the / key gives ظ
+    if (!['/', 'ظ'].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey || view.hidden || now || e.target.closest?.('input,textarea,select') || document.querySelector('dialog[open]')) return;
+    e.preventDefault(); q.focus(); q.select();
+  });
+  $('learn-print').addEventListener('click', () => print());
+
+  // ---- one note, every note, or the contents
+  function arrange() {
+    view.dataset.at = now === 'all' ? 'all' : now ? 'note' : 'hub';
+    arts.forEach(a => { a.hidden = now !== 'all' && a.id !== now; const h = a.querySelector('h2'); if (a.id === now) h.setAttribute('aria-level', 1); else h.removeAttribute('aria-level'); });
+    spy();
+  }
+  // Called with the address by route() in app.js. Answers when the notes are there: at once, or after they were fetched.
+  function show(id) {
+    const from = now; now = id === 'all' || has(id) ? id : ''; arrange();
+    if (arts.length) { if (has(now) && from && from !== now) { const h = $(now).querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); } return null; }   // a screen reader goes on at the new note
+    wait.textContent = now ? t('Opening…') : '';
+    return load().then(() => { wait.textContent = ''; }, () => {
+      wait.innerHTML = now ? `${esc(t('The notes could not be loaded. Check your connection.'))} <button class="linkish" type="button">${esc(t('Try again'))}</button>` : '';
+      wait.querySelector('button')?.addEventListener('click', () => dispatchEvent(new Event('hashchange')));
+    });
+  }
+  // On the page with every note, a link to a note goes down to it instead of opening it alone.
+  function go(id) {
+    if (now !== 'all') return false;
+    $(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return true;
+  }
+
+  // Which note you are reading: the open one, or on the page with every note the last whose top has passed a line a third of the way down.
+  let ticking = false, group = null;
   function spy() {
     ticking = false;
-    if (!view || view.hidden) return;
-    const line = innerHeight * 0.33;
-    let cur = -1;
-    arts.forEach((art, i) => { if (art.getBoundingClientRect().top <= line) cur = i; });
-    const tocBottom = toc.getBoundingClientRect().bottom;
-    const past = tocBottom < 0;
-    rail.classList.toggle('on', past);
+    if (view.hidden) return;
+    let cur = ids.indexOf(now), on = cur >= 0;
+    if (now === 'all') { arts.forEach((art, i) => { if (art.getBoundingClientRect().top <= innerHeight * 0.33) cur = i; }); on = toc.getBoundingClientRect().bottom < 0; }
+    rail.classList.toggle('on', on); pill.classList.toggle('on', on && scrollY > 200);
     // The side index is fixed to the window, so it ends where the footer begins.
     if (foot) rail.style.setProperty('--end', `${Math.round(foot.getBoundingClientRect().top)}px`);
-    pill?.classList.toggle('on', past);
+    if (cur < 0) return;
     rail.querySelectorAll('a').forEach((a, i) => { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-    if (pill && cur >= 0) $('learn-pill-n').textContent = links[cur].querySelector('.tn').textContent;
-    // Progress through the notes, for the line beside the side index.
-    const first = arts[0].getBoundingClientRect().top + scrollY, last = arts[arts.length - 1];
-    const end = last.getBoundingClientRect().bottom + scrollY - innerHeight;
-    const p = Math.min(1, Math.max(0, (scrollY - first + line) / Math.max(1, end - first + line)));
-    rail.style.setProperty('--p', p.toFixed(4));
-    // Keep the current entry visible when the side index scrolls.
-    const on = rail.querySelector('[aria-current]');
-    if (on && past) { const r = on.getBoundingClientRect(), R = rail.getBoundingClientRect(); if (r.top < R.top) rail.scrollTop += r.top - R.top - 8; else if (r.bottom > R.bottom) rail.scrollTop += r.bottom - R.bottom + 8; }
+    $('learn-pill-n').textContent = num(ids[cur]);
+    const here = rail.querySelector('[aria-current]'), of = here.closest('details');
+    if (of !== group) { group = of; rail.querySelectorAll('details').forEach(d => { d.open = d === of; }); }   // only its own part is open, until you open another
+    if (on && of.open) { const r = here.getBoundingClientRect(), R = rail.getBoundingClientRect(); if (r.top < R.top) rail.scrollTop += r.top - R.top - 8; else if (r.bottom > R.bottom) rail.scrollTop += r.bottom - R.bottom + 8; }
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
-  addEventListener('hashchange', () => setTimeout(spy, 50));
 
-  relabel(); spy();
-  return { relabel: () => { relabel(); spy(); }, name: linkText };
+  relabel();
+  return { relabel: () => { relabel(); spy(); }, name: linkText, title: id => $(id)?.querySelector?.('h2')?.textContent || name(id), has, show, go };
 }

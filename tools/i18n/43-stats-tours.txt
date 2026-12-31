@@ -1,0 +1,515 @@
+# The Statistics page: its tours (assets/stats-tours.js), the small pictures of the tables (assets/stats-guide.js), examples on the sheet, hints. Names of buttons as in 40-stats.txt.
+
+en: The data sheet
+tr: Veri tablosu
+ar: جدول البيانات
+
+en: Twelve made-up patients, for practice only
+tr: Yalnızca alıştırma için uydurulmuş on iki hasta
+ar: اثنا عشر مريضًا من نسج الخيال، للتدريب فقط
+
+en: One row is one person, and one column is one thing you measured. Paste from Excel, open a file, or type: Tab goes to the right, Enter goes down.
+tr: Her satır bir kişi, her sütun ölçtüğünüz bir şeydir. Excel’den yapıştırın, dosya açın ya da yazın: Tab yandaki, Enter alttaki hücreye geçer.
+ar: كل صف شخص واحد، وكل عمود شيء واحد قسته. الصق من Excel أو افتح ملفًا أو اكتب: ينقلك Tab إلى الخلية المجاورة، وEnter إلى الخلية التي تحتها.
+
+en: The sign shows what a column holds: # numbers, ● groups, ≡ ordered groups. Press a name to change it, to give codes a label (1 is Male), or to remove the column.
+tr: İşaret, sütunda ne olduğunu gösterir: # sayılar, ● gruplar, ≡ sıralı gruplar. Adı değiştirmek, kodlara etiket vermek (1: Erkek) ya da sütunu kaldırmak için sütunun adına basın.
+ar: تبيّن العلامة ما يحويه العمود: # أرقام، ● مجموعات، ≡ مجموعات مرتبة. اضغط اسم العمود لتغييره، أو لتسمية الرموز (1 يعني ذكر)، أو لحذف العمود.
+
+en: “Placbo” stood here, so this patient counted as a third group. We corrected it to “Placebo”, and the result was worked out again by itself. A new group is added in the same way: type its name.
+tr: Burada “Placbo” yazıyordu, bu yüzden bu hasta üçüncü bir grup sayılıyordu. “Placebo” olarak düzelttik ve sonuç kendiliğinden yeniden hesaplandı. Yeni grup da aynı şekilde eklenir: adını yazın.
+ar: كان مكتوبًا هنا “Placbo”، فعُدّ هذا المريض مجموعة ثالثة. صححناها إلى “Placebo” فأُعيد حساب النتيجة تلقائيًا. وتُضاف مجموعة جديدة بالطريقة نفسها: اكتب اسمها.
+
+en: This patient has 210 after the treatment, far from everyone else. Press ⊘ to leave a row out: it stays on the sheet, and the result shows what changes. Undo brings it back.
+tr: Bu hastanın tedaviden sonraki değeri 210, herkesten çok uzak. Bir satırı dışarıda bırakmak için ⊘ işaretine basın: satır tabloda kalır, sonuç neyin değiştiğini gösterir. “Geri al” satırı geri getirir.
+ar: قيمة هذا المريض بعد العلاج 210، وهي بعيدة عن الجميع. اضغط ⊘ لاستبعاد صف: يبقى في الجدول، وتبيّن النتيجة ما الذي تغيّر. ويعيده زر «تراجع».
+
+en: Prepare your columns here. We worked out a new one, Change = SBP_After − SBP_Before. “Group values” turns ages into age groups, and “Filter rows” keeps only the people you want. Your own values stay as they are.
+tr: Sütunlarınızı burada hazırlayın. Yeni bir sütun hesapladık: Change = SBP_After − SBP_Before. “Değerleri grupla” yaşları yaş gruplarına çevirir, “Satırları filtrele” yalnızca istediğiniz kişileri tutar. Kendi değerleriniz olduğu gibi kalır.
+ar: جهّز أعمدتك هنا. حسبنا عمودًا جديدًا: ⁦Change = SBP_After − SBP_Before⁩. يحوّل «جمّع القيم» الأعمار إلى فئات عمرية، ويُبقي «رشّح الصفوف» الأشخاص الذين تريدهم فقط. وتبقى قيمك كما هي.
+
+en: Now choose a test and its columns: here a t test on the new column. Everything runs in R inside your browser. Your table is not sent anywhere, and it is gone when you close the page, unless you ask to keep it.
+tr: Şimdi bir test ve sütunlarını seçin: burada yeni sütun için t testi. Her şey tarayıcınızın içinde R ile çalışır. Tablonuz hiçbir yere gönderilmez ve saklanmasını istemezseniz sayfayı kapattığınızda silinir.
+ar: اختر الآن اختبارًا وأعمدته: هنا اختبار t على العمود الجديد. يعمل كل شيء في R داخل متصفحك. لا يُرسَل جدولك إلى أي مكان، ويزول عند إغلاق الصفحة ما لم تطلب الاحتفاظ به.
+
+en: Your table can have one column with the values and one that names the group, or a column for each group. Both work.
+tr: Tablonuzda değerler için bir sütun ve grubu yazan bir sütun ya da her grup için ayrı bir sütun olabilir. İkisi de olur.
+ar: يمكن أن يحوي جدولك عمودًا للقيم وعمودًا لاسم المجموعة، أو عمودًا لكل مجموعة. كلاهما صالح.
+
+en: Choose the outcome (#) and the groups (●), then which group is the control. The difference is always the first group minus the control.
+tr: Sonucu (#) ve grupları (●) seçin, sonra hangi grubun kontrol olduğunu belirtin. Fark her zaman ilk grup eksi kontrol grubudur.
+ar: اختر النتيجة (#) والمجموعات (●)، ثم حدد المجموعة الضابطة. الفرق دائمًا هو المجموعة الأولى ناقص الضابطة.
+
+en: Pooled starts with Welch’s t test, which does not need the same spread in both groups. The checks look at normality. With few people and values that are not normal, they offer the Mann-Whitney U test in one press.
+tr: Pooled, iki grupta aynı yayılımı gerektirmeyen Welch t testiyle başlar. Kontroller normalliğe bakar. Kişi sayısı azsa ve değerler normal değilse tek basışla Mann-Whitney U testini önerir.
+ar: يبدأ Pooled باختبار t لويلش، وهو لا يتطلب التشتت نفسه في المجموعتين. وتنظر الفحوص في التوزيع الطبيعي، فإن كان الأشخاص قلة والقيم غير طبيعية عرضت اختبار مان-ويتني U بضغطة واحدة.
+
+en: Copy this sentence into your Results section. Under it are the plot, the tables for Word and the R code, and “Send to meta-analysis”, which takes these numbers to Analyze.
+tr: Bu cümleyi Bulgular bölümünüze kopyalayın. Altında grafik, Word için tablolar, R kodu ve bu sayıları Analiz sayfasına taşıyan “Meta-analize gönder” düğmesi var.
+ar: انسخ هذه الجملة إلى قسم النتائج في بحثك. وتحتها الرسم والجداول لبرنامج Word وكود R، وزر «أرسل إلى التحليل التلوي» الذي ينقل هذه الأرقام إلى صفحة التحليل.
+
+en: The same table as for a t test: a column of values and a column of groups. Use this test for skewed values or scores, such as days in hospital.
+tr: t testindeki tablonun aynısı: bir değer sütunu ve bir grup sütunu. Bu testi, hastanede kalınan gün gibi çarpık değerler ya da puanlar için kullanın.
+ar: الجدول نفسه كما في اختبار t: عمود للقيم وعمود للمجموعات. استخدم هذا الاختبار للقيم الملتوية أو الدرجات، مثل أيام البقاء في المستشفى.
+
+en: Choose the outcome (# or ≡) and the groups (●), then the control group.
+tr: Sonucu (# ya da ≡) ve grupları (●), sonra kontrol grubunu seçin.
+ar: اختر النتيجة (# أو ≡) والمجموعات (●)، ثم المجموعة الضابطة.
+
+en: You get the median and quartiles of each group, and the typical difference between two people from the two groups, with its interval. A mean would mislead with skewed values.
+tr: Her grubun medyanını ve çeyreklerini, ayrıca iki gruptan birer kişi arasındaki tipik farkı aralığıyla görürsünüz. Çarpık değerlerde ortalama yanıltıcı olurdu.
+ar: تحصل على وسيط كل مجموعة وربيعاتها، وعلى الفرق المعتاد بين شخصين من المجموعتين مع فترته. فالمتوسط يضلل مع القيم الملتوية.
+
+en: One column with the values and one that names the group, or a column for each group. Use it for three groups or more.
+tr: Değerler için bir sütun ve grubu yazan bir sütun ya da her grup için ayrı bir sütun. Üç ya da daha fazla grup için kullanın.
+ar: عمود للقيم وعمود لاسم المجموعة، أو عمود لكل مجموعة. استخدمه لثلاث مجموعات أو أكثر.
+
+en: Choose the outcome (#) and a column with three groups or more (●), here the ethnic group.
+tr: Sonucu (#) ve üç ya da daha fazla grubu olan bir sütunu (●) seçin; burada etnik grup.
+ar: اختر النتيجة (#) وعمودًا فيه ثلاث مجموعات أو أكثر (●)، وهو هنا المجموعة العرقية.
+
+en: The first p value only says that some groups differ. The table under it compares every two groups and shows which ones, already adjusted for the number of comparisons.
+tr: İlk p değeri yalnızca bazı grupların farklı olduğunu söyler. Altındaki tablo grupları ikişer ikişer karşılaştırır ve hangilerinin farklı olduğunu, karşılaştırma sayısına göre düzeltilmiş olarak gösterir.
+ar: قيمة p الأولى تقول فقط إن بعض المجموعات تختلف. ويقارن الجدول الذي تحتها كل مجموعتين ويبيّن أيها يختلف، مع التعديل لعدد المقارنات.
+
+en: Copy this sentence into your Results section. Under it are the plot as PNG, SVG, PDF or TIFF, the tables for Word, and the R code.
+tr: Bu cümleyi Bulgular bölümünüze kopyalayın. Altında PNG, SVG, PDF ya da TIFF olarak grafik, Word için tablolar ve R kodu var.
+ar: انسخ هذه الجملة إلى قسم النتائج في بحثك. وتحتها الرسم بصيغة PNG أو SVG أو PDF أو TIFF، والجداول لبرنامج Word، وكود R.
+
+en: The same table as for ANOVA. Use this test for skewed values or scores in three groups or more.
+tr: ANOVA’daki tablonun aynısı. Bu testi üç ya da daha fazla gruptaki çarpık değerler ya da puanlar için kullanın.
+ar: الجدول نفسه كما في تحليل التباين. استخدم هذا الاختبار للقيم الملتوية أو الدرجات في ثلاث مجموعات أو أكثر.
+
+en: Choose the outcome (# or ≡) and a column with three groups or more (●).
+tr: Sonucu (# ya da ≡) ve üç ya da daha fazla grubu olan bir sütunu (●) seçin.
+ar: اختر النتيجة (# أو ≡) وعمودًا فيه ثلاث مجموعات أو أكثر (●).
+
+en: The first p value only says that some groups differ. Dunn’s test then compares every two groups, with adjusted p values.
+tr: İlk p değeri yalnızca bazı grupların farklı olduğunu söyler. Ardından Dunn testi, düzeltilmiş p değerleriyle grupları ikişer ikişer karşılaştırır.
+ar: قيمة p الأولى تقول فقط إن بعض المجموعات تختلف. ثم يقارن اختبار دان كل مجموعتين بقيم p معدّلة.
+
+en: Do you have one row for each person? Stay on “A table of people”. Do you only have the counts from a paper? Press “Numbers from a paper” and type them.
+tr: Her kişi için bir satırınız mı var? “Kişilerin tablosu” seçeneğinde kalın. Elinizde yalnızca bir makaledeki sayılar mı var? “Bir makaledeki sayılar” düğmesine basıp yazın.
+ar: هل لديك صف لكل شخص؟ ابقَ على «جدول أشخاص». هل لديك الأعداد من بحث فقط؟ اضغط «أرقام من بحث» واكتبها.
+
+en: Choose the outcome and the groups. Then say which group is the control, and which answer to report: here, how often a baby had a low weight.
+tr: Sonucu ve grupları seçin. Sonra hangi grubun kontrol olduğunu ve hangi yanıtın bildirileceğini belirtin: burada, bebeğin ne sıklıkta düşük ağırlıklı olduğu.
+ar: اختر النتيجة والمجموعات. ثم حدد المجموعة الضابطة والإجابة التي تُذكر في التقرير: هنا، كم مرة كان وزن المولود منخفضًا.
+
+en: You get the difference in percentage points with its 95% interval, and the risk ratio and odds ratio in the table. With small expected counts, the checks offer Fisher’s exact test in one press.
+tr: Yüzde puanı olarak farkı %95 aralığıyla, risk oranını ve odds oranını da tabloda görürsünüz. Beklenen sayılar küçükse kontroller tek basışla Fisher’in kesin testini önerir.
+ar: تحصل على الفرق بالنقاط المئوية مع فترة 95%، وعلى نسبة الخطر ونسبة الأرجحية في الجدول. وإذا كانت الأعداد المتوقعة صغيرة عرضت الفحوص اختبار فيشر الدقيق بضغطة واحدة.
+
+en: This test compares percentages when the counts are small. It takes a table of people, or the counts typed under “Numbers from a paper”.
+tr: Bu test, sayılar küçükken yüzdeleri karşılaştırır. Kişilerin tablosunu ya da “Bir makaledeki sayılar” altına yazılan sayıları alır.
+ar: يقارن هذا الاختبار النسب المئوية عندما تكون الأعداد صغيرة. ويقبل جدول أشخاص، أو الأعداد المكتوبة تحت «أرقام من بحث».
+
+en: Choose the outcome and the groups, then the control group and the answer to report. Here only 12 women had high blood pressure.
+tr: Sonucu ve grupları, sonra kontrol grubunu ve bildirilecek yanıtı seçin. Burada yalnızca 12 kadının tansiyonu yüksekti.
+ar: اختر النتيجة والمجموعات، ثم المجموعة الضابطة والإجابة التي تُذكر في التقرير. هنا كان لدى 12 امرأة فقط ضغط دم مرتفع.
+
+en: The p value is exact, not an approximation, so small counts do no harm. Very large tables use a simulated p value, and the result says so.
+tr: p değeri yaklaşık değil kesindir, bu yüzden küçük sayılar sorun olmaz. Çok büyük tablolarda benzetimle bulunan bir p değeri kullanılır ve sonuç bunu belirtir.
+ar: قيمة p دقيقة لا تقريبية، فلا تضرها الأعداد الصغيرة. وتُستخدم في الجداول الكبيرة جدًا قيمة p بالمحاكاة، وتذكر النتيجة ذلك.
+
+en: One row for each person, with both measurements in two columns, such as before and after. A paper’s mean change, its SD and N work too.
+tr: Her kişi için bir satır, iki ölçüm için iki sütun; örneğin önce ve sonra. Bir makaledeki ortalama değişim, SS’si ve N de olur.
+ar: صف لكل شخص، والقياسان في عمودين، مثل قبل وبعد. ويصلح أيضًا متوسط التغيّر من بحث مع انحرافه المعياري وN.
+
+en: Choose the first and the second measurement. The change is always the second minus the first.
+tr: Birinci ve ikinci ölçümü seçin. Değişim her zaman ikinci eksi birincidir.
+ar: اختر القياس الأول والثاني. التغيّر دائمًا هو الثاني ناقص الأول.
+
+en: The test looks at the change within each person, so the checks look at whether the changes are normal, not the raw values. With few people and changes that are not normal, they offer the Wilcoxon test.
+tr: Test her kişinin kendi içindeki değişime bakar; bu yüzden kontroller ham değerlerin değil, değişimlerin normal olup olmadığına bakar. Kişi sayısı azsa ve değişimler normal değilse Wilcoxon testini önerir.
+ar: ينظر الاختبار في التغيّر لدى كل شخص، لذلك تنظر الفحوص في التوزيع الطبيعي للتغيّرات لا للقيم الأصلية. فإن كان الأشخاص قلة والتغيّرات غير طبيعية عرضت اختبار ويلكوكسون.
+
+en: One row for each person, with both measurements in two columns. Use this test for skewed changes or scores, such as pain from 0 to 10.
+tr: Her kişi için bir satır, iki ölçüm için iki sütun. Bu testi çarpık değişimler ya da 0 ile 10 arası ağrı gibi puanlar için kullanın.
+ar: صف لكل شخص، والقياسان في عمودين. استخدم هذا الاختبار للتغيّرات الملتوية أو الدرجات، مثل الألم من 0 إلى 10.
+
+en: Choose the first and the second measurement (# or ≡).
+tr: Birinci ve ikinci ölçümü (# ya da ≡) seçin.
+ar: اختر القياس الأول والثاني (# أو ≡).
+
+en: You get the typical change with its interval. People whose value stayed the same do not count. The checks name the method for ties, so that others can repeat it.
+tr: Tipik değişimi aralığıyla görürsünüz. Değeri aynı kalan kişiler hesaba katılmaz. Kontroller, başkaları da tekrarlayabilsin diye eşit değerler için kullanılan yöntemi yazar.
+ar: تحصل على التغيّر المعتاد مع فترته. ولا يُحسب من بقيت قيمته كما هي. وتذكر الفحوص الطريقة المستخدمة للقيم المتساوية كي يستطيع غيرك تكرارها.
+
+en: The same people answered yes or no twice, such as before and after a treatment. Use two columns of a table, or type the four counts of a paper.
+tr: Aynı kişiler iki kez evet ya da hayır yanıtı verdi; örneğin tedaviden önce ve sonra. Bir tablonun iki sütununu kullanın ya da bir makaledeki dört sayıyı yazın.
+ar: أجاب الأشخاص أنفسهم بنعم أو لا مرتين، مثلًا قبل العلاج وبعده. استخدم عمودين من جدول، أو اكتب الأعداد الأربعة من بحث.
+
+en: Each cell counts people by both of their answers: the first along the side, the second along the top.
+tr: Her hücre, kişileri iki yanıtına göre sayar: birinci yanıt yanda, ikinci yanıt üstte.
+ar: تعدّ كل خلية الأشخاص بحسب إجابتيهم معًا: الأولى على الجانب والثانية في الأعلى.
+
+en: Only the people who changed their answer count: those who went from yes to no against those who went from no to yes. People who gave the same answer twice say nothing about a change.
+tr: Yalnızca yanıtını değiştirenler hesaba katılır: evetten hayıra geçenlere karşı hayırdan evete geçenler. İki kez aynı yanıtı verenler değişim hakkında bir şey söylemez.
+ar: لا يُحسب إلا من غيّر إجابته: من انتقل من نعم إلى لا مقابل من انتقل من لا إلى نعم. أما من أجاب الإجابة نفسها مرتين فلا يخبرنا بشيء عن التغيّر.
+
+en: This small picture shows the table that this test reads. If yours looks like it, paste it on the data sheet.
+tr: Bu küçük resim, testin okuduğu tabloyu gösterir. Sizinki buna benziyorsa veri tablosuna yapıştırın.
+ar: تُظهر هذه الصورة الصغيرة الجدول الذي يقرؤه هذا الاختبار. إن كان جدولك يشبهه فالصقه في جدول البيانات.
+
+en: Choose your columns here. Pooled has filled in the ones that fit, and you can change every one.
+tr: Sütunlarınızı burada seçin. Pooled uygun olanları doldurdu; hepsini değiştirebilirsiniz.
+ar: اختر أعمدتك هنا. ملأ Pooled الأعمدة المناسبة، ويمكنك تغييرها كلها.
+
+en: The main result with its interval comes first. The checks under it say whether this test suits your data.
+tr: Önce ana sonuç, aralığıyla birlikte gelir. Altındaki kontroller, bu testin verinize uyup uymadığını söyler.
+ar: تأتي النتيجة الرئيسية أولًا مع فترتها. وتبيّن الفحوص التي تحتها هل يناسب هذا الاختبار بياناتك.
+
+en: One row for each person, with two columns of numbers.
+tr: Her kişi için bir satır ve iki sayı sütunu.
+ar: صف لكل شخص، مع عمودين من الأرقام.
+
+en: Choose the two measurements, and which coefficient to show first. The table always has Pearson, Spearman and Kendall.
+tr: İki ölçümü ve önce hangi katsayının gösterileceğini seçin. Tabloda her zaman Pearson, Spearman ve Kendall bulunur.
+ar: اختر القياسين، والمعامل الذي يظهر أولًا. ويحوي الجدول دائمًا بيرسون وسبيرمان وكيندال.
+
+en: Look at the plot before the number. Pearson measures a straight line. For scores, skewed values or a few extreme ones, Spearman is the better choice.
+tr: Sayıdan önce grafiğe bakın. Pearson doğrusal ilişkiyi ölçer. Puanlar, çarpık değerler ya da birkaç uç değer için Spearman daha iyi bir seçimdir.
+ar: انظر إلى الرسم قبل الرقم. يقيس بيرسون العلاقة الخطية. أما الدرجات أو القيم الملتوية أو وجود بضع قيم متطرفة فالأنسب لها سبيرمان.
+
+en: Copy the tables for Word or Excel, or take the R code that made them.
+tr: Tabloları Word ya da Excel için kopyalayın veya onları oluşturan R kodunu alın.
+ar: انسخ الجداول إلى Word أو Excel، أو خذ كود R الذي أنشأها.
+
+en: One column of numbers is enough, or the mean, SD and N of a paper.
+tr: Bir sayı sütunu ya da bir makaledeki ortalama, SS ve N yeterlidir.
+ar: يكفي عمود واحد من الأرقام، أو المتوسط والانحراف المعياري وN من بحث.
+
+en: Choose the column, then type the value to compare its mean with, such as a normal value from a guideline. Here it is 3000 g.
+tr: Sütunu seçin, sonra ortalamasının karşılaştırılacağı değeri yazın; örneğin bir kılavuzdaki normal değer. Burada 3000 g.
+ar: اختر العمود، ثم اكتب القيمة التي يُقارن بها متوسطه، مثل قيمة طبيعية من دليل إرشادي. وهي هنا 3000 غ.
+
+en: You get the mean with its 95% interval. If the known value lies inside the interval, the data fit with it.
+tr: Ortalamayı %95 aralığıyla görürsünüz. Bilinen değer aralığın içindeyse veriler onunla uyumludur.
+ar: تحصل على المتوسط مع فترة 95%. فإن وقعت القيمة المعروفة داخل الفترة كانت البيانات متوافقة معها.
+
+en: One row for each person, and any mix of numbers and groups.
+tr: Her kişi için bir satır; sayılar ve gruplar istediğiniz gibi karışık olabilir.
+ar: صف لكل شخص، مع أي مزيج من الأرقام والمجموعات.
+
+en: Tick the columns to describe, and choose a column to split them by if you wish.
+tr: Tanımlanacak sütunları işaretleyin; isterseniz ayırmak için bir sütun seçin.
+ar: علّم الأعمدة التي تريد وصفها، واختر عمودًا لتقسيمها بحسبه إن أردت.
+
+en: Look here before you choose a test: how many values are missing, the mean and the median, and the Shapiro-Wilk p value for normality. Histograms, box plots and violin plots are under it.
+tr: Test seçmeden önce buraya bakın: kaç değer eksik, ortalama ve medyan, normallik için Shapiro-Wilk p değeri. Histogramlar, kutu ve keman grafikleri altındadır.
+ar: انظر هنا قبل اختيار اختبار: كم قيمة مفقودة، والمتوسط والوسيط، وقيمة p لاختبار شابيرو-ويلك للتوزيع الطبيعي. وتحتها المدرجات التكرارية ومخططات الصندوق والكمان.
+
+en: One row for each person. One column names the group, and any mix of numbers and categories fills the rows.
+tr: Her kişi için bir satır. Bir sütun grubu yazar; satırları sayılar ve kategoriler istediğiniz gibi doldurur.
+ar: صف لكل شخص. عمود يسمّي المجموعة، وتملأ الصفوفَ أي أرقام وفئات تختارها.
+
+en: Tick the rows of your table. “Choose mean or median for me” shows the skewed ones as a median with quartiles.
+tr: Tablonuzun satırlarını işaretleyin. “Ortalama mı medyan mı, benim için seç” çarpık olanları medyan ve çeyreklerle gösterir.
+ar: علّم صفوف جدولك. يعرض «اختر لي المتوسط أو الوسيط» القيم الملتوية بالوسيط مع الربيعات.
+
+en: This is the table that opens most papers. In a randomised trial leave the p values off, as the CONSORT guideline advises.
+tr: Makalelerin çoğu bu tabloyla başlar. Randomize bir çalışmada, CONSORT kılavuzunun önerdiği gibi p değerlerini eklemeyin.
+ar: هذا هو الجدول الذي تبدأ به معظم الأبحاث. وفي التجربة العشوائية لا تضف قيم p، كما ينصح دليل CONSORT.
+
+en: Copy the table for Word or Excel, or take the R code. “Send to meta-analysis” takes a row of this table to Analyze.
+tr: Tabloyu Word ya da Excel için kopyalayın veya R kodunu alın. “Meta-analize gönder” bu tablonun bir satırını Analiz sayfasına taşır.
+ar: انسخ الجدول إلى Word أو Excel، أو خذ كود R. وينقل «أرسل إلى التحليل التلوي» صفًا من هذا الجدول إلى صفحة التحليل.
+
+en: No data are needed here: you plan a study before it starts.
+tr: Burada veri gerekmez: bir çalışmayı başlamadan önce planlarsınız.
+ar: لا تلزم بيانات هنا: أنت تخطط لدراسة قبل أن تبدأ.
+
+en: Say what kind of study it is, and the smallest difference that would matter to patients.
+tr: Çalışmanın türünü ve hastalar için önemli olacak en küçük farkı belirtin.
+ar: حدد نوع الدراسة، وأصغر فرق يهمّ المرضى.
+
+en: The number of people to recruit, with the reasoning you can put in a protocol under it.
+tr: Çalışmaya alınacak kişi sayısı; altında da protokole koyabileceğiniz gerekçe.
+ar: عدد الأشخاص المطلوب ضمهم، وتحته التعليل الذي يمكنك وضعه في البروتوكول.
+
+en: What your table should look like
+tr: Tablonuz nasıl görünmeli?
+ar: كيف ينبغي أن يبدو جدولك
+
+en: No table of people needed: type the numbers as the paper gives them.
+tr: Kişilerin tablosu gerekmez: sayıları makalede verildiği gibi yazın.
+ar: لا حاجة إلى جدول أشخاص: اكتب الأرقام كما وردت في البحث.
+
+en: or
+tr: ya da
+ar: أو
+
+en: One row for each person.
+tr: Her kişi için bir satır.
+ar: صف لكل شخص.
+
+en: One column for each group.
+tr: Her grup için bir sütun.
+ar: عمود لكل مجموعة.
+
+en: One row for each count.
+tr: Her sayı için bir satır.
+ar: صف لكل عدد.
+
+en: One row for each person, measured twice.
+tr: İki kez ölçülen her kişi için bir satır.
+ar: صف لكل شخص قيس مرتين.
+
+en: One row for each person, asked twice.
+tr: İki kez sorulan her kişi için bir satır.
+ar: صف لكل شخص سُئل مرتين.
+
+en: One row for each person, one column for each visit.
+tr: Her kişi için bir satır, her vizit için bir sütun.
+ar: صف لكل شخص، وعمود لكل زيارة.
+
+en: One row for each person or thing that was rated.
+tr: Değerlendirilen her kişi ya da nesne için bir satır.
+ar: صف لكل شخص أو شيء جرى تقييمه.
+
+en: One row for each person, one column for each question.
+tr: Her kişi için bir satır, her soru için bir sütun.
+ar: صف لكل شخص، وعمود لكل سؤال.
+
+en: Drug
+tr: İlaç
+ar: دواء
+
+en: Placebo
+tr: Plasebo
+ar: دواء وهمي
+
+en: Yes
+tr: Evet
+ar: نعم
+
+en: No
+tr: Hayır
+ar: لا
+
+en: Age
+tr: Yaş
+ar: العمر
+
+en: Blood pressure
+tr: Kan basıncı
+ar: ضغط الدم
+
+en: Blood group
+tr: Kan grubu
+ar: فصيلة الدم
+
+en: Woman
+tr: Kadın
+ar: امرأة
+
+en: Man
+tr: Erkek
+ar: رجل
+
+en: Event
+tr: Olay
+ar: الحدث
+
+en: Visit 1
+tr: 1. vizit
+ar: الزيارة 1
+
+en: Visit 2
+tr: 2. vizit
+ar: الزيارة 2
+
+en: Visit 3
+tr: 3. vizit
+ar: الزيارة 3
+
+en: Test result
+tr: Test sonucu
+ar: نتيجة الفحص
+
+en: Has the disease
+tr: Hasta mı?
+ar: لديه المرض
+
+en: Rater 1
+tr: 1. değerlendirici
+ar: المقيّم 1
+
+en: Rater 2
+tr: 2. değerlendirici
+ar: المقيّم 2
+
+en: Method 1
+tr: 1. yöntem
+ar: الطريقة 1
+
+en: Method 2
+tr: 2. yöntem
+ar: الطريقة 2
+
+en: Question 1
+tr: 1. soru
+ar: السؤال 1
+
+en: Question 2
+tr: 2. soru
+ar: السؤال 2
+
+en: Question 3
+tr: 3. soru
+ar: السؤال 3
+
+# ---- examples on the data sheet
+
+en: 85 breast X-rays
+tr: 85 meme röntgeni
+ar: 85 صورة أشعة للثدي
+
+en: six people, four judges
+tr: altı kişi, dört değerlendirici
+ar: ستة أشخاص، أربعة مقيّمين
+
+en: 17 people, two meters
+tr: 17 kişi, iki ölçüm cihazı
+ar: 17 شخصًا، جهازا قياس
+
+en: 100 people, five questions
+tr: 100 kişi, beş soru
+ar: 100 شخص، خمسة أسئلة
+
+en: 189 births
+tr: 189 doğum
+ar: 189 ولادة
+
+en: 72 women treated for anorexia
+tr: anoreksi tedavisi gören 72 kadın
+ar: 72 امرأة عولجن من فقدان الشهية
+
+en: 228 people with lung cancer
+tr: akciğer kanseri olan 228 kişi
+ar: 228 مصابًا بسرطان الرئة
+
+en: 27 children
+tr: 27 çocuk
+ar: 27 طفلًا
+
+en: Mendel’s 556 peas
+tr: Mendel’in 556 bezelyesi
+ar: 556 حبة بازلاء لمندل
+
+en: 1,600 Americans
+tr: 1.600 Amerikalı
+ar: 1600 أمريكي
+
+en: Try an example ({what})
+tr: Örnek deneyin ({what})
+ar: جرّب مثالًا ({what})
+
+en: Example data
+tr: Örnek veri
+ar: بيانات مثال
+
+en: Example data, changed
+tr: Değiştirilmiş örnek veri
+ar: بيانات مثال معدّلة
+
+en: Practice data
+tr: Alıştırma verisi
+ar: بيانات للتدريب
+
+en: Empty the sheet for your own data
+tr: Kendi veriniz için tabloyu boşalt
+ar: أفرغ الجدول لبياناتك
+
+en: Example: {what}
+tr: Örnek: {what}
+ar: مثال: {what}
+
+en: Example, changed: {what}
+tr: Değiştirilmiş örnek: {what}
+ar: مثال معدّل: {what}
+
+en: Your numbers
+tr: Sizin sayılarınız
+ar: أرقامك
+
+en: Show it on the data sheet
+tr: Veri tablosunda göster
+ar: اعرضه في جدول البيانات
+
+en: Fill with example numbers
+tr: Örnek sayılarla doldur
+ar: املأ بأرقام المثال
+
+en: Fill in the boxes, and the result appears here.
+tr: Kutuları doldurun; sonuç burada görünür.
+ar: املأ الخانات فتظهر النتيجة هنا.
+
+# ---- the sheet and its hints
+
+en: Delete the chosen rows
+tr: Seçili satırları sil
+ar: احذف الصفوف المحددة
+
+en: Rows deleted: {n}
+tr: Silinen satır: {n}
+ar: الصفوف المحذوفة: {n}
+
+en: Choose a cell in the row first.
+tr: Önce satırdan bir hücre seçin.
+ar: اختر خلية في الصف أولًا.
+
+en: {n} row, {k} column
+tr: {n} satır, {k} sütun
+ar: عدد الصفوف: {n}، عدد الأعمدة: {k}
+
+en: {n} row, {k} columns
+tr: {n} satır, {k} sütun
+ar: عدد الصفوف: {n}، عدد الأعمدة: {k}
+
+en: {n} rows, {k} column
+tr: {n} satır, {k} sütun
+ar: عدد الصفوف: {n}، عدد الأعمدة: {k}
+
+en: Paste your table
+tr: Tablonuzu yapıştırın
+ar: الصق جدولك
+
+en: Copy the cells in Excel, then press Ctrl+V here (⌘V on a Mac). On a phone, hold the box and choose Paste.
+tr: Excel’de hücreleri kopyalayın, sonra burada Ctrl+V’ye basın (Mac’te ⌘V). Telefonda kutuya basılı tutup Yapıştır’ı seçin.
+ar: انسخ الخلايا في Excel، ثم اضغط Ctrl+V هنا (⌘V على ماك). على الهاتف اضغط مطولًا على المربع واختر «لصق».
+
+en: Only one group in “{name}” so far: {level}. Type a second one on the data sheet.
+tr: “{name}” sütununda şimdilik tek grup var: {level}. Veri tablosuna ikinci bir grup yazın.
+ar: في «{name}» مجموعة واحدة حتى الآن: {level}. اكتب مجموعة ثانية في جدول البيانات.
+
+en: Go to the data sheet
+tr: Veri tablosuna git
+ar: اذهب إلى جدول البيانات
+
+en: Turn numbers into groups
+tr: Sayıları gruplara çevir
+ar: حوّل الأرقام إلى مجموعات
+
+en: Type numbers from a paper
+tr: Bir makaledeki sayıları yaz
+ar: اكتب أرقامًا من بحث
+
+# ---- chi-square with more than two groups
+
+en: Each group against {b}
+tr: Her grup ile {b} karşılaştırması
+ar: كل مجموعة مقابل {b}
+
+en: Difference, percentage points (95% CI)
+tr: Fark, yüzde puanı (%95 GA)
+ar: الفرق بالنقاط المئوية (95% CI)
+
+en: “{e}” is set against all other answers together.
+tr: “{e}”, diğer tüm yanıtların toplamıyla karşılaştırılır.
+ar: تُقارن «{e}» بكل الإجابات الأخرى مجتمعة.
+
+en: The intervals are not adjusted for the number of comparisons.
+tr: Aralıklar karşılaştırma sayısına göre düzeltilmemiştir.
+ar: الفترات غير معدّلة لعدد المقارنات.

@@ -543,9 +543,10 @@ dialog.pv[open]{display:grid}
 .lf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 28px;align-items:center;margin:20px 0 24px;padding:20px;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet)}
 @media (max-width:640px){.lf{grid-template-columns:minmax(0,1fr);padding:16px}}
 .lf-d{display:flex;gap:14px}
-.lf-d>*{flex:1}
+.lf-d>*{flex:1}.lf-d>:has(.sm){flex:1.5}
 .doc .lf-d p{margin:0 0 8px;font-size:13.5px;font-weight:600;text-align:center}
 .lf svg{display:block;width:100%;height:auto}
+.lf svg text{unicode-bidi:plaintext}
 .lf ol{list-style:none;counter-reset:lf;margin:0;padding:0;display:grid;gap:9px}
 .lf li{counter-increment:lf;position:relative;padding-inline-start:30px;font-size:14.5px;line-height:1.4}
 .lf li::before{content:counter(lf);position:absolute;inset-inline-start:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:600 12px/20px var(--sans);text-align:center}
@@ -568,6 +569,7 @@ dialog.pv[open]{display:grid}
 .lf-tab{width:100%;margin:0 0 10px;border-collapse:collapse;font-size:13px;text-align:center}
 .lf-tab th{padding:6px 2px;font-weight:500;color:var(--mute)}.lf-tab tbody td{padding:9px 2px;border:1px solid var(--rule);background:var(--paper);font-size:16px;font-variant-numeric:tabular-nums}
 .lf-tab .hot{color:var(--acc);font-weight:600;box-shadow:inset 0 0 0 1px var(--acc)}
+.lf-tab.sm{table-layout:fixed;font-size:12px}.lf-tab.sm tbody td{padding:6px 2px;font-size:12px}.lf-tab.sm th{overflow-wrap:break-word}.doc .try{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 /* links from a result or a calculator to its note */
 .note-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px;font-size:14px;color:var(--mute)}
 .note-links a{padding-block:3px}
@@ -754,6 +756,9 @@ body:has(.view:not([hidden]) .res-chip:not([hidden])) .toast{bottom:calc(max(16p
 .acct-it[data-act=signout]{margin-top:4px;border-top:1px solid var(--rule-2);border-radius:0 0 8px 8px;padding-top:2px}
 @media(prefers-reduced-motion:reduce){.acct-menu{transition:none}}
 @media(max-width:640px){.acct-in-t{display:none}.acct-btn{padding:0 9px}}
+/* Signed out: a plain Sign in button at every width, and no word about R until something starts it */
+.signed-out .acct-btn{border:1px solid var(--rule);color:var(--ink)}
+.signed-out .eng[data-phase=idle]{display:none}
 
 /* Analyze: save to account */
 .cloud-state{margin:8px 0 0;font-size:13.5px;color:var(--mute)}
@@ -785,8 +790,9 @@ dialog.auth::backdrop{background:color-mix(in srgb,#14120f 52%,transparent);back
 .auth-tabs button[aria-selected=true]::after{transform:none}
 .auth-tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:4px}
 .auth[data-mode=forgot] #auth-form,.auth[data-mode=newpass] #auth-form{margin-top:24px}
-.btn.google{width:100%;min-height:48px;gap:12px;font-weight:500;background:var(--paper)}
-.btn.google svg{width:18px;height:18px}
+.btn.via{width:100%;min-height:48px;gap:12px;font-weight:500;background:var(--paper)}
+.btn.via svg{width:18px;height:18px}
+.auth .btn.via:not([hidden])+.btn.via{margin-top:10px}
 .auth-or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--mute);font-size:13px}
 .auth-or[hidden]{display:none}
 .auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--rule)}
@@ -811,6 +817,8 @@ dialog.auth::backdrop{background:color-mix(in srgb,#14120f 52%,transparent);back
 .auth-links{display:flex;justify-content:center;gap:16px;min-height:24px}
 .auth-links .linkish{font-size:14px;color:var(--mute)}
 .auth-links .linkish:hover{color:var(--ink)}
+#auth-form[hidden]{display:none}
+.auth-only{margin:18px 0 0;font-size:14.5px;line-height:1.5;color:var(--mute);text-align:center}
 .auth-legal{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--rule-2);font-size:13px;line-height:1.5;color:var(--mute);text-align:center}
 .auth-legal a{color:inherit;text-underline-offset:3px}
 .auth-sent{text-align:center;padding-top:10px}
@@ -866,9 +874,14 @@ dialog.auth::backdrop{background:color-mix(in srgb,#14120f 52%,transparent);back
 .lib-load{display:flex;align-items:center;justify-content:center;gap:12px;padding:48px 0;color:var(--mute)}
 .lib-gate{text-align:center;padding:36px 0 20px;max-width:520px;margin:auto}
 .lib-gate svg{width:52px;height:52px;fill:none;stroke:var(--acc);stroke-width:1.4;stroke-linejoin:round;margin-bottom:12px}
-.lib-gate h2{margin:0 0 10px;font:400 28px/1.2 var(--serif)}
+.lib-gate h1,.lib-gate h2{margin:0 0 10px;font:400 28px/1.2 var(--serif)}
 .lib-gate p{margin:0 auto 24px;color:var(--mute);line-height:1.55}
 .lib-gate .cta{justify-content:center}
+.lib-gate .cta:has(.via){flex-direction:column;align-items:center}
+.lib-gate .btn.via{width:100%;max-width:340px}
+.lib-gate .btn.via svg{width:18px;height:18px;margin:0;stroke:none}
+.gate-back{display:inline-block;margin-top:22px;padding:8px;color:var(--mute);font-size:14.5px;text-underline-offset:3px}
+.gate-back:hover{color:var(--ink)}
 .lib-account{margin-top:8px;padding:24px;border:1px solid var(--rule);border-radius:calc(var(--r) + 4px);background:var(--sheet)}
 .lib-account a{color:var(--acc)}
 .lib-danger{margin-top:28px;padding-top:20px;border-top:1px solid var(--rule)}
@@ -2010,6 +2023,7 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-top{padding:9px max(1.4vw,16px) 9px;border-bottom:1px solid var(--rule)}
 .ws-top .hint{margin:0 0 8px;max-width:78ch}
 .ws-top .cv-note{margin:8px 0 0}
+.ws-from{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;color:var(--mute);font-size:13.5px;line-height:1.4}.ws-from>span:nth-child(2){flex:1 1 220px}
 .ws-top .cv-err{margin:6px 0 0}
 .ws-tools,.ws-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ws-tools .chk{margin-inline:6px;font-size:14px}
@@ -2027,7 +2041,7 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-list-up .chk{margin:0;font-size:14px}
 .ws-pill{min-height:34px;padding:0 13px;border:1px solid var(--rule);border-radius:99px;background:transparent;color:var(--ink);font:500 14px/1.2 var(--sans);cursor:pointer}
 .ws-pill:hover{background:var(--sheet)}
-.ws-pill[aria-current]{border-color:var(--acc);background:var(--acc-soft)}
+.ws-pill[aria-current],.ws-pill[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft)}
 /* one result */
 .ws-card+.ws-card{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
 .ws-ch{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 14px}
@@ -2037,6 +2051,7 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-card.now .ws-ct b{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:6px}
 .ws-card:only-child .ws-ct b{text-decoration:none}
 .ws-eg{padding:4px 10px;border:1px solid var(--rule);border-radius:99px;font:500 12.5px/1 var(--sans);color:var(--mute)}
+.ws-cb .cv-wait+.tools{margin-top:12px}
 .ws-state{display:inline-flex;align-items:center;gap:7px;color:var(--mute);font-size:13.5px}
 .ws-state i{width:12px;height:12px;border:2px solid var(--rule);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite}
 .ws-acts{display:flex}
@@ -2047,8 +2062,29 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-card.late .ws-cb>[data-part]:not([data-part=note]),.ws-cb>.busy .sta-fig{opacity:.6}
 .ws-cb .cv-note{margin:0 0 16px}.ws-cb .rtext{margin:0 0 20px}
 @media (prefers-reduced-motion:no-preference){.ws-cb .hit{animation:hit .6s ease-out}}
+/* what the last choice added to a result (stats-mark.js): new parts on amber, changed ones with a dotted line under them */
+.ws-out,.sta-marks{--new:#e0a030}
+/* after ten seconds (glow in stats-page.js) all of it fades but the line above the result; nothing moves. Registered as a colour, so that it can fade */
+@property --new{syntax:'<color>';inherits:true;initial-value:#e0a030}
+.ws-cb.dim{--new:#e0a03000;transition:--new 1.5s}.ws-cb.dim .sta-tag{visibility:hidden;opacity:0;transition:opacity 1.5s,visibility 1.5s}
+.sta-marks{order:-3;position:sticky;top:-18px;z-index:3;display:flex;align-items:flex-start;gap:8px;margin:0 0 16px;padding-block:10px;padding-inline:14px 8px;background:linear-gradient(color-mix(in srgb,var(--new) 12%,transparent) 0 0),var(--paper);border:1px solid color-mix(in srgb,var(--new) 55%,var(--rule));border-radius:var(--r);font-size:14.5px;line-height:1.45}
+.sta-marks>div{flex:1}.sta-marks p{margin:0}.sta-marks p+p{margin-top:5px}
+.sta-go{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px}
+.sta-go>[class],.sta-tag{padding:3px 8px;border-radius:99px;font:600 12px/1.2 var(--sans);letter-spacing:0;white-space:nowrap}
+.sta-go>.is-new,.sta-tag{background:var(--new);color:#16181d}.sta-go>.is-changed{border:1px dotted var(--new)}
+.sta-tag{display:inline-block;margin-inline-start:10px;vertical-align:middle}
+.sta-t.is-new{margin:20px 0;padding:14px 14px 12px;border-inline-start:3px solid var(--new);border-radius:3px;background:color-mix(in srgb,var(--new) 10%,transparent)}
+.sta-t.is-new>.sub-h{margin-top:0}.sta-t.is-new>.hint{margin-bottom:0}
+.ws-cb :is(td,th,li,mark,.hint).is-new{background:color-mix(in srgb,var(--new) 24%,transparent)}
+.ws-cb li.is-new,.ws-cb li.is-changed{box-shadow:inset 0 0 0 1px var(--new)}
+.ws-cb mark{color:inherit;background:none;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ws-cb :is(td,th,mark,.hint,.big,.ci,.p,.read).is-changed{text-decoration:underline dotted var(--new) 2px;text-underline-offset:5px}
+.ws-cb :is(td,mark).is-changed{background:color-mix(in srgb,var(--new) 9%,transparent)}
 @keyframes hit{from{background:color-mix(in srgb,#e0a030 45%,transparent)}}
 .ws-ask{width:min(520px,calc(100vw - 32px));padding:20px}
+.sta-choices{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}.sta-choice{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding-inline:9px 13px}
+.ws :is(select,input,button.linkish):disabled{opacity:.55;cursor:not-allowed}
+.ws-paste textarea{width:100%;margin:0 0 14px}
 .ws-ask h2{margin:0 0 6px;font-size:24px}.ws-ask p{margin:0 0 16px}
 @media(min-width:900px){.ws-see{display:none}.ws-test .run-row:has(.ws-see){border-color:transparent;background:none}}
 .ws-tab small{margin-inline-start:6px;font:inherit;color:var(--mute)}
@@ -2092,7 +2128,6 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws .sh-in:focus{outline:0;box-shadow:inset 0 0 0 2px var(--acc)}
 .ws .sh-in.out{text-decoration:line-through}
 .sh-in::selection{background:color-mix(in srgb,var(--acc) 20%,transparent)}
-.eg .sh-row{color:var(--mute)}
 /* one column's window (stats-column.js) */
 .sh-col{position:fixed;inset:auto;margin:0;width:min(390px,calc(100vw - 24px));max-height:min(640px,var(--room,100dvh));overflow:auto}
 .sh-col::backdrop{background:transparent}
@@ -2123,8 +2158,9 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
   .ws[data-see=out] .ws-right,.ws:not([data-see=out]) .ws-left{display:flex}
   .ws-data{height:calc(100dvh - var(--mast) - 53px);min-height:430px}
   .ws-data .btn.sm,.ws-foot .btn{min-height:44px}.ws .ic,.sh-col .ic,.ws-tests .ic{width:44px;height:44px}.sh-codes .ic{width:38px}
-  .ws-top{max-height:38dvh;overflow:auto}
-  .ws-test,.ws-out{overflow:visible;padding-inline:16px}.ws-card{scroll-margin-top:calc(var(--mast) + 62px)}
+  .ws-top{max-height:42dvh;overflow:auto}
+  .ws-from{flex-wrap:nowrap}.ws-from>span:nth-child(2){flex:1 1 0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ws-from>.ws-eg{flex:none}   /* the whole source stands beside the test */
+  .ws-test,.ws-out{overflow:visible;padding-inline:16px}.sta-marks{position:static}.ws-card{scroll-margin-top:calc(var(--mast) + 62px)}
   .ws-list-up{padding-inline:16px}.ws-pill,.ws-list-up .btn{min-height:44px}.ws-acts{width:100%;justify-content:space-between}
   .ws .sh-in,.sh-col input[type=text]{font-size:16px}
   .sh-col{inset:auto 0 0;top:auto!important;left:0!important;width:100%;max-width:none;max-height:82dvh;border-radius:14px 14px 0 0}
@@ -2197,6 +2233,14 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 .ws-fit em{padding:3px 8px;border-radius:99px;background:var(--acc-soft);font:500 12px/1.2 var(--sans)}
 .sta-test>.cv-note{margin-bottom:18px}
 .sta-name{margin:0}
+.sta-test .card-h [data-tour]{margin-inline-start:14px}
+/* the table that a test reads, in small */
+.sta-draw{margin:0 0 18px;font-size:13px;color:var(--mute)}.sta-draw>p{margin:0 0 6px}
+.sta-draw>div{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px}.sta-draw>div>i{align-self:center;font-style:normal}
+.sta-draw figure{margin:0}.sta-draw figcaption{margin-top:4px;font-size:12.5px}
+.sta-draw table{border-collapse:collapse;background:var(--sheet);color:var(--ink)}
+.sta-draw th,.sta-draw td{padding:3px 9px;border:1px solid var(--rule);text-align:start;font-weight:400;white-space:nowrap}.sta-draw th{background:var(--paper);font-weight:600}
+.sta-draw .sh-k{min-width:16px;height:16px;font-size:10px}
 .sta-form .cv-row,.sta-out .cv-row{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
 .sta-form .table-wrap{width:fit-content;max-width:100%;margin-bottom:10px}
 .sta-grid thead .t{background:var(--sheet)}
@@ -2218,9 +2262,19 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
 }
 
 .nav-s{display:none}
+/* Signed out: the pages that need an account, in a frame that says so (menu.js) */
+.nav-in{display:flex;align-items:center;gap:4px;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet)}
+.mast nav .nav-in a{padding-block:9px}.mast nav .nav-in a:hover{background:none}
+.nav-in button{display:flex;align-items:center;gap:6px;align-self:stretch;border:0;background:none;color:var(--acc);font:500 13.5px var(--sans);padding-inline:12px 6px;white-space:nowrap;cursor:pointer;border-radius:var(--r)}
+.nav-in button:hover span{text-decoration:underline;text-underline-offset:3px}
+.nav-in svg{width:10px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.needs-in{display:none}
+.locked .needs-in{display:inline-block;font:500 12.5px/1.5 var(--sans);color:var(--acc);background:var(--acc-soft);border-radius:99px;padding:2px 9px;margin-inline-start:4px;vertical-align:2px;white-space:nowrap}
 /* The menu on narrower screens: a line of its own under the name, which stays in sight while the name scrolls away.
    --mast is the height of the part that stays. Another link in the menu may need a larger max-width here; tests/pages.html measures it. */
 @media(max-width:1240px){.lang-code,.lang-chev,.acct-in-t{display:none}}
+.signed-out .acct-in-t{display:inline;white-space:nowrap}
+@media(max-width:640px){.signed-out .acct-ic{display:none}.signed-out .acct-btn{padding:0 10px}}
 @media(max-width:1200px){
   html{--mast:45px}
   .mast{top:-52px}
@@ -2230,15 +2284,19 @@ dialog.pv.has-side[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.has-si
   .mast nav{order:1;flex:1 0 100%;width:100%;margin:0 -12px;overflow-x:auto;scrollbar-width:none}
   .mast nav::-webkit-scrollbar{display:none}
   .mast nav a{flex:none;display:flex;align-items:center;height:44px;padding:0 12px}
-  .mast nav a:focus-visible{outline-offset:-3px}
+  .mast nav a:focus-visible,.nav-in button:focus-visible{outline-offset:-3px}
+  .nav-in{flex:none;height:44px;position:relative;border:0;background:none}   /* the frame is lower than the links, which stay easy to tap */
+  .nav-in::before{content:"";position:absolute;inset:4px 0;z-index:-1;border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet)}
 }
 @media(max-width:680px){
   .mast nav{margin:0;gap:0;justify-content:space-between}
   .mast nav a{padding:0 6px;font-size:14px}
   .mast nav a[data-nav=about],.mast nav .nav-l{display:none}
   .mast nav .nav-s{display:inline}
+  .nav-in{gap:0}.mast nav .nav-in a{padding:0 5px;font-size:13.5px}
+  .nav-in button{padding-inline:8px 3px}.nav-in button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* only the lock; a screen reader still says it */
 }
-@media(max-width:380px){.mast nav a{padding:0 4px;font-size:13.5px}}
+@media(max-width:380px){.mast nav a{padding:0 4px;font-size:13.5px}.locked .mast nav a,.locked .mast nav .nav-in a{padding:0 3px;font-size:12.5px}.nav-in button{padding-inline:6px 2px}}
 
 /* Abbreviations on the Convert page: the full name shows on pointing, on a tap or with the Tab key (abbr.js) */
 .cv abbr{text-decoration:underline dotted 1px color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px;cursor:help}

@@ -1669,17 +1669,9 @@ en: Open an Excel or CSV file
 tr: Excel ya da CSV dosyası aç
 ar: افتح ملف Excel أو CSV
 
-en: Try an example (189 births)
-tr: Bir örnek deneyin (189 doğum)
-ar: جرّب مثالًا (189 ولادة)
-
 en: Use numbers from a paper
 tr: Bir makaledeki sayıları kullan
 ar: استخدم أرقامًا من بحث منشور
-
-en: Empty table
-tr: Boş tablo
-ar: جدول فارغ
 
 en: Copy your table, then press Ctrl+V here (⌘V on a Mac).
 tr: Tablonuzu kopyalayın, sonra burada Ctrl+V tuşlarına basın (Mac’te ⌘V).
@@ -1947,6 +1939,10 @@ ar: يجري التحديث…
 en: Out of date
 tr: Güncel değil
 ar: غير محدّث
+
+en: Nothing runs until you press the button. After that, every change to the data or the choices updates the result by itself.
+tr: Düğmeye basana kadar hiçbir şey çalışmaz. Sonrasında verilerde veya seçimlerde yaptığınız her değişiklik sonucu kendiliğinden günceller.
+ar: لا يعمل شيء قبل أن تضغط الزر. وبعد ذلك تُحدَّث النتيجة تلقائيًا مع كل تغيير في البيانات أو الاختيارات.
 
 en: Update automatically
 tr: Otomatik güncelle
@@ -5802,3 +5798,67 @@ ar: يُتوقع لدى 95% من الأشخاص أن يقع الفرق {a} نا�
 en: Five questions about working carefully, answered from 1 (very inaccurate) to 6 (very accurate) by the first 100 people with every answer in a large online survey (bfi, R package psychTools; Revelle and others, 2010).
 tr: Özenli çalışmayla ilgili beş soru; büyük bir çevrim içi ankette tüm yanıtları olan ilk 100 kişi 1 (hiç uymuyor) ile 6 (tamamen uyuyor) arasında yanıtladı (bfi, psychTools R paketi; Revelle ve ark., 2010).
 ar: خمسة أسئلة عن العمل بإتقان، أجاب عنها من 1 (لا ينطبق إطلاقًا) إلى 6 (ينطبق تمامًا) أول 100 شخص لديهم كل الإجابات في استبيان كبير على الإنترنت (bfi، حزمة R ‏psychTools؛ Revelle وآخرون، 2010).
+
+en: New
+tr: Yeni
+ar: جديد
+
+en: Changed
+tr: Değişti
+ar: تغيّر
+
+en: Main result
+tr: Ana sonuç
+ar: النتيجة الرئيسية
+
+en: Nothing in this result changed.
+tr: Bu sonuçta hiçbir şey değişmedi.
+ar: لم يتغير شيء في هذه النتيجة.
+
+en: Hide the highlight
+tr: Vurguyu gizle
+ar: إخفاء التمييز
+
+en: Each count as a share of its column: of all people with that answer, how many are in each group. Every column adds up to 100%.
+tr: Her sayının kendi sütunundaki payı: o yanıtı verenlerin kaçı hangi grupta. Her sütunun toplamı %100’dür.
+ar: نسبة كل عدد من عموده: من بين كل من لديهم هذه الإجابة، كم منهم في كل مجموعة. مجموع كل عمود 100%.
+
+en: Each count as a share of everyone in the table. All cells together add up to 100%.
+tr: Her sayının tablodaki herkes içindeki payı. Tüm hücrelerin toplamı %100’dür.
+ar: نسبة كل عدد من جميع من في الجدول. مجموع كل الخلايا 100%.
+
+en: One to three stars mark small p values. The line under the table says which.
+tr: Küçük p değerleri bir ile üç yıldızla işaretlenir. Hangilerinin olduğu tablonun altındaki satırda yazar.
+ar: تميّز نجمة إلى ثلاث نجوم قيم p الصغيرة. ويوضح السطر أسفل الجدول معنى كل منها.
+
+en: The 95% confidence interval stands beside each correlation in the table.
+tr: Tablodaki her korelasyonun yanında %95 güven aralığı yer alır.
+ar: يظهر فاصل الثقة 95% بجانب كل ارتباط في الجدول.
+
+en: A p value for each row that compares the groups.
+tr: Her satır için grupları karşılaştıran bir p değeri.
+ar: قيمة p لكل صف تقارن بين المجموعات.
+
+en: Skewness says whether the values lean to one side, kurtosis whether many lie far out. Both are 0 for a normal distribution.
+tr: Çarpıklık değerlerin bir yana yatıp yatmadığını, basıklık ise uzakta çok değer olup olmadığını gösterir. Normal dağılımda ikisi de 0’dır.
+ar: يبيّن الالتواء هل تميل القيم إلى جانب واحد، ويبيّن التفرطح هل يقع كثير منها بعيدًا. كلاهما 0 في التوزيع الطبيعي.
+
+en: Without it, each group keeps its own spread (Welch’s version), which is safer when the groups differ in size or spread.
+tr: Bu seçilmezse her grubun yayılımı ayrı tutulur (Welch biçimi); grupların büyüklüğü veya yayılımı farklıysa bu daha güvenlidir.
+ar: من دون هذا الخيار تحتفظ كل مجموعة بتشتتها (صيغة ويلش)، وهذا أكثر أمانًا عندما تختلف المجموعات في الحجم أو التشتت.
+
+en: The same two groups compared by ranks, which a few extreme values hardly disturb.
+tr: Aynı iki grubun sıralarla karşılaştırılması; birkaç uç değer bunu pek etkilemez.
+ar: مقارنة المجموعتين نفسيهما بالرتب، ولا تكاد تؤثر فيها بضع قيم متطرفة.
+
+en: Each predictor in a model of its own, beside the model with all of them.
+tr: Her değişken tek başına bir modelde, hepsinin bulunduğu modelin yanında.
+ar: كل متغير في نموذج خاص به، بجانب النموذج الذي يضمها جميعًا.
+
+en: The same comparison inside each group of this column, and one result that allows for it.
+tr: Bu sütunun her grubunun içinde aynı karşılaştırma ve bu sütunu hesaba katan tek bir sonuç.
+ar: المقارنة نفسها داخل كل مجموعة من هذا العمود، ونتيجة واحدة تأخذه في الحسبان.
+
+en: Each row now counts as many people as this column says.
+tr: Artık her satır, bu sütundaki sayı kadar kişi olarak sayılır.
+ar: يُحسب كل صف الآن بعدد الأشخاص المذكور في هذا العمود.

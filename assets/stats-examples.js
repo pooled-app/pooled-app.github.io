@@ -760,5 +760,8 @@ const SOURCE = {
   approval: '1,600 Americans who were asked twice whether they approve of the president (Agresti, Categorical Data Analysis, 1990).',
 };
 export const source = (id, t) => t(SOURCE[id]);
+// The same in two or three words, for a label.
+const SHORT = { scans: '85 breast X-rays', judges: 'six people, four judges', flow: '17 people, two meters', plans: '100 people, five questions', birth: '189 births', weight: '72 women treated for anorexia', lung: '228 people with lung cancer', jaw: '27 children', peas: 'Mendel’s 556 peas', approval: '1,600 Americans' };
+export const short = (id, t) => t(SHORT[id]);
 // The names of the columns and the groups come in the page's language.
 export const example = (id, t) => [HEAD[id].map(h => t(h)), ...ROWS[id].split('\n').map(r => r.split(',').map((c, j) => (!c || /\d/.test(c) ? c : t((id === 'birth' && SAY[j]?.[c]) || c))))];

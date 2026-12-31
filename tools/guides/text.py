@@ -1,6 +1,7 @@
 # The words of the guide pages. Each entry is English, Turkish, Arabic. {L} is the language, for links into Pooled; {G} is the folder of its guides, for links between them.
 LABELS = {
     'free': ('Free, with no account. Your data stays in your browser.', 'Ücretsiz, hesap gerekmez. Verileriniz tarayıcınızda kalır.', 'مجاني ومن دون حساب. تبقى بياناتك في متصفحك.'),
+    'free_in': ('Free, with a Pooled account. Your data stays in your browser.', 'Bir Pooled hesabıyla ücretsiz. Verileriniz tarayıcınızda kalır.', 'مجاني بحساب في Pooled. تبقى بياناتك في متصفحك.'),   # guides that open a tool behind the sign-in
     'how': ('How to do it', 'Nasıl yapılır?', 'كيف تفعل ذلك؟'),
     'more': ('More guides', 'Diğer kılavuzlar', 'أدلة أخرى'),
     'lang': ('Language', 'Dil', 'اللغة'),

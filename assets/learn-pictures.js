@@ -1,7 +1,7 @@
 // Pooled: the pictures on the Learn page, one for each note. The parts of a picture are numbered, and the words
 // sit beside it as ordinary text (see picture() in learn.js), so they translate and wrap. A picture that shows
 // an analysis shows a published one, named under it; its numbers were worked out with R's meta package or are
-// worked out here from the studies. Only the pictures of an idea (models, tau, rates, medians, baseline, paper) are drawings.
+// worked out here from the studies. The pictures of the Statistics notes are in learn-stats.js. Only the pictures of an idea (models, tau, rates, medians, baseline, paper) are drawings.
 import { SCENARIOS } from './scenarios.js';
 import { fromMedian } from './convert.js';
 import { EXAMPLES } from './many-rows.js';
@@ -14,7 +14,7 @@ const MAGNESIUM = [[-0.83, 1.247], [-1.11, 0.598], [-1.298, 0.816], [-0.043, 1.4
 const COACHING = [[0.22, 0.29], [0.09, 0.23], [0.14, 0.32], [0.14, 0.21], [-0.01, 0.23], [0.14, 0.24], [0.18, 0.24], [0.01, 0.34], [0.13, 0.12], [0.25, 0.15], [0.31, 0.15], [0, 0.39], [0.01, 0.22],
   [0.67, 0.37], [-0.38, 0.4], [-0.24, 0.37], [0.29, 0.25], [0.13, 0.35], [0.5, 0.29], [0.74, 0.29], [-0.23, 0.5], [0.13, 0.31], [0.13, 0.21], [0.06, 0.23], [0.09, 0.2], [-0.1, 0.33],
   [-0.14, 0.32], [-0.16, 0.33], [-0.07, 0.33], [-0.02, 0.14], [0.06, 0.1], [0.06, 0.12], [0.15, 0.08], [0.17, 0.32], [0.02, 0.2], [-0.04, 0.18], [0.4, 0.41], [0.54, 0.28]];
-const badge = (n, x, y) => `<g class="nb"><circle cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y + 4}">${n}</text></g>`;
+export const badge = (n, x, y) => `<g class="nb"><circle cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y + 4}">${n}</text></g>`;
 function forestPicture(hero) {
   const lo = Math.log(0.25), hi = Math.log(4), X = v => 112 + (Math.log(Math.min(Math.max(v, 0.25), 4)) - lo) / (hi - lo) * 208, R = i => 42 + i * 27;
   let s = `<line class="null" x1="${X(1)}" x2="${X(1)}" y1="22" y2="262"/>`;
@@ -39,17 +39,19 @@ function funnelPicture(S, centre, top, gap) {
 }
 
 // ---- small parts the pictures share
-const svg = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`;
-const line = (c, x1, y1, x2, y2) => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
-const square = (x, y, z) => `<rect class="sq" x="${(x - z / 2).toFixed(1)}" y="${(y - z / 2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}"/>`;
-const diamond = (l, x, u, y, h = 7) => `<path class="dia" d="M${l.toFixed(1)} ${y}L${x.toFixed(1)} ${y - h}L${u.toFixed(1)} ${y}L${x.toFixed(1)} ${y + h}Z"/>`;
-const dot = (x, y, r = 3.6, c = 'pt') => `<circle class="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
-const word = (x, y, s, c = 'nm') => `<text class="${c}" x="${x}" y="${y}">${s}</text>`;
-const path = (c, P) => `<path class="${c}" d="M${P.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}"/>`;
+export const svg = (w, h, s) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`;
+export const line = (c, x1, y1, x2, y2) => `<line class="${c}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+export const square = (x, y, z) => `<rect class="sq" x="${(x - z / 2).toFixed(1)}" y="${(y - z / 2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}"/>`;
+export const diamond = (l, x, u, y, h = 7) => `<path class="dia" d="M${l.toFixed(1)} ${y}L${x.toFixed(1)} ${y - h}L${u.toFixed(1)} ${y}L${x.toFixed(1)} ${y + h}Z"/>`;
+export const dot = (x, y, r = 3.6, c = 'pt') => `<circle class="${c}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+export const word = (x, y, s, c = 'nm') => `<text class="${c}" x="${x}" y="${y}">${s}</text>`;
+export const path = (c, P) => `<path class="${c}" d="M${P.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}"/>`;
+// An axis with its ticks: values, and what is written under each when that is something else.
+export const axis = (X, y, ticks, names = ticks) => line('ax', X(ticks[0]), y, X(ticks.at(-1)), y) + ticks.map((v, i) => line('ax', X(v), y, X(v), y + 4) + word(X(v).toFixed(1), y + 16, String(names[i]).replace('-', '−'), 'tk')).join('');
 // A bracket under or over a distance.
-const span = (x1, x2, y, up = 5) => `<path class="br" d="M${x1.toFixed(1)} ${y - up}V${y}H${x2.toFixed(1)}V${y - up}"/>`;
-const curve = (f, x0, x1, X, y, h) => path('cv', Array.from({ length: 61 }, (_, i) => { const v = x0 + (x1 - x0) * i / 60; return [X(v), y - h * f(v)]; }));
-const bell = (m, sd) => v => Math.exp(-((v - m) ** 2) / (2 * sd * sd));
+export const span = (x1, x2, y, up = 5) => `<path class="br" d="M${x1.toFixed(1)} ${y - up}V${y}H${x2.toFixed(1)}V${y - up}"/>`;
+export const curve = (f, x0, x1, X, y, h) => path('cv', Array.from({ length: 61 }, (_, i) => { const v = x0 + (x1 - x0) * i / 60; return [X(v), y - h * f(v)]; }));
+export const bell = (m, sd) => v => Math.exp(-((v - m) ** 2) / (2 * sd * sd));
 // Pool [effect, SE] pairs: inverse variance, with DerSimonian-Laird's τ² when random is set.
 function pool(S, random = false) {
   const run = t2 => { const w = S.map(s => 1 / (s[1] ** 2 + t2)), W = w.reduce((a, b) => a + b), e = S.reduce((a, s, i) => a + w[i] * s[0], 0) / W; return { e, se: Math.sqrt(1 / W), w, W }; };
@@ -58,7 +60,7 @@ function pool(S, random = false) {
   const r = random ? run(t2) : f;
   return { ...r, lo: r.e - 1.96 * r.se, hi: r.e + 1.96 * r.se, t2, i2: Q > df ? (Q - df) / Q : 0 };
 }
-const rowOf = (X, y, [e, se], z = 9) => line('ci', X(e - 1.96 * se), y, X(e + 1.96 * se), y) + square(X(e), y, z);
+export const rowOf = (X, y, [e, se], z = 9) => line('ci', X(e - 1.96 * se), y, X(e + 1.96 * se), y) + square(X(e), y, z);
 const pooledRow = (X, y, p) => diamond(X(p.lo), X(p.e), X(p.hi), y);
 // The same, cut off at the edges of the picture with an arrowhead.
 const cutRow = (X, y, [e, se], z, x0, x1) => {
@@ -70,8 +72,8 @@ const logOR = ([, a, n, c, m]) => [Math.log(a * (m - c) / ((n - a) * c)), Math.s
 const meanDiff = ([, m, s, n, c, d, k]) => [m - c, Math.sqrt(s * s / n + d * d / k)];
 const logRatio = ([, e, l, u]) => [Math.log(e), Math.log(u / l) / 3.92];
 // [ratio, lower, upper] on the log scale, as pooledRow and rowOf want it.
-const logs = ([e, l, u]) => ({ e: Math.log(e), lo: Math.log(l), hi: Math.log(u) });
-const ciRow = (X, y, p, z = 8) => line('ci', X(p.lo), y, X(p.hi), y) + square(X(p.e), y, z);
+export const logs = ([e, l, u]) => ({ e: Math.log(e), lo: Math.log(l), hi: Math.log(u) });
+export const ciRow = (X, y, p, z = 8) => line('ci', X(p.lo), y, X(p.hi), y) + square(X(p.e), y, z);
 
 // ---- one function for each note
 const STEROIDS = 'Deaths in critically ill COVID-19 patients, steroids vs no steroids, seven trials, random-effects risk ratio (WHO REACT, JAMA 2020).';
@@ -253,7 +255,7 @@ function baseline() {
 const every3 = L => L.map((v, i) => [3 * (i + 1), v]);
 const CHEMO = every3([0.984, 0.97, 0.957, 0.918, 0.895, 0.872, 0.836, 0.803, 0.783, 0.76, 0.747, 0.743, 0.734, 0.711, 0.697, 0.681, 0.667, 0.657, 0.651, 0.634, 0.627, 0.623, 0.616, 0.607, 0.602, 0.597, 0.597, 0.577, 0.577, 0.561, 0.561, 0.561]);
 const NONE = every3([1, 0.984, 0.946, 0.924, 0.879, 0.838, 0.803, 0.761, 0.736, 0.704, 0.672, 0.653, 0.628, 0.599, 0.577, 0.564, 0.554, 0.554, 0.542, 0.526, 0.509, 0.505, 0.494, 0.485, 0.474, 0.455, 0.455, 0.435, 0.435, 0.435, 0.408, 0.408]);
-const fall = (X, Y, S, c) => { let d = `M${X(0).toFixed(1)} ${Y(1).toFixed(1)}`; for (const [t, v] of S) d += `H${X(t).toFixed(1)}V${Y(v).toFixed(1)}`; return `<path class="${c}" d="${d}"/>`; };
+export const fall = (X, Y, S, c) => { let d = `M${X(0).toFixed(1)} ${Y(1).toFixed(1)}`; for (const [t, v] of S) d += `H${X(t).toFixed(1)}V${Y(v).toFixed(1)}`; return `<path class="${c}" d="${d}"/>`; };
 function hazard() {
   const X = v => 34 + v * 2.7, Y = v => 142 - v * 126;
   const risk = [[304, 244, 205, 128, 12], [315, 239, 177, 101, 7]].map((r, j) => `<line class="${j ? 'zz' : 'km'}" x1="2" x2="14" y1="${171 + j * 16}" y2="${171 + j * 16}"/>` + r.map((n, i) => word(X(i * 24), 175 + j * 16, n, 'tk')).join('')).join('');
@@ -370,6 +372,98 @@ function wording(T) {
     foot: 'Left of 1 is better. Hazard ratio of cardiovascular events (Giugliano et al., 2021), risk ratio of death (DEXA-COVID 19, in WHO REACT, JAMA 2020) and odds ratio of death (ISIS-4, in Li et al., Cochrane review, 2007).' };
 }
 
+// ---- notes added with the newer analyses. The numbers are Pooled's own results for its examples, checked in R with meta, metafor, netmeta or lme4.
+function perThousand() {
+  const people = (now, before, n) => svg(160, 182, Array.from({ length: 100 }, (_, i) => dot(12 + (i % 10) * 15, 12 + Math.floor(i / 10) * 15, 5.2, i < now ? 'pa' : i < before ? 'ring' : 'po')).join('') + badge(n, 80, 170));
+  return { two: [['A risk of 10%', people(8, 10, 1)], ['A risk of 40%', people(32, 40, 2)]],
+    lines: ['Of 1,000 people with a low risk, 100 would die without steroids and 81 with them: 19 fewer (95% CI 5 to 32). One death is avoided for every 53 people treated.', 'Of 1,000 people with a high risk, it would be 400 and 323: 77 fewer (95% CI 18 to 126), or one for every 14.'],
+    foot: 'Each circle is 10 of 1,000 people. Filled: they die with either treatment. Ring: they live because of the steroids. The risk ratio is 0.81 in both. Critically ill COVID-19 patients, seven trials (WHO REACT, JAMA 2020).' };
+}
+function influence(T) {
+  const S = STROKE.map((r, i) => [r[0], [-0.18, 0.5, -1.96, -2.49, 0.42, 0.62, 0.98, 0.19, 0.87][i], [0.003, 0.041, 0.384, 0.426, 0.029, 0.06, 0.113, 0.008, 0.102][i]]);   // from metafor, REML
+  const X = v => 186 + v * 19, W = v => 256 + v * 120, y = i => 36 + i * 19;
+  const s = word(186, 14, T('Residual'), 'bk') + word(286, 14, T('Cook’s distance'), 'bk') + line('null', X(-2), 24, X(-2), 200) + line('null', X(2), 24, X(2), 200) + line('ax', X(0), 24, X(0), 200)
+    + S.map(([n, r, c], i) => word(4, y(i) + 4, n, 'nm sm') + dot(X(r), y(i), 4, Math.abs(r) > 2 ? 'pa' : 'pt') + `<rect class="${i === 3 ? 'pa' : 'sq'}" x="${W(0)}" y="${y(i) - 5}" width="${(W(c) - W(0)).toFixed(1)}" height="10"/>`).join('') + axis(X, 202, [-2, 0, 2]) + axis(W, 202, [0, 0.2, 0.4]);
+  return { svg: svg(340, 222, s + badge(1, X(-2.49) - 14, y(3)) + badge(2, 326, y(3)) + badge(3, X(-1.96) - 24, y(2) - 8)),
+    lines: ['This study lies far below what the others predict: a residual of −2.5.', 'A longer bar moves the pooled result more. Without Orpington-Severe, the average stay is 9 days shorter instead of 15.', 'This study is close to the mark, −2, and its bar is almost as long, so look at both.'],
+    foot: 'Metafor’s own rules mark none of the nine studies here, so these are places to look, not mistakes. Days in hospital after a stroke (Normand, Statistics in Medicine 1999).' };
+}
+function netRatios(T) {
+  const N = { Chemotherapy: [170, 34], Gefitinib: [58, 150], Dacomitinib: [282, 150] }, edge = (a, b, c) => line(c, ...N[a], ...N[b]);
+  const s = edge('Chemotherapy', 'Gefitinib', 'ed') + edge('Gefitinib', 'Dacomitinib', 'ed') + edge('Chemotherapy', 'Dacomitinib', 'dash') + Object.entries(N).map(([k, [x, y]]) => dot(x, y, 11, 'node') + word(x, y + (y < 60 ? -18 : 28), T(k), 'bk')).join('')
+    + word(84, 92, '0.42', 'bk') + word(170, 142, '0.59', 'bk') + word(256, 92, '0.25', 'bk');
+  return { svg: svg(340, 188, s + badge(1, 104, 112) + badge(2, 170, 160) + badge(3, 236, 112)),
+    lines: ['Four trials compared gefitinib with chemotherapy. In the network, the hazard ratio is 0.42.', 'One trial compared dacomitinib with gefitinib: 0.59.', 'No trial compared dacomitinib with chemotherapy. The network multiplies the two steps: 0.42 × 0.59 = 0.25, 95% CI 0.12 to 0.51.'],
+    foot: 'Part of a network of targeted drugs for lung cancer with an EGFR mutation, hazard ratios for progression or death (Holleman et al., OncoTargets and Therapy 2019).' };
+}
+function netRanking(T) {
+  const S = [['Group counselling', [2.38, 1.15, 4.94], 0.85], ['Individual counselling', [2.03, 1.39, 2.98], 0.72], ['Self-help', [1.49, 0.78, 2.83], 0.4], ['No contact', null, 0.04]], X = v => 38 + (v - Math.log(0.5)) * 62, W = v => 220 + v * 100, y = i => 52 + i * 38;
+  const s = word(X(Math.log(1.7)), 14, T('Odds ratio'), 'bk') + word(270, 14, T('P-score'), 'bk') 
+    + S.map(([n, r, p], i) => word(4, y(i) - 12, T(n)) + line('null', X(0), y(i) - 9, X(0), y(i) + 14) + (r ? ciRow(X, y(i), logs(r)) : square(X(0), y(i), 8)) + `<rect class="${i ? 'sq' : 'pa'}" x="220" y="${y(i) - 7}" width="${p * 100}" height="14"/>` + word(W(p) + 16, y(i) + 4, p.toFixed(2), 'tk')).join('')
+    + axis(X, 180, [0.5, 1, 2, 4].map(Math.log), [0.5, 1, 2, 4]) + axis(W, 180, [0, 0.5, 1]);
+  return { svg: svg(340, 200, s + badge(1, W(0.42), y(0)) + badge(2, X(Math.log(4.94)) + 13, y(0)) + badge(3, X(Math.log(2.98)) + 13, y(1))),
+    lines: ['Group counselling has the highest P-score, 0.85.', 'Its interval is wide, 1.15 to 4.94, because fewer studies tried it.', 'Individual counselling ranks second, but its interval lies inside that one. The network cannot say which of the two is better.'],
+    foot: 'Odds ratio of stopping smoking against no contact, 24 studies (Hasselblad, Medical Decision Making 1998).' };
+}
+function netFunnel() {
+  // From netmeta: each study's log odds ratio around the average of its own comparison, and its SE.
+  const D = [[-0.33, 0.41], [0.68, 0.48], [0.85, 0.4], [-0.3, 0.37], [0.08, 0.45], [-0.39, 0.38], [-1.48, 0.14], [-0.15, 0.79], [0.31, 0.16], [-2.06, 1.47], [-1.98, 0.63], [-1.7, 1.04], [0.28, 0.52], [0.33, 0.17], [-0.08, 0.33], [0.33, 0.17], [0.62, 0.6], [0.14, 0.3], [-2.71, 1.5], [-0.36, 0.44], [0.18, 0.14], [0.85, 0.32], [0.96, 0.17], [0.68, 0.19], [-0.08, 0.43], [0.43, 0.45], [-0.76, 0.41], [0.33, 0.71]];
+  const X = v => 176 + v * 50, Y = se => 10 + se * 100, b = 166;
+  const s = path('cone', [[X(0), 10], [X(-1.96 * 1.56), b]]) + path('cone', [[X(0), 10], [X(1.96 * 1.56), b]]) + line('null', X(0), 8, X(0), b) + D.map(([e, se]) => dot(X(e), Y(se), 4)).join('') + axis(X, b, [-3, -2, -1, 0, 1, 2, 3]);
+  return { svg: svg(340, 188, s + badge(1, X(0) + 18, 14) + badge(2, X(-1.48) - 16, Y(0.14)) + badge(3, X(-2.71) + 20, Y(1.5) - 6)),
+    lines: ['The middle line is the average of each comparison, so all comparisons share it.', 'This large study lies far from the average of its own comparison. That is a reason to read it again.', 'The two smallest studies lie to the left, where the newer treatment did better than on average. But Egger’s test gives p = 0.63, so there is no clear sign of a pattern.'],
+    foot: 'Left to right: the difference from the average of the comparison, on the log scale. Large studies are at the top. Help to stop smoking, 24 studies with 28 comparisons, with the treatments in the order no contact, individual, group, self-help (Hasselblad, Medical Decision Making 1998).' };
+}
+function nomogram(T) {
+  const L = p => Math.log(p / (100 - p)), k = 15.5, m = 104, A = p => m + k * L(p), B = p => m - k * L(p), M = r => m - k * Math.log(r) / 2, P = [1, 5, 20, 50, 80, 95, 99];
+  const side = (x, f, end) => line('ax', x, f(1), x, f(99)) + P.map(p => line('ax', x - 3, f(p), x + 3, f(p)) + `<text class="nm sm" style="text-anchor:${end}" x="${x + (end === 'end' ? -7 : 7)}" y="${(f(p) + 4).toFixed(1)}">${p}%</text>`).join('');
+  const s = side(60, A, 'end') + side(280, B, 'start') + line('ax', 170, M(100), 170, M(0.01)) + [100, 10, 1, 0.1, 0.01].map(r => line('ax', 167, M(r), 173, M(r)) + word(176, M(r) + 4, r, 'nm sm')).join('')
+    + line('fit', 60, A(25.7), 280, B(58.8)) + line('ci', 60, A(25.7), 280, B(11.9)) + word(60, 14, T('Before the test'), 'bk') + word(270, 14, T('After the test'), 'bk');
+  return { svg: svg(340, 200, s + badge(1, 14, A(25.7) + 2) + badge(2, 150, M(4.14) - 14) + badge(3, 326, B(58.8)) + badge(4, 326, B(11.9))),
+    lines: ['Before the test, 26% of people like this one have the condition.', 'The coloured line goes through the likelihood ratio of a positive result, 4.1.', 'After a positive result the probability is 59%.', 'The other line is for a negative result, with a ratio of 0.39. The probability falls to 12%, so the test does not rule the condition out.'],
+    foot: 'Lymphangiography, an X-ray of the lymph vessels, to find spread to the lymph nodes in cervical cancer (Scheidler et al., JAMA 1997).' };
+}
+function testGroups() {
+  const X = v => 44 + v * 600, Y = v => 180 - (v - 80) * 8.2, G = [['CT', 12.8, [10.5, 15.6], 97, [96, 97.8]], ['MRI', 29.4, [21.6, 38.7], 89.8, [84.5, 93.5]]];
+  const s = axis(v => X(v / 100), 180, [0, 10, 20, 30, 40], ['0%', '10%', '20%', '30%', '40%']) + line('ax', 44, 12, 44, 180) + [80, 85, 90, 95, 100].map(v => line('ax', 40, Y(v), 44, Y(v)) + word(22, Y(v) + 4, `${v}%`, 'tk')).join('')
+    + G.map(([n, x, [a, b], y, [c, d]], i) => line(i ? 'ci' : 'fit', X(a / 100), Y(y), X(b / 100), Y(y)) + line(i ? 'ci' : 'fit', X(x / 100), Y(c), X(x / 100), Y(d)) + dot(X(x / 100), Y(y), 5, i ? 'pt' : 'pa') + word(X(x / 100) + 26, Y(y) + (i ? 20 : 18), n, 'bk')).join('');
+  return { svg: svg(340, 200, s + badge(1, X(0.128) - 28, Y(97) + 2) + badge(2, X(0.294) - 60, Y(89.8)) + badge(3, X(0.22), Y(94.4))),
+    lines: ['CT, from 89 studies: it finds 97% of the people with the disease and gives 13% of the others a false alarm.', 'MRI, from 19 studies: 90% and 29%.', 'The two points lie further apart than chance would explain (p < 0.001 for both together, and for each one alone).'],
+    foot: 'Up: sensitivity. To the right: false alarms, which is 100% minus specificity. The crosses are 95% confidence intervals. Coronary artery disease (Schuetz et al., Annals of Internal Medicine 2010).' };
+}
+function deeks() {
+  // ln of the diagnostic odds ratio and 1/√(effective sample size) of each study; the line is Deeks' regression, weighted by that size.
+  const D = [[3.3, 0.093], [1.73, 0.057], [4.98, 0.189], [3.39, 0.126], [2.35, 0.155], [4.37, 0.115], [3.33, 0.123], [3.01, 0.113], [2.44, 0.143], [1.24, 0.129], [2.38, 0.118], [2.71, 0.177], [4.62, 0.134], [3.39, 0.165], [2.8, 0.132], [2.11, 0.1], [1.73, 0.085], [3.03, 0.097], [4.79, 0.116], [5.17, 0.141], [2.16, 0.082], [2.41, 0.147], [2.18, 0.115], [1.03, 0.057], [2.03, 0.185], [1.82, 0.128], [1.48, 0.126], [1.28, 0.062], [3.22, 0.142], [2.4, 0.168], [2.35, 0.092]];
+  const X = v => 20 + v * 54, Y = v => 14 + (v - 0.05) * 1080, at = v => 0.5191 + 18.4114 * v;
+  const s = axis(X, 172, [0, 1, 2, 3, 4, 5]) + line('ax', X(0), 8, X(0), 172) + D.map(([x, y]) => dot(X(x), Y(y), 4)).join('') + line('fit', X(at(0.05)), Y(0.05), X(at(0.19)), Y(0.19));
+  return { svg: svg(340, 192, s + badge(1, X(1.73) + 16, Y(0.057)) + badge(2, X(4.98) + 16, Y(0.189)) + badge(3, X(at(0.075)) - 20, Y(0.075) + 4)),
+    lines: ['The largest studies are at the top. They found modest accuracy.', 'Many of the smaller studies, further down, found much better accuracy.', 'Without small-study effects the line would stand upright. Here it leans clearly (Deeks’ test, p < 0.001).'],
+    foot: 'Left to right: how well the test did, as the logarithm of the diagnostic odds ratio. Bottom to top: effective sample size. Procalcitonin, a blood test, 31 studies (Schlattmann et al., Clinical Chemistry and Laboratory Medicine 2023).' };
+}
+function clusters(T) {
+  const room = (i, ill) => `<rect class="bx" x="${4 + i * 56}" y="6" width="52" height="42" rx="5"/>` + Array.from({ length: 12 }, (_, k) => dot(12 + i * 56 + (k % 4) * 12, 15 + Math.floor(k / 4) * 12, 3.8, k < ill ? 'pa' : 'po')).join('');
+  const X = v => 232 + v * 150, row = (y, n, name, r) => word(4, y - 12, name) + word(4, y + 4, n, 'nm sm') + ciRow(X, y, logs(r));
+  const s = [2, 9, 4, 11, 1, 7].map((ill, i) => room(i, ill)).join('') + line('null', X(0), 74, X(0), 160) + row(94, '63/295, 84/330', T('Counted as separate people'), [0.84, 0.63, 1.12]) + row(140, '40/187, 53/209', T('Divided by the design effect'), [0.84, 0.59, 1.21]) + axis(X, 162, [0.6, 0.8, 1, 1.2].map(Math.log), [0.6, 0.8, 1, 1.2]);
+  return { svg: svg(340, 182, s + badge(1, 170, 58) + badge(2, 326, 94) + badge(3, 326, 140)),
+    lines: ['Whole groups were randomised, on average 30 people each. People in one group resemble each other: many are ill, or few.', 'Counted as if each person had been randomised, the interval is too narrow: 0.63 to 1.12.', 'With an ICC of 0.02, the design effect is 1 + (29.8 − 1) × 0.02 = 1.58. All four numbers are divided by it. The risk ratio stays 0.84, and the interval grows to 0.59 to 1.21.'],
+    foot: 'The numbers are the worked example of the Cochrane Handbook, section 23.1.4. The groups at the top are drawn to show the idea.' };
+}
+function crossovers(T) {
+  const X = v => 196 + v * 42, step = (y, a, b) => dot(24, y, 6, 'pt') + `<rect class="bx" x="44" y="${y - 12}" width="104" height="24" rx="5"/><rect class="bx" x="196" y="${y - 12}" width="104" height="24" rx="5"/>` + word(96, y + 4, a, 'tv') + word(248, y + 4, b, 'tv') + line('ax', 150, y, 194, y);
+  const row = (y, name, lo, hi) => word(4, y - 12, name) + line('ci', X(lo), y, X(hi), y) + square(X(0.5), y, 8), a = T('Treatment A'), b = T('Treatment B');
+  const s = step(20, a, b) + step(52, b, a) + line('null', X(0), 92, X(0), 176) + row(112, T('As two separate groups'), -1.66, 2.66) + row(156, T('Each person with themselves'), -0.81, 1.81) + axis(X, 178, [-2, -1, 0, 1, 2]);
+  return { svg: svg(340, 198, s + badge(1, 322, 36) + badge(2, X(2.66) + 16, 112) + badge(3, X(1.81) + 16, 156)),
+    lines: ['Half the people start with A and half with B. Then they change over.', 'Entered as two groups, the SE of the difference is 1.03, and the interval is much too wide.', 'The right SE is 0.58, because each person’s two results go together (r = 0.68). The difference is the same, 0.5.'],
+    foot: 'The numbers are the worked example of the Cochrane Handbook, section 23.2.7: 10 people, with a mean of 7.0 on one treatment and 6.5 on the other.' };
+}
+function reliability(T) {
+  const box = (N, n) => { const [a, b, c, d] = N, cell = (x, y, v, hot) => `<rect class="${hot ? 'bx hot' : 'bx'}" x="${x}" y="${y}" width="44" height="34"/>` + word(x + 22, y + 23, v, 'nl');
+    return svg(160, 150, word(104, 15, T('Person B'), 'bk') + word(84, 32, T('Low'), 'tk') + word(130, 32, T('High'), 'tk') + word(4, 60, T('Low'), 'nm sm') + word(4, 96, T('High'), 'nm sm') + cell(62, 38, a, 1) + cell(108, 38, b) + cell(62, 74, c) + cell(108, 74, d, 1) + badge(n, 104, 128)); };
+  return { two: [['Mixed answers', box([9, 1, 2, 8], 1)], ['Nearly all low', box([16, 1, 2, 1], 2)]],
+    lines: ['Two people agree in 17 of 20 studies, which is 85%. Chance alone would give about half, so kappa is high: 0.70.', 'Again they agree in 17 of 20. But both say low nearly always, so chance alone would give much agreement, and kappa is only 0.32.'],
+    foot: 'How each person judged the risk of bias of 20 studies, with person A in the rows. Drawn to show the idea.' };
+}
+
 export function drawPictures(hero, T) {
   return {
     reading: { title: 'The parts of a forest plot', svg: forestPicture(hero), foot: STEROIDS,
@@ -382,5 +476,6 @@ export function drawPictures(hero, T) {
     medians: medians(), baseline: baseline(), hazard: hazard(), several: several(),
     'from-paper': paper(), 'from-graph': graph(), 'many-studies': many(T), 'survival-at': survival(), 'two-people': compare(T), 'figure-data': figure(T),
     'risk-numbers': riskNumbers(), 'in-articles': inArticles(T), wording: wording(T),
+    'per-1000': perThousand(), influence: influence(T), 'net-ratios': netRatios(T), 'net-ranking': netRanking(T), 'net-funnel': netFunnel(), nomogram: nomogram(T), 'test-groups': testGroups(), deeks: deeks(), clusters: clusters(T), crossovers: crossovers(T), reliability: reliability(T),
   };
 }

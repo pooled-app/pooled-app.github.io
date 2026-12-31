@@ -48,6 +48,7 @@ await step('the site', async () => {
   const conf = await import('../assets/config.js'), rule = /Content-Security-Policy" content="([^"]+)/.exec(await text('index.html'))[1], allowed = /connect-src ([^;]+)/.exec(rule)[1].split(' ');
   if (conf.COUNT_URL) check('the page may reach the counting address', allowed.includes(new URL(conf.COUNT_URL).origin), true);
   localStorage.setItem('pooled.lang', 'en');
+  localStorage.setItem('pooled.auth', JSON.stringify({ access_token: 'x.y.z', refresh_token: 'r', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 36e5, user: { id: '11111111-1111-4111-8111-111111111111', email: 'ada@example.com', app_metadata: { provider: 'email', providers: ['email'] } } }));   // the tools open only for someone signed in: a made-up person
   const frame = document.createElement('iframe'); frame.src = `../index.html?t=${Date.now()}#access_token=secret&type=recovery`; document.getElementById('host').append(frame);
   await until(() => frame.contentDocument?.querySelector('#kind-list li')); const W = frame.contentWindow, count = await W.eval(`import('${new URL('../assets/count.js', location)}')`);
   const at = () => count.message().payload.url, go = async (h, want) => { W.location.hash = h; await until(() => at() === want, 5000).catch(() => {}); check(`#${h}`, at(), want); };

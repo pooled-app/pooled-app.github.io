@@ -291,17 +291,22 @@ breslow_day <- function(tabs, or) {
   c(chi = sum(part), df = length(part) - 1, p = if (length(part) > 1) pchisq(sum(part), length(part) - 1, lower.tail = FALSE) else NA)
 }
 alike <- if (is.null(mh)) c(NA, NA, NA) else breslow_day(layers, mh$estimate[[1]])`;
-function counts({ r, c, n, layers }, exactFirst) {
+// More than two groups, or more than two answers: each group against the control group (row k), by the first answer and the others together.
+const AGAINST = k => `# Each group against the control group: how often the first answer was given
+against <- function(i, k) { a <- tab[c(i, k), 1]; m <- rowSums(tab)[c(i, k)]; b <- m - a; p <- a / m; z <- c(0, -1, 1) * qnorm(0.975)
+  unname(c(p[1] - p[2] + z * sqrt(sum(p * (1 - p) / m)), exp(log(p[1] / p[2]) + z * sqrt(sum(1 / a - 1 / m))), exp(log(a[1] * b[2] / b[1] / a[2]) + z * sqrt(sum(1 / a, 1 / b))))) }   # difference, risk ratio, odds ratio
+compared <- t(sapply(setdiff(seq_len(nrow(tab)), ${k}), against, k = ${k})); colnames(compared) <- c("rd", "rd_low", "rd_high", "rr", "rr_low", "rr_high", "or", "or_low", "or_high")`;
+function counts({ r, c, n, layers, base }, exactFirst) {
   const two = r === 2 && c === 2, exact = exactFirst || two;
   return { code: lines(`chi <- suppressWarnings(chisq.test(tab, correct = FALSE))`, `G <- 2 * sum(ifelse(tab > 0, tab * log(tab / chi$expected), 0)); pG <- pchisq(G, chi$parameter[[1]], lower.tail = FALSE)   # the likelihood ratio test`, two && `yates <- suppressWarnings(chisq.test(tab))   # with Yates' continuity correction`, exact && FISHER(!two && n > SIMULATE_FROM),
     `cramer <- sqrt(chi$statistic[[1]] / sum(tab) / (min(dim(tab)) - 1))`,
     two && `size <- rowSums(tab); risk <- tab[, 1] / size; z <- qnorm(0.975)
 difference <- risk[1] - risk[2]; difference <- difference + c(0, -1, 1) * z * sqrt(sum(risk * (1 - risk) / size))
 ratio <- exp(log(risk[1] / risk[2]) + c(0, -1, 1) * z * sqrt(sum(1 / tab[, 1] - 1 / size)))
-odds <- exp(log(tab[1, 1] * tab[2, 2] / tab[1, 2] / tab[2, 1]) + c(0, -1, 1) * z * sqrt(sum(1 / tab)))`, layers && LAYERS, layers && two && BRESLOW),
+odds <- exp(log(tab[1, 1] * tab[2, 2] / tab[1, 2] / tab[2, 1]) + c(0, -1, 1) * z * sqrt(sum(1 / tab)))`, base && AGAINST(base), layers && LAYERS, layers && two && BRESLOW),
   out: `sure <- function(x) as.list(ifelse(is.finite(x), x, NA))
-list(tab = matrix(as.vector(tab), nrow(tab)), expected = unname(chi$expected), chi = chi$statistic[[1]], df = chi$parameter[[1]], p = chi$p.value, G = G, pG = pG, v = cramer${layers ? `, layers = list(names = dimnames(layers)[[3]], tabs = lapply(seq_len(dim(layers)[3]), function(k) matrix(as.vector(layers[, , k]), nrow(tab))), chi = if (is.null(mh)) NA else mh$statistic[[1]], df = if (is.null(mh)) NA else mh$parameter[[1]], p = if (is.null(mh)) NA else mh$p.value${two ? ', odds = lapply(seq_len(nrow(odds_in)), function(k) sure(unname(odds_in[k, ]))), or = if (is.null(mh)) NULL else sure(c(mh$estimate[[1]], mh$conf.int)), alike = sure(unname(alike))' : ''})` : ''}${two ? `, yates = yates$p.value, rd = sure(unname(difference)), rr = sure(unname(ratio)), or = sure(odds), orx = sure(c(exact$estimate[[1]], exact$conf.int))` : ''}${exact ? ', pe = exact$p.value, simulated = simulated' : ''})`,
-  show: `tab; round(chi$expected, 1); chi; c(G = G, p = pG); cramer${layers ? `; layers; mh${two ? '; odds_in; alike' : ''}` : ''}${two ? '; yates; difference; ratio; odds' : ''}${exact ? '; exact' : ''}` };
+list(tab = matrix(as.vector(tab), nrow(tab)), expected = unname(chi$expected), chi = chi$statistic[[1]], df = chi$parameter[[1]], p = chi$p.value, G = G, pG = pG, v = cramer${layers ? `, layers = list(names = dimnames(layers)[[3]], tabs = lapply(seq_len(dim(layers)[3]), function(k) matrix(as.vector(layers[, , k]), nrow(tab))), chi = if (is.null(mh)) NA else mh$statistic[[1]], df = if (is.null(mh)) NA else mh$parameter[[1]], p = if (is.null(mh)) NA else mh$p.value${two ? ', odds = lapply(seq_len(nrow(odds_in)), function(k) sure(unname(odds_in[k, ]))), or = if (is.null(mh)) NULL else sure(c(mh$estimate[[1]], mh$conf.int)), alike = sure(unname(alike))' : ''})` : ''}${two ? `, yates = yates$p.value, yc = yates$statistic[[1]], rd = sure(unname(difference)), rr = sure(unname(ratio)), or = sure(odds), orx = sure(c(exact$estimate[[1]], exact$conf.int))` : ''}${base ? ', against = lapply(seq_len(nrow(compared)), function(k) sure(unname(compared[k, ])))' : ''}${exact ? ', pe = exact$p.value, simulated = simulated' : ''})`,
+  show: `tab; round(chi$expected, 1); chi; c(G = G, p = pG); cramer${layers ? `; layers; mh${two ? '; odds_in; alike' : ''}` : ''}${two ? '; yates; difference; ratio; odds' : ''}${base ? '; compared' : ''}${exact ? '; exact' : ''}` };
 }
 // One column after the other, for each group of `by`. For Table 1 with tests: Welch or ANOVA for means, ranks for medians, chi-square or Fisher for counts.
 const SHAPE = `# Skewness and excess kurtosis with their standard errors, as in SPSS, SAS and jamovi
@@ -447,7 +452,7 @@ function single(id, { cols = null, pick = {}, nums = null, opts = {} }) {
         parts = { y: { col: C.y }, g: { col: C.g, levels } };
       } else {
         const said = C.y.levels.filter(l => rows.some(i => C.y.cells[i] === l)), event = said.includes(o.event) ? o.event : said[0], ys = [event, ...said.filter(l => l !== event)]; if (ys.length < 2) return stop('The outcome is the same for everyone, so there is nothing to compare.');
-        if (levels.length === 2 && levels.includes(o.second)) levels = [levels.find(l => l !== o.second), o.second]; facts.levels = levels; facts.ys = ys; const all = C.w ? rows.reduce((a, i) => a + C.w.nums[i], 0) : rows.length; Object.assign(o, { r: levels.length, c: ys.length, n: all, layers: !!C.s }); if (C.w) facts.weighted = C.w.name;
+        if (levels.length === 2 && levels.includes(o.second)) levels = [levels.find(l => l !== o.second), o.second]; facts.levels = levels; facts.ys = ys; const at = levels.indexOf(o.second), many = (levels.length > 2 || ys.length > 2) && at >= 0; if (many) facts.base = at; const all = C.w ? rows.reduce((a, i) => a + C.w.nums[i], 0) : rows.length; Object.assign(o, { r: levels.length, c: ys.length, n: all, layers: !!C.s, base: many && at + 1 }); if (C.w) facts.weighted = C.w.name;
         const strata = C.s ? C.s.levels.filter(l => rows.some(i => C.s.cells[i] === l)) : []; if (C.s && strata.length < 2) return stop('The layers need at least two different answers.'); if (C.s) facts.layer = C.s.name;
         const cross = by => (C.w ? `xtabs(w ~ ${by.join(' + ')}, data = d)` : `table(${by.map(k => `d$${k}`).join(', ')})`);
         parts = { g: { col: C.g, levels }, y: { col: C.y, levels: ys }, ...(C.s && { s: { col: C.s, levels: strata } }), ...(C.w && { w: { col: C.w } }) }; set = lines(`tab <- ${cross(['g', 'y'])}`, C.s && `layers <- ${cross(['g', 'y', 's'])}`);

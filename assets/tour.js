@@ -91,7 +91,7 @@ export function initTour(h) {
     links.hidden = !s.links; links.innerHTML = (s.links || []).map(id => `<button class="linkish" type="button" data-tour="${id}">${esc(t(TOURS[id].title))}</button>`).join(' ');
     src.hidden = i > 0; src.innerHTML = url ? `${esc(t('Published data from'))} <a href="${esc(url)}" target="_blank" rel="noopener"><bdi>${esc(ref)}</bdi></a>` : esc(t(ref));
     paintButtons();
-    if (s.tab) h.selectTab(s.tab);
+    if (s.tab) h.selectTab(s.tab); if (T.stats) h.see(s);
     if (s.open) { const d = s.open === true ? partOf(s) : find(s.open); if (d?.tagName === 'DETAILS') d.open = true; }
     if (s.openAll) { const d = find(s.el); h.openPanel(); if (d) d.open = true; }
     if (!s.wait || h.ready(T)) s.do?.(h, back);

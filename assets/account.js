@@ -179,6 +179,7 @@ function menuSetup() {
   };
   const close = refocus => { if (!isOpen()) return; wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); };
   btn.addEventListener('click', () => { if (!user) openAuth('signin'); else if (isOpen()) close(true); else open(); });   // signed out there is no menu, only the window
+  $('b-nav-in').addEventListener('click', () => openAuth('signin'));
   btn.addEventListener('keydown', e => {
     if (!user) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); open(0); }

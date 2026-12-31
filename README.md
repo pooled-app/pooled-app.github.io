@@ -12,6 +12,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google and Microsoft sign-in are shown. Also the address and number of the counting service. |
 | `assets/plan.js` | What is free and what each paid plan opens, and the window that says so. |
 | `assets/runs.js` | The free analyses of Analyze: how many are left and what uses one. |
+| `assets/menu.js` | Signed out, puts Analyze, Graph Reader, Compare and Statistics together in the menu, in a frame that says "Sign in", and shows the same words in the home page's list. Runs before the page is drawn, so the menu does not jump. |
 | `assets/auto-start.js` | Decides whether R may start by itself once a page has loaded: only on a computer with 4 or more cores and 4 GB of memory and a line of about 16 Mbit/s (it times the first megabyte), or where R is already kept; phones wait the first time. The order is in `startAlone` in `app.js`: the page, its pictures and film, R, then the plots of closed tabs on Analyze (`drawRest`). |
 | `assets/count.js` | Counts pages opened, whether R started, and downloads by file type, on the live site only. See *Counting visits*. |
 | `.github/workflows/test-site.yml` | Sends a copy of every branch but `main` to the test site. |

@@ -233,6 +233,7 @@ if (accountsOn()) { try { Own.settleAnalyze(); } catch { /* storage unavailable 
 // The tools need an account (REQUIRE_SIGN_IN in config.js). These pages are open to everyone; locked: nobody is signed in; shut: this page has to wait for that.
 const OPEN = ['home', 'convert', 'learn', 'about', 'privacy'];
 const signedOut = () => accountsOn() && !owner, locked = () => REQUIRE_SIGN_IN && signedOut(), shut = v => locked() && !OPEN.includes(v);
+frameMenu(locked());   // menu.js
 let st = loadSaved(window.claude?.hot?.data?.pooled || Own.analyzeStore(owner).read()) || freshState();
 // While a guided tour shows its example, your own table is kept here, and it is what gets saved: a reload in the middle of
 // a tour must bring back your data, not the example.
@@ -304,7 +305,7 @@ function route(e) {
 // On a narrow screen the menu is a line of its own that can scroll sideways: keep the open page's link in sight.
 function showNavLink() {
   const a = document.querySelector('.mast nav [aria-current]'); if (!a) return;
-  const nav = a.parentElement, n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+  const nav = a.closest('nav'), n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
   if (r.left < n.left) nav.scrollBy({ left: r.left - n.left - 12 }); else if (r.right > n.right) nav.scrollBy({ left: r.right - n.right + 12 });
 }
 // Go to a note. When you arrive from outside, fonts that load late move the text, so it lines up once more unless you have scrolled.
@@ -347,7 +348,7 @@ function arrive() {
 function switchOwner() {
   const was = owner, now = accountKit.user()?.id || ''; if (was === now) return;
   if (tour.active) tour.close();   // it holds the table of the person who started it
-  saveNow(); owner = now; if (!was) Own.bring(owner);
+  saveNow(); owner = now; frameMenu(locked()); if (!was) Own.bring(owner);
   if (!was) countSignIn(accountKit.user().isNew ? 'signed up' : 'signed in');
   st = (!locked() && loadSaved(Own.analyzeStore(owner).read())) || freshState(); showState();
   extractor = comparer = null; for (const id of ['extract', 'cp-host']) $(id).replaceWith($(id).cloneNode(false));

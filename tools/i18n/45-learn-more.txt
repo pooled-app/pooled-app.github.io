@@ -348,9 +348,9 @@ en: The Mann-Whitney U test puts all the values of both groups in one order and 
 tr: Mann-Whitney U testi iki grubun bütün değerlerini tek sıraya dizer ve bir grubun daha yukarıda yer alma eğiliminde olup olmadığını sorar. Yalnızca sırayı kullandığı için tek bir uç değer sonucu çekemez. Bu, puanlara ve değerleri çarpık olan küçük gruplara uygundur.
 ar: يرتّب اختبار مان-ويتني U كل قيم المجموعتين في ترتيب واحد ويسأل هل تميل إحداهما إلى أن تكون أعلى. ولأنه يستخدم الترتيب فقط فلا تستطيع قيمة متطرفة واحدة أن تشدّ النتيجة. وهذا يناسب الدرجات والمجموعات الصغيرة ذات القيم الملتوية.
 
-en: It is often called a test of medians, but it is not one. Two groups can have the same median and still differ. So Pooled also gives the typical difference: the middle of all differences between a person in one group and a person in the other.
-tr: Çoğu zaman medyan testi diye anılır, ama öyle değildir. İki grubun medyanı aynı olup yine de farklı olabilirler. Bu yüzden Pooled tipik farkı da verir: bir gruptaki bir kişi ile diğer gruptaki bir kişi arasındaki bütün farkların ortancası.
-ar: وكثيرًا ما يسمى اختبارًا للوسيط، وليس كذلك. فقد يتساوى وسيطا المجموعتين وتبقيان مختلفتين. لذلك يعطي Pooled أيضًا الفرق النموذجي: وسيط كل الفروق بين شخص من مجموعة وشخص من الأخرى.
+en: It is often called a test of medians, but it is not one. Two groups can have the same median and still differ. So Pooled also gives the typical difference, called the Hodges-Lehmann estimate: the middle of all differences between a person in one group and a person in the other.
+tr: Çoğu zaman medyan testi diye anılır, ama öyle değildir. İki grubun medyanı aynı olup yine de farklı olabilirler. Bu yüzden Pooled, Hodges-Lehmann tahmini denen tipik farkı da verir: bir gruptaki bir kişi ile diğer gruptaki bir kişi arasındaki bütün farkların ortancası.
+ar: وكثيرًا ما يسمى اختبارًا للوسيط، وليس كذلك. فقد يتساوى وسيطا المجموعتين وتبقيان مختلفتين. لذلك يعطي Pooled أيضًا الفرق النموذجي، ويسمى تقدير هودجز-ليمان: وسيط كل الفروق بين شخص من مجموعة وشخص من الأخرى.
 
 en: What to do: report the median and the quartiles of each group, and the typical difference with its interval. Do not switch to this test only because the t test gave a p value you did not like.
 tr: Ne yapmalı: her grubun medyanını ve çeyreklerini, tipik farkı da aralığıyla raporlayın. Yalnızca t testi hoşunuza gitmeyen bir p değeri verdi diye bu teste geçmeyin.
@@ -388,9 +388,9 @@ en: When the outcome is an answer such as yes or no, you compare how often it wa
 tr: Sonuç evet ya da hayır gibi bir yanıtsa her grupta ne sıklıkta görüldüğünü karşılaştırırsınız. Ki-kare testi elinizdeki sayıları, gruplar farklı olmasaydı bekleyeceğiniz sayılarla karşılaştırır. İkiden fazla grup ya da yanıtla da çalışır.
 ar: حين تكون النتيجة إجابة مثل نعم أو لا، تقارن عدد مرات ظهورها في كل مجموعة. ويقارن اختبار مربع كاي الأعداد لديك بالأعداد المتوقعة لو لم تختلف المجموعات. ويصلح أيضًا لأكثر من مجموعتين أو إجابتين.
 
-en: The chi-square test is an approximation. When expected counts fall below 5, Pooled says so and offers Fisher’s exact test. Give the size of the difference too: as percentage points, a risk ratio or an odds ratio. In a study that picked people because they had the outcome, only the odds ratio has a meaning.
-tr: Ki-kare testi bir yaklaşımdır. Beklenen sayılar 5’in altına düşünce Pooled bunu söyler ve Fisher’in kesin testini önerir. Farkın büyüklüğünü de verin: yüzde puanı, risk oranı ya da odds oranı olarak. Kişileri sonucu yaşadıkları için seçen bir çalışmada yalnızca odds oranı anlamlıdır.
-ar: اختبار مربع كاي تقريبي. وعندما تقل الأعداد المتوقعة عن 5 ينبّهك Pooled ويعرض اختبار فيشر الدقيق. واذكر حجم الفرق أيضًا: بالنقاط المئوية أو نسبة الخطر أو نسبة الأرجحية. وفي دراسة اختارت الأشخاص لأن النتيجة حدثت لهم لا معنى إلا لنسبة الأرجحية.
+en: The chi-square test is an approximation. When more than a fifth of the expected counts are below 5, or one is below 1, Pooled says so and offers Fisher’s exact test. That classic rule is on the safe side. For two groups and two answers, Campbell found a close relative of this test, the “N − 1” chi-square test, accurate down to expected counts of 1. Give the size of the difference too: as percentage points, a risk ratio or an odds ratio. In a study that picked people because they had the outcome, only the odds ratio has a meaning.
+tr: Ki-kare testi bir yaklaşımdır. Beklenen sayıların beşte birinden fazlası 5’in altındaysa ya da biri 1’in altındaysa Pooled bunu söyler ve Fisher’in kesin testini önerir. Bu klasik kural temkinlidir. Campbell, iki grup ve iki yanıt için bu testin yakın akrabası olan “N − 1” ki-kare testini 1’e kadar inen beklenen sayılarda da doğru buldu. Farkın büyüklüğünü de verin: yüzde puanı, risk oranı ya da odds oranı olarak. Kişileri sonucu yaşadıkları için seçen bir çalışmada yalnızca odds oranı anlamlıdır.
+ar: اختبار مربع كاي تقريبي. وعندما يقل أكثر من خُمس الأعداد المتوقعة عن 5، أو يقل أحدها عن 1، ينبّهك Pooled ويعرض اختبار فيشر الدقيق. وهذه القاعدة التقليدية متحفظة. فقد وجد كامبل، لمجموعتين وإجابتين، أن اختبارًا قريبًا من هذا، هو مربع كاي «⁦N − 1⁩»، يبقى دقيقًا حتى حين تبلغ الأعداد المتوقعة 1. واذكر حجم الفرق أيضًا: بالنقاط المئوية أو نسبة الخطر أو نسبة الأرجحية. وفي دراسة اختارت الأشخاص لأن النتيجة حدثت لهم لا معنى إلا لنسبة الأرجحية.
 
 en: What to do: give the counts with every percentage, such as 30 of 74 (41%). Do not read an odds ratio of 2 as twice as likely when the outcome is common. Do not turn a number such as age into two groups only to use this test.
 tr: Ne yapmalı: her yüzdeyle birlikte sayıları da verin; örneğin 74 kişide 30 (%41). Sonuç sıksa 2’lik bir odds oranını iki kat olası diye okumayın. Yaş gibi bir sayıyı, sırf bu testi kullanmak için iki gruba bölmeyin.
@@ -532,9 +532,9 @@ en: An odds ratio is not a ratio of risks. When the outcome is common, it looks 
 tr: Odds oranı, risklerin oranı değildir. Sonuç sıksa, resimde görüldüğü gibi, risklerin kendisinden daha büyük bir etki izlenimi verir. Sizi sınırlayan kişi sayısı değil, olay sayısıdır: az olayla odds oranları fazla uçlara kayar.
 ar: ونسبة الأرجحية ليست نسبة بين الأخطار. فحين تكون النتيجة شائعة تبدو أكبر مما توحي به الأخطار نفسها، كما يبيّن الرسم. والذي يقيّدك ليس عدد الأشخاص بل عدد الأحداث: فمع قلتها تصبح نسب الأرجحية متطرفة أكثر مما يجب.
 
-en: What to do: count your events before you choose what goes into the model. About 10 events for each estimate is a common rule of thumb, and Pooled warns below that. Write the odds of, not times more likely.
-tr: Ne yapmalı: modele neyin gireceğini seçmeden önce olaylarınızı sayın. Her tahmin için yaklaşık 10 olay yaygın bir pratik kuraldır; Pooled bunun altında uyarır. “Kat daha olası” değil, “odds’u” diye yazın.
-ar: ما العمل: عُدّ أحداثك قبل اختيار ما يدخل النموذج. والقاعدة العملية الشائعة نحو 10 أحداث لكل تقدير، وينبّهك Pooled دون ذلك. واكتب «أرجحية» لا «أكثر احتمالًا بكذا مرة».
+en: What to do: count your events before you choose what goes into the model. About 10 events for each estimate is a common rule of thumb, and Pooled warns below that. Take it as the least you need: a model that should predict what happens to new people often needs many more. Write the odds of, not times more likely.
+tr: Ne yapmalı: modele neyin gireceğini seçmeden önce olaylarınızı sayın. Her tahmin için yaklaşık 10 olay yaygın bir pratik kuraldır; Pooled bunun altında uyarır. Bunu en az gereken sayı olarak görün: yeni kişilerde ne olacağını tahmin edecek bir model çoğu zaman çok daha fazlasını ister. “Kat daha olası” değil, “odds’u” diye yazın.
+ar: ما العمل: عُدّ أحداثك قبل اختيار ما يدخل النموذج. والقاعدة العملية الشائعة نحو 10 أحداث لكل تقدير، وينبّهك Pooled دون ذلك. واعتبرها الحد الأدنى: فالنموذج الذي يُراد به التنبؤ بما سيحدث لأشخاص جدد يحتاج غالبًا إلى أكثر من ذلك بكثير. واكتب «أرجحية» لا «أكثر احتمالًا بكذا مرة».
 
 en: Time until an event
 tr: Bir olaya kadar geçen süre
@@ -572,9 +572,9 @@ en: The model assumes that each ratio stays about the same during the whole foll
 tr: Model, her oranın bütün izlem boyunca yaklaşık aynı kaldığını varsayar. Pooled bunu sınar ve bir oran zamanla değişiyorsa söyler. O zaman oran yalnızca bir ortalamadır ve başta yarar, sonra zarar veren bir tedaviyi gizleyebilir.
 ar: ويفترض النموذج أن كل نسبة تبقى على حالها تقريبًا طوال المتابعة. ويختبر Pooled ذلك وينبّهك حين تتغيّر نسبة مع الزمن. وعندها تكون مجرد متوسط قد يخفي علاجًا ينفع مبكرًا ويضر لاحقًا.
 
-en: What to do: use only what was known when the follow-up began. Whether someone answered the treatment later is not such a thing, because people had to live long enough to answer. Count events, not people: about 10 for each estimate.
-tr: Ne yapmalı: yalnızca izlem başladığında bilinenleri kullanın. Birinin sonradan tedaviye yanıt vermesi bunlardan değildir, çünkü yanıt verebilmek için yeterince uzun yaşaması gerekirdi. Kişileri değil olayları sayın: her tahmin için yaklaşık 10.
-ar: ما العمل: استخدم فقط ما كان معروفًا عند بدء المتابعة. واستجابة شخص للعلاج لاحقًا ليست منه، لأن عليه أن يعيش مدة كافية كي يستجيب. وعُدّ الأحداث لا الأشخاص: نحو 10 لكل تقدير.
+en: What to do: use only what was known when the follow-up began. Whether someone answered the treatment later is not such a thing, because people had to live long enough to answer. Count events, not people: at least about 10 for each estimate, and often many more for a model that should predict.
+tr: Ne yapmalı: yalnızca izlem başladığında bilinenleri kullanın. Birinin sonradan tedaviye yanıt vermesi bunlardan değildir, çünkü yanıt verebilmek için yeterince uzun yaşaması gerekirdi. Kişileri değil olayları sayın: her tahmin için en az yaklaşık 10, tahmin yapacak bir model için çoğu zaman çok daha fazla.
+ar: ما العمل: استخدم فقط ما كان معروفًا عند بدء المتابعة. واستجابة شخص للعلاج لاحقًا ليست منه، لأن عليه أن يعيش مدة كافية كي يستجيب. وعُدّ الأحداث لا الأشخاص: نحو 10 على الأقل لكل تقدير، وأكثر من ذلك بكثير غالبًا لنموذج يُراد به التنبؤ.
 
 en: Do raters give the same answer?
 tr: Değerlendiriciler aynı yanıtı mı veriyor?
@@ -628,9 +628,9 @@ en: A new, cheaper device should give nearly the same value as the standard one.
 tr: Yeni ve daha ucuz bir cihaz, standart olanla neredeyse aynı değeri vermelidir. Yüksek bir korelasyon bunu göstermez. Bu yüzden her kişiyi ikisiyle de ölçün ve aradaki farka bakın. Bland-Altman grafiği bu farkı, iki değerin ortalamasına karşı çizer.
 ar: ينبغي أن يعطي جهاز جديد أرخص القيمة نفسها تقريبًا التي يعطيها الجهاز المعياري. والارتباط العالي لا يثبت ذلك. لذا قِس كل شخص بالاثنين وانظر إلى الفرق بينهما. ويرسم مخطط بلاند-ألتمان هذا الفرق مقابل متوسط القيمتين.
 
-en: The middle line is the bias: how much one device reads higher on average. The limits of agreement show where about 95% of the differences lie. Look for a pattern too. If the differences grow with the value, one pair of limits does not fit everyone.
-tr: Ortadaki çizgi yanlılıktır: bir cihazın ortalama ne kadar yüksek ölçtüğü. Uyum sınırları, farkların yaklaşık %95’inin nerede olduğunu gösterir. Bir örüntü olup olmadığına da bakın. Değer büyüdükçe farklar da büyüyorsa tek bir sınır çifti herkese uymaz.
-ar: الخط الأوسط هو الانحياز: كم تزيد قراءة أحد الجهازين في المتوسط. وتبيّن حدود الاتفاق أين يقع نحو 95% من الفروق. وابحث عن نمط أيضًا. فإذا كبرت الفروق مع القيمة فلا يناسب زوج واحد من الحدود الجميع.
+en: The middle line is the bias: how much one device reads higher on average. The limits of agreement show where about 95% of the differences lie. They are estimates too, so Pooled gives each its own interval. Measure about 100 people or more to keep those narrow. Look for a pattern too. If the differences grow with the value, one pair of limits does not fit everyone.
+tr: Ortadaki çizgi yanlılıktır: bir cihazın ortalama ne kadar yüksek ölçtüğü. Uyum sınırları, farkların yaklaşık %95’inin nerede olduğunu gösterir. Onlar da birer tahmindir; bu yüzden Pooled her birinin kendi aralığını verir. Bu aralıkların dar kalması için yaklaşık 100 ya da daha fazla kişiyi ölçün. Bir örüntü olup olmadığına da bakın. Değer büyüdükçe farklar da büyüyorsa tek bir sınır çifti herkese uymaz.
+ar: الخط الأوسط هو الانحياز: كم تزيد قراءة أحد الجهازين في المتوسط. وتبيّن حدود الاتفاق أين يقع نحو 95% من الفروق. وهي تقديرات أيضًا، لذا يعطي Pooled لكل حد فترته. وقِس نحو 100 شخص أو أكثر كي تبقى هذه الفترات ضيقة. وابحث عن نمط أيضًا. فإذا كبرت الفروق مع القيمة فلا يناسب زوج واحد من الحدود الجميع.
 
 en: What to do: decide before the study how large a difference would still be harmless for patients. Then see whether both limits lie within it. No p value can answer that for you.
 tr: Ne yapmalı: ne kadarlık bir farkın hastalar için hâlâ zararsız olacağına çalışmadan önce karar verin. Sonra iki sınırın da bunun içinde olup olmadığına bakın. Bunu sizin yerinize hiçbir p değeri yanıtlayamaz.
@@ -644,9 +644,9 @@ en: Cronbach’s alpha and omega, for a questionnaire.
 tr: Bir anket için Cronbach alfa ve omega.
 ar: ألفا كرونباخ وأوميغا للاستبيان.
 
-en: A questionnaire often measures one thing, such as anxiety, with several questions and adds up the answers. Cronbach’s alpha says how well the answers go together, up to 1. A value of 0.70 or more is often asked for. Omega answers the same question without assuming that every question counts the same.
-tr: Bir anket çoğu zaman kaygı gibi tek bir şeyi birkaç soruyla ölçer ve yanıtları toplar. Cronbach alfa, yanıtların ne kadar birlikte gittiğini en çok 1 olan bir sayıyla söyler. Genellikle 0,70 ya da üstü istenir. Omega aynı soruyu, her sorunun eşit sayıldığını varsaymadan yanıtlar.
-ar: كثيرًا ما يقيس الاستبيان شيئًا واحدًا كالقلق بعدة أسئلة ثم يجمع الإجابات. وتبيّن ألفا كرونباخ مدى انسجام الإجابات معًا، وأقصاها 1. وكثيرًا ما يُطلب 0.70 أو أكثر. وتجيب أوميغا عن السؤال نفسه من دون افتراض أن الأسئلة كلها متساوية.
+en: A questionnaire often measures one thing, such as anxiety, with several questions and adds up the answers. Cronbach’s alpha says how well the answers go together, up to 1. A value of 0.70 or more is often asked for. McDonald’s omega answers the same question without assuming that every question counts the same.
+tr: Bir anket çoğu zaman kaygı gibi tek bir şeyi birkaç soruyla ölçer ve yanıtları toplar. Cronbach alfa, yanıtların ne kadar birlikte gittiğini en çok 1 olan bir sayıyla söyler. Genellikle 0,70 ya da üstü istenir. McDonald omega aynı soruyu, her sorunun eşit sayıldığını varsaymadan yanıtlar.
+ar: كثيرًا ما يقيس الاستبيان شيئًا واحدًا كالقلق بعدة أسئلة ثم يجمع الإجابات. وتبيّن ألفا كرونباخ مدى انسجام الإجابات معًا، وأقصاها 1. وكثيرًا ما يُطلب 0.70 أو أكثر. وتجيب أوميغا ماكدونالد عن السؤال نفسه من دون افتراض أن الأسئلة كلها متساوية.
 
 en: Some questions ask the opposite of the others on purpose. Their answers have to be turned around first, or alpha becomes far too low, even negative. The table also shows how well each question goes together with the rest, and what alpha would be without it.
 tr: Bazı sorular bilerek diğerlerinin tersini sorar. Bunların yanıtları önce ters çevrilmelidir; yoksa alfa çok düşük, hatta negatif çıkar. Tablo ayrıca her sorunun diğerleriyle ne kadar uyuştuğunu ve o soru olmasa alfanın ne olacağını gösterir.

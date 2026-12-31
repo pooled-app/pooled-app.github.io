@@ -26,6 +26,15 @@ export const COUNT_URL = 'https://gateway.umami.is/api/send', COUNT_ID = 'b8c93f
 // It is not set up for pooled-staging: on a copy, use an email address and a password.
 export const GOOGLE_SIGN_IN = LIVE;
 
+// Can a new person open an account with an email address and a password? Supabase's own mail service writes only to the project's
+// team, so on the live site a new person would wait for a mail that never comes. Until a mail service is connected (README, "Accounts"),
+// new accounts there are made with Google. Then write true.
+export const EMAIL_SIGN_UP = !LIVE;
+
+// The tools need an account; Home, Convert, Learn, About and Privacy are open to everyone (OPEN in app.js). false opens every page
+// again. It never locks a copy that has no accounts. It is a lock on the page only: the files of this site are public.
+export const REQUIRE_SIGN_IN = true;
+
 // Paid plans (assets/plan.js). On only for the copies on Cloudflare, and on localhost when the address has ?plans. The live
 // site stays free for everyone until sales start; then this becomes true and supabase/plans.sql is run on the live database.
 export const PLANS = !LIVE && (location.hostname.endsWith('.pooled-app.pages.dev') || new URLSearchParams(location.search).has('plans'));

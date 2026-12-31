@@ -45,10 +45,6 @@ en: My analyses
 tr: Analizlerim
 ar: تحليلاتي
 
-en: Sign in or create an account
-tr: Giriş yapın veya hesap oluşturun
-ar: سجّل الدخول أو أنشئ حسابًا
-
 en: Create account
 tr: Hesap oluştur
 ar: إنشاء حساب
@@ -213,9 +209,9 @@ en: Sign-in did not finish. Try again.
 tr: Giriş tamamlanamadı. Yeniden deneyin.
 ar: لم يكتمل تسجيل الدخول. حاول مرة أخرى.
 
-en: Accounts are optional: Pooled works fully without one. See the <a href="#privacy">privacy notice</a> for what we store.
-tr: Hesap isteğe bağlıdır: Pooled hesap olmadan da eksiksiz çalışır. Neleri sakladığımızı <a href="#privacy">gizlilik bildiriminde</a> görebilirsiniz.
-ar: الحساب اختياري: يعمل Pooled بالكامل من دونه. راجع <a href="#privacy">إشعار الخصوصية</a> لمعرفة ما نخزّنه.
+en: Your data still runs locally in your browser. See the <a href="#privacy">privacy notice</a> for what we store.
+tr: Verileriniz yine yalnızca tarayıcınızda işlenir. Neleri sakladığımızı <a href="#privacy">gizlilik bildiriminde</a> görebilirsiniz.
+ar: تبقى معالجة بياناتك داخل متصفحك. راجع <a href="#privacy">إشعار الخصوصية</a> لمعرفة ما نخزّنه.
 
 en: Enter a valid email address.
 tr: Geçerli bir e-posta adresi girin.
@@ -385,9 +381,9 @@ en: Keep every analysis in one place
 tr: Tüm analizleriniz tek bir yerde
 ar: كل تحليلاتك في مكان واحد
 
-en: Sign in to save analyses to your account and open them on any device. Pooled still works without an account.
-tr: Analizleri hesabınıza kaydetmek ve her cihazdan açmak için giriş yapın. Pooled hesap olmadan da çalışmaya devam eder.
-ar: سجّل الدخول لتحفظ التحليلات في حسابك وتفتحها من أي جهاز. يظل Pooled يعمل من دون حساب.
+en: Sign in to open your saved analyses on any device.
+tr: Kayıtlı analizlerinizi her cihazdan açmak için giriş yapın.
+ar: سجّل الدخول لتفتح تحليلاتك المحفوظة من أي جهاز.
 
 en: Sign-in
 tr: Giriş yöntemi
@@ -425,17 +421,17 @@ en: Privacy notice
 tr: Gizlilik bildirimi
 ar: إشعار الخصوصية
 
-en: Pooled works without an account. If you create one, this is what is stored, where, and how to remove it.
-tr: Pooled hesap olmadan çalışır. Bir hesap oluşturursanız neyin, nerede saklandığı ve nasıl silineceği aşağıdadır.
-ar: يعمل Pooled من دون حساب. إن أنشأت حسابًا، فهذا ما يُخزَّن، وأين، وكيف تحذفه.
+en: Convert and Learn work without an account. Analyze, Graph Reader, Extraction Comparison, Statistics and My Data need a free one. This is what is stored, where, and how to remove it.
+tr: Dönüştür ve Öğren hesap olmadan çalışır. Analiz, Grafik Okuyucu, Veri Çıkarma Karşılaştırması, İstatistik ve Verilerim için ücretsiz bir hesap gerekir. Neyin, nerede saklandığı ve nasıl silineceği aşağıdadır.
+ar: تعمل صفحتا التحويل والتعلّم من دون حساب. أما التحليل وقارئ الرسوم ومقارنة استخراج البيانات والإحصاء وبياناتي فتحتاج إلى حساب مجاني. وهذا ما يُخزَّن، وأين، وكيف تحذفه.
 
 en: Without an account
 tr: Hesap olmadan
 ar: من دون حساب
 
-en: The analysis runs in R inside your browser. Your table, settings and plots are not sent to any server. A draft is kept on this device so a reload does not lose your work; clearing your browser’s site data removes it. Papers you open on the Convert page also stay on this device, until you remove them there. So do figures, unless you save a project to your account.
-tr: Analiz, tarayıcınızın içinde R ile çalışır. Tablonuz, ayarlarınız ve grafikleriniz hiçbir sunucuya gönderilmez. Sayfa yenilendiğinde çalışmanız kaybolmasın diye bu cihazda bir taslak tutulur; tarayıcınızın site verilerini temizlemek onu siler. Dönüştür sayfasında açtığınız makaleler de, siz oradan kaldırana kadar bu cihazda kalır. Bir projeyi hesabınıza kaydetmediğiniz sürece şekiller de öyle.
-ar: يجري التحليل في R داخل متصفحك. لا يُرسَل جدولك وإعداداتك ومخططاتك إلى أي خادم. تُحفظ مسودة على هذا الجهاز كي لا يضيع عملك عند إعادة تحميل الصفحة، ويحذفها مسح بيانات الموقع من متصفحك. كما تبقى الأبحاث التي تفتحها في صفحة التحويل على هذا الجهاز إلى أن تزيلها منها، وكذلك الأشكال ما لم تحفظ مشروعًا في حسابك.
+en: The calculators on Convert run inside your browser, and the numbers you type are not sent to any server. A draft is kept on this device so a reload does not lose them; clearing your browser’s site data removes it.
+tr: Dönüştür sayfasındaki hesaplayıcılar tarayıcınızın içinde çalışır ve yazdığınız sayılar hiçbir sunucuya gönderilmez. Sayfa yenilendiğinde kaybolmasınlar diye bu cihazda bir taslak tutulur; tarayıcınızın site verilerini temizlemek onu siler.
+ar: تعمل الحاسبات في صفحة التحويل داخل متصفحك، ولا تُرسَل الأرقام التي تكتبها إلى أي خادم. تُحفظ مسودة على هذا الجهاز كي لا تضيع عند إعادة تحميل الصفحة، ويحذفها مسح بيانات الموقع من متصفحك.
 
 en: With an account
 tr: Hesapla
@@ -489,9 +485,9 @@ en: Every night we make a locked copy of the accounts and everything saved in th
 tr: Veritabanının kaybolması ihtimaline karşı her gece hesapların ve içlerine kaydedilen her şeyin kilitli bir kopyasını alırız. Sildikleriniz bu kopyalarda en fazla 30 gün daha kalır, sonra oradan da silinir. Kopyaları GitHub saklar, ancak açamaz.
 ar: نأخذ كل ليلة نسخة مقفلة من الحسابات وكل ما حُفظ فيها، تحسّبًا لفقدان قاعدة البيانات. ويبقى ما تحذفه في هذه النسخ مدة تصل إلى 30 يومًا، ثم يزول منها أيضًا. يخزّن GitHub هذه النسخ ولا يستطيع فتحها.
 
-en: Last updated 29 December 2026.
-tr: Son güncelleme: 29 Aralık 2026.
-ar: آخر تحديث: 29 ديسمبر 2026.
+en: Last updated 31 December 2026.
+tr: Son güncelleme: 31 Aralık 2026.
+ar: آخر تحديث: 31 ديسمبر 2026.
 
 en: Profile
 tr: Profil

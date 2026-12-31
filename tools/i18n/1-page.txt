@@ -63,9 +63,9 @@ en: Try an example
 tr: Bir örnek dene
 ar: جرّب مثالًا
 
-en: Free, no account needed. Your data stays in this browser. With a free account you can save an analysis and open it on another computer.
-tr: Ücretsiz, hesap gerekmez. Verileriniz bu tarayıcıda kalır. Ücretsiz bir hesapla analizinizi kaydedip başka bir bilgisayarda açabilirsiniz.
-ar: مجاني، ولا يلزمك حساب. تبقى بياناتك في هذا المتصفح. وبحساب مجاني يمكنك حفظ تحليلك وفتحه على حاسوب آخر.
+en: Free account required for analysis, graph reading, comparison and statistics; Convert and Learn are open to everyone. Your data still stays in this browser unless you save it.
+tr: Analiz, grafik okuma, karşılaştırma ve istatistik için ücretsiz hesap gerekir; Dönüştür ve Öğren herkese açıktır. Kaydetmediğiniz sürece verileriniz yine bu tarayıcıda kalır.
+ar: يلزم حساب مجاني للتحليل وقراءة الرسوم والمقارنة والإحصاء، أما صفحتا التحويل والتعلّم فمفتوحتان للجميع. وتبقى بياناتك في هذا المتصفح ما لم تحفظها.
 
 en: Deaths within 28 days in critically ill COVID-19 patients, steroids vs no steroids. Seven trials, random-effects risk ratio.
 tr: Kritik durumdaki COVID-19 hastalarında 28 gün içinde ölüm, steroid verilen ve verilmeyenler. Yedi çalışma, rastgele etkiler risk oranı.
@@ -704,9 +704,9 @@ en: See every value that differs between two people’s sheets, and check the sh
 tr: İki kişinin tabloları arasında farklı olan her değeri görün ve tabloları makalelerle karşılaştırın.
 ar: اطّلع على كل قيمة تختلف بين جدولَي شخصين، وتحقق من الجدولين بمقارنتهما بالمقالات.
 
-en: Keep all your studies in one table, with where each number came from. You need a free account.
-tr: Tüm çalışmalarınızı, her sayının nereden geldiğiyle birlikte tek bir tabloda tutun. Ücretsiz bir hesap gerekir.
-ar: احتفظ بكل دراساتك في جدول واحد مع مصدر كل رقم. تحتاج إلى حساب مجاني.
+en: Keep all your studies in one table, with where each number came from.
+tr: Tüm çalışmalarınızı, her sayının nereden geldiğiyle birlikte tek bir tabloda tutun.
+ar: احتفظ بكل دراساتك في جدول واحد مع مصدر كل رقم.
 
 en: Data
 tr: Veriler

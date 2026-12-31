@@ -98,6 +98,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `tests/article.html` | The interpretation texts, with made-up numbers for every case, in three languages. Needs no R. |
 | `tests/results.html` | Checks that the first run comes only from the button and later changes update the result by themselves, that an old result is faded and marked when the data get an error, that one-group data show no p value, and that the side list on Learn stops above the footer. Needs no R. |
 | `tests/account.html` | Checks what the sign-in window says when a mail was sent, may not come, or cannot be sent. It answers in place of the account service; the Supabase library is the site's own copy. |
+| `tests/sign-in.html` | Which pages are open to everyone, what asks to sign in, that a person then lands on what they asked for (a link, an example, a tour, studies from Convert, back from Google), what is left after signing out, and the header at every width. |
 | `tests/plans.html` | What a visitor, a Student and a Researcher can and cannot do with the paid plans on, that nothing changes with them off, and that a plan that ended loses no work. |
 | `tests/tour.html` | Checks that your own table and its link to a saved analysis come back after a guided tour, also when a reload cuts the tour off, that every tour's words are translated, and that every tour runs to its end. Needs no R. |
 | `tests/convert.html` | Checks every conversion against R's answers and that bad input is refused. Add `?r&cdn=1` to check the methods that run in R too. |
@@ -250,10 +251,9 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 
 ## My Data
 
-- **Where it is:** in the account menu at the top and in the footer, only for someone signed in. Signed out, `#data` shows how to sign in and nothing else, Graph Reader and Extraction Comparison ask to sign in before they add to it, and neither names its studies.
+- **Where it is:** in the account menu at the top and in the footer, only for someone signed in. Signed out, its address shows the sign-in page and nothing else.
 - **Each account has its own** (`owner.js`): the table (`pooled.extract.<id>`), the Analyze page with its plots and combined figure (`pooled.v1.<id>`), the calculators on Convert (`pooled.convert.<id>`), the comparison (`pooled.compare.<id>`), the figures (`by` on the record) and the values of your own curves (`pooled.own-curve.<id>`). They stay in the browser after signing out, hidden, and come back with the account; deleting the account removes them. `switchOwner` in `app.js` starts the table, Analyze, the calculators and the comparison again for the new person, so not even Undo leads to someone else's. This hides data on the page; it does not encrypt the browser's storage.
-- **Signed out,** Analyze, Convert, figures and comparisons still work. Work on Analyze then stays under `pooled.v1`, and a line above the table asks whoever signs in whether it is theirs (`offerWork`). Convert does the same for numbers under `pooled.convert` (`offerNumbers`). Values of an own curve typed beside a figure stay with the figure; those typed without one stay with whoever is signed out. After *Save to account*, the table on screen comes along without asking, unless the account has work of its own there. A figure has no owner until an account changes it, and a comparison goes with whoever signs in, unless they have one.
-- **Data from before 24 December 2026,** when a browser had one table for everybody: if it was saved to an account, it goes to that account. Otherwise nobody gets it until someone signs in and answers *Yes, add it to my account*.
+- **Work from before the tools needed an account** is still in some browsers. The sign-in page says that it is kept, without showing it. A table of Analyze lies under `pooled.v1`, and a line above the table asks whoever signs in whether it is theirs (`offerWork`). Convert does the same for numbers under `pooled.convert`, which people still type signed out (`offerNumbers`). A figure has no owner until an account changes it. A comparison and a kept Statistics table go with whoever signs in, unless they have one (`bring` in `owner.js`).
 - **Still shared by everyone who uses the browser:** the calculators on Convert, which work without an account.
 - **The list:** a line for everything, one for each Excel file, and one for each outcome (`lineHTML` in `extract-page.js`). An outcome's name opens its table under its line; one is open at a time, and at first none is. *All studies* and a file open no table: they hide or show the lines under them, and the browser remembers which are hidden (`folded`). A sheet of study details adds to what is known about each study (`info` on the study); it has no table of its own, goes into the downloads and can split an outcome into subgroups.
 - **Names:** the pencil on a line renames an outcome, a study, a file or *All studies* (`renameLine` in `extract-page.js`); *Other outcomes* has none, because it is not a file. A name another line of the same kind has is refused. The name of *All studies* is `name` on the table: it goes into the table file, names the downloads of the whole table and is offered as the title in *Save to account*; emptied, the line says *All studies* again. A study is renamed in every outcome (`renameStudy`). A file uploaded again after its line was renamed comes in as a new file.
@@ -380,7 +380,16 @@ Then open http://localhost:8765/. On localhost, Pooled uses the local `webr/` an
 
 ## Accounts (Supabase)
 
-Accounts are optional for visitors: the whole tool works signed out. When `assets/config.js` names a Supabase project, a Sign in button appears in the header, **Save to account** appears on the Analyze page, and **My analyses** lists what each person saved (open, rename, delete with Undo, delete account).
+**Who needs one:** Home, Convert, Learn, About, Privacy and the guide pages are open to everyone (`OPEN` in `app.js`). Every other page asks to sign in first (`REQUIRE_SIGN_IN` in `assets/config.js`; `false` opens them all again, and a copy without a Supabase project is never locked).
+
+- **A link to a tool** keeps its address and shows the sign-in page (`showGate`) in its place; nothing of the tool starts. On an open page, a press on anything that leads to a tool opens the sign-in window over that page. A new link, example or tour button needs nothing: one listener in `app.js`, above `arrive()`, catches them all.
+- **Afterwards** the person goes on to what they asked for. It waits in `sessionStorage` as `pooled.next` (page, tour, a note's example, or studies from Convert), so it survives the trip to Google. Closing the window forgets it.
+- **Signing out** empties every tool, also in other tabs, and leads to Home if the open page needs an account.
+- **New accounts:** `EMAIL_SIGN_UP` says whether a new person can use an email address and a password. It is off on the live site, where Supabase's own mail service writes only to the project's team, so new accounts there are made with Google. Switch it on once step 7 below is done.
+- **It is a lock on the page only.** The files of this site are public, so someone who changes the code can still open a tool in their own browser. What is saved in accounts is guarded by the database.
+- The words are in `tools/i18n/44-sign-in.txt`.
+
+When `assets/config.js` names a Supabase project, a Sign in button appears in the header, **Save to account** appears on the Analyze page, and **My analyses** lists what each person saved (open, rename, delete with Undo, delete account).
 
 A saved analysis is the same document as a `.pooled.json` file, one row per analysis in the `analyses` table, plus a title, data type, number of studies and the result line (for example `RR 0.81 [0.68; 0.95]`). Opening one goes through the same checks as opening a file, so raw R code (`extra`, `loo_extra`) is never applied from the account either.
 
@@ -396,7 +405,7 @@ Setting up a project:
 4. Authentication › Sign In / Providers › Email: keep **Confirm email** on, set the minimum password length to 8, and turn on **Require current password when changing password**.
 5. Project Settings › API Keys: put the Project URL and the **Publishable** key in `assets/config.js`. Never the secret or `service_role` key.
 6. Optional, Google: create an OAuth client (type Web application) in Google Cloud Console with the redirect URI `https://<project-ref>.supabase.co/auth/v1/callback`, enter its ID and secret under Authentication › Sign In / Providers › Google, then set `GOOGLE_SIGN_IN = true`.
-7. Before real users arrive: Supabase's built-in mailer sends only a few emails an hour. Connect a mail service (for example Resend) under Authentication › Emails › SMTP Settings.
+7. Before real users arrive: Supabase's built-in mailer sends only a few emails an hour. Connect a mail service (for example Resend) under Authentication › Emails › SMTP Settings. Then set `EMAIL_SIGN_UP = true` in `assets/config.js`.
 
 ## Paid plans
 
@@ -404,7 +413,7 @@ Being built; the live site is free for everyone. `PLANS` in `assets/config.js` t
 
 | | Free | Student | Researcher |
 |---|---|---|---|
-| Analyze: pooled result, forest, funnel and leave-one-out plots, R script, tables, PNG up to 300 dpi | 10 analyses a month, 3 without an account | no limit | no limit |
+| Analyze: pooled result, forest, funnel and leave-one-out plots, R script, tables, PNG up to 300 dpi | 10 analyses a month | no limit | no limit |
 | Convert, Graph Reader; every example and guided tour, also of the paid parts | yes | yes | yes |
 | The other analyses under More analyses, subgroup and covariate columns; several outcomes in one figure; Extraction Comparison | | yes | yes |
 | PDF, SVG, TIFF, 600 dpi; many conversions at once; following a curve by its colour, rebuilt patients | | yes | yes |
@@ -413,7 +422,7 @@ Being built; the live site is free for everyone. `PLANS` in `assets/config.js` t
 
 - **Who has what:** `paid_plan` (`student` or `researcher`) counts until `paid_until`, both in `profiles`. `plan = 'pro'` is Researcher given by hand, without an end. The website can only read them.
 - **Student or Researcher:** which part needs which plan is one line, `TOP` in `plan.js`. It is not settled yet; the texts follow it by themselves.
-- **Free analyses** (`runs.js`): an analysis uses one the first time *Run analysis* is pressed for it. It is the same analysis, and uses no other, when 30% or more of the study names match one already counted this month (of the shorter of the two lists; capitals, accents and signs do not matter). So corrections, more studies, other settings and other outcomes of the same review use none; neither do examples and tours. Names like “Study 3” say nothing, so those studies are compared by their numbers. The number is kept for each account by the database (`free_runs`, `use_analysis()`), for a visitor in the browser. The limits are `FREE` in `runs.js`.
+- **Free analyses** (`runs.js`): an analysis uses one the first time *Run analysis* is pressed for it. It is the same analysis, and uses no other, when 30% or more of the study names match one already counted this month (of the shorter of the two lists; capitals, accents and signs do not matter). So corrections, more studies, other settings and other outcomes of the same review use none; neither do examples and tours. Names like “Study 3” say nothing, so those studies are compared by their numbers. The number is kept for each account by the database (`free_runs`, `use_analysis()`), for a visitor in the browser (3, only while `REQUIRE_SIGN_IN` is off). The limits are `FREE` in `runs.js`.
 - **What is enforced:** the numbers of saved analyses and projects, by the database. The rest runs in the visitor's browser, so its locks can be got around by someone who changes the code.
 - **Trying the plans:** sign in on the test site and use the list above the STAGING label. It changes your own plan there, and starts the free analyses again. The live site does not load it (`LIVE`), and the live database does not have its function `test_plan()`.
 - **To lock something new:** add its reason to `WHY` in `plan.js` (and to `TOP` if only Researcher has it), call `allow('reason')` before the work, and put `paidMark('reason')` in the button's tag.
@@ -428,7 +437,7 @@ Setting it up: run `supabase/feedback.sql`; deploy the function with **Verify JW
 
 ## Counting visits
 
-`assets/count.js` tells a counting service (made for Umami Cloud, free Hobby plan) which page was opened, whether R started (`R 4 ready` and after how many seconds, or `R failed` and at which step; not that someone wanted it, because it starts by itself on many computers) and that a file of some type was downloaded. No outside script runs in the page: it is one small message each time. It sends our own page names, never the address as it stands, which can hold a sign-in key, and never the kind of analysis: the Privacy page says that settings are not sent.
+`assets/count.js` tells a counting service (made for Umami Cloud, free Hobby plan) which page was opened, whether R started (`R 4 ready` and after how many seconds, or `R failed` and at which step; not that someone wanted it, because it starts by itself on many computers) and that a file of some type was downloaded. Of signing in it tells which page asked for it (`gate/stats`, or `sign-in asked` for the window) and that someone `signed in` or `signed up`, never who. No outside script runs in the page: it is one small message each time. It sends our own page names, never the address as it stands, which can hold a sign-in key, and never the kind of analysis: the Privacy page says that settings are not sent.
 
 - **Setting it up:** put the address and Pooled's number there in `COUNT_URL` and `COUNT_ID` (`assets/config.js`), and the address in `connect-src` of the rule in `index.html`. While they are empty nothing is sent.
 - **Not counted:** test copies, hidden browsers (our own checks), browsers that ask not to be tracked, and a browser that once opened the site with `?count=off` (`?count=on` takes it back). Use that in your own browser, so that your visits do not blur the numbers.

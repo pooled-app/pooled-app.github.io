@@ -9,7 +9,7 @@ Meta-analysis in the browser. Pooled runs R's `meta` package (8.5.0, R 4.6 via w
 | `index.html` | The whole site: Home, Analyze, Convert, Graph Reader, Statistics, Learn, About, My analyses, Feedback and Privacy (hash routes). |
 | `assets/account.js` | Accounts: sign-in, sign-up, password reset, saving to the account, My analyses. Off unless `assets/config.js` names a Supabase project. |
 | `assets/vendor/` | Supabase's own sign-in library, unchanged (`dist/umd/supabase.js` of the npm package) and its licence. Kept here because it holds people's sessions. New version: replace the file, and its name in `account.js`. |
-| `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google sign-in is shown. Also the address and number of the counting service. |
+| `assets/config.js` | Whether this is the live site or a test copy, and for each its Supabase project address, publishable key and whether Google and Microsoft sign-in are shown. Also the address and number of the counting service. |
 | `assets/plan.js` | What is free and what each paid plan opens, and the window that says so. |
 | `assets/test-plan.js`, `supabase/test-site-only.sql` | The switch that changes your own plan, on the test site only. Never run the SQL on the live database. |
 | `assets/runs.js` | The free analyses of Analyze: how many are left and what uses one. |
@@ -383,9 +383,9 @@ Then open http://localhost:8765/. On localhost, Pooled uses the local `webr/` an
 **Who needs one:** Home, Convert, Learn, About, Privacy and the guide pages are open to everyone (`OPEN` in `app.js`). Every other page asks to sign in first (`REQUIRE_SIGN_IN` in `assets/config.js`; `false` opens them all again, and a copy without a Supabase project is never locked).
 
 - **A link to a tool** keeps its address and shows the sign-in page (`showGate`) in its place; nothing of the tool starts. On an open page, a press on anything that leads to a tool opens the sign-in window over that page. A new link, example or tour button needs nothing: one listener in `app.js`, above `arrive()`, catches them all.
-- **Afterwards** the person goes on to what they asked for. It waits in `sessionStorage` as `pooled.next` (page, tour, a note's example, or studies from Convert), so it survives the trip to Google. Closing the window forgets it.
+- **Afterwards** the person goes on to what they asked for. It waits in `sessionStorage` as `pooled.next` (page, tour, a note's example, or studies from Convert), so it survives the trip to Google or Microsoft. Closing the window forgets it.
 - **Signing out** empties every tool, also in other tabs, and leads to Home if the open page needs an account.
-- **New accounts:** `EMAIL_SIGN_UP` says whether a new person can use an email address and a password. It is off on the live site, where Supabase's own mail service writes only to the project's team, so new accounts there are made with Google. Switch it on once step 7 below is done.
+- **New accounts:** `EMAIL_SIGN_UP` says whether a new person can use an email address and a password. It is off on the live site, where Supabase's own mail service writes only to the project's team, so new accounts there are made with Google or Microsoft. Switch it on once step 8 below is done.
 - **It is a lock on the page only.** The files of this site are public, so someone who changes the code can still open a tool in their own browser. What is saved in accounts is guarded by the database.
 - The words are in `tools/i18n/44-sign-in.txt`.
 
@@ -395,7 +395,7 @@ A saved analysis is the same document as a `.pooled.json` file, one row per anal
 
 Who can see what is enforced by the database (`supabase/schema.sql`), not by the page: each signed-in person can only read, change and delete their own rows; signed-out visitors can do nothing. The `plan` column (`free` or `pro`) can only be changed from the Supabase dashboard or a server function with the secret key; the free plan keeps up to 200 analyses, pro 5,000 (change the numbers in `analyses_quota`, and `CAP` in `assets/account.js`, which only shows them).
 
-A page left open is not enough to take an account over. Changing the password asks for the current one, and deleting the account needs a sign-in from the last minutes: with the password in the same window, or with Google and back. The database checks that too (`signed_in_lately`, `delete_my_account`). **Sign out on all devices** in the profile ends every session. Messages after a sign-in link are always Pooled's own words, never text from the address.
+A page left open is not enough to take an account over. Changing the password asks for the current one, and deleting the account needs a sign-in from the last minutes: with the password in the same window, or with Google or Microsoft and back. The database checks that too (`signed_in_lately`, `delete_my_account`). **Sign out on all devices** in the profile ends every session. Messages after a sign-in link are always Pooled's own words, never text from the address.
 
 Setting up a project:
 
@@ -405,7 +405,8 @@ Setting up a project:
 4. Authentication › Sign In / Providers › Email: keep **Confirm email** on, set the minimum password length to 8, and turn on **Require current password when changing password**.
 5. Project Settings › API Keys: put the Project URL and the **Publishable** key in `assets/config.js`. Never the secret or `service_role` key.
 6. Optional, Google: create an OAuth client (type Web application) in Google Cloud Console with the redirect URI `https://<project-ref>.supabase.co/auth/v1/callback`, enter its ID and secret under Authentication › Sign In / Providers › Google, then set `GOOGLE_SIGN_IN = true`.
-7. Before real users arrive: Supabase's built-in mailer sends only a few emails an hour. Connect a mail service (for example Resend) under Authentication › Emails › SMTP Settings. Then set `EMAIL_SIGN_UP = true` in `assets/config.js`.
+7. Optional, Microsoft: in the Microsoft Entra admin center, register an app that accepts any organization's accounts and personal ones, with the redirect URI (type Web) `https://<project-ref>.supabase.co/auth/v1/callback`. In its Manifest, `optionalClaims` must have `email` and `xms_edov` under `idToken` and `xms_edov` under `accessToken`. **Do not skip this:** with it Supabase knows whether an address was checked; without it another organization could claim someone's address and get into their Pooled account. Enter the application ID and the secret's Value under Authentication › Sign In / Providers › Azure, leave the tenant URL as it is, then set `MICROSOFT_SIGN_IN = true`. The secret expires: make a new one before its date, or signing in with Microsoft stops.
+8. Before real users arrive: Supabase's built-in mailer sends only a few emails an hour. Connect a mail service (for example Resend) under Authentication › Emails › SMTP Settings. Then set `EMAIL_SIGN_UP = true` in `assets/config.js`.
 
 ## Paid plans
 
@@ -460,7 +461,7 @@ Risky changes are tried on a copy, never on the live site.
 - **Where:** the branch `staging` is at https://staging.pooled-app.pages.dev (Cloudflare Pages, free plan). Every other branch but `main` gets an address of its own, the branch name with `-` for each `/`: `feat/pay` is at https://feat-pay.pooled-app.pages.dev (long names are cut; the address is at the end of the job's log under Actions). The live site stays on GitHub Pages, from `main`.
 - **How a copy gets there:** `.github/workflows/test-site.yml` uploads it at every push. Cloudflare has no access to GitHub. The job's key is the repository secret `CLOUDFLARE_API_TOKEN`: it can only change Pages sites, and it runs out on 29 December 2027. New one: Cloudflare › Manage account › Account API tokens, permission *Pages: Edit*. A branch older than this file has to take in `main` first.
 - **How a change goes live:** branch from `main`, merge it into `staging`, try it there, then merge the same branch into `main`. Not `staging` into `main`: that would publish everything on trial at once.
-- **What is different on a copy** (`LIVE` in `assets/config.js`): an amber STAGING label, and a database of its own, the Supabase project `pooled-staging`. Your live account does not exist there. localhost counts as a copy too. Sign in with an email address and a password; Google is not set up for it, and the Feedback page cannot send mail.
+- **What is different on a copy** (`LIVE` in `assets/config.js`): an amber STAGING label, and a database of its own, the Supabase project `pooled-staging`. Your live account does not exist there. localhost counts as a copy too. Sign in with an email address and a password; Google is not set up for it, "Continue with Microsoft" works once step 7 under "Accounts" is done for it, and the Feedback page cannot send mail.
 - **A change to the database** goes to `pooled-staging` first, then to the live project, with the same SQL.
 - A free Supabase project pauses after a week without visits: open it in the Supabase dashboard and choose Restore.
 

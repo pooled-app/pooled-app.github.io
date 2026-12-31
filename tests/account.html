@@ -6,7 +6,7 @@
 <script type="module">
 // What the sign-in window says when a mail was sent, may not come, or cannot be sent. The account service is never reached:
 // this page answers in its place. The Supabase library itself comes from the network. window.pageResult holds the outcome.
-import { GOOGLE_SIGN_IN } from '../assets/config.js';
+import { GOOGLE_SIGN_IN, MICROSOFT_SIGN_IN } from '../assets/config.js';
 let pass = 0; const fails = [];
 const check = (label, got, want) => { JSON.stringify(got) === JSON.stringify(want) ? pass++ : fails.push([label, String(JSON.stringify(got)), String(JSON.stringify(want))]); };
 const step = async (label, fn) => { try { await fn(); } catch (e) { check(label, `crashed: ${e.message}`, 'no crash'); } };
@@ -31,11 +31,11 @@ await step('the button without an account', async () => {
 });
 await step('creating an account', async () => {
   $('b-acct').click(); await until(() => $('dlg-auth').open); D.querySelector('#auth-tabs [data-m="signup"]').click();
-  refuse = 'email_address_not_authorized'; await send('new@example.com', 'long-enough-1'); check('no mail can be sent to this address: it says what to do', text('auth-err'), `Pooled cannot send mail to this address at the moment.${GOOGLE_SIGN_IN ? ' Continue with Google instead.' : ' Try again later.'}`);
+  refuse = 'email_address_not_authorized'; await send('new@example.com', 'long-enough-1'); check('no mail can be sent to this address: it says what to do', text('auth-err'), `Pooled cannot send mail to this address at the moment.${GOOGLE_SIGN_IN || MICROSOFT_SIGN_IN ? ' Use a button above the email box instead.' : ' Try again later.'}`);
   refuse = null; await send('new@example.com', 'long-enough-1'); check('it does not promise a link', text('auth-sent-p'), 'If new@example.com is new to Pooled, we sent it a link. Open it on this device to finish. It can take a minute to arrive; check your spam folder too.');
-  check('it says why none may come', [$('auth-sent-why').hidden, text('auth-sent-why')], [false, 'No mail? You may already have an account. Go back and sign in with your password or with Google.']);
+  check('it says why none may come', [$('auth-sent-why').hidden, text('auth-sent-why')], [false, 'No mail? You may already have an account. Go back and sign in the way you did before.']);
   $('auth-resend').click(); await toast(/If new@example\.com is waiting for a link, we sent it again\./); check('sent again as a new account', [calls.at(-1)[0], calls.at(-1)[1].type], ['/auth/v1/resend', 'signup']);
-  $('auth-sent-back').click(); check('back to sign in, where Google is, if it is set up here', [$('auth-sent').hidden, $('auth-google').hidden], [true, !GOOGLE_SIGN_IN]);
+  $('auth-sent-back').click(); check('back to sign in, where Google and Microsoft are, if they are set up here', [$('auth-sent').hidden, $('auth-google').hidden, $('auth-microsoft').hidden], [true, !GOOGLE_SIGN_IN, !MICROSOFT_SIGN_IN]);
 });
 await step('a forgotten password', async () => {
   $('auth-forgot').click(); await send('ada@example.com'); check('it does not promise a link either', text('auth-sent-p'), 'If ada@example.com has an account, we sent it a link. Open it on this device to choose a new password. It can take a minute to arrive; check your spam folder too.');
@@ -72,14 +72,14 @@ await step('changing the password', async () => {
 });
 await step('deleting the account, with a password', async () => {
   lately = false; const p = await load('?lang=en#profile', ['email']), del = () => p.asked(/delete_my_account/).length, shown = () => p.$('dlg-del').open; p.act('delete-account'); await until(shown);
-  check('a page left open asks for the password', [p.$('del-f-pass').hidden, p.$('del-google').hidden], [false, true]);
+  check('a page left open asks for the password', [p.$('del-f-pass').hidden, p.$('del-via').hidden], [false, true]);
   p.$('del-go').click(); await until(() => shown() && !p.$('del-err').hidden); check('not without it', [p.$('del-err').textContent, del()], ['Enter your current password.', 0]);
   p.$('del-pass').value = 'a-guess-of-it'; p.$('del-go').click(); await until(() => shown() && /not your/.test(p.$('del-err').textContent)); check('not with a wrong one', del(), 0);
   p.$('del-pass').value = OLD; p.$('del-pass').dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); await until(del); check('Enter with the right one deletes it', del(), 1);
 });
 await step('deleting the account, with Google', async () => {
   lately = false; let p = await load('?lang=en#profile', ['google']); p.act('delete-account'); await until(() => p.$('dlg-del').open);
-  check('asks to sign in with Google again', [p.$('del-f-pass').hidden, p.$('del-google').hidden, p.$('del-go').textContent], [true, false, 'Continue with Google']);
+  check('asks to sign in with Google again', [p.$('del-f-pass').hidden, p.$('del-via').hidden, p.$('del-go').textContent], [true, false, 'Continue with Google']);
   p.d.querySelector('#dlg-del [value=cancel]').click(); await wait(100); check('or keeps it', p.asked(/delete_my_account/).length, 0);
   // Back from Google. The page never takes the address's word for a new sign-in: the database says whether there was one.
   for (const real of [false, true]) {
@@ -88,6 +88,12 @@ await step('deleting the account, with Google', async () => {
   }
   p.$('del-go').click(); await until(() => p.asked(/delete_my_account/).length); check('and is deleted', p.asked(/delete_my_account/).length, 1);
   sessionStorage.setItem('pooled.deleting', 'someone-else'); p = await load('?lang=en&code=anything#profile', ['google']); await until(p.toast); check('another account came back: nothing is deleted', [p.toast(), p.$('dlg-del').open], ['Signed in as ada@example.com', false]);
+});
+await step('deleting the account, with Microsoft', async () => {
+  lately = false; const p = await load('?lang=en#profile', ['azure']); check('the profile says how', p.$('lib-acc-via').textContent, 'Signed in with Microsoft'); p.act('delete-account'); await until(() => p.$('dlg-del').open);
+  check('asks to sign in with Microsoft again', [p.$('del-f-pass').hidden, p.$('del-via').textContent, p.$('del-go').textContent], [true, 'First sign in with Microsoft again, so that we know it is you. Then you confirm here.', 'Continue with Microsoft']);
+  const went = new Promise(res => p.w.navigation.addEventListener('navigate', e => { const u = new URL(e.destination.url); if (u.hostname.endsWith('.supabase.co')) { e.preventDefault(); res(u.searchParams); } }));
+  p.$('del-go').click(); const q = await went; check('and goes there', [q.get('provider'), q.get('scopes'), q.get('login_hint'), new URL(q.get('redirect_to')).hash, p.asked(/delete_my_account/).length], ['azure', 'email', 'ada@example.com', '#profile', 0]); sessionStorage.removeItem('pooled.deleting');
 });
 await step('signing out on all devices', async () => {
   const p = await load('?lang=en#profile', ['google']); refuse = 'unexpected_failure'; p.act('signout-all'); await until(p.toast); check('if it fails, it does not say it worked', [/Signed out/.test(p.toast()), !!localStorage.getItem('pooled.auth')], [false, true]);

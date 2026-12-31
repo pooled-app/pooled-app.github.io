@@ -25,10 +25,12 @@ export const COUNT_URL = 'https://gateway.umami.is/api/send', COUNT_ID = 'b8c93f
 // Show "Continue with Google" only after Google is set up under Supabase › Authentication › Sign In / Providers.
 // It is not set up for pooled-staging: on a copy, use an email address and a password.
 export const GOOGLE_SIGN_IN = LIVE;
+// The same for "Continue with Microsoft", which Supabase calls Azure (README, "Accounts", step 7). Write true once it works on the live project too.
+export const MICROSOFT_SIGN_IN = !LIVE;
 
 // Can a new person open an account with an email address and a password? Supabase's own mail service writes only to the project's
 // team, so on the live site a new person would wait for a mail that never comes. Until a mail service is connected (README, "Accounts"),
-// new accounts there are made with Google. Then write true.
+// new accounts there are made with Google or Microsoft. Then write true.
 export const EMAIL_SIGN_UP = !LIVE;
 
 // The tools need an account; Home, Convert, Learn, About and Privacy are open to everyone (OPEN in app.js). false opens every page

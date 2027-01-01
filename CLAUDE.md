@@ -4,8 +4,8 @@ README.md says what each file is. Open only the section you need; it is long.
 
 ## Shortcuts (README, "Shortcuts")
 - Find a place: `node tools/map.mjs app.js` lists a file's parts and functions with line numbers; `node tools/map.mjs "sign out"` searches all files. Then read only those lines.
-- See a page: `node tools/shot.mjs '#convert'` takes five pictures (three languages, computer and phone, light and dark) in one `sheet.png` and reports errors. Add `live` for the live site.
-- Publish: `node tools/publish.mjs` checks everything. After the owner's yes, `node tools/publish.mjs go` pushes to `main` and waits until the live site has it.
+- See a page: `node tools/shot.mjs '#convert'` takes five pictures (three languages, computer and phone, light and dark) in one `sheet.png` and reports errors. Add `live` for the live site, `staging` for the test site.
+- Publish: `node tools/publish.mjs` checks everything. `node tools/publish.mjs staging` puts it on the test site and waits until it is there; do that first, every time, and give the owner the link. After the owner's yes, `node tools/publish.mjs go` pushes to `main` and waits until the live site has it.
 
 ## Check your work
 - While working, run only the pages for what you changed: `node tools/test.mjs convert extract`
@@ -26,5 +26,5 @@ README.md says what each file is. Open only the section you need; it is long.
 - Every visible text needs English, Turkish and Arabic, and has to work right to left, in dark mode and at phone width.
 - Outside code and addresses, and scripts written inside `index.html`, must match the rule at its top (README, "What the page may load"), or the live site refuses them.
 - `app.js`, `site.css` and the `i18n` files are 100 to 300 KB. Use the map or a search and read the lines around a match, not the whole file.
-- `main` is the live site: a push to it publishes at once. Work on a branch, and try anything risky (accounts, payments, database, how the site loads) on `staging` first (README, "The test site").
+- `main` is the live site: a push to it publishes at once. Work on a branch, and put every change on `staging` first (README, "The test site").
 - This repository is public. No review data, papers, names or secrets.

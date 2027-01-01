@@ -8,6 +8,7 @@ import path from 'node:path';
 
 export const root = path.resolve(import.meta.dirname, '..');
 export const LIVE = 'https://pooled-app.github.io';
+export const STAGING = 'https://staging.pooled-app.pages.dev';
 export const git = (args, env = {}) => execFileSync('git', args, { cwd: root, encoding: 'utf8', env: { ...process.env, ...env }, maxBuffer: 1e9 }).trim();
 
 export const loadPlaywright = () => {

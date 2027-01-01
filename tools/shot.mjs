@@ -1,7 +1,7 @@
 // Pictures of pages, and what is wrong on them: errors, files that did not load, text running off the side.
 //   node tools/shot.mjs '#convert'                  five views: English on a computer (light, dark), Arabic (computer, phone), Turkish (phone)
 //   node tools/shot.mjs '#convert' '#graph' ar phone dark     only these: name languages (en tr ar), sizes (pc phone) and modes (light dark), or all
-//   node tools/shot.mjs live '#convert'             the live site instead of the files here
+//   node tools/shot.mjs live '#convert'             the live site instead of the files here; staging for the test site
 // More words: signed-in (a made-up account; nothing reaches the real one. The tools need it, or you see the sign-in page), plans (the paid plans on, as on the test site), full (the whole page, not one screen), sharp (twice the pixels, for a picture someone will see)
 //   do="$('#b-example').click(); $('#b-run').click(); $('#t-forest').click()"   JavaScript (or a file of it) to run first; what it returns is printed
 //   until="$('#forest-meta').textContent"   wait until this is true (here: R has drawn the forest plot, not the quick drawing)
@@ -9,10 +9,10 @@
 //   out=/tmp/somewhere             where the pictures go; sheet.png has all of them together
 import fs from 'node:fs';
 import path from 'node:path';
-import { LIVE, loadPlaywright, serve } from './shared.mjs';
+import { LIVE, STAGING, loadPlaywright, serve } from './shared.mjs';
 
 const words = process.argv.slice(2), opts = {}, pages = [], named = new Set();
-const KNOWN = ['en', 'tr', 'ar', 'pc', 'phone', 'light', 'dark', 'all', 'live', 'signed-in', 'plans', 'full', 'sharp'];
+const KNOWN = ['en', 'tr', 'ar', 'pc', 'phone', 'light', 'dark', 'all', 'live', 'staging', 'signed-in', 'plans', 'full', 'sharp'];
 for (const w of words) {
   const m = w.match(/^(do|until|only|out)=([\s\S]*)$/);
   if (m) opts[m[1]] = m[2]; else if (w.startsWith('#')) pages.push(w); else if (KNOWN.includes(w)) named.add(w);
@@ -33,7 +33,7 @@ const id = '11111111-1111-4111-8111-111111111111', b64 = o => Buffer.from(JSON.s
 const user = { id, aud: 'authenticated', email: 'ada@example.com', app_metadata: { provider: 'email', providers: ['email'] }, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' };
 const session = { access_token: `${b64({ alg: 'HS256' })}.${b64({ sub: id, exp: at })}.eA`, refresh_token: 'r', token_type: 'bearer', expires_in: 36000, expires_at: at, user };
 
-const site = named.has('live') ? { base: LIVE, close() {} } : await serve();
+const away = named.has('live') ? LIVE : named.has('staging') ? STAGING : '', site = away ? { base: away, close() {} } : await serve();
 const proxy = process.env.HTTPS_PROXY && { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' };
 const browser = await loadPlaywright().chromium.launch(proxy ? { proxy } : {});
 let bad = 0; const shots = [];
@@ -51,7 +51,7 @@ const look = async (hash, [lang, size, mode]) => {
   page.on('response', r => r.status() >= 400 && !/localhost:\d+\/(webr|repo)\//.test(r.url()) && wrong.push(`${r.status()}: ${r.url()}`));
   page.on('requestfailed', r => !/ERR_ABORTED/.test(r.failure()?.errorText) && wrong.push(`did not load: ${r.url()}`));
   try {
-    await page.goto(`${site.base}/?lang=${lang}${named.has('live') ? `&x=${Date.now()}` : ''}${named.has('plans') ? '&plans' : ''}${hash}`);
+    await page.goto(`${site.base}/?lang=${lang}${away ? `&x=${Date.now()}` : ''}${named.has('plans') ? '&plans' : ''}${hash}`);
     await page.evaluate(() => document.fonts.ready.then(() => 1)); await page.waitForTimeout(700);
     if (opts.do) said = await page.evaluate(wrap(opts.do));
     if (opts.until) for (const t0 = Date.now(), test = wrap(opts.until); !(await page.evaluate(test).catch(() => false)); await page.waitForTimeout(250)) if (Date.now() - t0 > 90e3) throw new Error('waited 90 seconds for until=');
